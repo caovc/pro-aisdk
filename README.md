@@ -1,0 +1,32 @@
+# Fieldwork / AI SDK
+
+可交互的 AI 应用模式库。站点包含可复用的 React 组件、组合工作流和应用模板。公开目录、实现映射和未完成项维护在 [覆盖台账](docs/COVERAGE.md) 和 [机器可读清单](docs/inventory.json)。页面内选择 **Project notes** 可搜索覆盖情况。
+
+## 本地运行
+
+使用 Node.js 24 和 npm。
+
+```sh
+npm ci
+npm run dev
+```
+
+通过终端打印的地址打开演示站。选择条目可切换 Preview 和 Usage，URL 的 hash 可以直接分享。默认流式演示使用 AI SDK 的 useChat 和本地传输，无需模型密钥。
+
+真实模型聊天需要另开终端，在服务端设置 AI_GATEWAY_API_KEY 后运行 `npm run dev:api`。Gateway 模型通过 AI_GATEWAY_MODEL 选择。Vite 将开发环境的 /api/chat 请求转到本机 4317 端口。Pages 只托管静态内容。不同示例的模型、数据来源、存储和外部服务要求详见条目和交接文档。
+
+## 验证与发布
+
+```sh
+npm run check
+npm test
+npm run build
+```
+
+CI 检查拉取请求和 main。Pages 工作流在 main 推送后或手动触发时部署静态站。仓库管理员在 Settings → Pages → Source 启用 GitHub Actions 后，Actions 运行的 deployment URL 为发布地址。
+
+## 后续开发
+
+1. 在 inventory.json 选择公开条目，检查来源和访问级别，记录具体的输入、操作、可观察结果和生产依赖。
+2. 在对应目录导出 DemoEntry，使用独立素材和可键盘操作的控件。将新目录加入 src/library.ts。为同类条目保留独立 URL 和可核验的行为差异。
+3. 用浏览器验证预览、核心操作、错误状态与窄屏。更新清单的 localIds 和缺口，再运行检查和构建，分批提交到 GitHub。

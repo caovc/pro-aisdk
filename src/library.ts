@@ -1,0 +1,17 @@
+import { sdkEntries } from './sdk'
+import { liveEntries } from './live'
+import { artifactEntries } from './artifacts'
+import { componentEntries } from './components'
+import { blockEntries } from './blocks'
+import { evaluationEntries } from './evaluation'
+import { templateEntries } from './templates'
+import type { DemoEntry } from './catalog-types'
+
+function sourced(entries: DemoEntry[], directory: string) {
+  return entries.map(entry => ({...entry, directory}))
+}
+export const groups = [
+  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live')] },
+  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation')] },
+  { title: 'Templates', entries: sourced(templateEntries,'templates') },
+]
