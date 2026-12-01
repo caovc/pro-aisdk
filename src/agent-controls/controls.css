@@ -1,0 +1,21 @@
+.agent-control{display:grid;gap:16px;max-width:42rem;margin:auto;padding:clamp(16px,3vw,26px);font:inherit;text-align:left;color:var(--ink,#202128);background:var(--surface,#fff);border:1px solid var(--line,#d9dae0);border-radius:14px}
+.agent-control header,.agent-inputs,.agent-lanes{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.agent-control header{border-bottom:1px solid var(--line,#d9dae0);padding-bottom:12px}
+.agent-control h3,.agent-control h4,.agent-control p,.agent-control pre{margin:0}
+.agent-control header h3{font-size:1.08rem;letter-spacing:-.025em}
+.agent-control h4{font-size:.83rem}
+.agent-control header code,.agent-control small{font-size:.8rem;color:var(--muted,#656572)}
+.agent-control label{display:grid;gap:5px;font-size:.85rem;font-weight:600}
+.agent-control select,.agent-control input:not([type=checkbox]),.agent-control textarea{width:100%;min-width:0;color:inherit;background:var(--surface,#fff);border:1px solid var(--line,#d9dae0);border-radius:7px;padding:.5rem .65rem;font:inherit;font-weight:400}
+.agent-control .agent-check{display:flex;align-items:center;gap:.4rem;font-weight:400}
+.agent-inputs{justify-content:flex-start;align-items:end}
+.agent-inputs>label{flex:1 1 10rem}
+.agent-control input[type=checkbox]{accent-color:var(--accent,#5748ac)}
+.agent-control .agent-result{background:var(--surface-subtle,#f6f6f8);padding:14px;display:grid;gap:10px;border-radius:9px;min-width:0}
+.agent-control pre,.agent-control code{white-space:pre-wrap;overflow-wrap:anywhere;font: .84rem/1.55 ui-monospace,monospace}
+.agent-timeline{list-style:none;margin:0;padding:0}
+.agent-timeline li{display:grid;grid-template-columns:minmax(5rem,.5fr) minmax(0,1.5fr);padding:7px 0;gap:8px;font-size:.87rem}
+.agent-timeline li+li{border-top:1px solid var(--line,#d9dae0)}
+.agent-timeline code{color:var(--accent,#5748ac)}
+.agent-lanes{justify-content:flex-start}
+.agent-lanes span{border:1px solid var(--line,#d9dae0);border-radius:6px;padding:.28rem .55rem;font-size:.82rem}

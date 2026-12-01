@@ -1,0 +1,173 @@
+export const draftLimit = 4000
+
+export interface TextRange {
+  start: number
+  end: number
+}
+
+export interface TextEdit extends TextRange {
+  source: string
+  replacement: string
+}
+
+export function replaceRange(text: string, range: TextRange, replacement: string) {
+  return text.slice(0, range.start) + replacement + text.slice(range.end)
+}
+
+export function applyEdit(text: string, edit: TextEdit) {
+  if (!Number.isInteger(edit.start) || !Number.isInteger(edit.end)) return null
+  if (edit.start < 0 || edit.start > edit.end || edit.end > text.length) return null
+  if (text.slice(edit.start, edit.end) !== edit.source) return null
+  const next = replaceRange(text, edit, edit.replacement)
+  return next.length <= draftLimit ? next : null
+}
+
+export type DiffPart = { kind: 'same' | 'added' | 'removed'; text: string }
+
+function appendPart(parts: DiffPart[], kind: DiffPart['kind'], text: string) {
+  if (!text) return
+  const previous = parts.at(-1)
+  if (previous?.kind === kind) previous.text += text
+  else parts.push({ kind, text })
+}
+
+function tokens(text: string) {
+  return text.match(/[\p{L}\p{M}\p{N}]+|\s+|[^\s\p{L}\p{M}\p{N}]/gu) ?? []
+}
+
+export function diffProse(before: string, after: string): DiffPart[] {
+  if (before === after) return before ? [{ kind: 'same', text: before }] : []
+  const left = tokens(before)
+  const right = tokens(after)
+  let prefix = 0
+  while (prefix < Math.min(left.length, right.length) && left[prefix] === right[prefix]) prefix++
+  let suffix = 0
+  while (suffix < Math.min(left.length, right.length) - prefix &&
+    left[left.length - suffix - 1] === right[right.length - suffix - 1]) suffix++
+  const leftMiddle = left.slice(prefix, left.length - suffix)
+  const rightMiddle = right.slice(prefix, right.length - suffix)
+  const parts: DiffPart[] = []
+  appendPart(parts, 'same', left.slice(0, prefix).join(''))
+
+  const rows = leftMiddle.length + 1
+  const columns = rightMiddle.length + 1
+  if (rows * columns > 250000) {
+    appendPart(parts, 'removed', leftMiddle.join(''))
+    appendPart(parts, 'added', rightMiddle.join(''))
+  } else {
+    const matches = new Uint16Array(rows * columns)
+    for (let row = rows - 2; row >= 0; row--) {
+      for (let column = columns - 2; column >= 0; column--) {
+        const at = row * columns + column
+        matches[at] = leftMiddle[row] === rightMiddle[column] ? 1 + matches[at + columns + 1] :
+          Math.max(matches[at + columns], matches[at + 1])
+      }
+    }
+    let row = 0
+    let column = 0
+    while (row < rows - 1 || column < columns - 1) {
+      const at = row * columns + column
+      if (row < rows - 1 && column < columns - 1 && leftMiddle[row] === rightMiddle[column]) {
+        appendPart(parts, 'same', leftMiddle[row++])
+        column++
+      } else if (row < rows - 1 && (column === columns - 1 || matches[at + columns] >= matches[at + 1])) {
+        appendPart(parts, 'removed', leftMiddle[row++])
+      } else {
+        appendPart(parts, 'added', rightMiddle[column++])
+      }
+    }
+  }
+  appendPart(parts, 'same', left.slice(left.length - suffix).join(''))
+  return parts
+}
+
+export type Rewrite = 'Tighten' | 'Sentence case' | 'Bullets'
+
+export const rewrites: Rewrite[] = ['Tighten', 'Sentence case', 'Bullets']
+
+export function rewriteText(text: string, action: Rewrite) {
+  const content = text.trim()
+  if (!content) return text
+  let revised: string
+  switch (action) {
+    case 'Tighten':
+      revised = content.replace(/\b(?:in order to|at this point in time|due to the fact that)\b/gi, phrase => {
+        const alternatives: Record<string, string> = { 'in order to': 'to', 'at this point in time': 'now', 'due to the fact that': 'because' }
+        const replacement = alternatives[phrase.toLowerCase()]
+        return /^[A-Z]/.test(phrase) ? replacement[0].toUpperCase() + replacement.slice(1) : replacement
+      }).replace(/[ \t]+/g, ' ')
+      break
+    case 'Sentence case':
+      revised = content.toLowerCase().replace(/(^|[.!?]\s+|\n+)(\p{L})/gu, (_, boundary: string, letter: string) => boundary + letter.toUpperCase())
+      break
+    case 'Bullets':
+      revised = content.split(/(?<=[.!?])\s+|\n+/).map(line => '- ' + line.trim()).join('\n')
+      break
+  }
+  return text.replace(content, () => revised)
+}
+
+export function interpretInstruction(instruction: string, selection: string) {
+  const literal = /^\s*insert:[ \t]?/i.exec(instruction)
+  if (literal) {
+    const text = instruction.slice(literal[0].length)
+    return text.trim() ? { replacement: text } : { error: 'Enter text after “Insert:”.' }
+  }
+  const action = rewrites.find(candidate => candidate.toLowerCase() === instruction.trim().toLowerCase())
+  if (!action) return { error: 'Enter “Tighten”, “Sentence case”, “Bullets” or an “Insert:” instruction.' }
+  if (!selection.trim()) return { error: 'Select text to apply this rewrite.' }
+  return { replacement: rewriteText(selection, action) }
+}
+
+export function completionFor(text: string) {
+  const cues = [
+    [/we will $/i, 'confirm the route before the first team departs.'],
+    [/next steps?: $/i, 'Send the updated map and confirm the handoff.'],
+    [/because $/i, 'the forecast calls for strong winds later in the day.'],
+  ] as const
+  const completion = cues.find(([trigger]) => trigger.test(text))?.[1] ?? ''
+  return text.length + completion.length <= draftLimit ? completion : ''
+}
+
+export interface WritingPreferences {
+  tone: 'Neutral' | 'Direct' | 'Warm'
+  format: 'Paragraph' | 'Checklist'
+  audience: string
+  guidance: string
+}
+
+export const defaultPreferences: WritingPreferences = { tone: 'Neutral', format: 'Paragraph', audience: 'Trail volunteers', guidance: '' }
+
+export function readPreferences(raw: string | null): WritingPreferences {
+  try {
+    const input = JSON.parse(raw ?? 'null')
+    if (!input || typeof input !== 'object') return defaultPreferences
+    return {
+      tone: input.tone === 'Direct' || input.tone === 'Warm' ? input.tone : 'Neutral',
+      format: input.format === 'Checklist' ? 'Checklist' : 'Paragraph',
+      audience: typeof input.audience === 'string' ? input.audience.slice(0, 80) : '',
+      guidance: typeof input.guidance === 'string' ? input.guidance.slice(0, 800) : '',
+    }
+  } catch {
+    return defaultPreferences
+  }
+}
+
+export function compileInstructions(preferences: WritingPreferences) {
+  return [
+    `Use a ${preferences.tone.toLowerCase()} tone.`,
+    `Respond with a ${preferences.format.toLowerCase()}.`,
+    preferences.audience.trim() ? `Write for ${preferences.audience.trim()}.` : '',
+    preferences.guidance.trim(),
+  ].filter(Boolean).join('\n')
+}
+
+export function sampleReply(preferences: WritingPreferences) {
+  const opening = {
+    Neutral: 'The east trail remains closed after the storm.',
+    Direct: 'Keep the east trail closed.',
+    Warm: 'Thanks for helping us keep the trail safe. The east trail is still closed.',
+  }[preferences.tone]
+  const nextStep = 'Check the south footbridge before the noon briefing.'
+  return preferences.format === 'Checklist' ? `• ${opening}\n• ${nextStep}` : `${opening} ${nextStep}`
+}

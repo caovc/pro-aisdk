@@ -1,3 +1,9 @@
+import { subscriptionEntries } from './subscriptions'
+import { toolLifecycleEntries } from './tool-lifecycle'
+import { importEntries } from './imports'
+import { writingEntries } from './writing'
+import { agentControlEntries } from './agent-controls'
+import { planningEntries } from './planning'
 import { membershipEntries } from './workspace-members'
 import { recordingEntries } from './recordings'
 import { telemetryEntries } from './observability'
@@ -17,8 +23,8 @@ function sourced(entries: DemoEntry[], directory: string) {
   return entries.map(entry => ({...entry, directory}))
 }
 export const groups = [
-  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks')] },
-  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members')] },
+  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks'), ...sourced(planningEntries,'planning'), ...sourced(agentControlEntries,'agent-controls'), ...sourced(toolLifecycleEntries,'tool-lifecycle')] },
+  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members'), ...sourced(writingEntries,'writing'), ...sourced(importEntries,'imports'), ...sourced(subscriptionEntries,'subscriptions')] },
   { title: 'Templates', entries: sourced(templateEntries,'templates') },
 ]
 

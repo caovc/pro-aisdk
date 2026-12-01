@@ -422,9 +422,12 @@
       "group": "block",
       "label": "Plan",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-plan"
+      ],
+      "section": "Chat UIs",
+      "remaining": "本地支持调整计划步骤和导出；尚需接入服务端生成的增量计划、跨会话保存及并发编辑。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-confirmation",
@@ -455,18 +458,24 @@
       "group": "block",
       "label": "Task Management Demo",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-task-demo"
+      ],
+      "section": "Chat UIs",
+      "remaining": "任务状态受前置任务约束；真实任务流、多用户更新和失败恢复待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-queue",
       "group": "block",
       "label": "Queue",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-queue"
+      ],
+      "section": "Chat UIs",
+      "remaining": "支持队列调整与取消重试；持久化队列、实际执行和进程重启后的恢复待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-parallel-processing",
@@ -740,108 +749,144 @@
       "group": "block",
       "label": "HIL Inquire Multiple Choice",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Human-in-the-Loop"
+      "status": "partial",
+      "localIds": [
+        "ai-human-in-the-loop-inquire-multiple-choice"
+      ],
+      "section": "Human-in-the-Loop",
+      "remaining": "可验证选项并继续本地流程；尚需将回答提交到等待中的服务端代理调用，并防止重复执行。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-text",
       "group": "block",
       "label": "HIL Inquire Text Input",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Human-in-the-Loop"
+      "status": "partial",
+      "localIds": [
+        "ai-human-in-the-loop-inquire-text"
+      ],
+      "section": "Human-in-the-Loop",
+      "remaining": "可校验文本并继续或跳过本地流程；实际代理恢复点、持久化和重复提交处理待补。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-input-lifecycle-hooks",
       "group": "block",
       "label": "Tool Input Lifecycle Hooks",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-api-input-lifecycle-hooks"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "已由 SDK 回调记录输入开始、增量、可用及执行顺序；真实提供商的网络节奏、取消和异常分块待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-preliminary-tool-results",
       "group": "block",
       "label": "Preliminary Tool Results",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-api-preliminary-tool-results"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "实际 SDK 流可区分工具初步结果和最终值；远端长任务、断线续传与持久化检查点待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-context",
       "group": "block",
       "label": "Tool API Context",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-api-context"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "实际工具调用可读取本地注入的上下文；真实服务端授权、请求范围隔离和审计待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-tool-call-repair",
       "group": "block",
       "label": "Tool Call Repair",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-api-tool-call-repair"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "SDK 可修正受限范围内的数字字符串并拒绝其他不合规参数；多种工具 schema、真实提供商与失败恢复待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-dynamic-tool",
       "group": "block",
       "label": "Dynamic Tool",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-api-dynamic-tool"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "运行时可从两个本地处理器注册工具并读取结果；远程工具发现、权限隔离和服务端错误处理待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-choice",
       "group": "block",
       "label": "Structured Agent Output: Output.choice",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-api-structured-agent-output-choice"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "本地 SDK 可选择有限结果；真实模型返回无效枚举时的生产重试与可观测性待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-array",
       "group": "block",
       "label": "Structured Agent Output: Output.array",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-api-structured-agent-output-array"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "本地 SDK 可验证数组结果；线上模型、长结果和部分失败的恢复待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-loop-control-stop-when",
       "group": "block",
       "label": "Loop Control: stopWhen",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-api-loop-control-stop-when"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "SDK 通过本地模型执行循环和停止条件；线上模型的不确定性、超时和成本上限待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-prepare-step-trim-messages",
       "group": "block",
       "label": "PrepareStep: Trim Message History",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-api-prepare-step-trim-messages"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "可缩减传给本地模型的历史窗口；真实上下文预算、token 计数和跨轮工具调用兼容性待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-call-options-customer-context",
       "group": "block",
       "label": "Call Options: prepareCall",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-api-call-options-customer-context"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "本地 SDK 将调用选项传给示例代理；身份鉴别、客户数据来源及租户访问边界待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-experimental-context-tools",
@@ -893,9 +938,12 @@
       "group": "block",
       "label": "Human in the Loop Plan Builder Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Human-in-the-Loop"
+      "status": "partial",
+      "localIds": [
+        "agent-hil-plan"
+      ],
+      "section": "Human-in-the-Loop",
+      "remaining": "本地计划可编辑、批准和执行；尚需真实工具与模型、审批身份验证以及跨进程中断恢复。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-usecase-marketing-plan-implement",
@@ -1924,9 +1972,12 @@
       "group": "component",
       "label": "Selection actions",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "selection-actions"
+      ],
+      "section": "Answers",
+      "remaining": "支持选择局部文本并预览、应用或撤销规则改写；真实模型改写、多文本格式与复杂选区待适配。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-branches",
@@ -2111,36 +2162,48 @@
       "group": "component",
       "label": "Prose diff",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Writing"
+      "status": "partial",
+      "localIds": [
+        "prose-diff"
+      ],
+      "section": "Writing",
+      "remaining": "可对照词级差异、接受或拒绝整篇修订并撤销决定；逐处裁决、流式更新和逐项键盘审阅尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inline-prompt",
       "group": "component",
       "label": "Inline prompt",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Writing"
+      "status": "partial",
+      "localIds": [
+        "inline-prompt"
+      ],
+      "section": "Writing",
+      "remaining": "可在选区或光标处应用本地编辑；在线提示请求、生成取消和编辑冲突待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ghost-completion",
       "group": "component",
       "label": "Ghost completion",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Writing"
+      "status": "partial",
+      "localIds": [
+        "ghost-completion"
+      ],
+      "section": "Writing",
+      "remaining": "可接受、忽略或撤销本地续写建议；真实低延迟流式补全、光标切换取消和多语种质量待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/document-history",
       "group": "component",
       "label": "Document history",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Writing"
+      "status": "partial",
+      "localIds": [
+        "document-history"
+      ],
+      "section": "Writing",
+      "remaining": "可在当前会话保存、比较、恢复版本与撤销恢复；真实版本存储、多用户编辑冲突和长期历史待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-server-list",
@@ -2671,45 +2734,60 @@
       "group": "component",
       "label": "File import",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "file-import"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可读取 CSV、TSV 和数组 JSON，显示行列并报告格式问题；公开说明中的 XLSX、编码识别和大文件兼容性待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/column-mapper",
       "group": "component",
       "label": "Column mapper",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "column-mapper"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可按别名建议字段并检查映射冲突；可配置的目标 schema、批量映射保存及复杂类型识别待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/import-review",
       "group": "component",
       "label": "Import review",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "import-review"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可编辑、排除和复核导入行，拦截重复及无效邮箱；服务端批量提交、事务回滚与持久化待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/enrichment-grid",
       "group": "component",
       "label": "Enrichment grid",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "enrichment-grid"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可在浏览器表格中运行规则变换并查看单元格结果；真实模型批处理、并发限制和持久化恢复待适配。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-column-create",
       "group": "component",
       "label": "AI column create",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "ai-column-create"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可用受支持的本地指令生成派生列；自由文本意图的模型解析、成本估算和生产执行待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-estimate",
@@ -2728,9 +2806,12 @@
       "group": "component",
       "label": "Cell inspector",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "cell-inspector"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可查看来源、运算规则及单元格结果；真实模型调用轨迹、跨批次溯源和服务端重试待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-gate",
@@ -2763,7 +2844,7 @@
         "approval-queue"
       ],
       "section": "Approvals",
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。"
+      "remaining": "本地请求显示对话背景和可展开参数，可编辑后批准或拒绝，并生成一次决定记录。倒计时、拒绝理由、快捷键和真实服务端待决调用尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/generative-form",
@@ -3152,9 +3233,12 @@
       "group": "component",
       "label": "Invite accept",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "invite-accept"
+      ],
+      "section": "Onboarding",
+      "remaining": "可区分不匹配账号、已使用、过期和撤销；生产邀请签名、单次兑换和组织成员写入待集成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/whats-new",
@@ -3197,9 +3281,12 @@
       "group": "component",
       "label": "Custom instructions",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Personalization"
+      "status": "partial",
+      "localIds": [
+        "custom-instructions"
+      ],
+      "section": "Personalization",
+      "remaining": "可在浏览器保存偏好并检查生成的说明；真实账户同步、服务端模型指令注入和访问控制待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-library",
@@ -3233,36 +3320,48 @@
       "group": "component",
       "label": "Invite members",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Team"
+      "status": "partial",
+      "localIds": [
+        "invite-members"
+      ],
+      "section": "Team",
+      "remaining": "本地可校验批量地址并计算邀请席位；真实邀请邮件、席位配额和重复发送保护待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/members-table",
       "group": "component",
       "label": "Members table",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Team"
+      "status": "partial",
+      "localIds": [
+        "members-table"
+      ],
+      "section": "Team",
+      "remaining": "支持搜索、调整角色并保留最后一个有效所有者；尚需服务端授权、邀请投递和跨用户并发安全。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/access-request",
       "group": "component",
       "label": "Access request",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Team"
+      "status": "partial",
+      "localIds": [
+        "access-request"
+      ],
+      "section": "Team",
+      "remaining": "本地可提交并审阅访问申请；真实审批身份、通知、跨设备状态和撤销待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-switcher",
       "group": "component",
       "label": "Workspace switcher",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Team"
+      "status": "partial",
+      "localIds": [
+        "workspace-switcher"
+      ],
+      "section": "Team",
+      "remaining": "可切换、加入和创建示例工作区；真实租户数据隔离、邀请凭据和持久化待完成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/profile-settings",
@@ -3323,54 +3422,72 @@
       "group": "component",
       "label": "Plan picker",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "plan-picker"
+      ],
+      "section": "Billing",
+      "remaining": "可比较额度并计算按比例升级或续期生效的差价；真实结账、税费、优惠及账单核对待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-banner",
       "group": "component",
       "label": "Trial banner",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "trial-banner"
+      ],
+      "section": "Billing",
+      "remaining": "可调样例时钟并查看试用与付款方式状态；真实订阅试用期、付款方式验证和到期通知待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-ended",
       "group": "component",
       "label": "Trial ended",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "trial-ended"
+      ],
+      "section": "Billing",
+      "remaining": "可从本地试用结束状态延期或选套餐并恢复草稿；真实续费、权限同步和跨设备草稿恢复待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subscription-status",
       "group": "component",
       "label": "Subscription status",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "subscription-status"
+      ],
+      "section": "Billing",
+      "remaining": "支持预览暂停日期并撤回预定变更；实际计费平台状态、webhook 和事件对账待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/downgrade-impact",
       "group": "component",
       "label": "Downgrade impact",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "downgrade-impact"
+      ],
+      "section": "Billing",
+      "remaining": "可计算用量和席位差额、选择保留成员；真实配额、执行时的权限约束和跨账期生效待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cancel-flow",
       "group": "component",
       "label": "Cancel flow",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "cancel-flow"
+      ],
+      "section": "Billing",
+      "remaining": "可按原因查看挽留选项并撤销预定取消；实际账单取消、幂等事件处理和组织成员通知待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/share-thread",
@@ -3440,45 +3557,60 @@
       "group": "component",
       "label": "Run receipt",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Logs & traces"
+      "status": "partial",
+      "localIds": [
+        "run-receipt"
+      ],
+      "section": "Logs & traces",
+      "remaining": "已汇总样例运行和已完成请求的用量、费用与耗时；需接入真实 SDK 用量，并核对缓存/推理 token 的分档计费与账单。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trace-viewer",
       "group": "component",
       "label": "Trace viewer",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Logs & traces"
+      "status": "partial",
+      "localIds": [
+        "trace-viewer"
+      ],
+      "section": "Logs & traces",
+      "remaining": "可检查本地样例跨度和调用详情；跨进程追踪采集、关联和增量更新待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-log",
       "group": "component",
       "label": "Run log",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Logs & traces"
+      "status": "partial",
+      "localIds": [
+        "run-log"
+      ],
+      "section": "Logs & traces",
+      "remaining": "可按状态、任务或耗时检索样本运行并展开步骤；真实任务日志的增量流、断线重连和留存规则待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/request-log",
       "group": "component",
       "label": "Request log",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Logs & traces"
+      "status": "partial",
+      "localIds": [
+        "request-log"
+      ],
+      "section": "Logs & traces",
+      "remaining": "可检查样本请求记录；服务端请求采集、校验、隐私脱敏和长期检索待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/rate-limit-status",
       "group": "component",
       "label": "Rate limit status",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "rate-limit-status"
+      ],
+      "section": "API",
+      "remaining": "可测试各提供商的本地滚动请求与 token 限额；真实响应头、并发配额和服务端退避待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/api-key-manager",
@@ -3725,9 +3857,12 @@
       "group": "component",
       "label": "Role editor",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "role-editor"
+      ],
+      "section": "Governance",
+      "remaining": "可从内置角色复制权限与预算草稿；组织级授权、发布后权限传播和审计待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/domain-verification",

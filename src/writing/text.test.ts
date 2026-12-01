@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { applyEdit, compileInstructions, completionFor, defaultPreferences, diffProse, interpretInstruction, readPreferences, rewriteText } from './text.ts'
+
+function assertDiffRoundTrip(before: string, after: string) {
+  const diff = diffProse(before, after)
+  assert.equal(diff.filter(part => part.kind !== 'added').map(part => part.text).join(''), before)
+  assert.equal(diff.filter(part => part.kind !== 'removed').map(part => part.text).join(''), after)
+}
+
+test('diff retains punctuation, whitespace, and Unicode on both sides', () => {
+  assertDiffRoundTrip('North\n路面安全 👋', 'North  revised\n路面不安全 👋!')
+  assertDiffRoundTrip('', 'Text for an empty draft.')
+  assertDiffRoundTrip('Text to delete.', '')
+  assert.deepEqual(diffProse('', ''), [])
+  assert.deepEqual(diffProse('Same', 'Same'), [{ kind: 'same', text: 'Same' }])
+})
+
+test('large unmatched passages fall back to a bounded diff without losing characters', () => {
+  assertDiffRoundTrip('Intro ' + 'north '.repeat(500) + 'end', 'Intro ' + 'south '.repeat(500) + 'end')
+})
+
+test('edits apply inside the requested range and refuse stale, invalid or oversized changes', () => {
+  const edit = { start: 3, end: 6, source: 'old', replacement: 'new' }
+  assert.equal(applyEdit('An old route', edit), 'An new route')
+  assert.equal(applyEdit('An OLD route', edit), null)
+  assert.equal(applyEdit('An old route', { ...edit, start: 7 }), null)
+  assert.equal(applyEdit('An old route', { ...edit, replacement: 'x'.repeat(4000) }), null)
+  assert.equal(applyEdit('', { start: 0, end: 0, source: '', replacement: 'Start here' }), 'Start here')
+})
+
+test('rewrite commands preserve outer whitespace and distinguish literal text from instructions', () => {
+  assert.equal(rewriteText('  In order to leave\n', 'Tighten'), '  To leave\n')
+  assert.equal(rewriteText('FIRST.\nSECOND!', 'Sentence case'), 'First.\nSecond!')
+  assert.equal(rewriteText('First. Second.', 'Bullets'), '- First.\n- Second.')
+  assert.deepEqual(interpretInstruction('Tighten', 'In order to start.'), { replacement: 'To start.' })
+  assert.deepEqual(interpretInstruction('Insert: $&\nNext', ''), { replacement: '$&\nNext' })
+  assert.ok(interpretInstruction('Tighten', '').error)
+  assert.ok(interpretInstruction('Insert: ', 'Old').error)
+  assert.ok(interpretInstruction('Unknown', 'Old').error)
+})
+
+test('completion uses an explicit suffix and respects the draft limit', () => {
+  assert.equal(completionFor('We will '), 'confirm the route before the first team departs.')
+  assert.equal(completionFor('We will'), '')
+  assert.equal(completionFor(''), '')
+  assert.equal(completionFor('x'.repeat(3980) + '. We will '), '')
+})
+
+test('saved preferences are resilient to malformed data and preserve trimmed instruction text', () => {
+  assert.deepEqual(readPreferences('{invalid}'), defaultPreferences)
+  const prefs = readPreferences(JSON.stringify({ tone: 'Direct', format: 'Checklist', audience: ' Crew leads ', guidance: ' Confirm timing. ' }))
+  assert.equal(compileInstructions(prefs), 'Use a direct tone.\nRespond with a checklist.\nWrite for Crew leads.\nConfirm timing.')
+  assert.equal(readPreferences(JSON.stringify({ tone: 'wrong', guidance: 4 })).tone, 'Neutral')
+  assert.equal(readPreferences(JSON.stringify({ audience: 'x'.repeat(1000) })).audience.length, 80)
+})

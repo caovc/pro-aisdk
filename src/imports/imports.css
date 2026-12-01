@@ -1,0 +1,143 @@
+.imp-stack {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.imp-panel {
+  padding: clamp(.8rem, 2vw, 1.25rem);
+  border: 1px solid var(--line, #e4e5e7);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  color: var(--ink, #17181b);
+  overflow-wrap: anywhere;
+}
+
+.imp-stack p { margin: 0; }
+.imp-stack small,
+.imp-muted { color: var(--muted, #5f6269); }
+.imp-stack small { display: block; }
+.imp-error { color: #a52b16; }
+
+.imp-row {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.imp-between { justify-content: space-between; }
+.imp-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .7rem; }
+
+.imp-field { display: grid; min-width: 0; gap: .3rem; }
+
+.imp-stack label {
+  display: grid;
+  gap: .3rem;
+  min-width: 0;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.imp-stack .imp-check { display: flex; align-items: center; gap: .4rem; }
+.imp-stack input[type=checkbox] { accent-color: var(--accent, #5540bc); }
+.imp-stack input[type=file] { min-width: 0; width: 100%; font-size: .86rem; }
+.imp-stack input[type=file]::file-selector-button,
+.imp-stack button,
+.imp-stack select,
+.imp-stack textarea,
+.imp-stack input:not([type=checkbox], [type=file]) {
+  min-width: 0;
+  max-width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line, #e4e5e7);
+  border-radius: 8px;
+  color: var(--ink, #17181b);
+  background: var(--surface, #fff);
+  font: inherit;
+}
+
+.imp-stack textarea {
+  resize: vertical;
+  font: .83rem/1.5 var(--mono, monospace);
+}
+
+.imp-stack input[type=file]::file-selector-button { margin-right: .55rem; }
+.imp-stack button { width: fit-content; font-size: .86rem; font-weight: 600; }
+.imp-stack button.imp-primary { color: white; background: var(--accent, #5540bc); border-color: var(--accent, #5540bc); }
+.imp-stack button:enabled:hover { border-color: var(--accent, #5540bc); }
+.imp-stack button[aria-pressed=true] { background: var(--accent-soft, #efecff); color: var(--accent, #5540bc); }
+.imp-stack button:disabled { opacity: .55; }
+.imp-stack summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
+.imp-examples { margin-top: .5rem; }
+
+.imp-drop {
+  display: grid;
+  gap: .55rem;
+  padding: .9rem;
+  border: 1px dashed #c2becf;
+  border-radius: 10px;
+  background: var(--surface-subtle, #f7f7f9);
+}
+
+.imp-drop[data-dragging=true] { background: var(--accent-soft, #efecff); border-color: var(--accent, #5540bc); }
+.imp-drop p:empty { display: none; }
+
+.imp-scroll {
+  overflow: auto;
+  max-height: 26rem;
+  min-width: 0;
+  border: 1px solid var(--line, #e4e5e7);
+  border-radius: 8px;
+}
+
+.imp-scroll:focus-visible { outline: 2px solid var(--accent, #5540bc); outline-offset: 2px; }
+.imp-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.imp-table :is(td, th) {
+  min-width: 2.5rem;
+  padding: .5rem .6rem;
+  border-bottom: 1px solid var(--line, #e4e5e7);
+  text-align: start;
+  vertical-align: top;
+}
+
+.imp-table tr:last-child :is(td, th) { border-bottom: 0; }
+.imp-table thead { background: var(--surface-subtle, #f7f7f9); }
+.imp-table tbody tr[data-selected=true] { background: var(--accent-soft, #efecff); }
+.imp-edit-table input:not([type=checkbox]) { width: 10.5rem; }
+.imp-edit-table button { white-space: nowrap; }
+
+.imp-meta {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr);
+  gap: .4rem .7rem;
+  margin: 0;
+  font-size: .86rem;
+}
+
+.imp-meta dt { color: var(--muted, #5f6269); }
+.imp-meta dd { margin: 0; }
+.imp-status {
+  padding: .16rem .52rem;
+  border-radius: 6px;
+  border: 1px solid var(--line, #e4e5e7);
+  color: var(--muted, #5f6269);
+  text-transform: capitalize;
+  font-size: .78rem;
+}
+
+.imp-status[data-state=generated] { color: #255833; background: #edf7ee; }
+.imp-status[data-state=error] { color: #a52b16; background: #fff0ed; }
+.imp-status[data-state=edited] { color: var(--accent, #5540bc); background: var(--accent-soft, #efecff); }
+.imp-result { background: var(--surface-subtle, #f7f7f9); }
+.imp-control { padding: .6rem .8rem; border: 1px solid var(--line, #e4e5e7); border-radius: 8px; background: var(--surface, #fff); }
+
+.imp-visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
