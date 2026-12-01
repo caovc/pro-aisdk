@@ -49,3 +49,16 @@
 
 .evaluation small { color: var(--muted, #5f6269); }
 .evaluation input { accent-color: var(--accent, #5540bc); }
+.evaluation{max-width:42rem;margin:auto;gap:.85rem;background:#fff;}
+.evaluation header{align-items:center;font-size:1.05rem;}
+.evaluation header span{font-size:.77rem;font-weight:600;color:var(--muted);}
+.evaluation button{justify-self:start;}
+.eval-answers,.eval-change{display:grid;gap:.7rem;}
+.eval-answers{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));}
+.eval-status-rail{display:flex;gap:4px;}
+.eval-status-rail span{height:.55rem;flex:1;border-radius:2px;background:#cd694e;}
+.eval-status-rail span[data-pass=true]{background:#46956f;}
+.eval-change{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:.7rem 0;border-block:1px solid var(--line);}
+.eval-change dt{font-size:.75rem;color:var(--muted);}
+.eval-change dd{margin:.1rem 0;font-size:1rem;font-weight:650;}
+.evaluation details pre{font-size:.8rem;white-space:pre-wrap;}

@@ -84,3 +84,20 @@
 .fwo-estimate > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
 .fwo-estimate > div:last-child { font-weight: 700; }
 .fwo-content p[role=status]:empty { display: none; }
+.fwo-notebook{max-width:44rem;margin-inline:auto;background:white;}
+.fwo-mast{background:transparent;border-bottom:1px solid var(--line);padding:.8rem 1.1rem;}
+.fwo-mast h3{font-size:1.07rem;}
+.fwo-content button{border-radius:.42rem;min-height:2.05rem;}
+.fwo-content .fwo-headline{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:620;letter-spacing:-.04em;}
+.fwo-headline small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;letter-spacing:normal;}
+.fwo-content .fwo-matrix{font-size:.87rem;width:100%;border-collapse:collapse;}
+.fwo-matrix :is(th,td){border-bottom:1px solid var(--line);padding:.6rem .35rem;text-align:center;}
+.fwo-matrix th:first-child{text-align:left;}
+.fwo-trendline{max-width:100%;width:100%;height:auto;overflow:visible;}
+.fwo-trendline line{stroke:var(--line);stroke-width:1;}
+.fwo-trendline polyline{fill:none;stroke:var(--accent);stroke-width:2;}
+.fwo-trendline circle{fill:var(--accent);}
+.fwo-actions[aria-label="Mismatch categories"]{display:grid;grid-template-columns:1fr;}
+.fwo-actions[aria-label="Mismatch categories"] button{display:flex;justify-self:stretch;justify-content:space-between;align-items:center;gap:.75rem;}
+.fwo-notebook[aria-label="Workspace inbox"],.fwo-notebook[aria-label="Quiet hours schedule"]{max-width:34rem;}
+.fwo-notebook[aria-label="Workspace inbox"] .fwo-row-head button{border:0;background:none;padding:0;text-align:left;}

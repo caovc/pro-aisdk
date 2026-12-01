@@ -19,6 +19,13 @@ function CaseEditor({ draft, onChange }: { draft: CaseDraft; onChange: (value: C
   </div>
 }
 
+function TrendLine({runs}:{runs:Run[]}) {
+  const pts=runs.map((r,i)=>[runs.length===1?250:8+484*i/(runs.length-1),57-rate(r)*.49])
+  return <svg className="fwo-trendline" aria-label="Pass rate across run snapshots" role="img" viewBox="0 0 500 65">
+    {[8,32,57].map(y=><line key={y} x1="0" x2="500" y1={y} y2={y}/>)}
+    <polyline points={pts.map(v=>v.join(',')).join(' ')}/>{pts.map(([x,y],i)=><circle key={runs[i].id} cx={x} cy={y} r="3"><title>{runs[i].label} · {rate(runs[i])}%</title></circle>)}</svg>
+}
+
 function Cases({ items, onEdit, onRemove }: {
   items: EvaluationCase[]
   onEdit?: (item: EvaluationCase) => void
@@ -37,6 +44,7 @@ function Cases({ items, onEdit, onRemove }: {
 
 export function EvalDataset() {
   const editor = useRef<HTMLFormElement>(null)
+  const [showEditor,setShowEditor]=useState(false)
   const [items, setItems] = useState(caseSeed)
   const [draft, setDraft] = useState<CaseDraft>(emptyCase)
   const [editing, setEditing] = useState<string>()
@@ -66,10 +74,11 @@ export function EvalDataset() {
   }
 
   function edit(item: EvaluationCase) {
+    setShowEditor(true)
     setEditing(item.id)
     setDraft(item)
     setMessage(`Editing ${item.label}.`)
-    editor.current?.querySelector('input')?.focus()
+    requestAnimationFrame(()=>editor.current?.querySelector('input')?.focus())
   }
 
   function remove(item: EvaluationCase) {
@@ -79,14 +88,14 @@ export function EvalDataset() {
   }
 
   return <Notebook title="Pickup test cases" context={`${items.length} cases`}>
-    <form ref={editor} onSubmit={save} className="fwo-stack">
+    <details className="fwo-details" open={showEditor} onToggle={e=>setShowEditor(e.currentTarget.open)}><summary>Add or edit a case</summary><form ref={editor} onSubmit={save} className="fwo-stack">
       <h4>{editing ? 'Edit test case' : 'Add a test case'}</h4>
       <CaseEditor draft={draft} onChange={setDraft} />
       <div className="fwo-actions"><button className="fwo-primary">{editing ? 'Update case' : 'Add case'}</button>
         {editing ? <button type="button" onClick={() => { reset(); setMessage('Edit cancelled.') }}>Cancel edit</button> : null}
       </div>
       <p role="status">{message}</p>
-    </form>
+    </form></details>
     <label>Find cases<input type="search" placeholder="Search name or category" value={search} onChange={event => setSearch(event.target.value)} /></label>
     <Cases items={filtered} onEdit={edit} onRemove={remove} />
     <button type="button" onClick={() => downloadJson('pickup-dataset.json', items)}>Export dataset JSON</button>
@@ -128,7 +137,7 @@ export function EvalRunHistory() {
 
   return <Notebook title="Evaluation ledger" context={`${runs.length} saved snapshots`}>
     <RunControls runs={runs} onRun={value => { setRuns([...runs, value]); setSelected(value.id) }} />
-    <label>Inspect a run<select value={selected} onChange={event => setSelected(event.target.value)}>
+    <TrendLine runs={runs}/><label>Inspect a run<select value={selected} onChange={event => setSelected(event.target.value)}>
       {runs.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
     </select></label>
     <p aria-live="polite" className="fwo-result">{run.cases.filter(passes).length} of {run.cases.length} cases pass</p>
@@ -145,7 +154,7 @@ export function FailureClusters() {
   return <Notebook title="Mismatch groups" context={`${groups.length} categories`}>
     <details className="fwo-details"><summary>Edit observed answers</summary><ResultTable items={cases} onChange={setCases} /></details>
     <div className="fwo-actions" aria-label="Mismatch categories">{groups.map(([group, items]) =>
-      <button type="button" key={group} aria-pressed={group === groupName} onClick={() => setSelected(group)}>{group} ({items.length})</button>
+      <button type="button" key={group} aria-pressed={group === groupName} onClick={() => setSelected(group)}>{group} ({items.length}) <meter aria-label={group+' failure share'} min={0} max={cases.length||1} value={items.length}/></button>
     )}</div>
     {groupName ? <><h4>{groupName} mismatches</h4><Cases items={groups.find(([group]) => group === groupName)?.[1] ?? []} /></> : <p role="status">Every observed answer matches.</p>}
   </Notebook>
@@ -162,7 +171,7 @@ export function QualityTrend() {
       <option value="all">All runs</option><option value="2">Last 2 runs</option><option value="1">Latest run</option>
     </select></label>
     <p className="fwo-result" role="status">{movement > 0 ? '+' : ''}{movement.toFixed(1)} percentage points across {visible.length} {visible.length === 1 ? 'run' : 'runs'}</p>
-    <ol className="fwo-bars">{visible.map(run => <li key={run.id}>
+    <TrendLine runs={visible}/><ol className="fwo-bars">{visible.map(run => <li key={run.id}>
       <div className="fwo-row-head"><span>{run.label}</span><strong>{rate(run).toFixed(1)}%</strong></div>
       <meter aria-label={`${run.label} pass rate`} min={0} max={100} value={rate(run)}>{rate(run)}%</meter>
     </li>)}</ol>
@@ -179,7 +188,7 @@ export function QualityAlerts() {
 
   return <Notebook title="Pass-rate watch" context="Browser session">
     <RunControls runs={runs} onRun={value => setRuns([...runs, value])} />
-    <label htmlFor={thresholdId}>Alert threshold <strong>{floor}%</strong></label>
+    <p className="fwo-headline">{outstanding}<small>Unacknowledged alerts</small></p><label htmlFor={thresholdId}>Alert threshold <strong>{floor}%</strong></label>
     <input id={thresholdId} type="range" min="0" max="100" step="1" value={floor} onChange={event => setFloor(event.target.valueAsNumber)} />
     <p role="status" className="fwo-result">{outstanding} unacknowledged {outstanding === 1 ? 'alert' : 'alerts'}</p>
     {alerts.length ? <ul className="fwo-rows">{alerts.map(item => {

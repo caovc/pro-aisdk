@@ -15,3 +15,19 @@
 .wm-row{justify-content:space-between;border-bottom:1px solid var(--line,#d7d8df);padding-bottom:.65rem;}
 .wm-panel .wm-actions select{width:auto;}
 .wm-panel small{display:block;color:var(--muted,#66666d);}
+.wm-panel{max-width:40rem;margin:auto;background:#fff;}
+.wm-panel[aria-label="Workspace directory"],.wm-panel[aria-label="Join the print studio"],.wm-panel[aria-label="Publishing access"]{max-width:30rem;}
+.wm-person,.wm-invite-summary{display:flex;align-items:center;gap:.7rem;}
+.wm-person>span{font-size:.7rem;background:#f0ebfe;color:#5d4295;border-radius:.45rem;padding:.4rem;font-weight:650;}
+.wm-email-chips{display:flex;gap:.38rem;flex-wrap:wrap;list-style:none;padding:0;}
+.wm-email-chips li{padding:.2rem .5rem;border-radius:.5rem;background:#eeeaf7;font-size:.82rem;}
+.wm-email-chips li[data-state=invalid]{background:#fff0e4;}
+.wm-invite-summary{justify-content:space-between;padding:.65rem;border-block:1px solid var(--line);}
+.wm-workspaces{display:grid;}
+.wm-panel .wm-workspaces button{border-radius:0;border:0;border-bottom:1px solid var(--line);justify-self:stretch;text-align:left;}
+.wm-panel .wm-workspaces button[aria-pressed=true]::after{content:'Current';float:right;font-size:.75rem;}
+.wm-policy-matrix{table-layout:fixed;width:100%;border-collapse:collapse;font-size:.8rem;}
+.wm-policy-matrix caption{text-align:left;font-weight:650;margin-bottom:.35rem;}
+.wm-policy-matrix :is(td,th){padding:.36rem;border-bottom:1px solid var(--line);text-align:left;}
+.wm-panel[aria-label="Join the print studio"]>button,.wm-panel[aria-label="Publishing access"]>button,.wm-panel[aria-label="Invite to the studio"]>button:enabled{background:var(--accent,#6945c0);border-color:var(--accent,#6945c0);color:#fff;}
+.wm-panel[aria-label="Join the print studio"]>fieldset{margin-top:.3rem;}

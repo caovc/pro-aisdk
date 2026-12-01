@@ -29,8 +29,8 @@ export function RunReceipt({runs = exampleRuns}: {runs?: RunRecord[]}) {
           <div><dt>Tokens</dt><dd>{receipt.tokens.toLocaleString('en-US')}</dd></div>
           <div><dt>Duration</dt><dd>{receipt.durationMs} ms</dd></div>
         </dl>
-        <div>{run.spans.filter(span => span.request).map(span => <div className="rec-line" key={span.id}>
-          <span>{span.label} <small>{span.request!.provider}</small></span><strong>{usd.format(spanCost(span))}</strong>
+        <div className="rec-cost-lines">{run.spans.filter(span => span.request).map(span => <div className="rec-line" key={span.id}>
+          <span>{span.label} <small>{span.request!.provider}</small></span><meter aria-label={span.label+' cost fraction'} min={0} max={receipt.cost||1} value={spanCost(span)}/><strong>{usd.format(spanCost(span))}</strong>
         </div>)}</div>
         <button onClick={() => downloadJson(run.id + '-receipt.json', {run, receipt, currency:'USD'})}>Export receipt</button>
       </>
@@ -50,7 +50,7 @@ function Timeline({run}: {run: RunRecord}) {
         <span className="rec-track" aria-hidden="true"><i style={{left:(100*span.startMs/duration)+'%',width:(100*span.durationMs/duration)+'%'}} data-error={hasFailure(span)}/></span>
       </button>
     </li>)}</ol>
-    <div className="fwo-details" aria-live="polite"><strong>{selected.label} · {hasFailure(selected)?'Failed':'Completed'}</strong>
+    <div className="fwo-details rec-inspector" aria-live="polite"><strong>{selected.label} · {hasFailure(selected)?'Failed':'Completed'}</strong>
       <p>{selected.detail}</p><small>Start +{selected.startMs} ms · End +{selected.startMs + selected.durationMs} ms</small></div>
   </>
 }
@@ -75,7 +75,7 @@ export function RunLog({runs = exampleRuns}: {runs?: RunRecord[]}) {
     </div>
     <div>{rows.map(({run,summary})=><details key={run.id} className="rec-detail">
       <summary>{run.id} · {run.task} <small>{summary.status} · {summary.durationMs} ms</small></summary>
-      <p>{run.spans.map(span=>span.label).join(' → ')}</p></details>)}</div>
+      <p>{run.spans.map(span=>span.label).join(' → ')}</p><small>{summary.tokens.toLocaleString('en-US')} tokens · {usd.format(summary.cost)}</small></details>)}</div>
     <p role="status">{rows.length} matching {rows.length === 1 ? 'run' : 'runs'}</p>
   </Notebook>
 }
@@ -91,7 +91,7 @@ export function RequestLog({runs = exampleRuns}: {runs?: RunRecord[]}) {
     <label>Provider<select value={provider} onChange={e=>setProvider(e.target.value)}><option>All</option>{providers.map(item=><option key={item}>{item}</option>)}</select></label>
     <label className="fwo-check"><input type="checkbox" checked={errorsOnly} onChange={e=>setErrorsOnly(e.target.checked)}/>Errors only</label>
     <div>{rows.map(({run,span})=><details className="rec-detail" key={run.id+':'+span.id}>
-      <summary>{span.request.provider} · {span.label} <small>HTTP {span.request.status}</small></summary>
+      <summary>{span.request.provider} · {span.label} <small className="rec-http" data-error={hasFailure(span)}>HTTP {span.request.status}</small></summary>
       <p>{span.detail}</p><small>{run.id} · {span.request.input} input / {span.request.output} output tokens · {span.durationMs} ms</small>
     </details>)}</div>
     <p role="status">{rows.length} matching {rows.length === 1 ? 'request' : 'requests'}</p>

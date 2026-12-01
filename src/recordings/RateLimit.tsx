@@ -8,13 +8,15 @@ export function RateLimit() {
   const [tokens,setTokens] = useState('650')
   const [events,setEvents] = useState<UsageEvent[]>([])
   const [message,setMessage] = useState('')
-  const used = quotaAt(events, provider, now)
-  const limits = providerLimits[provider]
+
   return <Notebook title="Provider quotas" context={'Local clock · '+now+' s'}>
     <label>Provider<select value={provider} onChange={e=>{setProvider(e.target.value as Provider);setMessage('')}}>
       {Object.keys(providerLimits).map(item=><option key={item}>{item}</option>)}</select></label>
-    <label>Requests · {used.requests} / {limits.requests}<progress max={limits.requests} value={used.requests}/></label>
-    <label>Tokens · {used.tokens} / {limits.tokens}<progress max={limits.tokens} value={used.tokens}/></label>
+    <table className="fwo-matrix rec-quotas"><thead><tr><th>Provider</th><th>Requests</th><th>Tokens</th></tr></thead><tbody>{(Object.keys(providerLimits) as Provider[]).map(name=>{
+      const used=quotaAt(events,name,now)
+      const limit=providerLimits[name]
+      return <tr key={name}><th>{name}</th>{(['requests','tokens'] as const).map(k=><td key={k}>{used[k]} / {limit[k]}<progress aria-label={name+' '+k} max={limit[k]} value={used[k]}/></td>)}</tr>
+    })}</tbody></table>
     <label>Tokens per request<input type="number" min="1" step="1" value={tokens} onChange={e=>setTokens(e.target.value)}/></label>
     <div className="fwo-actions"><button onClick={()=>{
       const next = consume(events,provider,now,Number(tokens));setEvents(next.events);setMessage(next.message)

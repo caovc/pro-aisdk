@@ -32,6 +32,7 @@ export function NotificationCenter() {
 
   return <Notebook title="Workspace inbox" context={`${unread} unread`}>
     <div className="fwo-actions" aria-label="Inbox folders">
+      <button disabled={!unread} onClick={()=>{setItems(items.map(item=>item.archived?item:{...item,unread:false}));setMessage('Inbox marked as read.')}}>Mark all read</button>
       {folders.map(view => <button type="button" key={view} aria-pressed={view === folder} onClick={() => { setFolder(view); setSelected(undefined) }}>{view}</button>)}
     </div>
     {notices.length ? <ul className="fwo-rows">{notices.map(item => <li key={item.id}>
@@ -77,11 +78,11 @@ export function NotificationPreferences() {
   }
 
   return <Notebook title="Event delivery preferences" context="Local preview">
-    <div className="fwo-columns">
-      {topics.map(item => <fieldset key={item}><legend>{item}</legend>{channels.map(channel => <label key={channel} className="fwo-check">
-        <input type="checkbox" aria-label={`${item}: ${channel}`} checked={preferences[item].includes(channel)} onChange={() => toggle(item, channel)} />{channel}
-      </label>)}</fieldset>)}
-    </div>
+    <table className="fwo-matrix"><thead><tr><th>Event</th>{channels.map(channel=><th key={channel}>{channel}</th>)}</tr></thead><tbody>
+      {topics.map(item => <tr key={item}><th>{item}</th>{channels.map(channel => <td key={channel}>
+        <input type="checkbox" aria-label={`${item}: ${channel}`} checked={preferences[item].includes(channel)} onChange={() => toggle(item, channel)} />
+      </td>)}</tr>)}
+    </tbody></table>
     <label>Preview an event<select value={topic} onChange={event => { setTopic(event.target.value as Topic); setTest('') }}>
       {topics.map(item => <option key={item}>{item}</option>)}
     </select></label>
@@ -115,7 +116,7 @@ export function QuietHours() {
     : `At ${previewTime} UTC a notification would be delivered.`
 
   return <Notebook title="Quiet hours schedule" context="UTC">
-    <label className="fwo-check"><input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} />Enable quiet hours</label>
+    <p className="fwo-headline">{enabled ? start+' – '+end+' UTC' : 'Delivery unrestricted'}</p><label className="fwo-check"><input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} />Enable quiet hours</label>
     <div className="fwo-columns">
       <label>Start time<input type="time" disabled={!enabled} value={start} onChange={event => setStart(event.target.value)} /></label>
       <label>End time<input type="time" disabled={!enabled} value={end} onChange={event => setEnd(event.target.value)} /></label>

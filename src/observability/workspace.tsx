@@ -36,7 +36,7 @@ export function AuditLog() {
   }
 
   return <Notebook title="Workspace event log" context="UTC · Browser session">
-    <form className="fwo-stack" onSubmit={record}>
+    <details className="fwo-details"><summary>Record a workspace event</summary><form className="fwo-stack" onSubmit={record}>
       <div className="fwo-columns">
         <label>Actor<input required maxLength={60} value={actor} onChange={event => setActor(event.target.value)} /></label>
         <label>Action<select value={action} onChange={event => setAction(event.target.value as AuditAction)}>
@@ -46,7 +46,7 @@ export function AuditLog() {
       <label>Target<input required maxLength={90} value={target} onChange={event => setTarget(event.target.value)} /></label>
       <div className="fwo-actions"><button className="fwo-primary" disabled={!actor.trim() || !target.trim()}>Record event</button></div>
       <p role="status">{message}</p>
-    </form>
+    </form></details>
     <label>Filter actions<select value={filter} onChange={event => setFilter(event.target.value)}>
       <option>All actions</option>{eventActions.map(item => <option key={item}>{item}</option>)}
     </select></label>
@@ -78,7 +78,7 @@ export function RunEstimate() {
   }) && Number.isFinite(inputCost + outputCost)
 
   return <Notebook title="Run cost worksheet" context="USD · Example rates">
-    <p>Enter rates per million tokens and the estimated tokens per run.</p>
+    <div className="fwo-headline">{valid?costFormat.format(inputCost+outputCost):'—'}<small>Estimated for {inputs.runs || 0} runs</small></div>
     <div className="fwo-columns">
       {costFields.map(field => <label key={field.key}>{field.label}
         <input type="number" min="0" step={field.step} value={inputs[field.key]} onChange={event => setInputs({ ...inputs, [field.key]: event.target.value })} />

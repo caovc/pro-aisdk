@@ -12,3 +12,13 @@
 .rec-track i {position:absolute;height:100%;min-width:2px;background:var(--accent);border-radius:inherit}
 .rec-track i[data-error=true] {background:#aa403d}
 .fwo-content progress {width:100%;accent-color:var(--accent)}
+.rec-metrics{background:none;border-radius:0;border-block:1px solid var(--line);padding:.65rem 0;}
+.rec-line meter{height:.7rem;width:22%;margin-inline-start:auto;}
+.rec-line meter::-webkit-meter-optimum-value{background:var(--accent);}
+.fwo-content .rec-timeline button{border:0;border-bottom:1px solid var(--line);border-radius:0;}
+.rec-inspector{border-inline-start:3px solid var(--accent);border-radius:0;}
+.rec-detail summary{padding:.2rem;}
+.rec-detail summary small{font-variant-numeric:tabular-nums;}
+.rec-detail .rec-http{display:inline-block;float:right;font-size:.73rem;font-weight:600;color:#287049;}
+.rec-http[data-error=true]{color:#953b2e;}
+.rec-quotas progress{display:block;height:.6rem;}
