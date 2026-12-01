@@ -33,9 +33,9 @@ export function ApprovalQueue() {
         <input id={subjectId} value={subject} maxLength={100} onChange={event => setSubject(event.target.value)} disabled={decision !== 'pending'} />
         <div className="fwb-actions">
           {decision === 'pending' ? <>
-            <button className="fwb-primary" disabled={!subject.trim()}>Approve draft</button>
+            <button key="approve" type="submit" className="fwb-primary" disabled={!subject.trim()}>Approve draft</button>
             <button type="button" onClick={() => decide('denied')}>Decline draft</button>
-          </> : <button type="button" onClick={reset}>Review another draft</button>}
+          </> : <button key="reset" type="button" onClick={reset}>Review another draft</button>}
         </div>
       </form>
       {history.length ? <section className="fwb-log"><h4>Review log</h4><ol>{history.map((item, index) => <li key={index}>{item}</li>)}</ol></section> : null}
