@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { runInputHooks, runPreliminary, runRepair, runDynamic, type ProofEvent } from './operations.ts'
+import { dynamicDefinition, runInputHooks, runPreliminary, runRepair, runDynamic, type ProofEvent } from './operations.ts'
 
 test('streamed input hooks share an ID and assemble the model arguments before execution', async () => {
   const label = 'Foil "blue"'
@@ -19,6 +19,8 @@ test('preliminary events stream before the single committed final tool result', 
 })
 
 test('repair normalizes a safe numeric string and refuses unsupported requests without execution', async () => {
+  const valid = await runRepair(12,true)
+  assert.deepEqual([valid.attempts,valid.calls,valid.accepted],[0,1,12])
   const ok = await runRepair('12',true)
   assert.deepEqual([ok.attempts,ok.calls,ok.accepted],[1,1,12])
   const disabled = await runRepair('12',false)
@@ -28,6 +30,8 @@ test('repair normalizes a safe numeric string and refuses unsupported requests w
 })
 
 test('runtime registration selects a dynamic tool and preserves its typed data as unknown', async () => {
+  assert.deepEqual(dynamicDefinition('wordCount').schema.required,['passage'])
+  assert.deepEqual(dynamicDefinition('initials').schema.required,['name'])
   assert.deepEqual(await runDynamic('wordCount','Letter press'),{name:'wordCount',dynamic:true,output:2})
   assert.deepEqual(await runDynamic('initials','Letter press'),{name:'initials',dynamic:true,output:'LP'})
 })

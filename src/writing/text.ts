@@ -24,6 +24,36 @@ export function applyEdit(text: string, edit: TextEdit) {
 
 export type DiffPart = { kind: 'same' | 'added' | 'removed'; text: string }
 
+export interface ProseChange {
+  firstPart: number
+  lastPart: number
+  before: TextRange
+  after: TextRange
+}
+
+export function reviewChanges(parts: readonly DiffPart[]): ProseChange[] {
+  const changes: ProseChange[] = []
+  let before = 0
+  let after = 0
+  for (const [index, part] of parts.entries()) {
+    const beforeStart = before
+    const afterStart = after
+    if (part.kind !== 'added') before += part.text.length
+    if (part.kind !== 'removed') after += part.text.length
+    if (part.kind === 'same') continue
+
+    const previous = changes.at(-1)
+    if (previous?.lastPart === index - 1) {
+      previous.lastPart = index
+      previous.before.end = before
+      previous.after.end = after
+    } else {
+      changes.push({ firstPart: index, lastPart: index, before: { start: beforeStart, end: before }, after: { start: afterStart, end: after } })
+    }
+  }
+  return changes
+}
+
 function appendPart(parts: DiffPart[], kind: DiffPart['kind'], text: string) {
   if (!text) return
   const previous = parts.at(-1)
@@ -130,19 +160,21 @@ export function completionFor(text: string) {
 }
 
 export interface WritingPreferences {
+  enabled: boolean
   tone: 'Neutral' | 'Direct' | 'Warm'
   format: 'Paragraph' | 'Checklist'
   audience: string
   guidance: string
 }
 
-export const defaultPreferences: WritingPreferences = { tone: 'Neutral', format: 'Paragraph', audience: 'Trail volunteers', guidance: '' }
+export const defaultPreferences: WritingPreferences = { enabled: true, tone: 'Neutral', format: 'Paragraph', audience: 'Trail volunteers', guidance: '' }
 
 export function readPreferences(raw: string | null): WritingPreferences {
   try {
     const input = JSON.parse(raw ?? 'null')
     if (!input || typeof input !== 'object') return defaultPreferences
     return {
+      enabled: input.enabled !== false,
       tone: input.tone === 'Direct' || input.tone === 'Warm' ? input.tone : 'Neutral',
       format: input.format === 'Checklist' ? 'Checklist' : 'Paragraph',
       audience: typeof input.audience === 'string' ? input.audience.slice(0, 80) : '',
@@ -154,6 +186,7 @@ export function readPreferences(raw: string | null): WritingPreferences {
 }
 
 export function compileInstructions(preferences: WritingPreferences) {
+  if (!preferences.enabled) return ''
   return [
     `Use a ${preferences.tone.toLowerCase()} tone.`,
     `Respond with a ${preferences.format.toLowerCase()}.`,

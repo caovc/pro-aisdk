@@ -93,7 +93,11 @@ function EditWorkbench({ inline }: { inline: boolean }) {
       <form className="writing-stack" onSubmit={event => { event.preventDefault(); if (prompt.trim()) proposeInstruction() }}>
         <TextField label="Edit instruction" rows={2} value={prompt}
           onChange={event => { setPrompt(event.target.value); setEdit(null); setNotice('') }} placeholder="Insert: Bring a headlamp." />
-        <p className="writing-note">Use Tighten, Sentence case or Bullets on selected text. Begin with “Insert:” to supply text directly.</p>
+        {selection.trim() && <ActionRow>{rewrites.map(action => <button type="button" key={action} onClick={() => {
+          setPrompt(action)
+          showEdit(rewriteText(selection, action))
+        }}>{action}</button>)}</ActionRow>}
+        <p className="writing-note">Choose a rewrite for the selection or begin with “Insert:” to supply text directly.</p>
         <ActionRow><button className="writing-primary" disabled={!prompt.trim()} type="submit">Preview edit</button></ActionRow>
       </form> : <ActionRow>
         <button type="button" onClick={selectOpening} disabled={!draft}>Select opening sentence</button>

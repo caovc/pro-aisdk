@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ActionRow, DiffReadout, TextField, useDraft, WritingDesk } from './ui'
+import { diffProse, draftLimit, replaceRange, reviewChanges } from './text'
 
 const opening = 'Our crew will meet at the north trailhead. Bring a map and check the river level before setting out.'
 const reviewed = 'Meet at the north trailhead at 08:30. Bring a paper map and check the river gauge before leaving.'
@@ -67,11 +68,17 @@ export function ProseDiff() {
   const [{ before, after }, setPassages] = useState({ before: opening, after: reviewed })
   const [prior, setPrior] = useState<{ before: string; after: string } | null>(null)
   const [notice, setNotice] = useState('')
+  const [position, setPosition] = useState(0)
+  const diff = diffProse(before, after)
+  const changes = reviewChanges(diff)
+  const focused = Math.min(position, Math.max(0, changes.length - 1))
+  const change = changes[focused]
 
   function update(next: { before: string; after: string }) {
     setPassages(next)
     setPrior(null)
     setNotice('')
+    setPosition(0)
   }
 
   function resolve(accepted: boolean) {
@@ -81,12 +88,36 @@ export function ProseDiff() {
     setNotice(accepted ? 'Revised passage accepted.' : 'Original passage restored.')
   }
 
+  function resolveOne(accepted: boolean) {
+    if (!change) return
+    const revised = after.slice(change.after.start, change.after.end)
+    const original = before.slice(change.before.start, change.before.end)
+    const next = accepted ? { before: replaceRange(before, change.before, revised), after } :
+      { before, after: replaceRange(after, change.after, original) }
+    if (next.before.length > draftLimit || next.after.length > draftLimit) {
+      setNotice('The revised passage would exceed the draft limit.')
+      return
+    }
+    setPrior({ before, after })
+    setPassages(next)
+    setNotice(accepted ? 'Selected change accepted.' : 'Selected change rejected.')
+  }
+
   return <WritingDesk title="Briefing comparison">
     <div className="writing-split">
       <TextField label="Before" value={before} onChange={event => update({ before: event.target.value, after })} />
       <TextField label="After" value={after} onChange={event => update({ before, after: event.target.value })} />
     </div>
-    <DiffReadout before={before} after={after} />
+    <DiffReadout before={before} after={after} diff={diff} active={change} />
+    {change && <div className="writing-review" aria-label="Review individual changes" role="group">
+      <div className="writing-actions">
+        <button type="button" aria-label="Previous change" disabled={focused === 0} onClick={() => setPosition(focused - 1)}>←</button>
+        <span className="writing-note" role="status">Change {focused + 1} of {changes.length}</span>
+        <button type="button" aria-label="Next change" disabled={focused + 1 >= changes.length} onClick={() => setPosition(focused + 1)}>→</button>
+      </div>
+      <ActionRow><button type="button" onClick={() => resolveOne(true)}>Accept selected</button>
+        <button type="button" onClick={() => resolveOne(false)}>Reject selected</button></ActionRow>
+    </div>}
     <ActionRow>
       <button className="writing-primary" type="button" disabled={before === after} onClick={() => resolve(true)}>Accept changes</button>
       <button type="button" disabled={before === after} onClick={() => resolve(false)}>Reject changes</button>

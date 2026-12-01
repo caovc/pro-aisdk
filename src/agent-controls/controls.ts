@@ -4,7 +4,7 @@ import { fixtureModel, latestUserText, requestTool } from './model.ts'
 const empty = jsonSchema<Record<string, never>>({ type: 'object', properties: {}, additionalProperties: false })
 const cards = ['Cover stock', 'Ink swatches', 'Fold sequence', 'Final proof']
 
-export async function runStopLoop(maxSteps: number, stopOnMark: boolean) {
+export async function runStopLoop(maxSteps: number, stopOnMark: boolean, stopAtSwatches = false) {
   if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > cards.length) throw new RangeError('Select one to four steps.')
   let cursor = 0
   const agent = new ToolLoopAgent({
@@ -13,7 +13,11 @@ export async function runStopLoop(maxSteps: number, stopOnMark: boolean) {
       readCard: tool({ inputSchema: empty, execute: () => cards[cursor++] }),
       markReview: tool({ inputSchema: empty, execute: () => 'Marked ' + cards[cursor++] + ' for review' }),
     },
-    stopWhen: stopOnMark ? [stepCountIs(maxSteps), hasToolCall('markReview')] : stepCountIs(maxSteps),
+    stopWhen: [
+      stepCountIs(maxSteps),
+      ...(stopOnMark ? [hasToolCall('markReview')] : []),
+      ({steps}) => stopAtSwatches && steps.some(step => step.toolResults.some(result => result.output === 'Ink swatches')),
+    ],
   })
   const result = await agent.generate({ prompt: 'Read the proof cards in order.' })
   return result.steps.flatMap(step => step.toolResults.map(value => ({ tool: value.toolName, result: String(value.output) })))
@@ -56,16 +60,18 @@ export const customers = {
   archive: { name: 'North Archive', route: 'Preservation desk', window: 'four business hours' },
 } as const
 type Customer = keyof typeof customers
-const customerOptions = jsonSchema<{customer: Customer}>({
-  type: 'object', properties: {customer:{type:'string',enum:Object.keys(customers)}}, required:['customer'], additionalProperties:false,
+type Priority = 'routine' | 'urgent'
+const customerOptions = jsonSchema<{customer: Customer; priority:Priority}>({
+  type: 'object', properties: {customer:{type:'string',enum:Object.keys(customers)},priority:{type:'string',enum:['routine','urgent']}}, required:['customer','priority'], additionalProperties:false,
 }, { validate(value) {
-  if (value && typeof value === 'object' && 'customer' in value && (value.customer === 'studio' || value.customer === 'archive')) {
-    return { success: true, value: { customer: value.customer } }
+  if (value && typeof value === 'object' && 'customer' in value && (value.customer === 'studio' || value.customer === 'archive')
+    && 'priority' in value && (value.priority === 'routine' || value.priority === 'urgent')) {
+    return { success: true, value: { customer: value.customer, priority:value.priority } }
   }
   return { success: false, error: new Error('Unknown customer account.') }
 } })
 
-export async function runCustomer(customer: Customer, request: string) {
+export async function runCustomer(customer: Customer, request: string, priority: Priority = 'routine') {
   const agent = new ToolLoopAgent({
     model: fixtureModel(call => {
       const message = call.prompt.find(part => part.role === 'system')
@@ -74,10 +80,11 @@ export async function runCustomer(customer: Customer, request: string) {
     callOptionsSchema: customerOptions,
     prepareCall: ({options, ...call}) => {
       const account = customers[options.customer]
-      return { ...call, instructions: [account.name, account.route, account.window].join(' · ') }
+      return { ...call, instructions: [account.name, account.route, account.window].join(' · ') + '\n'
+        + (options.priority === 'urgent' ? 'Urgent: page the duty coordinator.' : 'Routine: add this request to the review queue.') }
     },
   })
-  return (await agent.generate({ options: {customer}, prompt: request })).text
+  return (await agent.generate({ options: {customer,priority}, prompt: request })).text
 }
 
 export const destinations = ['Design', 'Production', 'Dispatch'] as const

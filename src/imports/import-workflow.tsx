@@ -143,27 +143,40 @@ export function FileImport({ onImport, initialValue = '', initialFormat = 'csv' 
         <small>CSV, TSV, or JSON arrays of string cells · up to 1 MB</small>
         <p role="status">{fileStatus}</p>
       </div>
-      <label htmlFor={`${id}-format`}>Table format</label>
-      <select id={`${id}-format`} value={format} onChange={(event) => {
-        revision.current += 1
-        setReading(false)
-        setFileStatus('')
-        setFormat(event.currentTarget.value as Format)
-      }}>
-        {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
-      </select>
-      <label htmlFor={`${id}-text`}>{fileName ? `Table text from ${fileName}` : 'Paste table text'}</label>
-      <textarea
-        id={`${id}-text`}
-        value={text}
-        rows={5}
-        aria-invalid={!!error}
-        aria-describedby={`${id}-help`}
-        onChange={(event) => replaceInput(event.currentTarget.value)}
-      />
-      <small id={`${id}-help`}>The first row supplies column names.</small>
+
+      {sheet ? (
+        <section className="imp-stack imp-section" aria-label="Imported table">
+          <div className="imp-row imp-between">
+            <strong>{fileName || 'Table preview'}</strong><span className="imp-status">{format.toUpperCase()}</span>
+          </div>
+          <SheetPreview sheet={sheet} />
+        </section>
+      ) : null}
+      <details className="imp-source-editor" open={!initialValue}>
+        <summary>Edit source text</summary>
+        <div className="imp-stack">
+          <label htmlFor={`${id}-format`}>Table format</label>
+          <select id={`${id}-format`} value={format} onChange={(event) => {
+            revision.current += 1
+            setReading(false)
+            setFileStatus('')
+            setFormat(event.currentTarget.value as Format)
+          }}>
+            {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
+          </select>
+          <label htmlFor={`${id}-text`}>{fileName ? `Table text from ${fileName}` : 'Paste table text'}</label>
+          <textarea
+            id={`${id}-text`}
+            value={text}
+            rows={5}
+            aria-invalid={!!error}
+            aria-describedby={`${id}-help`}
+            onChange={(event) => replaceInput(event.currentTarget.value)}
+          />
+          <small id={`${id}-help`}>The first row supplies column names.</small>
+        </div>
+      </details>
       {error ? <p role="alert" className="imp-error">{error}</p> : null}
-      {sheet ? <SheetPreview sheet={sheet} /> : null}
       <button type="submit" className="imp-primary" disabled={!sheet || reading}>Use these rows</button>
     </form>
   )
@@ -175,6 +188,7 @@ export function ColumnMapper({ sheet, onMap }: {
 }) {
   const id = useId()
   const [mapping, setMapping] = useState<Mapping>(() => suggestMapping(sheet.headers))
+  const suggestions = suggestMapping(sheet.headers)
   const error = checkMapping(mapping, sheet.headers)
   const preview = error ? null : mapContacts(sheet, mapping)
 
@@ -188,9 +202,9 @@ export function ColumnMapper({ sheet, onMap }: {
         <button type="button" onClick={() => setMapping(suggestMapping(sheet.headers))}>Use suggestions</button>
       </div>
       <p className="imp-muted">Suggestions use source headers. Review required fields before applying.</p>
-      <div className="imp-columns">
+      <div className="imp-mapping-list">
         {contactFields.map((field) => (
-          <div className="imp-field" key={field.id}>
+          <div className="imp-map-row" key={field.id}>
             <label htmlFor={`${id}-${field.id}`}>{field.label}{field.required ? ' (required)' : ' (optional)'}</label>
             <select
               id={`${id}-${field.id}`}
@@ -200,6 +214,9 @@ export function ColumnMapper({ sheet, onMap }: {
               <option value="">No source column</option>
               {sheet.headers.map((header) => <option key={header}>{header}</option>)}
             </select>
+            <span className="imp-status" data-state={mapping[field.id] && mapping[field.id] === suggestions[field.id] ? 'generated' : undefined}>
+              {mapping[field.id] ? (mapping[field.id] === suggestions[field.id] ? 'Suggested' : 'Selected') : (field.required ? 'Required' : 'Skipped')}
+            </span>
           </div>
         ))}
       </div>
@@ -240,11 +257,17 @@ export function ImportReview({ initialRows, onAccept }: {
         <strong>Review contact rows</strong>
         <label className="imp-check"><input type="checkbox" checked={issuesOnly} onChange={(event) => setIssuesOnly(event.currentTarget.checked)} />Issues only</label>
       </div>
-      <p role="status">{includedCount} included · {errorCount} {errorCount === 1 ? 'row' : 'rows'} with issues</p>
+      <p className="imp-muted" role="status">{includedCount} included · {errorCount} {errorCount === 1 ? 'row' : 'rows'} with issues</p>
+      <dl className="imp-review-counts">
+        <div><dt>Ready</dt><dd>{includedCount - errorCount}</dd></div>
+        <div><dt>Needs attention</dt><dd>{errorCount}</dd></div>
+        <div><dt>Duplicates</dt><dd>{reviewed.filter(({ issues }) => issues.some((issue) => issue.startsWith('Duplicates'))).length}</dd></div>
+        <div><dt>Excluded</dt><dd>{contacts.length - includedCount}</dd></div>
+      </dl>
       <div className="imp-scroll" tabIndex={0} role="region" aria-label="Editable rows">
         <table className="imp-table imp-edit-table">
           <caption className="imp-visually-hidden">Editable contacts before import</caption>
-          <thead><tr><th scope="col">Row</th><th scope="col">Include</th>{contactFields.map((field) => <th scope="col" key={field.id}>{field.label}</th>)}<th scope="col">Review</th></tr></thead>
+          <thead><tr><th scope="col">Row</th><th scope="col">Include</th><th scope="col">Review</th>{contactFields.map((field) => <th scope="col" key={field.id}>{field.label}</th>)}</tr></thead>
           <tbody>
             {shown.map(({ contact, issues }) => (
               <tr key={contact.row}>
@@ -260,6 +283,7 @@ export function ImportReview({ initialRows, onAccept }: {
                     }}
                   />
                 </td>
+                <td className={`imp-review-status ${issues.length ? 'imp-error' : 'imp-muted'}`}>{issues.length ? issues.join(' ') : contact.included ? 'Ready' : 'Excluded'}</td>
                 {contactFields.map((field) => (
                   <td key={field.id}>
                     <input
@@ -270,7 +294,6 @@ export function ImportReview({ initialRows, onAccept }: {
                     />
                   </td>
                 ))}
-                <td className={issues.length ? 'imp-error' : 'imp-muted'}>{issues.length ? issues.join(' ') : contact.included ? 'Ready' : 'Excluded'}</td>
               </tr>
             ))}
           </tbody>

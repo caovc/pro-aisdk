@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode, type ComponentPropsWithRef } from 'react'
-import { diffProse, draftLimit } from './text'
+import { diffProse, draftLimit, type ProseChange, type DiffPart } from './text'
 import './writing.css'
 
 export function WritingDesk({ title, children }: { title: string; children: ReactNode }) {
@@ -24,14 +24,19 @@ export function ActionRow({ children }: { children: ReactNode }) {
   return <div className="writing-actions">{children}</div>
 }
 
-export function DiffReadout({ before, after }: { before: string; after: string }) {
-  const diff = diffProse(before, after)
+export function DiffReadout({ before, after, diff = diffProse(before, after), active }: {
+  before: string; after: string; diff?: readonly DiffPart[]; active?: ProseChange
+}) {
   if (before === after) return <p className="writing-note">{before ? 'The passages match.' : 'Add text to compare passages.'}</p>
   return <section className="writing-result" aria-label="Text changes">
     <div className="writing-legend"><span className="writing-removed">Removed</span><span className="writing-added">Added</span></div>
-    <div className="writing-prose">{diff.map((part, index) => part.kind === 'same' ?
-      <span key={index}>{part.text}</span> : part.kind === 'removed' ?
-        <del key={index} className="writing-removed">{part.text}</del> : <ins key={index} className="writing-added">{part.text}</ins>)}</div>
+    <div className="writing-prose">{diff.map((part, index) => {
+      if (part.kind === 'same') return <span key={index}>{part.text}</span>
+      const selected = active && index >= active.firstPart && index <= active.lastPart
+      return part.kind === 'removed' ?
+        <del key={index} className="writing-removed" data-review={selected}>{part.text}</del> :
+        <ins key={index} className="writing-added" data-review={selected}>{part.text}</ins>
+    })}</div>
   </section>
 }
 

@@ -1,7 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { PromptInput } from './conversation'
-import { ComposerMenu, ContextPicker, MessageQueue, ModeSwitcher, PromptEnhancer } from './composer-tools'
-import type { QueuedPrompt } from './composer-tools'
+import { useState } from 'react'
+import { ComposerMenu, ContextPicker, ModeSwitcher, PromptEnhancer } from './composer-tools'
 
 const mentionChoices = [
   { id: 'brief', label: 'Project brief', description: 'File · product planning', insert: '@project-brief' },
@@ -48,55 +46,4 @@ export function ModeDemo() {
   return <ModeSwitcher modes={workModes} value={mode} onChange={setMode} />
 }
 
-export function QueueDemo() {
-  const [items, setItems] = useState<QueuedPrompt[]>([
-    { id: '1', content: 'Extract the next actions' },
-    { id: '2', content: 'Write a one-paragraph summary' },
-  ])
-  const [status, setStatus] = useState('')
-  const [busy, setBusy] = useState(false)
-  const sequence = useRef(2)
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(() => () => {
-    if (timeout.current) clearTimeout(timeout.current)
-  }, [])
-
-  function dispatch() {
-    const next = items[0]
-    if (!next || busy) return
-    setItems((previous) => previous.slice(1))
-    setBusy(true)
-    setStatus(`Processing “${next.content}”.`)
-    timeout.current = setTimeout(() => {
-      setBusy(false)
-      setStatus(`Finished “${next.content}” in the local demo.`)
-      timeout.current = null
-    }, 1000)
-  }
-
-  return (
-    <div className="aui-stack">
-      <PromptInput label="Queue a follow-up" onSubmit={(content) => {
-        sequence.current += 1
-        const id = String(sequence.current)
-        setItems((previous) => [...previous, { id, content }])
-      }} />
-      <MessageQueue
-        items={items} busy={busy} onDispatch={dispatch}
-        onRemove={(id) => setItems((previous) => previous.filter((item) => item.id !== id))}
-        onMove={(id, offset) => setItems((previous) => {
-          const from = previous.findIndex((item) => item.id === id)
-          const to = from + offset
-          if (from === -1 || to < 0 || to >= previous.length) return previous
-          const next = [...previous]
-          const [item] = next.splice(from, 1)
-          next.splice(to, 0, item)
-          return next
-        })}
-      />
-      <p role="status">{status}</p>
-    </div>
-  )
-}
-
+export { QueueDemo } from './message-queue-demo'

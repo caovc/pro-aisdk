@@ -49,10 +49,21 @@ export function ThreadDemo() {
   )
 }
 
+const composerSuggestions = [
+  { trigger: '@', title: 'Project handbook', insert: '@handbook' },
+  { trigger: '@', title: 'Interview notes', insert: '@interviews' },
+  { trigger: '/', title: 'Summarize material', insert: '/summarize' },
+  { trigger: '/', title: 'Draft next steps', insert: '/checklist' },
+] as const
+
 export function ComposerDemo() {
   const [prompt, setPrompt] = useState('')
+  const [files, setFiles] = useState<File[]>([])
+  const [sentFiles, setSentFiles] = useState<string[]>([])
+  const [density, setDensity] = useState<'compact' | 'roomy'>('compact')
   const [pending, setPending] = useState(false)
   const [status, setStatus] = useState('')
+  const attachmentTray = useRef<HTMLDetailsElement>(null)
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => () => {
@@ -67,12 +78,27 @@ export function ComposerDemo() {
   }
 
   return (
-    <div className="aui-stack">
+    <div className="aui-stack aui-compose-demo">
+      <p className="aui-muted">Type <kbd>@</kbd> to reference a source or <kbd>/</kbd> to insert an action.</p>
       <PromptInput
         pending={pending}
         onStop={stop}
+        placeholder="Draft a task or ask a question…"
+        suggestions={composerSuggestions}
+        density={density}
+        tools={(
+          <details ref={attachmentTray} className="aui-composer-attachments">
+            <summary>+ Attach{files.length ? ` (${files.length})` : ''}</summary>
+            <div className="aui-panel aui-stack">
+              <AttachmentPicker files={files} onChange={setFiles} accept=".pdf,.txt,.md,.csv,image/*" limit={3} />
+            </div>
+          </details>
+        )}
         onSubmit={(value) => {
           setPrompt(value)
+          setSentFiles(files.map((file) => file.name))
+          setFiles([])
+          if (attachmentTray.current) attachmentTray.current.open = false
           setStatus('Processing locally…')
           setPending(true)
           timeout.current = setTimeout(() => {
@@ -82,8 +108,16 @@ export function ComposerDemo() {
           }, 1600)
         }}
       />
-      <p role="status">{status}</p>
-      {prompt ? <output className="aui-panel">{prompt}</output> : null}
+      <div className="aui-segmented" role="group" aria-label="Composer density">
+        {(['compact', 'roomy'] as const).map((variant) => (
+          <button key={variant} type="button" aria-pressed={density === variant} onClick={() => setDensity(variant)}>{variant}</button>
+        ))}
+      </div>
+      <p className="aui-demo-status" role="status">{status}</p>
+      {prompt ? <output className="aui-panel aui-stack">
+        <span>{prompt}</span>
+        {sentFiles.length ? <small>{sentFiles.join(', ')}</small> : null}
+      </output> : null}
     </div>
   )
 }
@@ -190,18 +224,77 @@ export function FeedbackDemo() {
   )
 }
 
+const contextLimit = 64000
+const contextScenarios = [
+  { id: 'new', label: 'New task', attachments: 3100, history: 1800 },
+  { id: 'active', label: 'Active session', attachments: 6500, history: 15900 },
+  { id: 'near', label: 'Near capacity', attachments: 11400, history: 37300 },
+] as const
+
 export function ContextDemo() {
-  const [attachments, setAttachments] = useState(6500)
+  const [scenario, setScenario] = useState<typeof contextScenarios[number]['id']>('active')
+  const [attachments, setAttachments] = useState<number>(contextScenarios[1].attachments)
+  const [history, setHistory] = useState<number>(contextScenarios[1].history)
+  const [status, setStatus] = useState('')
   const id = useId()
+  const base = 3600 + 8100 + 1800
+  const remaining = Math.max(0, contextLimit - base - attachments - history)
+  const guide = Math.floor(attachments * .38)
+  const notes = Math.floor(attachments * .27)
+
   return (
-    <div className="aui-stack">
-      <TokenMeter limit={16000} segments={[
-        { label: 'Instructions', tokens: 2300 },
-        { label: 'Conversation', tokens: 4700 },
-        { label: 'Files', tokens: attachments },
-      ]} />
-      <label htmlFor={id}>File tokens · {attachments.toLocaleString('en')}</label>
-      <input id={id} className="aui-slider" type="range" min={0} max={14000} step={100} value={attachments} onChange={(event) => setAttachments(event.currentTarget.valueAsNumber)} />
+    <div className="aui-stack aui-context-demo">
+      <div className="aui-segmented" role="group" aria-label="Context scenarios">
+        {contextScenarios.map((example) => (
+          <button
+            key={example.id}
+            type="button"
+            aria-pressed={scenario === example.id}
+            onClick={() => {
+              setScenario(example.id)
+              setAttachments(example.attachments)
+              setHistory(example.history)
+              setStatus('')
+            }}
+          >{example.label}</button>
+        ))}
+      </div>
+      <div className="aui-panel aui-stack aui-context-panel">
+        <TokenMeter variant="matrix" model="Demo model · 64K" limit={contextLimit} segments={[
+          { label: 'Instructions', tokens: 3600 },
+          { label: 'Tools', tokens: 8100 },
+          { label: 'Files', tokens: attachments, details: [
+            { label: 'handbook.md', tokens: guide },
+            { label: 'interviews.txt', tokens: notes },
+            { label: 'questions.csv', tokens: attachments - guide - notes },
+          ] },
+          { label: 'Conversation', tokens: history },
+          { label: 'Memory', tokens: 1800 },
+        ]} />
+        <div className="aui-context-actions aui-row aui-between aui-wrap">
+          <small>{remaining.toLocaleString('en')} tokens available</small>
+          <div className="aui-row aui-wrap">
+            <button type="button" disabled={!history} onClick={() => {
+              setHistory(0)
+              setStatus('Conversation cleared.')
+            }}>Clear history</button>
+            <button type="button" className="aui-primary" disabled={history <= 1200} onClick={() => {
+              const compacted = Math.max(1200, Math.floor(history * .45))
+              setHistory(compacted)
+              setStatus(`Reclaimed ${(history - compacted).toLocaleString('en')} tokens from the conversation.`)
+            }}>Compact</button>
+          </div>
+        </div>
+        <details className="aui-context-adjust">
+          <summary>Adjust file tokens</summary>
+          <label htmlFor={id}>File tokens · {attachments.toLocaleString('en')}</label>
+          <input id={id} className="aui-slider" type="range" min={0} max={22000} step={100} value={attachments} onChange={(event) => {
+            setAttachments(event.currentTarget.valueAsNumber)
+            setStatus('')
+          }} />
+        </details>
+      </div>
+      <p className="aui-demo-status" role="status">{status}</p>
     </div>
   )
 }

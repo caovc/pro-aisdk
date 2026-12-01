@@ -24,7 +24,10 @@ try {
   await panel.getByText('Final',{exact:true}).waitFor()
 
   await open('tool-api-tool-call-repair')
+  await panel.getByRole('button',{name:'Valid number'}).click()
   await panel.getByText('12 copies reserved').waitFor()
+  await panel.getByRole('button',{name:'Numeric string'}).click()
+  await panel.getByText('Repaired input',{exact:true}).waitFor()
   await panel.getByLabel('Repair numeric strings from 1 to 99').uncheck()
   await panel.getByText('Rejected before execution').waitFor()
 

@@ -6,16 +6,17 @@ type Stream = Awaited<ReturnType<Model['doStream']>>['stream']
 type Chunk = Stream extends ReadableStream<infer Value> ? Value : never
 
 // Script a streamed provider request. All tool callbacks and results below are produced by the SDK.
-function streamRequest(name: string, input: string, partLength: number): Model {
+function streamRequest(name: string, input: string, partLength: number, pauseMs = 0): Model {
   const base = fixtureModel(() => requestTool(name, 1))
   return {
     ...base,
     async doStream() {
       const id = 'fixture-call'
-      return {stream: new ReadableStream<Chunk>({start(controller) {
+      return {stream: new ReadableStream<Chunk>({async start(controller) {
         controller.enqueue({type:'stream-start', warnings:[]})
         controller.enqueue({type:'tool-input-start', id, toolName:name})
         for (let i = 0; i < input.length; i += partLength) {
+          if (pauseMs > 0) await new Promise(resolve=>setTimeout(resolve,pauseMs))
           controller.enqueue({type:'tool-input-delta', id, delta:input.slice(i, i + partLength)})
         }
         controller.enqueue({type:'tool-input-end', id})
@@ -51,18 +52,22 @@ const countSchema = jsonSchema<{copies:number}>({
 }})
 
 export type HookEvent = {hook:string; detail:string; id:string}
-export async function runInputHooks(label: string, partLength: number): Promise<HookEvent[]> {
+export async function runInputHooks(label: string, partLength: number, onEvent?:(event:HookEvent)=>void, pauseMs = 0): Promise<HookEvent[]> {
   if (!Number.isInteger(partLength) || partLength < 1 || partLength > 64) throw new RangeError('Use chunks of 1–64 characters.')
   const events: HookEvent[] = []
+  function record(event:HookEvent) {
+    events.push(event)
+    onEvent?.(event)
+  }
   const run = streamText({
-    model:streamRequest('stampLabel',JSON.stringify({label}),partLength),
+    model:streamRequest('stampLabel',JSON.stringify({label}),partLength,pauseMs),
     prompt:'Prepare a proof label.',
     tools:{stampLabel:tool({
       inputSchema:labelSchema,
-      onInputStart:({toolCallId})=>{ events.push({hook:'onInputStart',detail:'Input opened',id:toolCallId}) },
-      onInputDelta:({inputTextDelta,toolCallId})=>{ events.push({hook:'onInputDelta',detail:inputTextDelta,id:toolCallId}) },
-      onInputAvailable:({input,toolCallId})=>{ events.push({hook:'onInputAvailable',detail:input.label,id:toolCallId}) },
-      execute:({label}, {toolCallId})=>{ events.push({hook:'execute',detail:label.toUpperCase(),id:toolCallId});return label.toUpperCase() },
+      onInputStart:({toolCallId})=>{ record({hook:'onInputStart',detail:'Input opened',id:toolCallId}) },
+      onInputDelta:({inputTextDelta,toolCallId})=>{ record({hook:'onInputDelta',detail:inputTextDelta,id:toolCallId}) },
+      onInputAvailable:({input,toolCallId})=>{ record({hook:'onInputAvailable',detail:input.label,id:toolCallId}) },
+      execute:({label}, {toolCallId})=>{ record({hook:'execute',detail:label.toUpperCase(),id:toolCallId});return label.toUpperCase() },
     })},
   })
   for await (const part of run.fullStream) {
@@ -94,7 +99,7 @@ export async function runPreliminary(
   }
 }
 
-export async function runRepair(raw: string, enabled: boolean) {
+export async function runRepair(raw: string | number, enabled: boolean) {
   let attempts = 0
   let calls = 0
   const run = await generateText({
@@ -115,18 +120,25 @@ export async function runRepair(raw: string, enabled: boolean) {
 
 export const formats = ['wordCount','initials'] as const
 export type Format = typeof formats[number]
+export function dynamicDefinition(name:Format) {
+  const field = name === 'initials' ? 'name' : 'passage'
+  return {field,schema:{type:'object',properties:{[field]:{type:'string',minLength:1}},required:[field],additionalProperties:false} as const}
+}
+
 export async function runDynamic(name:Format, label:string) {
+  const {field,schema} = dynamicDefinition(name)
   const operation = dynamicTool({
-    inputSchema:labelSchema,
+    inputSchema:jsonSchema({...schema,required:[...schema.required]}),
     description:'Transform a workshop label using the registered operation.',
     execute:async input=>{
-      if (!input || typeof input !== 'object' || !('label' in input) || typeof input.label !== 'string') throw new Error('Invalid label')
-      const words = input.label.trim().split(/\s+/u)
+      const value = input && typeof input === 'object' ? Reflect.get(input,field) : undefined
+      if (typeof value !== 'string' || !value.trim()) throw new Error('A nonempty label is required.')
+      const words = value.trim().split(/\s+/u)
       return name === 'wordCount' ? words.length : words.map(word=>Array.from(word)[0]).join('').toUpperCase()
     },
   })
   const run = await generateText({
-    model:fixtureModel(()=>requestTool(name,1,{label})),
+    model:fixtureModel(()=>requestTool(name,1,{[field]:label})),
     tools:{[name]:operation},
     prompt:'Apply the active label transformation.',
   })

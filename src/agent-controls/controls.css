@@ -19,3 +19,11 @@
 .agent-timeline code{color:var(--accent,#5748ac)}
 .agent-lanes{justify-content:flex-start}
 .agent-lanes span{border:1px solid var(--line,#d9dae0);border-radius:6px;padding:.28rem .55rem;font-size:.82rem}
+.agent-inspector{border:1px solid var(--line,#d9dae0);border-radius:8px;padding:.6rem .8rem;font-size:.85rem}
+.agent-inspector summary{cursor:pointer;font-weight:620}
+.agent-inspector[open] summary{margin-bottom:.55rem}
+.agent-inspector dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+.agent-inspector dd{margin:0}
+.agent-presets{display:flex;gap:5px;flex-wrap:wrap}
+.agent-presets button,.agent-control>button{padding:.34rem .64rem;color:inherit;font:inherit;font-size:.82rem;border-radius:7px;border:1px solid var(--line,#d9dae0);background:var(--surface,#fff);cursor:pointer}
+.agent-presets button:hover,.agent-control>button:hover{border-color:var(--ink)}

@@ -41,14 +41,17 @@ export function CellInspector({ row, source, input, operation, trace, onRegenera
         <strong>Row {row} · Generated cell</strong>
         <span className="imp-status" data-state={trace?.result.status ?? 'pending'}>{trace?.result.status ?? 'Pending'}</span>
       </div>
-      <dl className="imp-meta">
-        <dt>Source column</dt><dd>{source}</dd>
-        <dt>Source value</dt><dd>{input || 'Empty'}</dd>
-        <dt>Operation</dt><dd>{operations[operation].label}</dd>
-        <dt>Output</dt><dd>{trace?.result.value || 'Empty'}</dd>
-        <dt>Evidence</dt><dd>{trace?.result.evidence ?? 'Run this cell to inspect its result.'}</dd>
-        {trace && trace.input !== input ? <><dt>Previous input</dt><dd>{trace.input || 'Empty'}</dd></> : null}
-      </dl>
+      <div className="imp-cell-value"><small>Output</small><strong>{trace?.result.value || 'Empty'}</strong></div>
+      <p>{trace?.result.evidence ?? 'Run this cell to inspect its result.'}</p>
+      <details className="imp-source-editor">
+        <summary>Source and operation</summary>
+        <dl className="imp-meta">
+          <dt>Source column</dt><dd>{source}</dd>
+          <dt>Source value</dt><dd>{input || 'Empty'}</dd>
+          <dt>Operation</dt><dd>{operations[operation].label}</dd>
+          {trace && trace.input !== input ? <><dt>Previous input</dt><dd>{trace.input || 'Empty'}</dd></> : null}
+        </dl>
+      </details>
       {trace && trace.input !== input ? <p className="imp-error" role="status">Source changed. Re-run this cell to refresh its result.</p> : null}
       {editing ? (
         <form className="imp-stack" onSubmit={(event) => {
@@ -100,6 +103,7 @@ export function EnrichmentGrid({
 }) {
   const [rows, setRows] = useState(() => buildGridRows(sheet, definition, initial))
   const [selected, setSelected] = useState(initialSelectedRow)
+  const standaloneInspector = initialSelectedRow !== undefined && !allowExport
   const inspected = rows.find((item) => item.row === selected)
   const completeCount = rows.filter((item) => item.trace).length
 
@@ -107,15 +111,33 @@ export function EnrichmentGrid({
     setRows((previous) => previous.map((item) => item.row === row ? update(item) : item))
   }
 
+  const inspector = inspected ? <CellInspector
+        key={inspected.row}
+        row={inspected.row}
+        source={definition.source}
+        input={inspected.input}
+        trace={inspected.trace}
+        operation={definition.operation}
+        onRegenerate={() => updateRow(inspected.row, (item) => ({ ...item, trace: derive(item.input, definition.operation) }))}
+        onEdit={(value) => updateRow(inspected.row, (item) => ({
+          ...item,
+          trace: { input: item.input, result: { value, evidence: 'Edited manually in this grid.', status: 'edited' } },
+        }))}
+      /> : null
+
   return (
     <div className="imp-panel imp-stack">
+      {standaloneInspector ? inspector : null}
       <div className="imp-row imp-between">
         <div><strong>{definition.title}</strong><p className="imp-muted">{operations[definition.operation].label}</p></div>
         <button type="button" className="imp-primary" onClick={() => setRows((previous) => previous.map((item) => (
           item.trace?.result.status === 'edited' ? item : { ...item, trace: derive(item.input, definition.operation) }
         )))}>Run column</button>
       </div>
-      <p role="status">{completeCount} of {rows.length} cells processed · Manual edits are kept when running the column.</p>
+      <div className="imp-grid-progress">
+        <progress aria-label="Column progress" value={completeCount} max={Math.max(1, rows.length)} />
+        <small role="status">{completeCount} of {rows.length} cells processed · Manual edits are kept when running the column.</small>
+      </div>
       <div className="imp-scroll" tabIndex={0} role="region" aria-label="Enrichment grid">
         <table className="imp-table imp-edit-table">
           <caption className="imp-visually-hidden">Editable source values and derived cells</caption>
@@ -140,19 +162,7 @@ export function EnrichmentGrid({
           </tbody>
         </table>
       </div>
-      {inspected ? <CellInspector
-        key={inspected.row}
-        row={inspected.row}
-        source={definition.source}
-        input={inspected.input}
-        trace={inspected.trace}
-        operation={definition.operation}
-        onRegenerate={() => updateRow(inspected.row, (item) => ({ ...item, trace: derive(item.input, definition.operation) }))}
-        onEdit={(value) => updateRow(inspected.row, (item) => ({
-          ...item,
-          trace: { input: item.input, result: { value, evidence: 'Edited manually in this grid.', status: 'edited' } },
-        }))}
-      /> : null}
+      {standaloneInspector ? null : inspector}
       {allowExport ? <Download
         label="Download results JSON"
         name="enrichment.json"
@@ -213,9 +223,11 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
           </select>
         </div>
       </div>
-      <label htmlFor={`${id}-prompt`}>Column instruction</label>
-      <textarea id={`${id}-prompt`} rows={2} value={prompt} onChange={(event) => setPrompt(event.currentTarget.value)} />
-      <p className="imp-muted">This preview matches an instruction to one local rule.</p>
+      <div className="imp-stack imp-section">
+        <label htmlFor={`${id}-prompt`}>Column instruction</label>
+        <textarea id={`${id}-prompt`} rows={2} value={prompt} onChange={(event) => setPrompt(event.currentTarget.value)} />
+        <small>This preview matches an instruction to one local rule.</small>
+      </div>
       <details>
         <summary>Try a supported instruction</summary>
         <div className="imp-row imp-examples">
@@ -252,7 +264,7 @@ export function EnrichmentGridDemo() {
           <option value="classify">Categorize request</option><option value="domain">Extract email domain</option>
         </select>
       </div>
-      <EnrichmentGrid key={operation} sheet={sampleSheet} definition={definition} />
+      <EnrichmentGrid key={operation} sheet={sampleSheet} definition={definition} initial="first" />
     </div>
   )
 }

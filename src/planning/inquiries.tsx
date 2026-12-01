@@ -12,26 +12,32 @@ const siteOptions = [
 
 export function ChoiceInquiry() {
   const optionsName = useId()
-  const [choice, setChoice] = useState('')
+  const [choices, setChoices] = useState<string[]>([])
   const [inquiry, setInquiry] = useState<Inquiry>({ phase: 'waiting' })
   const [error, setError] = useState('')
-  const selected = inquiry.phase === 'answered' ? siteOptions.find(option => option.id === inquiry.response) : undefined
+  const selected = inquiry.phase === 'answered' ? siteOptions.filter(option => inquiry.response.split(',').includes(option.id)) : []
 
   function resume(event: FormEvent) {
     event.preventDefault()
-    if (!siteOptions.some(option => option.id === choice)) {
-      setError('Choose a location to resume the plan.')
+    if (!choices.length) {
+      setError('Choose at least one location to resume the plan.')
       return
     }
-    setInquiry(current => resolveInquiry(current, 'answer', choice))
+    setInquiry(current => resolveInquiry(current, 'answer', choices.join(',')))
   }
 
   return <PlanningPanel title="Choose the exchange location" meta={inquiry.phase === 'waiting' ? 'Waiting for a reply' : 'Decision recorded'}>
+    <details className="fwp-context"><summary>Why this question came up</summary><p>The plan needs a location before it can set capacity, hours, and access instructions.</p></details>
     {inquiry.phase === 'waiting' ? <form onSubmit={resume} className="fwp-stack">
       <fieldset className="fwp-options">
-        <legend>Where should we hold the seed exchange?</legend>
+        <legend>Which locations should we consider?</legend>
+        <p className="fwp-meta">Select all locations you want to compare.</p>
         {siteOptions.map(option => <label key={option.id} className="fwp-option">
-          <input type="radio" name={optionsName} value={option.id} checked={choice === option.id} onChange={() => { setChoice(option.id); setError('') }} />
+          <input type="checkbox" name={optionsName} value={option.id} checked={choices.includes(option.id)} onChange={event => {
+            const checked = event.target.checked
+            setChoices(values => checked ? [...values, option.id] : values.filter(value => value !== option.id))
+            setError('')
+          }} />
           <span><strong>{option.label}</strong><small>{option.detail}</small></span>
         </label>)}
       </fieldset>
@@ -41,10 +47,11 @@ export function ChoiceInquiry() {
         <button type="button" onClick={() => setInquiry(current => resolveInquiry(current, 'skip'))}>Cancel inquiry</button>
       </div>
     </form> : <>
-      <div className="fwp-result" role="status"><h4>{selected ? `Selected: ${selected.label}` : 'Inquiry cancelled'}</h4>
-        <p>{selected ? selected.next : 'The plan is paused until someone chooses a location.'}</p>
+      <div className="fwp-result" role="status"><h4>{selected.length === 1 ? `Selected: ${selected[0].label}` : selected.length ? 'Locations to compare' : 'Inquiry cancelled'}</h4>
+        {selected.length === 1 ? <p>{selected[0].next}</p> : selected.length ? <ul>{selected.map(option => <li key={option.id}><strong>{option.label}</strong> {option.next}</li>)}</ul>
+          : <p>The plan is paused until someone chooses a location.</p>}
       </div>
-      <div className="fwp-actions"><button type="button" onClick={() => { setInquiry({ phase: 'waiting' }); setChoice(''); setError('') }}>Ask again</button></div>
+      <div className="fwp-actions"><button type="button" onClick={() => { setInquiry({ phase: 'waiting' }); setChoices([]); setError('') }}>Ask again</button></div>
     </>}
   </PlanningPanel>
 }
@@ -65,6 +72,7 @@ export function TextInquiry() {
   }
 
   return <PlanningPanel title="Add the pickup instructions" meta={inquiry.phase === 'waiting' ? 'Waiting for a reply' : 'Decision recorded'}>
+    <details className="fwp-context"><summary>Why this question came up</summary><p>The draft notice needs pickup information that only the event organizers can confirm.</p></details>
     {inquiry.phase === 'waiting' ? <form className="fwp-stack" onSubmit={resume}>
       <label>What should visitors know before pickup?
         <textarea value={response} rows={3} maxLength={220} aria-invalid={error} aria-describedby={hintId} onChange={event => { setResponse(event.target.value); setError(false) }} />
@@ -87,10 +95,12 @@ export function TextInquiry() {
 }
 
 const initialGoal = 'Host a neighborhood seed exchange'
+const goalExamples = ['Set up a seed swap', 'Prepare volunteer orientation', 'Plan a courtyard field day']
 const initialRun: PlanRun = { phase: 'review', finished: 0 }
 
 export function ReviewPlan() {
   const [goal, setGoal] = useState(initialGoal)
+  const [constraint, setConstraint] = useState('')
   const [draftGoal, setDraftGoal] = useState('')
   const [steps, setSteps] = useState<string[]>([])
   const [run, setRun] = useState<PlanRun>(initialRun)
@@ -114,7 +124,7 @@ export function ReviewPlan() {
     setDraftGoal(objective)
     setSteps([
       `Define the audience and success criteria for “${objective}”.`,
-      'List supplies, dependencies, and people who can help.',
+      constraint.trim() ? `List supplies and owners, accounting for this constraint: ${constraint.trim()}.` : 'List supplies, dependencies, and people who can help.',
       'Draft a short handoff with owners and the next review date.',
     ])
     setRun(initialRun)
@@ -132,7 +142,13 @@ export function ReviewPlan() {
 
   return <PlanningPanel title="Plan review station" meta={run.phase === 'running' ? 'Executing locally' : 'Human approval'}>
     {steps.length === 0 ? <form className="fwp-stack" onSubmit={draft}>
+      <div className="fwp-actions" role="group" aria-label="Starter prompts">{goalExamples.map(example =>
+        <button type="button" key={example} onClick={() => setGoal(example)}>{example}</button>
+      )}</div>
       <label>Objective<input value={goal} maxLength={95} onChange={event => setGoal(event.target.value)} /></label>
+      <label>Constraint <span className="fwp-meta">Optional</span>
+        <input value={constraint} maxLength={85} placeholder="e.g. Finish setup before 10 am" onChange={event => setConstraint(event.target.value)} />
+      </label>
       <div className="fwp-actions"><button type="submit" className="fwp-primary">Draft plan</button></div>
     </form> : <>
       <h4>{draftGoal}</h4>

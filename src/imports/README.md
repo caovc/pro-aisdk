@@ -1,0 +1,14 @@
+# Bulk import and derived columns
+
+The six examples work with browser-local data. The file importer can pass uploaded rows through the column mapper and contact review. The enrichment examples start with a sample sheet and expose callbacks or typed props for another application to supply its own data.
+
+| Reference ID | Local behavior verified | Remaining scope |
+| --- | --- | --- |
+| `file-import` | Duplicate headers block submission. Uploading a TSV selects its format, previews the row, and passes it through mapping and review. The downloaded JSON contains the accepted contact. | Supports CSV, TSV, and JSON arrays of string rows. The first row contains unique names. The limits are 1 MB, 32 columns and 500 data rows. Binary spreadsheet formats and remote file sources are pending. |
+| `column-mapper` | Assigning the same source column twice blocks the mapping. Suggested aliases restore the correct mapping. Optional fields can stay unmapped. | Suggestions use exact normalized aliases for the contact schema. A configurable destination schema and model-based matching are pending. |
+| `import-review` | The issues filter shows the invalid email and duplicate. Editing the invalid address and excluding the duplicate enables a verified four-contact JSON export. | Validation covers a required name, email shape and case-insensitive duplicate email. A durable import endpoint and merge strategies are pending. |
+| `enrichment-grid` | A column run fills five rows. A manual edit survives a bulk rerun. Editing the input marks the result stale, and a cell rerun refreshes it. The JSON export records value, status and evidence. | Processing is synchronous and local. Background runs, durable jobs and model-provider connections are pending. Changing the sample operation starts a fresh grid. |
+| `ai-column-create` | Duplicate names and unsupported instructions block creation. A domain instruction previews sample values, creates the column and exposes errors for invalid inputs. | The prompt selects one of four explicit rules for whitespace, email domains, request topics or excerpts. Free-form generation and a model-provider connection are pending. |
+| `cell-inspector` | On mobile, repair an invalid source, rerun its derived cell, and manually edit the result. The trace updates from input error to generated evidence to manual edit. | Evidence records the local rule and source data. Provider traces, token usage and stored history are pending. |
+
+`node --test src/imports/import-data.test.ts` covers 6 cases for parsed formats, malformed and oversized input, required and ambiguous mappings, contact review and deterministic transforms. The six catalog routes also passed Playwright with local Chromium against a production build, including three parsed downloads and a 390 px mobile viewport.

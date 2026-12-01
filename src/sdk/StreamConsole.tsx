@@ -3,6 +3,7 @@ import { useEffect, useId, useState } from 'react'
 import { createLocalTransport } from './transport'
 import './stream.css'
 
+const maxPrompt = 4000
 const localTransport = createLocalTransport()
 const suggestions = ['Explain streaming', 'How do I stop?', 'Connect a server']
 
@@ -22,8 +23,7 @@ export function StreamConsole() {
   return <section className="sdk-stream" aria-label="SDK stream console">
     <header><strong>Stream console</strong><span role="status">{busy ? 'Streaming' : 'Local transport'}</span></header>
     {messages.length === 0 && <div className="sdk-stream-empty">
-      <p>Explore the message lifecycle</p>
-      <small>Choose a question to stream a built-in response through the AI SDK.</small>
+      <p>Stream a local reply</p>
       <div>{suggestions.map(text => <button key={text} type="button" onClick={() => submit(text)}>{text}</button>)}</div>
     </div>}
     {messages.length > 0 && <ol aria-label="Conversation">{messages.map(message =>
@@ -33,7 +33,10 @@ export function StreamConsole() {
     {error && <p role="alert">{error.message}</p>}
     <form onSubmit={event => { event.preventDefault(); submit(draft) }}>
       <label htmlFor={inputId}>Message</label>
-      <div><input id={inputId} value={draft} onChange={event => setDraft(event.target.value)} placeholder="Ask about streaming or retries…" />
+      <textarea id={inputId} rows={3} value={draft} maxLength={maxPrompt} onChange={event => setDraft(event.target.value)}
+        onKeyDown={event=>{if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {event.preventDefault();submit(draft)}}}
+        placeholder="Ask about streaming or retries…" />
+      <div><small>{draft.length}/{maxPrompt}</small>
         {busy ? <button key="stop" type="button" onClick={() => void stop()}>Stop</button>
           : <button key="send" type="submit" disabled={!draft.trim()}>Send</button>}</div>
     </form>

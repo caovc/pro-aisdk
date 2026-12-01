@@ -35,6 +35,8 @@ export function CustomInstructions() {
   return <WritingDesk title="Briefing preferences">
     <div className="writing-split">
       <form className="writing-stack" onSubmit={event => { event.preventDefault(); save() }}>
+        <label className="writing-toggle"><input type="checkbox" checked={draft.enabled}
+          onChange={event => edit('enabled', event.target.checked)} /> Include custom instructions</label>
         <div className="writing-split">
           <div className="writing-field"><label htmlFor={id + '-tone'}>Tone</label>
             <select id={id + '-tone'} value={draft.tone} onChange={event => edit('tone', event.target.value as WritingPreferences['tone'])}>
@@ -53,10 +55,10 @@ export function CustomInstructions() {
       </form>
       <div className="writing-stack">
         <section className="writing-result" aria-label="Saved instruction text">
-          <h4>Saved instruction text</h4><div className="writing-prose">{instructions}</div>
+          <h4>Saved instruction text</h4><div className="writing-prose">{instructions || 'Custom instructions paused.'}</div>
         </section>
         <section className="writing-result" aria-label="Tone and format example">
-          <h4>Tone and format example</h4><div className="writing-prose">{sampleReply(saved)}</div>
+          <h4>Tone and format example</h4><div className="writing-prose">{sampleReply(saved.enabled ? saved : defaultPreferences)}</div>
         </section>
       </div>
     </div>

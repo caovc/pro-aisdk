@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { applyEdit, compileInstructions, completionFor, defaultPreferences, diffProse, interpretInstruction, readPreferences, rewriteText } from './text.ts'
+import { applyEdit, compileInstructions, completionFor, defaultPreferences, diffProse, interpretInstruction, readPreferences, replaceRange, reviewChanges, rewriteText } from './text.ts'
 
 function assertDiffRoundTrip(before: string, after: string) {
   const diff = diffProse(before, after)
@@ -18,6 +18,15 @@ test('diff retains punctuation, whitespace, and Unicode on both sides', () => {
 
 test('large unmatched passages fall back to a bounded diff without losing characters', () => {
   assertDiffRoundTrip('Intro ' + 'north '.repeat(500) + 'end', 'Intro ' + 'south '.repeat(500) + 'end')
+})
+
+test('review offsets let each change be resolved independently', () => {
+  const before = 'North gate status pending.'
+  const after = 'South gate status clear.'
+  const changes = reviewChanges(diffProse(before, after))
+  assert.equal(changes.length, 2)
+  assert.equal(replaceRange(before, changes[0].before, after.slice(changes[0].after.start, changes[0].after.end)), 'South gate status pending.')
+  assert.equal(replaceRange(after, changes[1].after, before.slice(changes[1].before.start, changes[1].before.end)), 'South gate status pending.')
 })
 
 test('edits apply inside the requested range and refuse stale, invalid or oversized changes', () => {
@@ -53,4 +62,5 @@ test('saved preferences are resilient to malformed data and preserve trimmed ins
   assert.equal(compileInstructions(prefs), 'Use a direct tone.\nRespond with a checklist.\nWrite for Crew leads.\nConfirm timing.')
   assert.equal(readPreferences(JSON.stringify({ tone: 'wrong', guidance: 4 })).tone, 'Neutral')
   assert.equal(readPreferences(JSON.stringify({ audience: 'x'.repeat(1000) })).audience.length, 80)
+  assert.equal(compileInstructions(readPreferences(JSON.stringify({ ...prefs, enabled: false }))), '')
 })

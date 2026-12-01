@@ -21,6 +21,8 @@
 .writing-stack { display: grid; gap: 9px; min-width: 0; }
 .writing-stack h4,.writing-result h4 { margin: 0; font-size: 13px; font-weight: 650; }
 .writing-field { display: grid; gap: 5px; min-width: 0; color: var(--writing-ink); font-size: 13px; font-weight: 600; }
+.writing-toggle { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; font-weight: 600; }
+.writing-toggle input { accent-color: var(--writing-accent); }
 .writing-textbox { position: relative; }
 .writing-field :is(input,select,textarea) { background: var(--writing-paper); width: 100%; min-width: 0; color: var(--writing-ink); border: 1px solid var(--writing-line); border-radius: 8px; padding: 8px 10px; font-size: 14px; font-weight: 430; }
 .writing-field textarea,.writing-mirror { display: block; padding: 10px 12px; font: 16px/1.55 Georgia, serif; letter-spacing: normal; white-space: pre-wrap; word-break: normal; overflow-wrap: break-word; }
@@ -38,9 +40,12 @@
 .writing-result { display: grid; gap: 7px; border: 1px solid var(--writing-line); background: var(--writing-paper); padding: 10px 12px; border-radius: 8px; }
 .writing-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; }
 .writing-legend > span { padding-inline: 4px; }
+.writing-review { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.writing-review .writing-actions { align-items: center; }
 .writing-prose { white-space: pre-wrap; font: 16px/1.5 Georgia, serif; }
 .writing-removed { color: #85223b; background: #fae8ed; }
 .writing-added { color: #135d35; background: #e1f2e6; text-decoration-thickness: 1px; }
+.writing-prose [data-review=true] { outline: 1px solid #817247; outline-offset: 1px; }
 .writing-revisions { display: grid; gap: 5px; list-style: none; margin: 0; padding: 0; max-height: 160px; overflow: auto; }
 .writing-revisions button { display: flex; align-items: start; justify-content: space-between; gap: 8px; width: 100%; text-align: start; }
 .writing-revisions button[aria-pressed=true] { border-color: var(--writing-accent); color: var(--writing-accent); background: var(--writing-tint); }

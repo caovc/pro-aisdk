@@ -96,39 +96,8 @@ export function ComposerMenu({ choices, trigger, label, initial = '' }: {
   )
 }
 
-export interface QueuedPrompt {
-  id: string
-  content: string
-}
-
-export function MessageQueue({ items, onMove, onRemove, onDispatch, busy }: {
-  items: readonly QueuedPrompt[]
-  onMove: (id: string, offset: -1 | 1) => void
-  onRemove: (id: string) => void
-  onDispatch: () => void
-  busy: boolean
-}) {
-  return (
-    <div className="aui-stack">
-      <div className="aui-row aui-between"><strong>Queued prompts</strong><small>{items.length} pending</small></div>
-      {items.length ? (
-        <ol className="aui-ordered-list">
-          {items.map((item, index) => (
-            <li key={item.id}>
-              <p>{item.content}</p>
-              <div className="aui-row aui-wrap">
-                <button type="button" disabled={index === 0} aria-label={`Move ${item.content} up`} onClick={() => onMove(item.id, -1)}>Up</button>
-                <button type="button" disabled={index === items.length - 1} aria-label={`Move ${item.content} down`} onClick={() => onMove(item.id, 1)}>Down</button>
-                <button type="button" aria-label={`Remove ${item.content}`} onClick={() => onRemove(item.id)}>Remove</button>
-              </div>
-            </li>
-          ))}
-        </ol>
-      ) : <p>No follow-up prompts queued.</p>}
-      <button type="button" disabled={busy || !items.length} onClick={onDispatch}>Run next prompt</button>
-    </div>
-  )
-}
+export { MessageQueue } from './message-queue'
+export type { QueuedPrompt } from './message-queue'
 
 export interface ContextItem {
   id: string
@@ -143,10 +112,16 @@ export function ContextPicker({ items, selected, onChange, tokenLimit }: {
   onChange: (ids: string[]) => void
   tokenLimit: number
 }) {
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLowerCase()
+  const visible = items.filter(item => `${item.label} ${item.type}`.toLowerCase().includes(term))
   return (
     <fieldset className="aui-panel aui-stack">
       <legend>Include context</legend>
-      {items.map((item) => (
+      <label className="aui-stack">Find context
+        <input type="search" placeholder="Search documents and pages" value={query} onChange={event => setQuery(event.currentTarget.value)} />
+      </label>
+      {visible.map((item) => (
         <div className="aui-row aui-between aui-wrap" key={item.id}>
           <label className="aui-toggle">
             <input
@@ -158,6 +133,7 @@ export function ContextPicker({ items, selected, onChange, tokenLimit }: {
           <small>{item.type} · {item.tokens.toLocaleString('en')} tokens</small>
         </div>
       ))}
+      {visible.length ? null : <p role="status">No matching context.</p>}
       <TokenMeter limit={tokenLimit} segments={
         items.filter((item) => selected.includes(item.id)).map((item) => ({ label: item.label, tokens: item.tokens }))
       } />
@@ -203,20 +179,34 @@ export function PromptEnhancer({ initial, enhance, renderPreview }: {
   const id = useId()
   const [draft, setDraft] = useState(initial)
   const [prior, setPrior] = useState<string>()
+  const [proposal, setProposal] = useState<string>()
   return (
     <div className="aui-panel aui-stack">
       <label htmlFor={id}>Your draft</label>
-      <textarea id={id} rows={5} value={draft} onChange={(event) => setDraft(event.currentTarget.value)} />
+      <textarea id={id} rows={5} value={draft} onChange={(event) => {
+        setDraft(event.currentTarget.value)
+        setProposal(undefined)
+      }} />
       <div className="aui-row aui-wrap">
-        <button type="button" className="aui-primary" disabled={!draft.trim() || prior !== undefined} onClick={() => {
-          setPrior(draft)
-          setDraft(enhance(draft.trim()))
-        }}>Add structure</button>
+        <button type="button" className="aui-primary" disabled={!draft.trim() || prior !== undefined || proposal !== undefined}
+          onClick={() => setProposal(enhance(draft.trim()))}>Preview structure</button>
         <button type="button" disabled={prior === undefined} onClick={() => {
           if (prior !== undefined) setDraft(prior)
           setPrior(undefined)
         }}>Restore original</button>
       </div>
+      {proposal !== undefined ? <section className="aui-panel aui-stack" aria-label="Structured prompt proposal">
+        <strong>Proposed draft</strong>
+        <p className="aui-message-content">{proposal}</p>
+        <div className="aui-row aui-wrap">
+          <button type="button" className="aui-primary" onClick={() => {
+            setPrior(draft)
+            setDraft(proposal)
+            setProposal(undefined)
+          }}>Use proposal</button>
+          <button type="button" onClick={() => setProposal(undefined)}>Discard proposal</button>
+        </div>
+      </section> : null}
       {prior !== undefined ? <details className="aui-details"><summary>View original draft</summary><p>{prior}</p></details> : null}
       {renderPreview?.(draft)}
     </div>

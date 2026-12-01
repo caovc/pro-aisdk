@@ -38,10 +38,13 @@ export interface QueueJob {
   failFirst: boolean
   attempt: number
   remaining: number
+  category?: QueueCategory
 }
 
+export type QueueCategory = 'Tasks' | 'Messages' | 'Files'
+
 export type QueueAction =
-  | { type: 'add'; id: string; title: string; failFirst: boolean }
+  | { type: 'add'; id: string; title: string; failFirst: boolean; category?: QueueCategory }
   | { type: 'tick' }
   | { type: 'cancel' | 'retry'; id: string }
   | { type: 'clear' }
@@ -52,7 +55,7 @@ export function updateQueue(jobs: QueueJob[], action: QueueAction): QueueJob[] {
   if (action.type === 'add') {
     const title = action.title.trim()
     if (!title || jobs.some(item => item.id === action.id)) return jobs
-    return [...jobs, { id: action.id, title, phase: 'Queued', failFirst: action.failFirst, attempt: 0, remaining: ticksPerJob }]
+    return [...jobs, { id: action.id, title, phase: 'Queued', failFirst: action.failFirst, attempt: 0, remaining: ticksPerJob, category: action.category }]
   }
   if (action.type === 'clear') return jobs.filter(item => item.phase !== 'Completed' && item.phase !== 'Cancelled')
   if (action.type === 'retry') {

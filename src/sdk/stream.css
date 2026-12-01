@@ -1,6 +1,6 @@
 .sdk-stream {
   max-width: none;
-  min-height: 320px;
+  min-height: 0;
   margin: auto;
   padding: clamp(16px, 3vw, 28px);
   display: flex;
@@ -35,7 +35,7 @@
 .sdk-stream li:nth-child(odd) { background: var(--surface-subtle, #f7f7f9); }
 .sdk-stream li span { overflow-wrap: anywhere; }
 
-.sdk-stream button, .sdk-stream input {
+.sdk-stream button, .sdk-stream textarea {
   font: inherit;
   min-height: 2.25rem;
   border: 1px solid var(--line, #e4e5e7);
@@ -48,7 +48,7 @@
 .sdk-stream button:disabled { opacity: .55; cursor: default; }
 .sdk-stream form { display: grid; gap: 5px; margin-top: auto; }
 .sdk-stream form label { font-size: .8rem; font-weight: 650; }
-.sdk-stream input { min-width: 0; flex: 1; background: var(--surface-subtle, #f7f7f9); color: inherit; }
+.sdk-stream textarea { min-width: 0; width: 100%; resize: vertical; box-sizing: border-box; background: var(--surface-subtle, #f7f7f9); color: inherit; }
 
 .sdk-stream form button, .sdk-stream form button:enabled:hover {
   color: #fff;

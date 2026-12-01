@@ -24,9 +24,9 @@ export const blockEntries: DemoEntry[] = [
   {
     id: 'approval-queue',
     title: 'Tool approval',
-    description: 'Inspect and edit a proposed tool call, then record an approval or a decline.',
+    description: 'Review and edit a proposed tool call, record a decision or let a timed request expire.',
     Demo: ApprovalQueue,
-    usage: 'import { ApprovalQueue } from "./blocks"\n\n<ApprovalQueue />\n\n// Decisions update a local review log. Connect an approval handler to execute tools.',
+    usage: 'import { ApprovalQueue } from "./blocks"\n\n<ApprovalQueue />\n\n// Approvals, declines with an optional reason, and expiry update the local review log.',
   },
   {
     id: 'branch-history',

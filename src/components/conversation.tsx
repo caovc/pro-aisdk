@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
 import './components.css'
 
 export interface MessageData {
@@ -27,22 +27,43 @@ export function MessageThread({ messages }: { messages: readonly MessageData[] }
   )
 }
 
+interface ComposerSuggestion {
+  trigger: '@' | '/'
+  title: string
+  insert: string
+}
+
 export function PromptInput({
   onSubmit,
   pending = false,
   onStop,
   label = 'Prompt',
   placeholder = 'What would you like to work on?',
+  suggestions = [],
+  tools,
+  density,
 }: {
   onSubmit: (prompt: string) => void
   pending?: boolean
   onStop?: () => void
   label?: string
   placeholder?: string
+  suggestions?: readonly ComposerSuggestion[]
+  tools?: ReactNode
+  density?: 'compact' | 'roomy'
 }) {
   const [value, setValue] = useState('')
+  const [caret, setCaret] = useState(0)
+  const [dismissed, setDismissed] = useState(false)
+  const [cursor, setCursor] = useState(0)
   const form = useRef<HTMLFormElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
   const id = useId()
+  const token = dismissed || !suggestions.length ? null : /(?:^|\s)([@/])(\S*)$/.exec(value.slice(0, caret))
+  const matching = token ? suggestions.filter((item) => (
+    item.trigger === token[1] && (item.title + ' ' + item.insert).toLowerCase().includes(token[2].toLowerCase())
+  )) : []
+  const selected = matching[cursor]
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -50,26 +71,89 @@ export function PromptInput({
     if (!prompt || pending) return
     onSubmit(prompt)
     setValue('')
+    setCaret(0)
+    setCursor(0)
+  }
+
+  function choose(suggestion: ComposerSuggestion) {
+    if (!token) return
+    const start = caret - token[1].length - token[2].length
+    const end = caret + (value.slice(caret).match(/^\S*/)?.[0].length ?? 0)
+    const inserted = value.slice(0, start) + suggestion.insert + ' '
+    setValue(inserted + value.slice(end).trimStart())
+    setCaret(inserted.length)
+    setDismissed(true)
+    setCursor(0)
+    requestAnimationFrame(() => {
+      input.current?.focus()
+      input.current?.setSelectionRange(inserted.length, inserted.length)
+    })
+  }
+
+  function handleKeys(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.nativeEvent.isComposing) return
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      event.preventDefault()
+      form.current?.requestSubmit()
+      return
+    }
+    if (token && event.key === 'Escape') {
+      event.preventDefault()
+      setDismissed(true)
+    }
+    if (!matching.length) return
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const offset = event.key === 'ArrowDown' ? 1 : matching.length - 1
+      setCursor((previous) => (previous + offset) % matching.length)
+    }
+    if (event.key === 'Enter' && !event.shiftKey && selected) {
+      event.preventDefault()
+      choose(selected)
+    }
   }
 
   return (
-    <form ref={form} aria-label={label} className="aui-panel aui-composer" onSubmit={submit}>
-      <label htmlFor={id}>{label}</label>
+    <form ref={form} aria-label={label} className="aui-panel aui-composer" data-density={density} onSubmit={submit}>
+      <label className={density ? 'aui-visually-hidden' : undefined} htmlFor={id}>{label}</label>
       <textarea
+        ref={input}
         id={id}
         value={value}
         placeholder={placeholder}
-        rows={3}
-        onChange={(event) => setValue(event.currentTarget.value)}
-        onKeyDown={(event) => {
-          if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.nativeEvent.isComposing) {
-            event.preventDefault()
-            form.current?.requestSubmit()
-          }
+        rows={density === 'compact' ? 2 : density === 'roomy' ? 4 : 3}
+        aria-describedby={`${id}-shortcut`}
+        aria-controls={matching.length ? `${id}-suggestions` : undefined}
+        onChange={(event) => {
+          setValue(event.currentTarget.value)
+          setCaret(event.currentTarget.selectionStart)
+          setDismissed(false)
+          setCursor(0)
         }}
+        onSelect={(event) => {
+          const nextCaret = event.currentTarget.selectionStart
+          if (nextCaret === caret) return
+          setCaret(nextCaret)
+          setCursor(0)
+        }}
+        onKeyDown={handleKeys}
       />
-      <div className="aui-row aui-between">
-        <small>Ctrl or ⌘ + Enter to send</small>
+      {matching.length ? (
+        <div id={`${id}-suggestions`} className="aui-composer-options aui-stack" role="group" aria-label="Prompt suggestions">
+          {matching.map((suggestion, index) => (
+            <button
+              type="button"
+              key={suggestion.insert}
+              className="aui-choice"
+              aria-current={index === cursor ? 'true' : undefined}
+              onClick={() => choose(suggestion)}
+            ><span>{suggestion.title}</span><small>{suggestion.insert}</small></button>
+          ))}
+          {selected ? <span className="aui-visually-hidden" role="status">{selected.title} selected.</span> : null}
+        </div>
+      ) : null}
+      <div className="aui-row aui-between aui-wrap aui-composer-toolbar">
+        <div className="aui-composer-tools">{tools}<small id={`${id}-shortcut`}>Ctrl or ⌘ + Enter to send</small></div>
         {pending && onStop ? (
           <button type="button" className="aui-button" onClick={onStop}>Stop</button>
         ) : (
@@ -270,21 +354,81 @@ export function ResponseFeedback({ value, onChange }: {
 export interface TokenSegment {
   label: string
   tokens: number
+  details?: readonly { label: string; tokens: number }[]
 }
 
 const numberFormat = new Intl.NumberFormat('en')
+const matrixSize = 96
 
-export function TokenMeter({ segments, limit }: {
+function tokenCount(value: number) {
+  return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0
+}
+
+export function TokenMeter({ segments, limit, variant = 'bar', model }: {
   segments: readonly TokenSegment[]
   limit: number
+  variant?: 'bar' | 'matrix'
+  model?: string
 }) {
-  const parts = segments.map((segment) => ({ ...segment, tokens: Math.max(0, segment.tokens) }))
+  const parts = segments.map((segment) => ({ ...segment, tokens: tokenCount(segment.tokens) }))
   const total = parts.reduce((sum, part) => sum + part.tokens, 0)
-  const budget = Math.max(0, limit)
+  const budget = tokenCount(limit)
   const range = Math.max(1, budget, total)
   const percent = budget ? Math.round(100 * total / budget) : 0
   const overBudget = total > budget
   const valueText = budget ? `${percent}% of context window` : 'No context window configured'
+  const meter = {
+    role: 'meter',
+    'aria-label': 'Context usage',
+    'aria-valuemin': 0,
+    'aria-valuemax': range,
+    'aria-valuenow': total,
+    'aria-valuetext': valueText,
+    'data-over': overBudget,
+  }
+  const warning = overBudget ? <p className="aui-warning" role="status">Over budget by {numberFormat.format(total - budget)} tokens.</p> : null
+
+  if (variant === 'matrix') {
+    let cumulative = 0
+    const thresholds = parts.map((part) => (cumulative += part.tokens))
+    const cells = Array.from({ length: matrixSize }, (_, index) => {
+      const position = range * (index + .5) / matrixSize
+      return thresholds.findIndex((end) => position <= end)
+    })
+    return (
+      <div className="aui-stack aui-context-meter">
+        <div className="aui-row aui-between aui-wrap">
+          <strong>Context usage</strong>
+          {model ? <small>{model}</small> : null}
+        </div>
+        <div className="aui-row aui-between aui-wrap aui-context-count">
+          <div><strong>{numberFormat.format(total)}</strong> <small>/ {numberFormat.format(budget)} tokens</small></div>
+          <span data-high={percent >= 90} aria-hidden="true">{percent}% used</span>
+        </div>
+        <div className="aui-context-matrix" {...meter}>
+          {cells.map((part, index) => <span key={index} aria-hidden="true" data-tone={part < 0 ? undefined : part % 5} />)}
+        </div>
+        <ul className="aui-context-breakdown" aria-label="Token sources">
+          {parts.map((part, index) => {
+            const label = <><span><i aria-hidden="true" data-tone={index % 5} />{part.label}</span><span>{numberFormat.format(part.tokens)}</span></>
+            return (
+              <li key={part.label}>
+                {part.details?.length ? (
+                  <details>
+                    <summary>{label}</summary>
+                    <ul>
+                      {part.details.map((entry) => <li key={entry.label}><span>{entry.label}</span><span>{numberFormat.format(tokenCount(entry.tokens))}</span></li>)}
+                    </ul>
+                  </details>
+                ) : <div>{label}</div>}
+              </li>
+            )
+          })}
+        </ul>
+        {warning}
+      </div>
+    )
+  }
 
   return (
     <div className="aui-stack">
@@ -292,22 +436,13 @@ export function TokenMeter({ segments, limit }: {
         <strong>Context usage</strong>
         <small>{numberFormat.format(total)} / {numberFormat.format(budget)} tokens</small>
       </div>
-      <div
-        className="aui-meter"
-        role="meter"
-        aria-label="Context usage"
-        aria-valuemin={0}
-        aria-valuemax={range}
-        aria-valuenow={total}
-        aria-valuetext={valueText}
-        data-over={overBudget}
-      >
+      <div className="aui-meter" {...meter}>
         {parts.map((part) => <span key={part.label} style={{ width: `${100 * part.tokens / range}%` }} />)}
       </div>
       <ul className="aui-legend">
         {parts.map((part) => <li key={part.label}>{part.label} · {numberFormat.format(part.tokens)}</li>)}
       </ul>
-      {overBudget ? <p className="aui-warning" role="status">Over budget by {numberFormat.format(total - budget)} tokens.</p> : null}
+      {warning}
     </div>
   )
 }

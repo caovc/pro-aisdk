@@ -71,6 +71,7 @@
 }
 .fwp-result { border-inline-start: 3px solid var(--accent); }
 .fwp-result p { white-space: pre-wrap; }
+.fwp-result ul { margin: .15rem 0 0; padding-inline-start: 1.2rem; }
 .fwp-list li > p { font-size: .86rem; color: var(--muted); }
 .fwp-phase {
   flex: 0 0 auto;
@@ -86,6 +87,16 @@
 .fwp-progress p { font-size: .83rem; margin-bottom: .35rem; color: var(--muted); }
 .fwp-options { min-width: 0; border: 1px solid var(--line); border-radius: .45rem; padding: .65rem .8rem; margin: 0; }
 .fwp-options legend { padding-inline: .3rem; font-weight: 650; }
+.fwp-options > p { margin-bottom: .25rem; }
 .fwp-options .fwp-option { display: flex; align-items: flex-start; padding: .52rem 0; gap: .48rem; }
 .fwp-option + .fwp-option { border-top: 1px solid var(--line); }
 .fwp-option small { display: block; color: var(--muted); font-weight: normal; }
+.fwp-context {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: .66rem;
+  color: var(--muted);
+  font-size: .84rem;
+}
+.fwp-context summary { cursor: pointer; font-weight: 650; }
+.fwp-context > p { margin-block-start: .35rem; }
+.fwp-context .fwp-list { margin-top: .6rem; color: var(--ink); font-size: initial; }

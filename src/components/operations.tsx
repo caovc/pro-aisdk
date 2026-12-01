@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import './components.css'
+import './operations-review.css'
 
 export interface RunNode {
   id: string
@@ -44,9 +45,10 @@ export interface SpendRecord {
   amount: number
 }
 
-export function SpendBreakdown({ records, currency = 'USD' }: {
+export function SpendBreakdown({ records, currency = 'USD', groupLabel = 'Workload' }: {
   records: readonly SpendRecord[]
   currency?: string
+  groupLabel?: 'Workload' | 'Model'
 }) {
   const groupId = useId()
   const [group, setGroup] = useState('')
@@ -59,9 +61,9 @@ export function SpendBreakdown({ records, currency = 'USD' }: {
 
   return (
     <section className="aui-stack aui-panel" aria-label="Spend breakdown">
-      <label htmlFor={groupId}>Workload</label>
+      <label htmlFor={groupId}>{groupLabel}</label>
       <select id={groupId} value={selectedGroup} onChange={(event) => setGroup(event.currentTarget.value)}>
-        <option value="">All workloads</option>
+        <option value="">All {groupLabel.toLowerCase()}s</option>
         {groups.map((name) => <option key={name}>{name}</option>)}
       </select>
       <div className="aui-row aui-between"><strong>Total spend</strong><output>{currencyFormat.format(total)}</output></div>
@@ -85,6 +87,8 @@ export interface Decision {
   title: string
   description: string
   requestedBy: string
+  risk?: 'low' | 'medium' | 'high'
+  inputs?: readonly { label: string; value: string }[]
   choice?: DecisionChoice
 }
 
@@ -95,50 +99,86 @@ export function DecisionInbox({
   onDecide: (id: string, choice: DecisionChoice) => void
 }) {
   const [view, setView] = useState<'pending' | 'decided'>('pending')
+  const [focused, setFocused] = useState('')
   const pendingCount = requests.filter((request) => !request.choice).length
   const visible = requests.filter((request) => view === 'pending' ? !request.choice : !!request.choice)
+  const index = Math.max(0, visible.findIndex(request => request.id === focused))
+  const request = visible[index]
   return (
     <div className="aui-stack">
       <div className="aui-row aui-wrap" role="group" aria-label="Decision filters">
         <button type="button" aria-pressed={view === 'pending'} onClick={() => setView('pending')}>Pending ({pendingCount})</button>
         <button type="button" aria-pressed={view === 'decided'} onClick={() => setView('decided')}>Decided ({requests.length - pendingCount})</button>
       </div>
-      {visible.length ? visible.map((request) => (
-        <article key={request.id} className="aui-panel aui-stack">
+      {request ? (
+        <article className="aui-panel aui-stack" aria-label="Decision details">
           <div className="aui-row aui-between aui-wrap"><strong>{request.title}</strong><small>{request.requestedBy}</small></div>
           <p>{request.description}</p>
+          {request.risk && <span className="aui-risk" data-risk={request.risk}>{request.risk} impact</span>}
+          {request.inputs?.length ? <dl className="aui-run-inputs">{request.inputs.map(input => <div key={input.label}>
+            <dt>{input.label}</dt><dd>{input.value}</dd>
+          </div>)}</dl> : null}
           {request.choice ? <span className="aui-status">{request.choice}</span> : (
             <div className="aui-row aui-wrap">
               <button type="button" className="aui-primary" onClick={() => onDecide(request.id, 'approved')}>Approve {request.title.toLowerCase()}</button>
               <button type="button" onClick={() => onDecide(request.id, 'declined')}>Decline {request.title.toLowerCase()}</button>
             </div>
           )}
+          <div className="aui-row aui-wrap" role="group" aria-label="Review requests">
+            <button type="button" disabled={index === 0} onClick={() => setFocused(visible[index - 1].id)}>Previous request</button>
+            <small role="status">{index + 1} of {visible.length}</small>
+            <button type="button" disabled={index === visible.length - 1} onClick={() => setFocused(visible[index + 1].id)}>Next request</button>
+          </div>
         </article>
-      )) : <p role="status">{view === 'pending' ? 'No pending decisions.' : 'No decisions yet.'}</p>}
+      ) : <p role="status">{view === 'pending' ? 'No pending decisions.' : 'No decisions yet.'}</p>}
     </div>
   )
 }
 
-export function EditBeforeRun({ initialValue, onRun }: {
+type RunField = { id: string; label: string } & (
+  { kind: 'text'; value: string } | { kind: 'select'; value: string; options: readonly string[] } | { kind: 'checkbox'; value: boolean }
+)
+
+export function EditBeforeRun({ initialValue, fields = [], onRun, onDecline }: {
   initialValue: string
-  onRun: (value: string) => void
+  fields?: readonly RunField[]
+  onRun: (value: string, inputs: Record<string, string | boolean>) => void
+  onDecline?: () => void
 }) {
   const id = useId()
   const [value, setValue] = useState(initialValue)
+  const [inputs, setInputs] = useState(() => Object.fromEntries(fields.map(field => [field.id, field.value])))
+  const changed = value !== initialValue || fields.some(field => inputs[field.id] !== field.value)
+  const valid = !!value.trim() && fields.every(field => field.kind === 'checkbox' || String(inputs[field.id] ?? '').trim())
+  function reset() {
+    setValue(initialValue)
+    setInputs(Object.fromEntries(fields.map(field => [field.id, field.value])))
+  }
+  function setInput(key: string, next: string | boolean) {
+    setInputs(current => ({ ...current, [key]: next }))
+  }
   return (
     <form
       className="aui-panel aui-stack"
       aria-label="Review run inputs"
       onSubmit={(event) => {
         event.preventDefault()
-        if (value.trim()) onRun(value.trim())
+        if (valid) onRun(value.trim(), inputs)
       }}
     >
+      {fields.length ? <div className="aui-form-columns">{fields.map(field => <label className="aui-stack" key={field.id}>
+        <span>{field.label}</span>
+        {field.kind === 'checkbox' ? <input type="checkbox" checked={inputs[field.id] === true} onChange={event => setInput(field.id, event.currentTarget.checked)} /> :
+          field.kind === 'select' ? <select aria-label={field.label} value={String(inputs[field.id])} onChange={event => setInput(field.id, event.currentTarget.value)}>
+            {field.options.map(option => <option key={option}>{option}</option>)}
+          </select> : <input value={String(inputs[field.id] ?? '')} onChange={event => setInput(field.id, event.currentTarget.value)} required />}
+      </label>)}</div> : null}
       <label htmlFor={id}>Run instructions</label>
       <textarea id={id} rows={4} value={value} onChange={(event) => setValue(event.currentTarget.value)} />
       <div className="aui-row aui-wrap">
-        <button type="button" disabled={value === initialValue} onClick={() => setValue(initialValue)}>Restore original</button>
-        <button type="submit" className="aui-primary" disabled={!value.trim()}>Use these instructions</button>
+        <button type="button" disabled={!changed} onClick={reset}>Restore original</button>
+        {onDecline && <button type="button" onClick={onDecline}>Decline run</button>}
+        <button type="submit" className="aui-primary" disabled={!valid}>Use these instructions</button>
       </div>
     </form>
   )

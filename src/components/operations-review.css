@@ -1,0 +1,32 @@
+.aui-form-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr));
+  gap: .7rem;
+}
+.aui-form-columns > label { gap: .35rem; }
+.aui-form-columns > label:has(input[type=checkbox]) { display: flex; gap: .45rem; align-items: center; }
+.aui-form-columns > label:has(input[type=checkbox]) input { margin: 0; order: -1; }
+.aui-run-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: .6rem; margin: 0; }
+.aui-run-inputs > div { background: #f4f5f8; border-radius: .5rem; padding: .55rem .65rem; }
+.aui-run-inputs dt { color: var(--muted, #5f6269); font-size: .8rem; }
+.aui-run-inputs dd { margin: 0; font-size: .9rem; }
+.aui-risk { width: fit-content; padding: .22rem .42rem; border-radius: .4rem; background: #e5efe8; color: #2f5840; font-size: .8rem; text-transform: capitalize; }
+.aui-risk[data-risk=medium] { background: #f6eadb; color: #714816; }
+.aui-risk[data-risk=high] { background: #f8e4e9; color: #80283f; }
+.aui-spend-chart { display: flex; gap: clamp(3px, 1vw, 12px); padding: 0; margin: 0; list-style: none; }
+.aui-spend-chart > li { display: grid; gap: .3rem; flex: 1 1 0; min-width: 0; text-align: center; }
+.aui-spend-chart small { font-size: .68rem; }
+.aui-spend-column { display: flex; min-width: 0; height: 95px; flex-direction: column-reverse; border-bottom: 1px solid #d7d9df; }
+.aui-spend-column > span { flex: none; background: #5270a5; }
+.aui-spend-column > span:nth-child(2) { background: #bb8a45; }
+.aui-spend-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 0; margin: 0; list-style: none; font-size: .8rem; }
+.aui-spend-key > li { display: inline-flex; align-items: center; gap: .4rem; }
+.aui-spend-key > li::before { width: .6rem; height: .6rem; background: #5270a5; border-radius: .15rem; content: ''; }
+.aui-spend-key > li:nth-child(2)::before { background: #bb8a45; }
+.aui-next-occurrence { font-size: clamp(1.25rem, 4vw, 1.7rem); line-height: 1.2; }
+.aui-operation-list { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.aui-operation-list > li { display: flex; align-items: center; gap: .4rem .7rem; flex-wrap: wrap; padding: .45rem 0; border-top: 1px solid var(--line, #e4e5e7); }
+.aui-operation-list time { font-size: .87rem; font-variant-numeric: tabular-nums; }
+.aui-operation-list .aui-status { margin-left: auto; }
+.aui-connector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: .6rem; align-items: start; }
+.aui-connector-grid > section { padding: .7rem; }

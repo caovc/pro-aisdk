@@ -30,9 +30,9 @@ export const planningEntries: DemoEntry[] = [
   {
     id: 'ai-human-in-the-loop-inquire-multiple-choice',
     title: 'Location choice inquiry',
-    description: 'Pause a plan for a single-choice answer and continue with instructions for the selected location.',
+    description: 'Pause a plan to select one or more locations, then continue with instructions for each.',
     Demo: ChoiceInquiry,
-    usage: 'import { ChoiceInquiry } from "./planning"\n\n<ChoiceInquiry />\n\n// The local inquiry accepts one valid option and resolves once.',
+    usage: 'import { ChoiceInquiry } from "./planning"\n\n<ChoiceInquiry />\n\n// The local inquiry requires at least one valid option and resolves once.',
   },
   {
     id: 'ai-human-in-the-loop-inquire-text',

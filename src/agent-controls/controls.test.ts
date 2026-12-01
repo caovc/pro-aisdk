@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { runArray, runChoice, runCustomer, runHistoryWindow, runStopLoop, runToolContext } from './controls.ts'
 
 test('stopWhen stops on the first satisfied tool or step condition', async () => {
+  assert.equal((await runStopLoop(4, true, true)).at(-1)?.result, 'Ink swatches')
   assert.equal((await runStopLoop(2, true)).length, 2)
   const early = await runStopLoop(4, true)
   assert.deepEqual(early.map(row => row.tool), ['readCard','readCard','markReview'])
@@ -27,6 +28,7 @@ test('prepareCall injects the selected customer instructions for the same user r
   const archive = await runCustomer('archive', request)
   assert.match(archive, /North Archive · Preservation desk · four business hours/)
   assert.ok(archive.endsWith(request))
+  assert.match(await runCustomer('archive',request,'urgent'),/page the duty coordinator/)
 })
 
 test('Output.choice accepts a configured destination and rejects a value outside the enum', async () => {
