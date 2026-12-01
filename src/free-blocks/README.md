@@ -1,0 +1,17 @@
+# Free block source bundles
+
+Each `free-<slug>` route lists its source files, attribution, prerequisites, download, and shadcn installation preview. The static site serves installable registry JSON. Run application code in a compatible local project. Changes to the independent interactive demos belong in their own source directories.
+
+## Evidence and refresh
+
+On 2026-12-02 the public catalog marked these 30 blocks Free. The terms cover free patterns under MIT. Each bundle installs its own copyright and license notice. The index in `items.json` records the public pattern page, exact source URL, SHA-256 of the retrieved body, redistributed files, and installation scope. [Upstream license](https://www.aisdkagents.com/terms)
+
+25 inputs came from public, unauthenticated JSON registry responses. Five Workflow DevKit registry requests returned 404. Their public pattern pages exposed the code and identified the pattern as free. The SHA-256 for each of those five items identifies the retrieved HTML page. When refreshing, confirm the current Free designation and current terms before reading source. Preserve actual upstream spellings in IDs and URLs.
+
+The source collection includes 13 adapted Next.js packages, five tool server packages, four audio server-action packages, five workflow modules and three chat fixture pages. The chat pages use local layout and upstream MIT reply fixtures. Audio, tool and workflow subsets identify the server files available to integrate with a separately supplied UI. Downloadable source excludes upstream branding, media and premium UI registry dependencies. Review file targets before installing into an existing project.
+
+## Validation
+
+The CI registry test matches every package to the public inventory, checks target paths, attribution and source URLs, and parses every TypeScript source file.
+
+All 30 JSON files passed `shadcn@4.23.1 add <file> --dry-run` in a clean, configured Next.js fixture. Each plan included all of the package's advertised file targets and its MIT notice. Three adapted chat pages were also mounted in Next.js 16.4.6 and exercised in Chromium. Each rendered, accepted a typed message and displayed its local reply. Remaining packages have install-plan and source validation. Provider-backed behavior and Workflow DevKit execution require separate integration checks. Runtime key names are taken from the upstream registry metadata. Keep values on the server.
