@@ -2,6 +2,8 @@
 
 可交互的 AI 应用模式库。站点包含可复用的 React 组件、组合工作流和应用模板。公开目录、实现映射和未完成项维护在 [覆盖台账](docs/COVERAGE.md) 和 [机器可读清单](docs/inventory.json)。页面内选择 **Project notes** 可搜索覆盖情况。
 
+[在线演示](https://caovc.github.io/pro-aisdk/) · [在线进度与缺口](https://caovc.github.io/pro-aisdk/#project-notes) · [浏览器比对记录](docs/qa/README.md)
+
 ## 本地运行
 
 使用 Node.js 24 和 npm。
@@ -23,7 +25,9 @@ npm test
 npm run build
 ```
 
-CI 检查拉取请求和 main。Pages 工作流在 main 推送后或手动触发时部署静态站。仓库管理员在 Settings → Pages → Source 启用 GitHub Actions 后，Actions 运行的 deployment URL 为发布地址。
+CI 检查拉取请求和 main。Pages 工作流在 main 推送后或手动触发时部署静态站。当前仓库已启用 GitHub Actions 作为 Pages 来源。工作流部署环境的 URL 指向正式站点。
+
+浏览器冒烟测试可使用项目安装的 Playwright Chromium，运行 `npm exec -- playwright-core install chromium`，再运行 `node tests/browser.mjs`。已安装系统 Chromium 时，可通过 CHROMIUM_PATH 指定路径。
 
 ## 后续开发
 
