@@ -1,92 +1,100 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { groups } from './library'
+import { catalog, groups, type CatalogEntry } from './library'
+import Gallery from './Gallery'
 import './site.css'
 
 const repo = 'https://github.com/caovc/pro-aisdk'
 const notesRoute = 'project-notes'
 const ProjectNotes = lazy(() => import('./ProjectNotes'))
-const entries = groups.flatMap(group => group.entries)
-const home = '#' + entries[0].id
-type Entry = typeof entries[number]
+const readRoute = () => location.hash.slice(1) || 'library'
 
-function readRoute() {
-  return location.hash.slice(1) || entries[0].id
-}
-
-function LibraryIndex({ open, close }: { open: boolean; close: () => void }) {
+function LibraryIndex({ route, open, close }: { route: string; open: boolean; close: () => void }) {
   const [query, setQuery] = useState('')
+  const pane = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const selected = pane.current?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!pane.current || !selected || pane.current.clientHeight === 0) return
+    const box = pane.current.getBoundingClientRect()
+    const item = selected.getBoundingClientRect()
+    if (item.top < box.top || item.bottom > box.bottom) pane.current.scrollTop += item.top - box.top - 72
+  }, [route, open])
   const search = query.trim().toLowerCase()
   const visible = groups.map(group => ({
     ...group, entries: group.entries.filter(entry => entry.title.toLowerCase().includes(search)),
   }))
-  return <aside className={'index ' + (open ? 'shown' : '')} aria-label="Library index">
-    <input type="search" aria-label="Filter library" placeholder="Filter library…" value={query}
-      onChange={event => setQuery(event.target.value)} />
+  return <aside ref={pane} id="detail-index" className={'index ' + (open ? 'shown' : '')} aria-label="Library index">
+    <label className="query-field"><i className="search-icon" aria-hidden="true"/><input type="search" aria-label="Filter library"
+      placeholder="Filter library…" value={query} onChange={event => setQuery(event.target.value)} /></label>
     {visible.filter(group => group.entries.length).map(group => <section key={group.title}>
       <h2>{group.title} <small>{group.entries.length}</small></h2>
       {group.entries.map(entry => <a key={entry.id} href={'#' + entry.id}
-        aria-current={readRoute() === entry.id ? 'page' : undefined} onClick={close}>{entry.title}</a>)}
+        aria-current={route === entry.id ? 'page' : undefined} onClick={close}>{entry.title}</a>)}
     </section>)}
     {!visible.some(group => group.entries.length) && <p>No matching entries.</p>}
   </aside>
 }
 
-function Example({ entry }: { entry: Entry }) {
+function Example({ entry }: { entry: CatalogEntry }) {
   const [tab, setTab] = useState('Preview')
   const source = repo + '/tree/main/src/' + entry.directory
-  return <>
-    <main>
-      <h2>{entry.title}</h2>
-      <p className="lede">{entry.description}</p>
-      <div className="switch">{['Preview', 'Usage'].map(name =>
-        <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
+  const group = groups.find(group => group.title === entry.group)!
+  const next = group.entries[group.entries.findIndex(item => item.id === entry.id) + 1]
+  return <main className="detail-main">
+    <div className="crumb"><a href="#library">Library</a><span aria-hidden="true">/</span>{entry.group}</div>
+    <h1>{entry.title}</h1>
+    <p className="lede">{entry.description}</p>
+    <div className="demo-frame">
+      <div className="demo-toolbar">
+        <div className="view-switch">{['Preview', 'Usage'].map(name =>
+          <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
+        <a href={source}>Source <i className="external-icon" aria-hidden="true"/></a>
+      </div>
       <div className="preview" hidden={tab !== 'Preview'}><entry.Demo /></div>
-      {tab === 'Usage' && <section className="use"><h3>Usage</h3>
+      {tab === 'Usage' && <section className="use"><h2>Usage</h2>
         <pre>{entry.usage || 'Open the source directory for the implementation.'}</pre>
-        <a href={source}>Browse source ↗</a></section>}
-    </main>
-    <aside className="notes">
-      <h2>Implementation notes</h2>
-      <section><h3>Source</h3><p>Find the implementation, styles and sample data in the repository.</p>
-        <a href={source}>src/{entry.directory} ↗</a></section>
-      <section><h3>Usage</h3><p>Inspect the example before adapting it to your project.</p>
-        <button className="textlink" onClick={() => setTab('Usage')}>Show usage</button></section>
-      <section><h3>Coverage</h3><p>See the reference inventory, tested behavior and remaining work.</p>
-        <a href={'#' + notesRoute}>Read project notes</a></section>
-    </aside>
-  </>
+        <a href={source}>Browse source <i className="external-icon" aria-hidden="true"/></a></section>}
+    </div>
+    <div className="detail-links"><a href="#project-notes">Coverage ledger</a>{next && <a href={'#' + next.id}>{next.title} →</a>}</div>
+  </main>
 }
 
 function App() {
   const [route, setRoute] = useState(readRoute)
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('All')
+  const galleryScroll = useRef(0)
   useEffect(() => {
-    function navigate() { setRoute(readRoute()); setOpen(false) }
+    function navigate(event: HashChangeEvent) {
+      const previous = new URL(event.oldURL).hash
+      if (!previous || previous === '#library') galleryScroll.current = window.scrollY
+      setRoute(readRoute()); setOpen(false)
+    }
     window.addEventListener('hashchange', navigate)
     return () => window.removeEventListener('hashchange', navigate)
   }, [])
-  const entry = entries.find(item => item.id === route)
-  const title = route === notesRoute ? 'Coverage ledger' : entry?.title || 'Entry unavailable'
+  useLayoutEffect(() => { window.scrollTo(0, route === 'library' ? galleryScroll.current : 0) }, [route])
+  const entry = catalog.find(item => item.id === route)
+  const isNotes = route === notesRoute
+  const title = isNotes ? 'Coverage ledger' : route === 'library' ? 'Pattern library' : entry?.title || 'Entry unavailable'
   useEffect(() => { document.title = title + ' · Fieldwork' }, [title])
   return <>
-    <header className="mast">
-      <a href={home} className="wordmark">Fieldwork <span>/ AI SDK</span></a>
-      <nav><a href={home}>Library</a><a href={'#' + notesRoute}>Project notes</a></nav>
-    </header>
-    {route === notesRoute ? <Suspense fallback={<p>Loading inventory…</p>}><ProjectNotes /></Suspense> : <>
-      <section className="intro"><div><h1>Pattern library</h1><p>Interactive building blocks for AI applications.</p></div>
-        <pre aria-hidden="true" className="wave">{['   ∿∿∿     ∿∿∿∿∿     ∿∿∿     ∿∿∿∿∿', '∿∿∿∿∿    ∿∿∿     ∿∿∿∿∿    ∿∿∿    ∿∿∿', '   ∿∿∿     ∿∿∿∿∿     ∿∿∿     ∿∿∿∿∿'].join('\n')}</pre>
-      </section>
-      <button className="browse" aria-expanded={open} onClick={() => setOpen(!open)}>
-        Browse library · {entries.length} entries {open ? '−' : '+'}
-      </button>
-      <div className="layout">
-        <LibraryIndex open={open} close={() => setOpen(false)}/>
-        {entry ? <Example key={entry.id} entry={entry} /> : <main><h2>Entry unavailable</h2><a href={home}>Return to the library</a></main>}
-      </div>
-    </>}
+    <header className="mast"><div className="mast-inner">
+      <a href="#library" className="wordmark"><i className="brand-glyph" aria-hidden="true"/>Fieldwork <em>/</em> <span>AI SDK</span></a>
+      <nav aria-label="Main navigation"><a href="#library" aria-current={isNotes ? undefined : 'page'}>Library</a>
+        <a href={'#' + notesRoute} aria-current={isNotes ? 'page' : undefined}>Coverage</a></nav>
+      <a className="repo-link" href={repo}>GitHub <i className="external-icon" aria-hidden="true"/></a>
+    </div></header>
+    {isNotes ? <Suspense fallback={<p className="loading">Loading coverage…</p>}><ProjectNotes /></Suspense> :
+      route === 'library' ? <Gallery category={category} query={query} setCategory={setCategory} setQuery={setQuery}/> : <>
+        <button className="browse" aria-controls="detail-index" aria-expanded={open} onClick={() => setOpen(!open)}>
+          Browse library <span aria-hidden="true">{open ? '−' : '+'}</span>
+        </button>
+        <div className="detail-layout"><LibraryIndex route={route} open={open} close={() => setOpen(false)}/>
+          {entry ? <Example key={entry.id} entry={entry} /> : <main className="detail-main"><h1>Entry unavailable</h1><a href="#library">Return to the library</a></main>}
+        </div>
+      </>}
   </>
 }
-
 createRoot(document.getElementById('root')!).render(<App />)

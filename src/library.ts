@@ -19,3 +19,8 @@ export const groups = [
   { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability')] },
   { title: 'Templates', entries: sourced(templateEntries,'templates') },
 ]
+
+export const catalog = groups.flatMap(group => group.entries.map(entry => ({
+  ...entry, group: group.title, kind: group.title.slice(0, -1),
+})))
+export type CatalogEntry = typeof catalog[number]

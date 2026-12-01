@@ -1,11 +1,18 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 
+const inventory = JSON.parse(await readFile(new URL('../docs/inventory.json', import.meta.url), 'utf8'))
 const siteUrl = process.env.SMOKE_SITE_URL
 const base = process.env.SMOKE_BASE_PATH ?? '/'
 const executablePath = process.env.CHROMIUM_PATH
 const errors = []
+const categoryExamples = {
+  Blocks: '#sdk-stream',
+  Components: '#prompt-input',
+  Templates: '#support-desk',
+}
 
 function monitor(page, origin) {
   page.setDefaultTimeout(7000)
@@ -22,28 +29,112 @@ function monitor(page, origin) {
 
 async function openEntry(page, url, { href, name }) {
   await page.goto(new URL(href, url).href)
-  await page.getByRole('main').getByRole('heading', { name, exact: true }).waitFor()
+  await entryHeading(page, name).waitFor()
 }
 
-async function verifyIndex(page, url) {
+function entryHeading(page, name) {
+  return page.getByRole('main').getByRole('heading', { name, level: 1, exact: true })
+}
+
+function galleryCards(page) {
+  return page.getByRole('main').locator('a[aria-label][href^="#"]')
+}
+
+function readCards(cards) {
+  return cards.evaluateAll(elements => elements.map(element => ({
+    name: element.getAttribute('aria-label'),
+    href: element.getAttribute('href'),
+  })))
+}
+
+async function verifyGallery(page, url) {
+  const main = page.getByRole('main')
+  const heading = entryHeading(page, 'Pattern library')
+  const cards = galleryCards(page)
+  const search = main.getByRole('searchbox', { name: 'Search patterns' })
+
+  await page.goto(url.href)
+  await heading.waitFor()
+  await cards.first().waitFor()
+  const links = await readCards(cards)
+  assert.ok(links.length > 0, 'The gallery has entries')
+  assert.equal(new Set(links.map(link => link.href)).size, links.length, 'Gallery entry hashes are unique')
+
+  const categoryLinks = []
+  for (const [category, representative] of Object.entries(categoryExamples)) {
+    const filter = main.getByRole('button', { name: category, exact: true })
+    await filter.click()
+    assert.equal(await filter.getAttribute('aria-pressed'), 'true')
+    const matches = await readCards(cards)
+    assert.ok(matches.some(link => link.href === representative), `${category} shows its examples`)
+    categoryLinks.push(...matches)
+  }
+  assert.deepEqual(categoryLinks.map(link => link.href).sort(), links.map(link => link.href).sort(),
+    'Each card appears under exactly one category')
+  await main.getByRole('button', { name: 'All', exact: true }).click()
+  assert.equal(await cards.count(), links.length)
+
+  await search.fill('  sdk stream console  ')
+  const streamCard = cards.and(main.getByRole('link', { name: 'SDK stream console', exact: true }))
+  await streamCard.waitFor()
+  assert.equal(await cards.count(), 1, 'Gallery search matches titles without case or outer spaces')
+  await main.getByRole('button', { name: 'Templates', exact: true }).click()
+  const empty = main.getByRole('heading', { name: 'No matching patterns', exact: true })
+  await empty.waitFor()
+  assert.equal(await cards.count(), 0, 'Search and category filters combine')
+  await main.getByRole('button', { name: 'Clear filters', exact: true }).press('Enter')
+  await streamCard.waitFor()
+  assert.equal(await cards.count(), links.length)
+  assert.ok(await search.evaluate(element => element === document.activeElement))
+
+  await search.fill('nothing should match this smoke test')
+  await empty.waitFor()
+  assert.equal(await cards.count(), 0, 'An unmatched search has no cards')
+  await search.press('ControlOrMeta+a')
+  await search.press('Backspace')
+  await streamCard.waitFor()
+  assert.equal(await cards.count(), links.length, 'The keyboard can clear search and restore the catalog')
+
+  await search.fill('SDK stream console')
+  await streamCard.focus()
+  await page.keyboard.press('Enter')
+  await entryHeading(page, 'SDK stream console').waitFor()
+  assert.equal(new URL(page.url()).hash, '#sdk-stream')
+  await page.goBack()
+  await heading.waitFor()
+  assert.equal(await search.inputValue(), 'SDK stream console', 'Back restores the gallery search')
+  assert.equal(await cards.count(), 1)
+  await page.goForward()
+  await entryHeading(page, 'SDK stream console').waitFor()
+  await page.reload()
+  await entryHeading(page, 'SDK stream console').waitFor()
+  assert.equal(new URL(page.url()).hash, '#sdk-stream')
+
+  await page.goto(new URL('#library', url).href)
+  await heading.waitFor()
+  assert.equal(await cards.count(), links.length, 'The library hash opens the gallery directly')
+  return links
+}
+
+async function verifyIndex(page, url, galleryLinks) {
   const index = page.getByRole('complementary', { name: 'Library index' })
   const main = page.getByRole('main')
   const preview = main.getByRole('button', { name: 'Preview', exact: true })
   const usage = main.getByRole('button', { name: 'Usage', exact: true })
-  await page.goto(url.href)
+  await openEntry(page, url, galleryLinks[0])
   await index.getByRole('link').first().waitFor()
   const links = await index.getByRole('link').evaluateAll(elements => elements.map(element => ({
     name: element.textContent.trim(),
     href: element.getAttribute('href'),
   })))
-  assert.ok(links.length > 0, 'The catalog has entries')
-  assert.equal(new Set(links.map(link => link.href)).size, links.length, 'Entry hashes are unique')
+  const byHref = (a, b) => a.href.localeCompare(b.href)
+  assert.deepEqual(links.toSorted(byHref), galleryLinks.toSorted(byHref), 'Gallery and detail index list the same entries')
 
   for (const { name, href } of links) {
     assert.match(href, /^#[a-z0-9]+(?:-[a-z0-9]+)*$/, `${name} appears at a shareable URL`)
     const link = index.getByRole('link', { name, exact: true })
     await link.click()
-    await main.getByRole('heading', { name, exact: true }).waitFor()
+    await entryHeading(page, name).waitFor()
     assert.equal(new URL(page.url()).hash, href)
     assert.equal(await link.getAttribute('aria-current'), 'page')
     assert.equal(await preview.getAttribute('aria-pressed'), 'true')
@@ -72,8 +163,50 @@ async function verifyIndex(page, url) {
   await page.goto(new URL('#missing-smoke-test-route', url).href)
   await main.getByRole('heading', { name: 'Entry unavailable' }).waitFor()
   await main.getByRole('link', { name: 'Return to the library' }).click()
-  await main.getByRole('heading', { name: links[0].name, exact: true }).waitFor()
-  return links
+  await entryHeading(page, 'Pattern library').waitFor()
+}
+
+async function verifyCoverage(page) {
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' })
+  const coverageLink = navigation.getByRole('link', { name: 'Coverage', exact: true })
+  await coverageLink.click()
+  await entryHeading(page, 'Coverage ledger').waitFor()
+  assert.equal(new URL(page.url()).hash, '#project-notes')
+  assert.equal(await coverageLink.getAttribute('aria-current'), 'page')
+  const main = page.getByRole('main')
+  const search = main.getByRole('searchbox', { name: 'Find a reference' })
+  const category = main.getByRole('combobox', { name: 'Category' })
+  const access = main.getByRole('combobox', { name: 'Access' })
+  const status = main.getByRole('combobox', { name: 'Status' })
+  const rows = main.locator('tbody').getByRole('row')
+  assert.equal(await rows.count(), inventory.entries.length)
+  const example = inventory.entries.find(item => item.localIds.includes('supply-shop'))
+  assert.ok(example, 'The ledger connects the supply shop demo to a reference')
+
+  await category.selectOption(example.group)
+  assert.equal(await rows.count(), inventory.entries.filter(item => item.group === example.group).length)
+  await access.selectOption(example.access)
+  await status.selectOption(example.status)
+  const matches = inventory.entries.filter(item =>
+    item.group === example.group && item.access === example.access && item.status === example.status)
+  assert.equal(await rows.count(), matches.length, 'Coverage filters all apply simultaneously')
+  await search.fill('supply-shop')
+  const visibleMatches = matches.filter(item => [item.label, item.section, ...item.localIds]
+    .some(value => value?.toLowerCase().includes('supply-shop')))
+  const reference = rows.filter({ has: page.getByRole('link', { name: example.label, exact: true }) })
+  await reference.waitFor()
+  assert.equal(await rows.count(), visibleMatches.length, 'Coverage search matches a local example ID')
+  await reference.locator('summary').click()
+  if (example.remaining) await reference.getByText(example.remaining, { exact: true }).waitFor()
+  await search.fill('nothing should match this ledger smoke test')
+  await main.getByRole('heading', { name: 'No matching references' }).waitFor()
+  assert.equal(await rows.count(), 0)
+  await main.getByRole('button', { name: 'Clear filters' }).click()
+  assert.equal(await rows.count(), inventory.entries.length, 'Clearing filters restores all references')
+  await search.fill('supply-shop')
+  await reference.getByRole('link', { name: 'supply-shop', exact: true }).click()
+  await entryHeading(page, 'Supply shop').waitFor()
+  assert.equal(new URL(page.url()).hash, '#supply-shop')
 }
 
 async function verifyStream(page, url) {
@@ -130,28 +263,41 @@ async function verifyMobile(page, url, links) {
   const index = page.getByRole('complementary', { name: 'Library index' })
   const browse = page.getByRole('button', { name: /Browse library/ })
   await page.goto(url.href)
+  await entryHeading(page, 'Pattern library').waitFor()
+  const overflows = []
+  await recordOverflow(page, 'Pattern library', overflows)
+  await page.getByRole('main').getByRole('button', { name: 'Templates', exact: true }).click()
+  const card = galleryCards(page).and(page.getByRole('link', { name: 'Support desk', exact: true }))
+  await card.tap()
+  await entryHeading(page, 'Support desk').waitFor()
   await browse.waitFor()
   assert.equal(await browse.getAttribute('aria-expanded'), 'false')
   assert.equal(await index.isVisible(), false)
   await browse.click()
   assert.equal(await browse.getAttribute('aria-expanded'), 'true')
-  await index.getByRole('link', { name: links.at(-1).name, exact: true }).click()
-  await page.getByRole('main').getByRole('heading', { name: links.at(-1).name, exact: true }).waitFor()
+  await index.getByRole('link', { name: links[0].name, exact: true }).click()
+  await entryHeading(page, links[0].name).waitFor()
   assert.equal(await browse.getAttribute('aria-expanded'), 'false')
   assert.equal(await index.isVisible(), false)
 
-  const overflows = []
   for (const link of links) {
     await openEntry(page, url, link)
-    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-    }))
-    if (scrollWidth > clientWidth) {
-      overflows.push(`${link.name} (${scrollWidth}px at ${clientWidth}px)`)
-    }
+    await recordOverflow(page, link.name, overflows)
   }
-  assert.deepEqual(overflows, [], 'Every mobile preview fits the viewport')
+  await page.goto(new URL('#project-notes', url).href)
+  await entryHeading(page, 'Coverage ledger').waitFor()
+  await recordOverflow(page, 'Coverage ledger', overflows)
+  assert.deepEqual(overflows, [], 'Every mobile view fits the viewport')
+}
+
+async function recordOverflow(page, name, overflows) {
+  const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  if (scrollWidth > clientWidth) {
+    overflows.push(`${name} (${scrollWidth}px at ${clientWidth}px)`)
+  }
 }
 
 let server
@@ -164,7 +310,9 @@ try {
   browser = await chromium.launch({ executablePath })
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
   monitor(desktop, url.origin)
-  const links = await verifyIndex(desktop, url)
+  const links = await verifyGallery(desktop, url)
+  await verifyIndex(desktop, url, links)
+  await verifyCoverage(desktop)
   await verifyStream(desktop, url)
   await verifyDesk(desktop, url)
 
@@ -176,7 +324,7 @@ try {
   monitor(mobile, url.origin)
   await verifyMobile(mobile, url, links)
   assert.deepEqual(errors, [], 'The site does not emit browser exceptions or fail to load required assets')
-  console.log(`Browser smoke passed for ${links.length} entries, SDK streaming, and support case workflow.`)
+  console.log(`Browser smoke passed for the gallery, coverage ledger, ${links.length} entries, SDK streaming, and support case workflow.`)
 } finally {
   try {
     await browser?.close()
