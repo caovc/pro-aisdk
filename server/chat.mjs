@@ -1,0 +1,73 @@
+import { createServer } from 'node:http'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+import { streamText } from 'ai'
+
+const maxBytes = 32768
+const localHost = /^127\.0\.0\.1$|^localhost$|^\[::1\]$/
+
+function reject(res, status, text) {
+  res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' })
+  res.end(text)
+}
+
+function textMessages(body) {
+  if (!Array.isArray(body?.messages) || !body.messages.length || body.messages.length > 24) return
+  const result = []
+  for (const message of body.messages) {
+    if (!message || !['user', 'assistant'].includes(message.role) || typeof message.text !== 'string'
+      || !message.text.trim() || message.text.length > 4000) return
+    result.push({ role: message.role, content: message.text })
+  }
+  if (result.at(-1).role === 'user') return result
+}
+
+export function createChatServer(model) {
+  let active = 0
+  return createServer(async (req, res) => {
+    if (req.url !== '/api/chat') return reject(res, 404, 'Unknown route.')
+    if (req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
+    try {
+      if (!localHost.test(new URL('http://' + req.headers.host).hostname) ||
+        (req.headers.origin && !localHost.test(new URL(req.headers.origin).hostname))) {
+        return reject(res, 403, 'Use the local development server.')
+      }
+    } catch { return reject(res, 403, 'Invalid request origin.') }
+    if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return reject(res, 415, 'Expected JSON.')
+    if (!model) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
+    if (active >= 2) return reject(res, 429, 'Two replies are running. Try again shortly.')
+    active++
+    const abort = new AbortController()
+    const timer = setTimeout(() => abort.abort(), 60_000)
+    res.once('close', () => abort.abort())
+    try {
+      let length = 0
+      const chunks = []
+      for await (const chunk of req) {
+        length += chunk.length
+        if (length > maxBytes) return reject(res, 413, 'Request exceeds 32 KiB.')
+        chunks.push(chunk)
+      }
+      let body
+      try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')) }
+      catch { return reject(res, 400, 'Could not parse the JSON request.') }
+      const messages = textMessages(body)
+      if (!messages) return reject(res, 400, 'Send 1–24 nonempty text messages, each under 4,001 characters, ending in a user message.')
+      const result = streamText({
+        model, messages, abortSignal: abort.signal, maxOutputTokens: 600, maxRetries: 0,
+        onError() { /* Provider diagnostics can include private request data. */ },
+      })
+      const response = result.toUIMessageStreamResponse({
+        onError: () => 'The provider could not complete this reply. Check the server credential and model.',
+      })
+      res.writeHead(response.status, Object.fromEntries(response.headers))
+      await pipeline(Readable.fromWeb(response.body), res)
+    } catch {
+      if (!res.headersSent && !res.destroyed) reject(res, 502, 'Unable to stream the reply.')
+      else res.destroy()
+    } finally {
+      clearTimeout(timer)
+      active--
+    }
+  })
+}
