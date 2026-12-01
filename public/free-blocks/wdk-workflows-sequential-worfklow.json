@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-wdk-workflows-sequential-worfklow",
+  "title": "Sequential Workflow Pattern",
+  "type": "registry:block",
+  "dependencies": [
+    "ai",
+    "next",
+    "react",
+    "sonner",
+    "workflow",
+    "zod"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "workflows/sequential-workflow.ts",
+      "target": "workflows/sequential-workflow.ts",
+      "type": "registry:file",
+      "content": "import { generateObject, generateText } from \"ai\";\nimport { fetch } from \"workflow\";\nimport { z } from \"zod\";\n\nconst MODEL = \"openai/o4-mini\";\n\nexport async function sequentialWorkflow(input: string) {\n  \"use workflow\";\n\n  // Uses Workflow's \"fetch\" step. This allows AI SDK calls\n  // to automatically work as steps\n  globalThis.fetch = fetch;\n\n  // First step: Generate marketing copy\n  const { text: copy } = await generateText({\n    model: MODEL,\n    prompt: `Write persuasive marketing copy for: ${input}. Focus on benefits and emotional appeal.`,\n  });\n\n  console.log(\"[Step 1] Finished\", { copy: copy.slice(0, 100) });\n\n  // Perform quality check on copy\n  const { object: qualityMetrics } = await generateObject({\n    model: MODEL,\n    prompt: `Evaluate this marketing copy for:\n    1. Presence of call to action (true/false)\n    2. Emotional appeal (1-10)\n    3. Clarity (1-10)\n\n    Copy to evaluate: ${copy}`,\n    schema: z.object({\n      clarity: z.number().min(1).max(10),\n      emotionalAppeal: z.number().min(1).max(10),\n      hasCallToAction: z.boolean(),\n    }),\n  });\n\n  console.log(\"[Step 2] Finished\", { qualityMetrics });\n\n  // If quality check fails, regenerate with more specific instructions\n  if (\n    !qualityMetrics.hasCallToAction ||\n    qualityMetrics.emotionalAppeal < 7 ||\n    qualityMetrics.clarity < 7\n  ) {\n    console.log(\"Quality check failed, regenerating Step 2...\");\n    const { text: improvedCopy } = await generateText({\n      model: MODEL,\n      prompt: `Rewrite this marketing copy with:\n      ${qualityMetrics.hasCallToAction ? \"\" : \"- A clear call to action\"}\n      ${qualityMetrics.emotionalAppeal < 7 ? \"- Stronger emotional appeal\" : \"\"}\n      ${qualityMetrics.clarity < 7 ? \"- Improved clarity and directness\" : \"\"}\n\n      Original copy: ${copy}`,\n    });\n\n    console.log(\"[Step 2] Finished\", {\n      copy: improvedCopy.slice(0, 100),\n      qualityMetrics,\n    });\n  }\n}\n"
+    },
+    {
+      "path": "licenses/free-blocks/wdk-workflows-sequential-worfklow.txt",
+      "target": "licenses/free-blocks/wdk-workflows-sequential-worfklow.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}

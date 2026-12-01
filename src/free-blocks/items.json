@@ -1,0 +1,534 @@
+[
+  {
+    "slug": "chat-gpt",
+    "title": "ChatGPT",
+    "page": "https://www.aisdkagents.com/patterns/chat-gpt",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-gpt.json",
+    "sha256": "1f7038977cf219ed6f3b2dcda0681cf97f51c51cec8f82de213223a208813522",
+    "kind": "Local chat example",
+    "notes": "An adapted Next.js fixture page uses bundled example responses. The original implementation is linked below.",
+    "environment": [],
+    "files": [
+      "app/page.tsx"
+    ]
+  },
+  {
+    "slug": "chat-claude",
+    "title": "Chat Claude",
+    "page": "https://www.aisdkagents.com/patterns/chat-claude",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-claude.json",
+    "sha256": "73c558f7653e5d99733ac7977d0b19a575e94ca42e62a945d98043767c7a1166",
+    "kind": "Local chat example",
+    "notes": "An adapted Next.js fixture page uses bundled example responses. The original implementation is linked below.",
+    "environment": [],
+    "files": [
+      "app/page.tsx"
+    ]
+  },
+  {
+    "slug": "chat-grok",
+    "title": "Chat Grok",
+    "page": "https://www.aisdkagents.com/patterns/chat-grok",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-grok.json",
+    "sha256": "7e90c8af02364651352b0ace351fabf5506b5cd66caa89bd913dc3b202ff2281",
+    "kind": "Local chat example",
+    "notes": "An adapted Next.js fixture page uses bundled example responses. The original implementation is linked below.",
+    "environment": [],
+    "files": [
+      "app/page.tsx"
+    ]
+  },
+  {
+    "slug": "basics-generate-speech-openai",
+    "title": "Generate Speech (OpenAI)",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-speech-openai",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-speech-openai.json",
+    "sha256": "f1cd4e9a45b8e704d2c592612076e73816902f8c17e249e9042a208f52afb0ee",
+    "kind": "Server action source",
+    "notes": "The bundle contains the provider action and its rate limiter. Connect your own recording or playback UI.",
+    "environment": [
+      "OPENAI_API_KEY",
+      "UPSTASH_REDIS_REST_URL",
+      "UPSTASH_REDIS_REST_TOKEN"
+    ],
+    "files": [
+      "lib/actions.ts",
+      "lib/rate-limit.ts"
+    ]
+  },
+  {
+    "slug": "basics-transcribe-openai",
+    "title": "Transcribe Audio (OpenAI)",
+    "page": "https://www.aisdkagents.com/patterns/basics-transcribe-openai",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-transcribe-openai.json",
+    "sha256": "25bfaeb8c3ac11876e97fc989ced4480231fd294eab403ae57dda9c873e29a5b",
+    "kind": "Server action source",
+    "notes": "The bundle contains the provider action and its rate limiter. Connect your own recording or playback UI.",
+    "environment": [
+      "OPENAI_API_KEY",
+      "UPSTASH_REDIS_REST_URL",
+      "UPSTASH_REDIS_REST_TOKEN"
+    ],
+    "files": [
+      "lib/actions.ts",
+      "lib/rate-limit.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-text",
+    "title": "Generate Text",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-text",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-text.json",
+    "sha256": "35ab5fd1d6af8f3ee168204335db81e3be2bfb18ae42be477f9d0c31f433f25d",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/basic-generate-text-form.tsx",
+      "app/api/generate-text/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-stream-text",
+    "title": "Stream Text",
+    "page": "https://www.aisdkagents.com/patterns/basics-stream-text",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-text.json",
+    "sha256": "918d52495da1f01524c8ef08fd6bfd3f6fa9628676db6e985d693c3dfff74e43",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/basic-stream-text-form.tsx",
+      "app/api/stream-text/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-stream-object",
+    "title": "Streaming Structured Output",
+    "page": "https://www.aisdkagents.com/patterns/basics-stream-object",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-object.json",
+    "sha256": "b40dbb40fd390923ede794a40b429d927a279c53a2fb11444b98a971e4e405fa",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/basic-stream-object-form.tsx",
+      "app/api/stream-object/route.ts",
+      "app/api/stream-object/schema.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-object-openai",
+    "title": "OpenAI Structured Output",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-openai.json",
+    "sha256": "1201232f95fdf1c23a9e6ba542f0ca0ffd05ee500bb4b036ff6384ff4919f9e4",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/basic-generate-object-form.tsx",
+      "app/api/generate-object/route.ts",
+      "app/api/generate-object/schema.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-object-claude",
+    "title": "Claude Structured Output",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-claude.json",
+    "sha256": "f406cc643d3c94ed88e956e6a7ec00f7660c2b79083560fd3ff1bc8ea47de1a2",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/basic-generate-object-form.tsx",
+      "app/api/generate-object/route.ts",
+      "app/api/generate-object/schema.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-object-google",
+    "title": "Gemini Structured Output",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-google.json",
+    "sha256": "051880ed295bc99171adff96949a0e09f3956d0fd189cc712682386d4f567aa0",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/basic-generate-object-form.tsx",
+      "app/api/generate-object/route.ts",
+      "app/api/generate-object/schema.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-image-openai",
+    "title": "Generate Image (OpenAI)",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-openai.json",
+    "sha256": "1a3dfa5c497c36c4e9d880a4b3f920ac0f17bde45595f72c23dc97d4234349d2",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/image-demo.tsx",
+      "app/api/generate-image/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-image-fal",
+    "title": "Generate Image (Flux)",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-image-fal",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-fal.json",
+    "sha256": "f49c1000e0abb325ee42f7133048d0dd7758f14f610c57d44f95c094a1ab7cd2",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/image-demo.tsx",
+      "app/api/generate-image/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-image-grok",
+    "title": "Generate Image (Grok Imagine)",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-image-grok",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-grok.json",
+    "sha256": "14d1000548096e1cfc7903d335b5f6cb5117f6064a65d20ef395b90c7dbbb7fe",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/image-demo.tsx",
+      "app/api/generate-image/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-image-google",
+    "title": "Generate Image (Google Gemini)",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-image-google",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-google.json",
+    "sha256": "32d605edb8b02bbeac71a614be497252a647fb17fdf6386f38b84344420e0487",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "components/image-demo.tsx",
+      "app/api/generate-image/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-generate-speech-elevenlabs",
+    "title": "Generate Speech (ElevenLabs)",
+    "page": "https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-speech-elevenlabs.json",
+    "sha256": "b7446b2648f22bc7b900d6f15c8ec1d8854529c22f871d47b7419ce795cb9bb5",
+    "kind": "Server action source",
+    "notes": "The bundle contains the provider action and its rate limiter. Connect your own recording or playback UI.",
+    "environment": [
+      "ELEVENLABS_API_KEY"
+    ],
+    "files": [
+      "lib/actions.ts",
+      "lib/rate-limit.ts"
+    ]
+  },
+  {
+    "slug": "basics-transcribe-elevenlabs",
+    "title": "Transcribe Audio (ElevenLabs)",
+    "page": "https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-transcribe-elevenlabs.json",
+    "sha256": "a4e3f27180c3f3c73147245b7fa8c07c973eb43b0ac0d7efdc067ed89ff2a0d5",
+    "kind": "Server action source",
+    "notes": "The bundle contains the provider action and its rate limiter. Connect your own recording or playback UI.",
+    "environment": [
+      "ELEVENLABS_API_KEY"
+    ],
+    "files": [
+      "lib/actions.ts",
+      "lib/rate-limit.ts"
+    ]
+  },
+  {
+    "slug": "basics-tool-search-exa",
+    "title": "Search - Exa AI (robust)",
+    "page": "https://www.aisdkagents.com/patterns/basics-tool-search-exa",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-search-exa.json",
+    "sha256": "cad5c2d2cb104aa348eb704f5b394c8d13d3184bcebb0068d72ecaa14acf9422",
+    "kind": "Server and tool source",
+    "notes": "Install these server routes and tools into your own Next.js app and supply a tool UI. Set service credentials on the server.",
+    "environment": [
+      "AI_GATEWAY_API_KEY",
+      "EXA_API_KEY"
+    ],
+    "files": [
+      "app/api/tool-search-exa/route.ts"
+    ]
+  },
+  {
+    "slug": "basics-tool-search-firecrawl",
+    "title": "Search - Firecrawl (robust)",
+    "page": "https://www.aisdkagents.com/patterns/basics-tool-search-firecrawl",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-search-firecrawl.json",
+    "sha256": "51e8af020857917eb63fe81806b969ea410ad560dfd6b3f079f953016803fabd",
+    "kind": "Server and tool source",
+    "notes": "Install these server routes and tools into your own Next.js app and supply a tool UI. Set service credentials on the server.",
+    "environment": [
+      "AI_GATEWAY_API_KEY",
+      "FIRECRAWL_API_KEY"
+    ],
+    "files": [
+      "app/api/tool-search-firecrawl/route.ts",
+      "tools/firecrawl.ts"
+    ]
+  },
+  {
+    "slug": "basics-tool-scrape-cheerio",
+    "title": "Scrape - Cheerio (lightweight)",
+    "page": "https://www.aisdkagents.com/patterns/basics-tool-scrape-cheerio",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-cheerio.json",
+    "sha256": "a57c91b552af6dd2ad8d421b6db125256a09caae678885b10e328c1640a8ea04",
+    "kind": "Server and tool source",
+    "notes": "Install these server routes and tools into your own Next.js app and supply a tool UI. Set service credentials on the server.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/api/tool-scrape-cheerio/route.ts",
+      "tools/cheerio.ts"
+    ]
+  },
+  {
+    "slug": "basics-tool-scrape-jina",
+    "title": "Scrape - Jina AI (advanced)",
+    "page": "https://www.aisdkagents.com/patterns/basics-tool-scrape-jina",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-jina.json",
+    "sha256": "09392e59470230238e57585fdaff4eefb01f989e20c76a394f37ebd0b5629b25",
+    "kind": "Server and tool source",
+    "notes": "Install these server routes and tools into your own Next.js app and supply a tool UI. Set service credentials on the server.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/api/tool-scrape-jina/route.ts",
+      "tools/jina.ts"
+    ]
+  },
+  {
+    "slug": "basics-tool-scrape-markdown-new",
+    "title": "Scrape - Markdown.new (free)",
+    "page": "https://www.aisdkagents.com/patterns/basics-tool-scrape-markdown-new",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-markdown-new.json",
+    "sha256": "2ee9d88a415d14f9b7010e84896f955291df633f2fe3c33e8889211fb74027ab",
+    "kind": "Server and tool source",
+    "notes": "Install these server routes and tools into your own Next.js app and supply a tool UI. Set service credentials on the server.",
+    "environment": [
+      "AI_GATEWAY_API_KEY"
+    ],
+    "files": [
+      "app/api/tool-scrape-markdown-new/route.ts",
+      "tools/markdown-new.ts"
+    ]
+  },
+  {
+    "slug": "jev-action-gate",
+    "title": "Jev Action Gate",
+    "page": "https://www.aisdkagents.com/patterns/jev-action-gate",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-action-gate.json",
+    "sha256": "79b4c66c715adbc2f29713bedeb1841410500ffdcedc19d849b98a485175133b",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY",
+      "UPSTASH_REDIS_REST_URL (optional)",
+      "UPSTASH_REDIS_REST_TOKEN (optional)"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "app/api/action-gate/route.ts",
+      "components/action-gate-demo.tsx",
+      "components/command-gate.tsx",
+      "components/typesafe-ai.tsx",
+      "components/probability-bar.tsx",
+      "hooks/use-action-gate.ts",
+      "lib/gate-policy.ts",
+      "lib/gate-questions.ts",
+      "lib/rate-limit.ts",
+      "lib/request-utils.ts"
+    ]
+  },
+  {
+    "slug": "jev-confidence-router",
+    "title": "Jev Confidence Router",
+    "page": "https://www.aisdkagents.com/patterns/jev-confidence-router",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-confidence-router.json",
+    "sha256": "faeb4b23c5d61a466bb983a8dd5db2f28bd7c0f8d4cd9a6f123e282af39a8701",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY",
+      "UPSTASH_REDIS_REST_URL (optional)",
+      "UPSTASH_REDIS_REST_TOKEN (optional)"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "app/api/confidence-router/route.ts",
+      "components/confidence-router-demo.tsx",
+      "components/message-board.tsx",
+      "components/typesafe-ai.tsx",
+      "components/probability-bar.tsx",
+      "hooks/use-confidence-router.ts",
+      "lib/router-policy.ts",
+      "lib/router-questions.ts",
+      "lib/rate-limit.ts",
+      "lib/request-utils.ts"
+    ]
+  },
+  {
+    "slug": "jev-search-filter",
+    "title": "Jev Search Filter",
+    "page": "https://www.aisdkagents.com/patterns/jev-search-filter",
+    "source": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-search-filter.json",
+    "sha256": "181b2139974b7218f44255af22e334eccca72fb6ecc837f5b50c7d33847f5ad0",
+    "kind": "Next.js source",
+    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "environment": [
+      "AI_GATEWAY_API_KEY",
+      "UPSTASH_REDIS_REST_URL (optional)",
+      "UPSTASH_REDIS_REST_TOKEN (optional)"
+    ],
+    "files": [
+      "app/page.tsx",
+      "app/layout.tsx",
+      "app/api/search/route.ts",
+      "components/search-filter-demo.tsx",
+      "components/catalog-pile.tsx",
+      "components/typesafe-ai.tsx",
+      "hooks/use-search-filter.ts",
+      "lib/catalog.ts",
+      "lib/filter-questions.ts",
+      "lib/filter-policy.ts",
+      "lib/pile-layout.ts",
+      "lib/rate-limit.ts",
+      "lib/request-utils.ts"
+    ]
+  },
+  {
+    "slug": "wdk-workflows-evaluator-workflow",
+    "title": "Evaluator Workflow Pattern",
+    "page": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
+    "source": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
+    "sha256": "a61603d5188790281713fc7833779e31f83260bca43a84ec591a40cf2de325c4",
+    "kind": "Workflow module",
+    "notes": "The public registry URL returned 404. This bundle installs the TypeScript workflow from the public code view. Integrate its exported function with Workflow DevKit.",
+    "environment": [
+      "OPENAI_API_KEY"
+    ],
+    "files": [
+      "workflows/evaluator-workflow.ts"
+    ]
+  },
+  {
+    "slug": "wdk-workflows-orchestrator-worfklow",
+    "title": "Orchestrator-Worker Workflow Pattern",
+    "page": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
+    "source": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
+    "sha256": "1dc58b368e5844ac4e7c0f767169bb683389812a360ac83e1ce7927ef959510c",
+    "kind": "Workflow module",
+    "notes": "The public registry URL returned 404. This bundle installs the TypeScript workflow from the public code view. Integrate its exported function with Workflow DevKit.",
+    "environment": [
+      "OPENAI_API_KEY"
+    ],
+    "files": [
+      "workflows/evaluator-workflow.ts"
+    ]
+  },
+  {
+    "slug": "wdk-workflows-parallel-worfklow",
+    "title": "Parallel Review Workflow Pattern",
+    "page": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
+    "source": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
+    "sha256": "a6081d4fe5807afb0e447aef68c9ba3c8c8110112fadf16116cc2fda3bb51521",
+    "kind": "Workflow module",
+    "notes": "The public registry URL returned 404. This bundle installs the TypeScript workflow from the public code view. Integrate its exported function with Workflow DevKit.",
+    "environment": [
+      "OPENAI_API_KEY"
+    ],
+    "files": [
+      "workflows/parallel-workflow.ts"
+    ]
+  },
+  {
+    "slug": "wdk-workflows-routing-worfklow",
+    "title": "Routing Workflow Pattern",
+    "page": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
+    "source": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
+    "sha256": "772c9c23690f8c07df05053b3d6a7913cc67071a0f1325e5788da96316631237",
+    "kind": "Workflow module",
+    "notes": "The public registry URL returned 404. This bundle installs the TypeScript workflow from the public code view. Integrate its exported function with Workflow DevKit.",
+    "environment": [
+      "OPENAI_API_KEY"
+    ],
+    "files": [
+      "workflows/routing-workflow.ts"
+    ]
+  },
+  {
+    "slug": "wdk-workflows-sequential-worfklow",
+    "title": "Sequential Workflow Pattern",
+    "page": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
+    "source": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
+    "sha256": "0f5112c04614bb3f0d24ee4dc26bb3fbfd715b5087182b3e4f60a31529b78201",
+    "kind": "Workflow module",
+    "notes": "The public registry URL returned 404. This bundle installs the TypeScript workflow from the public code view. Integrate its exported function with Workflow DevKit.",
+    "environment": [
+      "OPENAI_API_KEY"
+    ],
+    "files": [
+      "workflows/sequential-workflow.ts"
+    ]
+  }
+]

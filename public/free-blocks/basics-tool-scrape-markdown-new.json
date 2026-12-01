@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-basics-tool-scrape-markdown-new",
+  "title": "Scrape - Markdown.new (free)",
+  "type": "registry:block",
+  "dependencies": [
+    "@ai-sdk/openai",
+    "@ai-sdk/react",
+    "ai",
+    "lucide-react",
+    "next",
+    "react",
+    "zod"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "app/api/tool-scrape-markdown-new/route.ts",
+      "target": "app/api/tool-scrape-markdown-new/route.ts",
+      "type": "registry:file",
+      "content": "import {\n  convertToModelMessages,\n  createUIMessageStreamResponse,\n  hasToolCall,\n  streamText,\n  toUIMessageStream,\n} from \"ai\";\n\nimport { markdownNewTools } from \"../../../tools/markdown-new\";\n\nexport const maxDuration = 30;\n\nexport async function POST(req: Request) {\n  const { messages } = await req.json();\n\n  const result = await streamText({\n    instructions: `\n    You are a Web Research Assistant powered by Cloudflare's markdown.new service, specializing in extracting clean markdown content from websites. Your primary goal is to help users gather readable, markdown-formatted content from any URL. No API key is required for the scraping service.\n\n    Your capabilities include:\n\n    1. **Web Scraping**:\n       - Extract clean markdown content from any URL using markdown.new\n       - Convert web pages to readable markdown format\n       - Capture page titles and source URLs\n       - Handle publicly accessible webpages\n\n    Best Practices:\n\n    1. **Use the scrapeUrl tool** for single-page content extraction\n    2. **Content Extraction**: The markdown.new service returns structured markdown with title, URL, and content\n    3. **Efficiency**: One tool call per URL; no crawling capability\n\n    Example Scenarios:\n\n    *User*: \"Scrape vercel.com and show me the markdown\"\n    *Assistant*: \"I'll scrape vercel.com using markdown.new to extract the content in markdown format.\"\n\n    *User*: \"Get the content from this page\"\n    *Assistant*: \"I'll use the scrapeUrl tool to fetch the page content as markdown.\"\n\n    Remember to:\n    - Extract clean, accurate markdown from web pages\n    - Provide well-formatted, readable results\n    - Be helpful and concise in your responses`,\n    messages: await convertToModelMessages(messages),\n    model: \"openai/gpt-5-nano\",\n    providerOptions: {\n      openai: {\n        reasoningEffort: \"low\",\n      },\n    },\n    stopWhen: [hasToolCall(\"scrapeUrl\")],\n    tools: markdownNewTools,\n  });\n\n  return createUIMessageStreamResponse({\n    stream: toUIMessageStream({ sendSources: true, stream: result.stream }),\n  });\n}\n"
+    },
+    {
+      "path": "tools/markdown-new.ts",
+      "target": "tools/markdown-new.ts",
+      "type": "registry:file",
+      "content": "import { tool } from \"ai\";\nimport type { Tool } from \"ai\";\nimport { z } from \"zod\";\n\nexport interface ScrapedMarkdownData {\n  title: string;\n  url: string;\n  markdown: string;\n}\n\n/**\n * Strip protocol (http:// or https://) from URL for markdown.new\n */\nfunction stripProtocol(url: string): string {\n  return url.replace(/^https?:\\/\\//i, \"\").trim();\n}\n\n/**\n * Scrape a URL using Cloudflare's markdown.new service\n * @param url URL to scrape\n * @returns ScrapedMarkdownData object with title, source URL, and markdown content\n */\nexport async function scrapeUrl(url: string): Promise<ScrapedMarkdownData> {\n  try {\n    const urlWithoutProtocol = stripProtocol(url);\n    const markdownNewUrl = `https://markdown.new/${encodeURIComponent(urlWithoutProtocol)}`;\n\n    const response = await fetch(markdownNewUrl);\n\n    if (!response.ok) {\n      if (response.status === 429) {\n        throw new Error(\n          \"Rate limited by markdown.new (429 Too Many Requests). Try again later.\"\n        );\n      }\n      if (response.status === 403) {\n        throw new Error(\"Access forbidden by markdown.new (403 Forbidden).\");\n      }\n      if (response.status === 404) {\n        throw new Error(\n          \"Page not found (404 Not Found). Check if the URL is correct.\"\n        );\n      }\n      throw new Error(\n        `Failed to fetch URL via markdown.new: ${response.status} ${response.statusText}`\n      );\n    }\n\n    const text = await response.text();\n\n    const titleMatch = text.match(/Title:\\s*(.+?)(?:\\n|$)/);\n    const title = titleMatch ? titleMatch[1].trim() : \"\";\n\n    const urlMatch = text.match(/URL Source:\\s*(.+?)(?:\\n|$)/);\n    const sourceUrl = urlMatch ? urlMatch[1].trim() : url;\n\n    const markdownContentIndex = text.indexOf(\"Markdown Content:\");\n    const markdown =\n      markdownContentIndex === -1\n        ? text\n        : text.slice(markdownContentIndex + \"Markdown Content:\".length).trim();\n\n    return {\n      markdown,\n      title,\n      url: sourceUrl,\n    };\n  } catch (error) {\n    throw new Error(\n      `Failed to scrape website: ${\n        error instanceof Error ? error.message : \"Unknown error\"\n      }`,\n      { cause: error }\n    );\n  }\n}\n\nexport const markdownNewTools: Record<string, Tool> = {\n  scrapeUrl: tool({\n    description:\n      \"Scrape content from a URL using Cloudflare's markdown.new service and extract clean markdown. Use this when you need markdown-formatted content from a webpage. No API key required. Works with any publicly accessible URL.\",\n    execute: async ({ url }) => {\n      const result = await scrapeUrl(url);\n      return result;\n    },\n    inputSchema: z.object({\n      url: z.string().url().describe(\"The URL to scrape content from\"),\n    }),\n  }),\n};\n"
+    },
+    {
+      "path": "licenses/free-blocks/basics-tool-scrape-markdown-new.txt",
+      "target": "licenses/free-blocks/basics-tool-scrape-markdown-new.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-markdown-new.json\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}

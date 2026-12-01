@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-wdk-workflows-orchestrator-worfklow",
+  "title": "Orchestrator-Worker Workflow Pattern",
+  "type": "registry:block",
+  "dependencies": [
+    "ai",
+    "next",
+    "react",
+    "sonner",
+    "workflow",
+    "zod"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "workflows/evaluator-workflow.ts",
+      "target": "workflows/evaluator-workflow.ts",
+      "type": "registry:file",
+      "content": "import { generateObject } from \"ai\";\nimport { fetch } from \"workflow\";\nimport { z } from \"zod\";\n\nconst MODEL = \"openai/o4-mini\";\n\nexport async function orchestratorWorkflow(featureRequest: string) {\n  \"use workflow\";\n\n  // Uses Workflow's \"fetch\" step. This allows AI SDK calls\n  // to automatically work as steps\n  globalThis.fetch = fetch;\n\n  // Orchestrator: Plan the implementation\n  const { object: implementationPlan } = await generateObject({\n    instructions:\n      \"You are a senior software architect planning feature implementations.\",\n    model: MODEL,\n    prompt: `Analyze this feature request and create an implementation plan:\n    ${featureRequest}`,\n    schema: z.object({\n      estimatedComplexity: z.enum([\"low\", \"medium\", \"high\"]),\n      files: z.array(\n        z.object({\n          purpose: z.string(),\n          filePath: z.string(),\n          changeType: z.enum([\"create\", \"modify\", \"delete\"]),\n        })\n      ),\n    }),\n  });\n\n  console.log(\"[Step 1] Finished\", { plan: implementationPlan });\n\n  // Workers: Execute the planned changes\n  const fileChanges = await Promise.all(\n    implementationPlan.files.map(async (file) => {\n      // Each worker is specialized for the type of change\n      const workerSystemPrompt = {\n        create:\n          \"You are an expert at implementing new files following best practices and project patterns.\",\n        delete:\n          \"You are an expert at safely removing code while ensuring no breaking changes.\",\n        modify:\n          \"You are an expert at modifying existing code while maintaining consistency and avoiding regressions.\",\n      }[file.changeType];\n\n      await generateObject({\n        instructions: workerSystemPrompt,\n        model: MODEL,\n        prompt: `Implement the changes for ${file.filePath} to support:\n        ${file.purpose}\n\n        Consider the overall feature context:\n        ${featureRequest}`,\n        schema: z.object({\n          code: z.string(),\n          explanation: z.string(),\n        }),\n      });\n\n      console.log(\"Finished file change step\");\n    })\n  );\n\n  console.log(\"Finished orchestrator workflow\", {\n    changes: fileChanges,\n    plan: implementationPlan,\n  });\n}\n"
+    },
+    {
+      "path": "licenses/free-blocks/wdk-workflows-orchestrator-worfklow.txt",
+      "target": "licenses/free-blocks/wdk-workflows-orchestrator-worfklow.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}

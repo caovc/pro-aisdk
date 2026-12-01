@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-wdk-workflows-parallel-worfklow",
+  "title": "Parallel Review Workflow Pattern",
+  "type": "registry:block",
+  "dependencies": [
+    "ai",
+    "next",
+    "react",
+    "sonner",
+    "workflow",
+    "zod"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "workflows/parallel-workflow.ts",
+      "target": "workflows/parallel-workflow.ts",
+      "type": "registry:file",
+      "content": "import { generateObject, generateText } from \"ai\";\nimport { fetch } from \"workflow\";\nimport { z } from \"zod\";\n\nconst MODEL = \"openai/o4-mini\";\n\nexport async function parallelWorkflow(code: string) {\n  \"use workflow\";\n\n  // Uses Workflow's \"fetch\" step. This allows AI SDK calls\n  // to automatically work as steps\n  globalThis.fetch = fetch;\n\n  // Run parallel reviews\n  const [securityReview, performanceReview, maintainabilityReview] =\n    await Promise.all([\n      (async () => {\n        console.log(\"Started security review step\");\n        try {\n          const result = await generateObject({\n            instructions:\n              \"You are an expert in code security. Focus on identifying security vulnerabilities, injection risks, and authentication issues.\",\n            model: MODEL,\n            prompt: `Review this code:\n      ${code}`,\n            schema: z.object({\n              riskLevel: z.enum([\"low\", \"medium\", \"high\"]),\n              suggestions: z.array(z.string()),\n              vulnerabilities: z.array(z.string()),\n            }),\n          });\n          console.log(\"Completed security review step\");\n          return result;\n        } catch (error) {\n          console.error(\"Failed security review step\", error);\n          throw error;\n        }\n      })(),\n\n      (async () => {\n        console.log(\"Started performance review step\");\n        try {\n          const result = await generateObject({\n            instructions:\n              \"You are an expert in code performance. Focus on identifying performance bottlenecks, memory leaks, and optimization opportunities.\",\n            model: MODEL,\n            prompt: `Review this code:\n      ${code}`,\n            schema: z.object({\n              impact: z.enum([\"low\", \"medium\", \"high\"]),\n              issues: z.array(z.string()),\n              optimizations: z.array(z.string()),\n            }),\n          });\n          console.log(\"Completed performance review step\");\n          return result;\n        } catch (error) {\n          console.error(\"Failed performance review step\", error);\n          throw error;\n        }\n      })(),\n\n      (async () => {\n        console.log(\"Started maintainability review step\");\n        try {\n          const result = await generateObject({\n            instructions:\n              \"You are an expert in code quality. Focus on code structure, readability, and adherence to best practices.\",\n            model: MODEL,\n            prompt: `Review this code:\n      ${code}`,\n            schema: z.object({\n              concerns: z.array(z.string()),\n              qualityScore: z.number().min(1).max(10),\n              recommendations: z.array(z.string()),\n            }),\n          });\n          console.log(\"Completed maintainability review step\");\n          return result;\n        } catch (error) {\n          console.error(\"Failed maintainability review step\", error);\n          throw error;\n        }\n      })(),\n    ]);\n\n  const reviews = [\n    { ...securityReview.object, type: \"security\" },\n    { ...performanceReview.object, type: \"performance\" },\n    { ...maintainabilityReview.object, type: \"maintainability\" },\n  ];\n\n  // Aggregate results using another model instance\n  const { text: summary } = await generateText({\n    instructions: \"You are a technical lead summarizing multiple code reviews.\",\n    model: MODEL,\n    prompt: `Synthesize these code review results into a concise summary with key actions:\n    ${JSON.stringify(reviews, null, 2)}`,\n  });\n  console.log(\"Finished summary step\");\n\n  console.log(\"Completed parallel code review workflow\", { reviews, summary });\n}\n"
+    },
+    {
+      "path": "licenses/free-blocks/wdk-workflows-parallel-worfklow.txt",
+      "target": "licenses/free-blocks/wdk-workflows-parallel-worfklow.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}

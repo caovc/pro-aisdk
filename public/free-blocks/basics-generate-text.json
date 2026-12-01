@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-basics-generate-text",
+  "title": "Generate Text",
+  "type": "registry:block",
+  "dependencies": [
+    "ai",
+    "lucide-react",
+    "next",
+    "react"
+  ],
+  "registryDependencies": [
+    "alert",
+    "input-group",
+    "separator",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "app/page.tsx",
+      "target": "app/page.tsx",
+      "type": "registry:page",
+      "content": "import ChatBotDemo from \"../components/basic-generate-text-form\";\n\nexport default function Page() {\n  return <ChatBotDemo />;\n}\n"
+    },
+    {
+      "path": "app/layout.tsx",
+      "target": "app/layout.tsx",
+      "type": "registry:page",
+      "content": "import type { Metadata } from \"next\";\nimport { Inter_Tight } from \"next/font/google\";\nimport type { ReactNode } from \"react\";\n\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nconst inter = Inter_Tight({ subsets: [\"latin\"] });\n\nexport const metadata: Metadata = {\n  description: \"Generate text using OpenAI's text generation API\",\n  title: \"Generate Text Demo\",\n};\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body\n        className={cn(\"flex min-h-svh flex-col antialiased\", inter.className)}\n      >\n        <TooltipProvider delay={0}>{children}</TooltipProvider>\n      </body>\n    </html>\n  );\n}\n"
+    },
+    {
+      "path": "components/basic-generate-text-form.tsx",
+      "target": "components/basic-generate-text-form.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport {\n  AlertCircle,\n  ArrowUpIcon,\n  LoaderCircle,\n  MessageCircleIcon,\n} from \"lucide-react\";\nimport { useState } from \"react\";\nimport type { SVGProps } from \"react\";\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\";\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupButton,\n  InputGroupText,\n  InputGroupTextarea,\n} from \"@/components/ui/input-group\";\nimport { Separator } from \"@/components/ui/separator\";\nimport { cn } from \"@/lib/utils\";\n\nexport const title = \"Simple AI Prompt\";\n\nconst Example = () => {\n  const [generation, setGeneration] = useState(\"\");\n  const [isLoading, setIsLoading] = useState(false);\n  const [error, setError] = useState<Error | null>(null);\n  const [prompt, setPrompt] = useState(\"\");\n\n  const handleSubmit = async (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!prompt.trim()) {\n      return;\n    }\n\n    setIsLoading(true);\n    setError(null);\n\n    try {\n      const response = await fetch(\n        \"/api/generate-text\",\n        {\n          body: JSON.stringify({ prompt }),\n          method: \"POST\",\n        }\n      );\n\n      if (!response.ok) {\n        throw new Error(`Request failed with status ${response.status}`);\n      }\n\n      const json: { text: string } = await response.json();\n      setGeneration(json.text);\n    } catch (caughtError) {\n      setError(\n        caughtError instanceof Error\n          ? caughtError\n          : new Error(\"Request failed while generating response\")\n      );\n    } finally {\n      setIsLoading(false);\n    }\n  };\n\n  return (\n    <div className=\"mx-auto flex h-full w-full items-center justify-center p-4\">\n      <div className=\"max-w-3xl rounded-[22px] bg-background p-1 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.08),0_12px_28px_-18px_rgba(0,0,0,0.35)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_1px_2px_-1px_rgba(0,0,0,0.45),0_14px_26px_-20px_rgba(0,0,0,0.75)]\">\n        <div className=\"flex flex-col gap-4 rounded-[16px] bg-muted/20 p-5 sm:gap-5 sm:p-6\">\n          <header className=\"space-y-3\">\n            <div className=\"flex -space-x-1\">\n              <div\n                className={cn(\n                  \"mt-1 flex size-10 items-center justify-center rounded-full bg-white p-1 outline outline-1 -outline-offset-1\",\n                  \"shadow-[0_1px_2px_-1px_rgba(0,0,0,0.2)] outline-black/10 dark:bg-card dark:outline-white/10\"\n                )}\n              >\n                <AISDKIcon className=\"size-5\" />\n              </div>\n              <div\n                className={cn(\n                  \"flex size-10 items-center justify-center rounded-full bg-white p-1 outline outline-1 -outline-offset-1\",\n                  \"shadow-[0_1px_2px_-1px_rgba(0,0,0,0.2)] outline-black/10 dark:bg-card dark:outline-white/10\"\n                )}\n              >\n                <MessageCircleIcon className=\"size-5\" />\n              </div>\n              <div\n                className={cn(\n                  \"mt-1 flex size-10 items-center justify-center rounded-full bg-white p-1 outline outline-1 -outline-offset-1\",\n                  \"shadow-[0_1px_2px_-1px_rgba(0,0,0,0.2)] outline-black/10 dark:bg-card dark:outline-white/10\"\n                )}\n              >\n                <OpenAIIcon className=\"size-5\" />\n              </div>\n            </div>\n            <div className=\"space-y-1\">\n              <p className=\"text-xs font-medium tracking-wide text-muted-foreground uppercase\">\n                Pattern\n              </p>\n              <h1 className=\"text-xl font-semibold tracking-tight text-balance sm:text-2xl\">\n                Generate Text\n              </h1>\n              <p className=\"max-w-xl text-sm text-pretty text-muted-foreground\">\n                Send a prompt and receive a complete text response from the API\n                in a single request.\n              </p>\n            </div>\n          </header>\n\n          {error && (\n            <Alert variant=\"destructive\">\n              <AlertCircle className=\"h-4 w-4\" />\n              <AlertTitle>Error</AlertTitle>\n              <AlertDescription>{error.message}</AlertDescription>\n            </Alert>\n          )}\n\n          {isLoading && (\n            <div className=\"flex items-center justify-center gap-2 rounded-xl bg-background/70 px-3 py-6 text-sm text-muted-foreground\">\n              <LoaderCircle className=\"size-4 animate-spin\" />\n              Generating response...\n            </div>\n          )}\n\n          {generation && (\n            <div className=\"rounded-xl bg-background p-4 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_2px_-1px_rgba(0,0,0,0.1)]\">\n              <p style={{ whiteSpace: \"pre-wrap\" }}>{generation}</p>\n            </div>\n          )}\n\n          <form onSubmit={handleSubmit}>\n            <InputGroup className=\"bg-background\">\n              <InputGroupTextarea\n                disabled={isLoading}\n                onChange={(e) => setPrompt(e.target.value)}\n                placeholder=\"Ask me anything...\"\n                value={prompt}\n              />\n              <InputGroupAddon align=\"block-end\">\n                <InputGroupText className=\"ml-auto tabular-nums\">\n                  {prompt.length}/4000\n                </InputGroupText>\n                <Separator className=\"!h-4\" orientation=\"vertical\" />\n                <InputGroupButton\n                  className=\"rounded-full\"\n                  disabled={!prompt.trim() || isLoading}\n                  size=\"icon-xs\"\n                  type=\"submit\"\n                  variant=\"default\"\n                >\n                  <ArrowUpIcon />\n                  <span className=\"sr-only\">Send</span>\n                </InputGroupButton>\n              </InputGroupAddon>\n            </InputGroup>\n          </form>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nconst OpenAIIcon = (props: SVGProps<SVGSVGElement>) => (\n  <span aria-hidden=\"true\">•</span>\n);\n\nfunction AISDKIcon(props: SVGProps<SVGSVGElement>) {\n  return (\n    <span aria-hidden=\"true\">•</span>\n  );\n}\n\nexport default Example;\n"
+    },
+    {
+      "path": "app/api/generate-text/route.ts",
+      "target": "app/api/generate-text/route.ts",
+      "type": "registry:file",
+      "content": "import { gateway, generateText } from \"ai\";\n\nexport async function POST(req: Request) {\n  const { prompt }: { prompt: string } = await req.json();\n\n  const { text } = await generateText({\n    instructions: \"You are a helpful assistant.\",\n    model: gateway(\"deepseek/deepseek-v4.1-flash\"),\n    prompt,\n  });\n\n  return Response.json({ text });\n}\n"
+    },
+    {
+      "path": "licenses/free-blocks/basics-generate-text.txt",
+      "target": "licenses/free-blocks/basics-generate-text.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-text.json\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-chat-gpt",
+  "title": "ChatGPT",
+  "type": "registry:block",
+  "dependencies": [
+    "react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "app/page.tsx",
+      "target": "app/page.tsx",
+      "type": "registry:page",
+      "content": "\"use client\";\nimport { useState } from \"react\";\n\nconst replies = [\n  \"That's a great question! Let me help you understand this concept better. The key thing to remember is that proper implementation requires careful consideration of the underlying principles and best practices in the field.\",\n  \"I'd be happy to explain this topic in detail. From my understanding, there are several important factors to consider when approaching this problem. Let me break it down step by step for you.\",\n  \"This is an interesting topic that comes up frequently. The solution typically involves understanding the core concepts and applying them in the right context. Here's what I recommend...\",\n  \"Great choice of topic! This is something that many developers encounter. The approach I'd suggest is to start with the fundamentals and then build up to more complex scenarios.\",\n  \"That's definitely worth exploring. From what I can see, the best way to handle this is to consider both the theoretical aspects and practical implementation details.\",\n];\nexport default function ConversationExample() {\n  const [draft, setDraft] = useState(\"\");\n  const [turns, setTurns] = useState<{ question: string; reply: string }[]>([]);\n  return <main style={{maxWidth: 640, margin: \"3rem auto\", padding: 24}}>\n    <h1>Conversation notebook</h1>\n    <p>Each entry pairs your message with a local example reply.</p>\n    {turns.map((turn, i) => <article key={i}><h2>{turn.question}</h2><p>{turn.reply}</p></article>)}\n    <form onSubmit={e => {\n      e.preventDefault();\n      if (!draft.trim()) return;\n      setTurns([...turns, {question: draft.trim(), reply: replies[turns.length % replies.length]}]);\n      setDraft(\"\");\n    }}>\n      <label>Message <input value={draft} onChange={e=>setDraft(e.target.value)}/></label>\n      <button disabled={!draft.trim()}>Send</button>\n    </form>\n  </main>;\n}\n"
+    },
+    {
+      "path": "licenses/free-blocks/chat-gpt.txt",
+      "target": "licenses/free-blocks/chat-gpt.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/r/styles/new-york-v4/chat-gpt.json\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}

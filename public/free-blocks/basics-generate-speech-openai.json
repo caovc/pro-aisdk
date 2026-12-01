@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "free-basics-generate-speech-openai",
+  "title": "Generate Speech (OpenAI)",
+  "type": "registry:block",
+  "dependencies": [
+    "@ai-sdk/openai",
+    "@hookform/resolvers",
+    "@upstash/ratelimit",
+    "@upstash/redis",
+    "ai",
+    "lucide-react",
+    "motion",
+    "next",
+    "react",
+    "react-hook-form",
+    "sonner",
+    "zod",
+    "@radix-ui/react-slider"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "lib/actions.ts",
+      "target": "lib/actions.ts",
+      "type": "registry:lib",
+      "content": "\"use server\";\n\nimport { openai } from \"@ai-sdk/openai\";\nimport { generateSpeech } from \"ai\";\nimport { headers } from \"next/headers\";\n\nimport { checkRateLimit, getClientIP } from \"./rate-limit\";\n\nexport type Voice = \"alloy\" | \"echo\" | \"fable\" | \"onyx\" | \"nova\" | \"shimmer\";\n\n/**\n * Generate speech from text using AI\n */\nexport async function generateSpeechAction(formData: FormData) {\n  try {\n    // Check rate limit before proceeding\n    const headersList = await headers();\n    const clientIP = getClientIP(headersList);\n    const rateLimitResult = await checkRateLimit(\n      `ai-generate-audio-${clientIP}`\n    );\n\n    if (!rateLimitResult.success) {\n      return {\n        error: \"Rate limit exceeded. Please try again later.\",\n        success: false,\n      };\n    }\n\n    const text = formData.get(\"text\") as string;\n    const voice = (formData.get(\"voice\") as Voice) || \"nova\";\n\n    if (!text) {\n      return { error: \"Text is required\" };\n    }\n\n    const result = await generateSpeech({\n      model: openai.speech(\"tts-1-hd\"),\n      text,\n      voice,\n    });\n\n    // Convert audio to base64 for easy transfer to client\n    const base64Audio = Buffer.from(result.audio.uint8Array).toString(\"base64\");\n\n    return {\n      audio: base64Audio,\n      mimeType: \"audio/mpeg\", // Default MIME type for TTS audio\n      success: true,\n      warnings: result.warnings,\n    };\n  } catch {\n    return {\n      error: \"Failed to generate speech\",\n      success: false,\n    };\n  }\n}\n"
+    },
+    {
+      "path": "lib/rate-limit.ts",
+      "target": "lib/rate-limit.ts",
+      "type": "registry:lib",
+      "content": "import { Ratelimit } from \"@upstash/ratelimit\";\nimport { Redis } from \"@upstash/redis\";\n\n// Create a new ratelimiter that allows 3 requests per day per identifier\nexport const ratelimit = new Ratelimit({\n  analytics: true,\n  limiter: Ratelimit.slidingWindow(3, \"1d\"),\n  prefix: \"@upstash/ratelimit\",\n  redis: Redis.fromEnv(),\n});\n\ninterface RateLimitResult {\n  success: boolean;\n  limit: number;\n  remaining: number;\n  reset: number;\n  pending: Promise<unknown>;\n  headers: {\n    \"X-RateLimit-Limit\": string;\n    \"X-RateLimit-Remaining\": string;\n    \"X-RateLimit-Reset\": string;\n  };\n}\n\nexport async function checkRateLimit(\n  identifier: string\n): Promise<RateLimitResult> {\n  try {\n    const { success, limit, reset, remaining, pending } =\n      await ratelimit.limit(identifier);\n\n    return {\n      headers: {\n        \"X-RateLimit-Limit\": limit.toString(),\n        \"X-RateLimit-Remaining\": remaining.toString(),\n        \"X-RateLimit-Reset\": reset.toString(),\n      },\n      limit,\n      pending,\n      remaining,\n      reset,\n      success,\n    };\n  } catch {\n    // Return a default success response if rate limiting fails\n    // This prevents the API from breaking if Upstash is down\n    return {\n      headers: {\n        \"X-RateLimit-Limit\": \"150\",\n        \"X-RateLimit-Remaining\": \"149\",\n        \"X-RateLimit-Reset\": (Date.now() + 24 * 60 * 60 * 1000).toString(),\n      },\n      limit: 150,\n      pending: Promise.resolve(),\n      remaining: 149,\n      reset: Date.now() + 24 * 60 * 60 * 1000, // 24 hours from now\n      success: true,\n    };\n  }\n}\n\nexport function getClientIP(req: Request | Headers): string {\n  // Handle both Request objects and Headers objects\n  const headers = req instanceof Headers ? req : req.headers;\n\n  const forwarded = headers.get(\"x-forwarded-for\");\n  const real = headers.get(\"x-real-ip\");\n  const cfConnectingIP = headers.get(\"cf-connecting-ip\");\n\n  if (forwarded) {\n    return forwarded.split(\",\")[0]?.trim() ?? \"unknown\";\n  }\n\n  if (real) {\n    return real;\n  }\n\n  if (cfConnectingIP) {\n    return cfConnectingIP;\n  }\n\n  return \"unknown\";\n}\n"
+    },
+    {
+      "path": "licenses/free-blocks/basics-generate-speech-openai.txt",
+      "target": "licenses/free-blocks/basics-generate-speech-openai.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-speech-openai.json\nTerms: https://www.aisdkagents.com/terms\n"
+    }
+  ]
+}
