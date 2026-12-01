@@ -2,7 +2,7 @@
 
 可交互的 AI 应用模式库。站点包含可复用的 React 组件、组合工作流和应用模板。公开目录、实现映射和未完成项维护在 [覆盖台账](docs/COVERAGE.md) 和 [机器可读清单](docs/inventory.json)。页面内选择 **Coverage** 可搜索覆盖情况。
 
-[在线演示](https://caovc.github.io/pro-aisdk/) · [在线进度与缺口](https://caovc.github.io/pro-aisdk/#project-notes) · [浏览器比对记录](docs/qa/README.md)
+[在线演示](https://caovc.github.io/pro-aisdk/) · [在线进度与缺口](https://caovc.github.io/pro-aisdk/#project-notes) · [147 个已有入口的视觉差距与证据](docs/VISUAL-REVIEW.md) · [目录改版与实拍截图](docs/qa/README.md)
 
 ## 本地运行
 
@@ -33,4 +33,5 @@ CI 检查拉取请求和 main。Pages 工作流在 main 推送后或手动触发
 
 1. 在 inventory.json 选择公开条目，检查来源和访问级别，记录具体的输入、操作、可观察结果和生产依赖。
 2. 在对应目录导出 DemoEntry，使用独立素材和可键盘操作的控件。将新目录加入 src/library.ts。为同类条目保留独立 URL 和可核验的行为差异。
-3. 用浏览器验证预览、核心操作、错误状态与窄屏。更新清单的 localIds 和缺口，再运行检查和构建，分批提交到 GitHub。
+3. 在详情选择 Compare 可打开实际用作对照的公开目录图和详情页；用 scripts/compare-previews.mjs 生成临时并排图。将可见差异记在 docs/visual-review.json 和对应分组记录中。
+4. 用浏览器验证预览、核心操作、错误状态与窄屏。更新清单的 localIds 和缺口，再运行检查和构建，分批提交到 GitHub。
