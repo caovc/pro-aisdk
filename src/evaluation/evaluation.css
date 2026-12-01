@@ -1,1 +1,51 @@
-.evaluation{border:1px solid var(--line);border-radius:6px;padding:20px;background:var(--paper);display:grid;gap:16px}.evaluation header{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px}.evaluation label{display:grid;gap:6px;font-size:14px}.evaluation .line{display:flex;align-items:center}.evaluation textarea,.evaluation select,.evaluation button{padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}.evaluation textarea{resize:vertical}.evaluation table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}.evaluation td,.evaluation th{padding:8px 4px;border-bottom:1px solid var(--line)}.evaluation fieldset{display:grid;gap:12px;border:1px solid var(--line)}.evaluation small{color:var(--muted)}
+.evaluation {
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 2.8vw, 22px);
+  border: 1px solid var(--line, #e4e5e7);
+  border-radius: 14px;
+  background: var(--paper, #fff);
+  color: var(--ink, #17181b);
+}
+
+.evaluation header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line, #e4e5e7);
+  padding-bottom: 14px;
+}
+
+.evaluation label { display: grid; gap: 6px; font-size: .875rem; }
+.evaluation .line { display: flex; align-items: center; }
+.evaluation textarea, .evaluation select, .evaluation button {
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #e4e5e7);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: inherit;
+}
+
+.evaluation button:hover:enabled {
+  color: var(--accent, #5540bc);
+  border-color: var(--accent, #5540bc);
+  background: var(--accent-soft, #efecff);
+}
+
+.evaluation textarea { resize: vertical; }
+.evaluation table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.evaluation td, .evaluation th { padding: 8px 4px; border-bottom: 1px solid var(--line, #e4e5e7); }
+.evaluation fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid var(--line, #e4e5e7);
+  border-radius: 8px;
+  background: var(--surface-subtle, #f7f7f9);
+}
+
+.evaluation small { color: var(--muted, #5f6269); }
+.evaluation input { accent-color: var(--accent, #5540bc); }

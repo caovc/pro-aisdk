@@ -1,15 +1,30 @@
 import { useState } from 'react'
 import inventory from '../docs/inventory.json'
+import './ledger.css'
 
-const statuses = [...new Set(inventory.entries.map(item => item.status))]
-const accessLevels = [...new Set(inventory.entries.map(item => item.access))]
+const entries = inventory.entries
+const statuses = [...new Set(entries.map(item => item.status))]
+const accessLevels = [...new Set(entries.map(item => item.access))]
 const handoff = 'https://github.com/caovc/pro-aisdk/blob/main/docs/COVERAGE.md'
+const names: Record<string,string> = {
+  block: 'Block', component: 'Component', template: 'Template',
+  free: 'Free', pro: 'Pro', 'premium-bundle': 'Premium bundle', paid: 'Paid',
+  'outside-free-filter': 'Outside free filter', partial: 'Partial', 'source-only': 'Source only', open: 'Open',
+}
+const meanings: Record<string,string> = {
+  partial: 'Some behavior is implemented. Open the status for the remaining work.',
+  'source-only': 'Licensed source is available. Runtime validation is pending.',
+  open: 'Implementation and acceptance checks are pending.',
+}
+const counts = Object.fromEntries(statuses.map(key=>[key,entries.filter(item=>item.status===key).length]))
+const pretty = (key: string) => names[key] ?? key
+const date = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(inventory.observed+'T12:00:00Z'))
 
 function Filter({ label, options, value, change }: {
   label: string; options: string[]; value: string; change: (value: string) => void
 }) {
-  return <label>{label}<select value={value} onChange={event => change(event.target.value)}>
-    <option value="">All</option>{options.map(option => <option key={option}>{option}</option>)}
+  return <label>{label}<select aria-label={label} value={value} onChange={event => change(event.target.value)}>
+    <option value="">All</option>{options.map(option => <option value={option} key={option}>{pretty(option)}</option>)}
   </select></label>
 }
 
@@ -19,29 +34,46 @@ export default function ProjectNotes() {
   const [status, setStatus] = useState('')
   const [access, setAccess] = useState('')
   const term = search.trim().toLowerCase()
-  const items = inventory.entries.filter(item =>
+  const items = entries.filter(item =>
     (!category || item.group === category) && (!status || item.status === status) &&
     (!access || item.access === access) && [item.label, item.section, ...item.localIds]
       .some(value => value?.toLowerCase().includes(term)))
-  return <main className="ledger">
-    <h1>Coverage ledger</h1>
-    <p>Observed on {inventory.observed}. Search by reference, topic or local demo ID. Expand a status to see what still needs work.</p>
-    <a href={handoff}>Read the handoff ↗</a>
-    <div className="filters">
-      <label>Find a reference<input type="search" value={search} onChange={event => setSearch(event.target.value)}/></label>
+  const filtered = Boolean(term || category || status || access)
+
+  function resetFilters() {
+    setSearch('')
+    setCategory('')
+    setStatus('')
+    setAccess('')
+  }
+  return <main className="coverage-ledger">
+    <header className="ledger-heading"><div><h1>Coverage ledger</h1>
+      <p>Track implementation progress across the public catalog. Open a status to see the remaining work.</p></div>
+      <a className="ledger-handoff" href={handoff}>Read the handoff <span className="ledger-arrow" aria-hidden="true"/></a>
+    </header>
+    <section className="ledger-stats" aria-label="Inventory totals">
+      <div><span>Public references</span><strong>{entries.length}</strong></div>
+      {statuses.map(key=><div key={key}><span><i aria-hidden="true" data-tone={key}/>{pretty(key)}</span><strong>{counts[key]}</strong></div>)}
+    </section>
+    <div className="ledger-tools">
+      <label>Find a reference<input type="search" placeholder="Name, topic or ID" value={search} onChange={event => setSearch(event.target.value)}/></label>
       <Filter label="Category" value={category} change={setCategory} options={['block','component','template']}/>
       <Filter label="Access" value={access} change={setAccess} options={accessLevels}/>
       <Filter label="Status" value={status} change={setStatus} options={statuses}/>
     </div>
-    <p role="status">{items.length} references</p>
-    <div className="ledger-scroll"><table><thead><tr>
-      <th>Public reference</th><th>Access</th><th>Status &amp; remaining work</th><th>Local examples</th>
-    </tr></thead><tbody>{items.map(item => <tr key={item.url}>
-      <td><a href={item.url}>{item.label}</a></td><td>{item.access}</td>
-      <td><details><summary>{item.status}</summary>
-        <p>{item.remaining || 'Choose this entry from the public catalog, implement the workflow and record its acceptance checks.'}</p>
+    <div className="ledger-metadata"><div><span role="status">{items.length} {items.length===1?'reference':'references'}</span>
+      {filtered && <button onClick={resetFilters}>Clear filters</button>}</div><span>Observed <time dateTime={inventory.observed}>{date}</time></span></div>
+    {items.length > 0 ? <table className="coverage-table" role="table"><thead role="rowgroup"><tr role="row">
+      <th scope="col">Public reference</th><th scope="col">Access</th><th scope="col">Status &amp; remaining work</th><th scope="col">Local examples</th>
+    </tr></thead><tbody role="rowgroup">{items.map(item => <tr role="row" key={item.url}>
+      <th scope="row"><a className="ledger-reference" href={item.url}>{item.label} <span className="ledger-arrow" aria-hidden="true"/></a>
+        <small>{[pretty(item.group),item.section].filter(Boolean).join(' / ')}</small></th>
+      <td><span className="ledger-column-label" aria-hidden="true">Access</span>{pretty(item.access)}</td>
+      <td><span className="ledger-column-label" aria-hidden="true">Status</span><details><summary><i data-tone={item.status} aria-hidden="true"/>{pretty(item.status)}</summary>
+        <p>{meanings[item.status]} {item.remaining && <span lang="zh-CN">{item.remaining}</span>}</p>
       </details></td>
-      <td>{item.localIds.map(id => <a key={id} href={'#' + id}>{id} </a>)}</td>
-    </tr>)}</tbody></table></div>
+      <td><span className="ledger-column-label" aria-hidden="true">Examples</span>
+        {item.localIds.length > 0 ? <ul>{item.localIds.map(id => <li key={id}><a href={'#'+id}>{id}</a></li>)}</ul> : <span className="ledger-none" aria-label="No local examples">—</span>}</td>
+    </tr>)}</tbody></table> : <div className="ledger-empty"><h2>No matching references</h2><p>Try another search term or clear the active filters.</p></div>}
   </main>
 }

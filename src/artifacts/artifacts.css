@@ -1,13 +1,14 @@
-.art-workbench{box-sizing:border-box;max-width:44rem;width:100%;margin:auto;padding:clamp(14px,3vw,28px);display:grid;gap:16px;text-align:left;background:var(--surface,#fff);border:1px solid var(--line,#c9cec8);color:var(--ink,#252a25);border-radius:12px}
+.art-workbench{box-sizing:border-box;max-width:44rem;width:100%;margin:auto;padding:clamp(14px,3vw,28px);display:grid;gap:16px;text-align:left;background:var(--surface,#fff);border:1px solid var(--line,#e4e5e7);color:var(--ink,#17181b);border-radius:14px}
 .art-workbench *{box-sizing:border-box}
 .art-workbench label,.art-field{display:grid;gap:6px;font-size:.86rem;font-weight:600}
-.art-workbench input,.art-workbench textarea,.art-workbench select,.art-workbench button{min-width:0;padding:8px 10px;font:inherit;border:1px solid var(--line,#c9cec8);border-radius:6px;color:inherit;background:var(--surface,#fff)}
+.art-workbench input,.art-workbench textarea,.art-workbench select,.art-workbench button{min-width:0;padding:8px 10px;font:inherit;border:1px solid var(--line,#e4e5e7);border-radius:8px;color:inherit;background:var(--surface,#fff)}
 .art-workbench textarea{resize:vertical;width:100%;font-family:ui-monospace,monospace;font-size:.88rem;line-height:1.55}
 .art-workbench input[type=file]{max-width:100%}
 .art-workbench button{width:fit-content;cursor:pointer}
+.art-workbench button:enabled:hover{color:var(--accent,#5540bc);background:var(--accent-soft,#efecff);border-color:var(--accent,#5540bc)}
 .art-workbench button:disabled{opacity:.5;cursor:default}
 .art-workbench .art-row,.art-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.art-workbench pre{margin:0;max-height:14rem;overflow:auto;padding:12px;border-left:3px solid var(--accent,#567357);font: .86rem/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.art-workbench pre{margin:0;max-height:14rem;overflow:auto;padding:12px;border:1px solid var(--line,#e4e5e7);border-radius:8px;background:var(--surface-subtle,#f7f7f9);font: .86rem/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .art-workbench fieldset{margin:0;border:0;padding:0;min-width:0}
 .art-workbench legend{font-weight:650}
 .art-workbench .art-values{display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,.42fr) auto;gap:6px;margin:6px 0}
@@ -15,9 +16,9 @@
 .art-chart{display:grid;gap:8px}
 .art-chart>div{display:grid;grid-template-columns:minmax(50px,.55fr) minmax(40px,1fr) 3rem;align-items:center;gap:12px}
 .art-chart span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.art-chart i{height:12px;background:var(--accent,#467452);border-radius:2px}
+.art-chart i{height:12px;background:var(--accent,#5540bc);border-radius:4px}
 .art-columns section{min-width:0}
 .art-columns p,.art-workbench p{margin:0}
 .art-columns ol{max-height:240px;overflow:auto;list-style:none;padding:0}
-.art-columns li{border-top:1px solid var(--line,#cecece);padding:8px 0;overflow-wrap:anywhere;font-size:.85rem;white-space:pre-wrap}
+.art-columns li{border-top:1px solid var(--line,#e4e5e7);padding:8px 0;overflow-wrap:anywhere;font-size:.85rem;white-space:pre-wrap}
 @media(max-width:520px){.art-columns{grid-template-columns:1fr}.art-columns ol{max-height:140px}}

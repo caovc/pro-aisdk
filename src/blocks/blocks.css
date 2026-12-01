@@ -1,5 +1,7 @@
 .fw-block {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
   background: var(--paper, var(--surface));
   line-height: 1.5;
 }
@@ -11,13 +13,16 @@
   flex-wrap: wrap;
   gap: .4rem 1rem;
   padding: .85rem 1rem;
-  border-bottom: 1px solid var(--ink);
-  background: var(--accent-soft);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle, #f7f7f9);
 }
 
 .fwb-head h3 {
   margin: 0;
-  font: bold 1.38rem/1.15 Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  font-weight: 675;
+  letter-spacing: -.02em;
 }
 
 .fwb-head span,
@@ -25,19 +30,21 @@
 .fwb-meta {
   margin: 0;
   color: var(--muted);
-  font: .78rem/1.5 var(--mono, monospace);
+  font-size: .8rem;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .fwb-body { padding: clamp(.8rem, 2.4vw, 1.5rem); }
-.fwb-body h4 { margin: 0 0 .5rem; font: bold 1.08rem Georgia, serif; }
+.fwb-body h4 { margin: 0 0 .5rem; font-size: 1.03rem; font-weight: 650; }
 .fwb-body p { overflow-wrap: anywhere; }
 
 .fwb-empty {
   margin: 0;
   padding: 1rem;
-  background: var(--surface);
-  border: 1px dashed var(--line);
+  background: var(--surface-subtle, #f7f7f9);
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .fwb-empty p { margin: 0 0 .8rem; }
@@ -53,7 +60,7 @@
   min-height: 2.55rem;
   padding: .4rem .7rem;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 8px;
   background: var(--paper, var(--surface));
   color: var(--ink);
   font-size: .86rem;
@@ -69,9 +76,9 @@
 }
 
 .fw-block .fwb-primary {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper, var(--surface));
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .fw-block button:disabled { opacity: .55; cursor: default; }
@@ -86,7 +93,7 @@
   width: 100%;
   padding: .6rem .72rem;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
 }
@@ -102,7 +109,8 @@
 
 .fwb-message {
   border-left: 3px solid var(--accent);
-  background: var(--surface);
+  border-radius: 8px;
+  background: var(--surface-subtle, #f7f7f9);
   padding: .7rem .9rem;
   overflow-wrap: anywhere;
 }
@@ -131,13 +139,14 @@
   margin: 0 0 .65rem;
   padding: .9rem;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--surface-subtle, #f7f7f9);
   color: var(--ink);
+  border-radius: 8px;
   font: .82rem/1.5 var(--mono, monospace);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.fwb-error { color: var(--accent); font-weight: 700; }
+.fwb-error { color: #a52b16; font-weight: 700; }
 
 @media (max-width: 680px) {
   .fwb-split { grid-template-columns: 1fr; }

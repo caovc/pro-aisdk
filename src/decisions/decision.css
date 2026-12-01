@@ -1,15 +1,17 @@
-.decision-sheet{display:grid;gap:.8rem;max-width:48rem;color:var(--ink,#18251e);}
+.decision-sheet{display:grid;gap:.8rem;max-width:48rem;color:var(--ink,#17181b);}
 .decision-sheet label{display:grid;gap:.25rem;font-size:.86rem;font-weight:600;}
 .decision-sheet :is(input,select,textarea){box-sizing:border-box;min-width:0;font:inherit;font-weight:400;max-width:100%;width:100%;color:inherit;}
-.decision-sheet :is(input:not([type=range]),select,textarea){border:1px solid var(--line,#bdc9c0);border-radius:.35rem;background:var(--surface,#fff);padding:.5rem;}
+.decision-sheet :is(input:not([type=range]),select,textarea){border:1px solid var(--line,#e4e5e7);border-radius:8px;background:var(--surface,#fff);padding:.5rem;}
 .decision-sheet textarea{min-height:4.8rem;resize:vertical;}
-.decision-sheet fieldset{margin:0;padding:.65rem;min-width:0;display:grid;gap:.48rem;border:1px solid var(--line,#bdc9c0);}
+.decision-sheet fieldset{margin:0;padding:.65rem;min-width:0;display:grid;gap:.48rem;border:1px solid var(--line,#e4e5e7);border-radius:8px;background:var(--surface-subtle,#f7f7f9);}
 .decision-sheet fieldset legend{font-weight:600;padding-inline:.25rem;}
-.decision-sheet output{padding:.65rem .8rem;background:var(--accent-soft,#edf3ef);border-inline-start:3px solid var(--accent,#294b39);font-weight:600;}
+.decision-sheet output{padding:.65rem .8rem;background:var(--accent-soft,#efecff);border-inline-start:3px solid var(--accent,#5540bc);border-radius:6px;font-weight:600;}
 .decision-sheet :is(ul,ol,p){margin:0;}
 .decision-sheet form{display:grid;gap:.45rem;}
-.decision-sheet button{justify-self:start;border:1px solid var(--line,#bdc9c0);padding:.4rem .7rem;background:var(--surface,#fff);color:inherit;border-radius:.35rem;cursor:pointer;}
+.decision-sheet button{justify-self:start;border:1px solid var(--line,#e4e5e7);padding:.4rem .7rem;background:var(--surface,#fff);color:inherit;border-radius:8px;cursor:pointer;}
+.decision-sheet button:enabled:hover{color:var(--accent,#5540bc);border-color:var(--accent,#5540bc);background:var(--accent-soft,#efecff);}
+.decision-sheet input[type=range]{accent-color:var(--accent,#5540bc);}
 .decision-sheet button:disabled{opacity:.55;cursor:default;}
 .decision-sheet table{width:100%;border-collapse:collapse;text-align:left;}
-.decision-sheet th,.decision-sheet td{padding:.35rem;border-bottom:1px solid var(--line,#bdc9c0);}
+.decision-sheet th,.decision-sheet td{padding:.35rem;border-bottom:1px solid var(--line,#e4e5e7);}
 .decision-scroll{overflow:auto;}
