@@ -112,7 +112,7 @@
   font-size: .82rem;
 }
 
-.fwb-control input { accent-color: var(--accent); }
+.fwb-control input[type=checkbox] { width: auto; margin: 0; accent-color: var(--accent); }
 .fwb-control select {
   padding: .35rem .45rem;
   border: 1px solid var(--line);

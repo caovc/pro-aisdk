@@ -12,7 +12,8 @@ interface InventoryRow {
 
 function galleryIndexes(): Plugin {
   const inventoryPath = fileURLToPath(new URL('./docs/inventory.json', import.meta.url))
-  const modules = ['virtual:gallery-topics', 'virtual:gallery-references']
+  const reviewPath = fileURLToPath(new URL('./docs/visual-review.json', import.meta.url))
+  const modules = ['virtual:gallery-topics', 'virtual:gallery-references', 'virtual:public-previews']
   return {
     name: 'fieldwork-gallery-indexes',
     resolveId(source) {
@@ -20,6 +21,17 @@ function galleryIndexes(): Plugin {
     },
     async load(id) {
       if (!modules.some(name => id === '\0' + name)) return
+      if (id.endsWith('public-previews')) {
+        this.addWatchFile(reviewPath)
+        const reviews: { entries: { localId: string; publicReferences: {relation: string; publicThumbnail: string | null}[] }[] } =
+          JSON.parse(await readFile(reviewPath, 'utf8'))
+        const images: Record<string, string> = {}
+        for (const entry of reviews.entries) {
+          const url = entry.publicReferences.find(ref => ref.relation === 'primary')?.publicThumbnail
+          if (url) images[entry.localId] = url
+        }
+        return 'export default ' + JSON.stringify(images)
+      }
       this.addWatchFile(inventoryPath)
       const { entries }: { entries: InventoryRow[] } = JSON.parse(await readFile(inventoryPath, 'utf8'))
       const topics: Record<string, string[]> = {}
@@ -30,13 +42,14 @@ function galleryIndexes(): Plugin {
             const values = topics[localId] ??= []
             if (!values.includes(section)) values.push(section)
           }
-          ;(references[localId] ??= []).push({ label, url })
+          const pages = references[localId] ??= []
+          pages.push({ label, url })
         }
       }
       return 'export default ' + JSON.stringify(id.endsWith('topics') ? topics : references)
     },
     handleHotUpdate({ file, modules: changed, server }) {
-      if (file !== inventoryPath) return
+      if (file !== inventoryPath && file !== reviewPath) return
       const generated = modules.flatMap(name => server.moduleGraph.getModuleById('\0' + name) ?? [])
       return [...changed, ...generated]
     },

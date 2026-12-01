@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { catalog, groups, type CatalogEntry } from './library'
 import Gallery from './Gallery'
 import references from 'virtual:gallery-references'
+import publicPreviews from 'virtual:public-previews'
 import './site.css'
 
 const repo = 'https://github.com/caovc/pro-aisdk'
@@ -51,10 +52,10 @@ function Example({ entry }: { entry: CatalogEntry }) {
         <div className="view-switch">{['Preview', 'Usage'].map(name =>
           <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
         <div className="example-links">
-          {referencePages.length === 1 && <a href={referencePages[0].url} target="_blank" rel="noreferrer">Reference ↗</a>}
-          {referencePages.length > 1 && <details><summary>References ({referencePages.length})</summary>
-            <div>{referencePages.map(page => <a key={page.url} href={page.url} target="_blank" rel="noreferrer">{page.label} ↗</a>)}</div>
-          </details>}
+          {referencePages.length > 0 && <details><summary>Compare</summary><div>
+            {publicPreviews[entry.id] && <a href={publicPreviews[entry.id]} target="_blank" rel="noreferrer">Public catalog image ↗</a>}
+            {referencePages.map(page => <a key={page.url} href={page.url} target="_blank" rel="noreferrer">{page.label} ↗</a>)}
+          </div></details>}
           <a href={source}>Source ↗</a>
         </div>
       </div>

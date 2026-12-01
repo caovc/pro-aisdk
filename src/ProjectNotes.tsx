@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import inventory from '../docs/inventory.json'
+import visualReview from '../docs/visual-review.json'
 import './ledger.css'
 
+const reviewsById = new Map(visualReview.entries.map(row => [row.localId, row]))
+const docs = 'https://github.com/caovc/pro-aisdk/blob/main/docs/'
 const entries = inventory.entries
 const statuses = [...new Set(entries.map(item => item.status))]
 const accessLevels = [...new Set(entries.map(item => item.access))]
-const handoff = 'https://github.com/caovc/pro-aisdk/blob/main/docs/COVERAGE.md'
+const handoff = docs + 'COVERAGE.md'
 const names: Record<string,string> = {
   block: 'Block', component: 'Component', template: 'Template',
   free: 'Free', pro: 'Pro', 'premium-bundle': 'Premium bundle', paid: 'Paid',
@@ -49,7 +52,8 @@ export default function ProjectNotes() {
   return <main className="coverage-ledger">
     <header className="ledger-heading"><div><h1>Coverage ledger</h1>
       <p>Track implementation progress across the public catalog. Open a status to see the remaining work.</p></div>
-      <a className="ledger-handoff" href={handoff}>Read the handoff <span className="ledger-arrow" aria-hidden="true"/></a>
+      <div className="ledger-docs"><a className="ledger-handoff" href={docs + 'VISUAL-REVIEW.md'}>Visual review · {visualReview.entries.length} entries ↗</a>
+        <a className="ledger-handoff" href={handoff}>Implementation handoff ↗</a></div>
     </header>
     <section className="ledger-stats" aria-label="Inventory totals">
       <div><span>Public references</span><strong>{entries.length}</strong></div>
@@ -71,6 +75,13 @@ export default function ProjectNotes() {
       <td><span className="ledger-column-label" aria-hidden="true">Access</span>{pretty(item.access)}</td>
       <td><span className="ledger-column-label" aria-hidden="true">Status</span><details><summary><i data-tone={item.status} aria-hidden="true"/>{pretty(item.status)}</summary>
         <p>{meanings[item.status]} {item.remaining && <span lang="zh-CN">{item.remaining}</span>}</p>
+        {item.localIds.map(id => {
+          const review = reviewsById.get(id)
+          if (!review?.publicReferences.some(ref => ref.detail === item.url && ref.relation === 'primary')) return null
+          return <section className="ledger-review" key={id}><strong>Visual check · {review.title}</strong>
+            <p>{review.evidence}</p><p><b>Remaining</b> · {review.remaining}</p>
+            <a href={docs + review.notesFile}>Comparison notes ↗</a></section>
+        })}
       </details></td>
       <td><span className="ledger-column-label" aria-hidden="true">Examples</span>
         {item.localIds.length > 0 ? <ul>{item.localIds.map(id => <li key={id}><a href={'#'+id}>{id}</a></li>)}</ul> : <span className="ledger-none" aria-label="No local examples">—</span>}</td>

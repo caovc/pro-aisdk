@@ -64,3 +64,7 @@
 @media(max-width:410px){.ledger-heading h1{font-size:2.5rem;}.ledger-metadata{gap:.4rem;}.ledger-tools{gap:.6rem;}}
 .ledger-arrow {display:inline-block;position:relative;width:.64em;height:.64em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;vertical-align:.1em;}
 .ledger-arrow::after {content:'';position:absolute;width:125%;height:1.4px;background:currentColor;right:0;top:0;transform-origin:right center;transform:rotate(-45deg);}
+
+.ledger-docs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ledger-review { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.ledger-review p { margin: 5px 0; }

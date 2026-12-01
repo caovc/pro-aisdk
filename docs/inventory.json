@@ -12,7 +12,7 @@
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。在宿主运行聊天页面，验证代码块、长回答滚动和下一轮发送。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-claude",
@@ -25,7 +25,7 @@
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。运行固定样例，检验长回答、发送状态和移动输入区。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-grok",
@@ -38,7 +38,7 @@
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。挂载适配的会话样例，验证问答顺序、工具栏和重发。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-openai",
@@ -51,7 +51,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。在服务器接入语音 API 和限流器，增加文本、音色、播放、失败和重试的演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-openai",
@@ -64,7 +64,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。接入音频文件选择和转录结果视图，验证无输入、失败与重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-text",
@@ -106,7 +106,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。显示逐步生成的结构字段，测试无效中间值与最终校验。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
@@ -119,7 +119,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。运行 OpenAI 的 schema 输出，在站内渲染有效结果、空列表和验证失败。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
@@ -132,7 +132,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 Claude 结果列表，检验长字段、解析失败和重新生成。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
@@ -145,7 +145,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。接通 Gemini 的结构化输出，验证缺失字段和结果列表。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
@@ -158,7 +158,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。增加图像请求、等待、输出和失败重试，验收 OpenAI 返回的图片。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-fal",
@@ -171,7 +171,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 Fal 提示词表单，验证实际图片、错误消息与重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-grok",
@@ -184,7 +184,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。用 Grok 图像端点检验等待、结果预览和错误反馈。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-google",
@@ -197,7 +197,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 Gemini 图像表单，检验输入修改、完成状态和失败回退。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs",
@@ -210,7 +210,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。接入 ElevenLabs 动作，验证音色选择、语音生成和播放。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs",
@@ -223,7 +223,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。增加浏览器音频操作区，验证提交、服务端转录和结果展示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-exa",
@@ -236,7 +236,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。用 Exa 搜索构建可点击来源列表，检查无命中、错误和重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-firecrawl",
@@ -249,7 +249,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。渲染 Firecrawl 的摘要、引用和空结果，验证服务异常反馈。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-cheerio",
@@ -262,7 +262,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 URL 输入与结果分组，验证 HTML 解析、请求失败与空结果。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-jina",
@@ -275,7 +275,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。加入目标 URL、抓取状态和结构化阅读视图，并验证 Jina 返回结果。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-markdown-new",
@@ -288,7 +288,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。渲染 Markdown 提取结果、原始来源和异常状态，验收长文本。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-action-gate",
@@ -301,7 +301,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。运行操作选择、风险判断和拒绝路径，验证服务端检查。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-confidence-router",
@@ -328,7 +328,7 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。运行交互式筛选视图，验证多条件和零命中。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-memory-agent",
@@ -414,7 +414,7 @@
       "localIds": [
         "stream-chat"
       ],
-      "remaining": "已实现本地发送、停止和重试；同一对话中的模型选择、网络搜索与来源展示尚缺。",
+      "remaining": "可在输入区选本地回复预设并切换样例笔记检索，支持发送、停止、重试及查看匹配笔记。实际模型切换、网络检索和工具事件尚待联接。",
       "section": "Chat UIs"
     },
     {
@@ -450,7 +450,7 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "可查看查询结果与证据；聊天消息和引文流的真实联动尚待验收。",
+      "remaining": "输入框、建议查询、可展开来源列表与选中证据已联动；语义检索、合成回答、内嵌引用定位和多轮历史待接入。",
       "section": "Chat UIs"
     },
     {
@@ -1272,7 +1272,7 @@
       "localIds": [
         "format-workbench"
       ],
-      "remaining": "浏览器内表格格式互转；待与公开行为逐项核对转义、文件格式及异常输入。",
+      "remaining": "支持 CSV、TSV、JSON 互转、可切换表头的预览和导出。补充 Markdown 导出、分隔符自动探测及异常输入验收。",
       "section": "Tools & Utilities"
     },
     {
@@ -1363,7 +1363,7 @@
       "localIds": [
         "chunk-inspector"
       ],
-      "remaining": "可比较两种切分结果；待核实原条目的策略、指标和检索影响。",
+      "remaining": "已比较定宽、词边界和段落三种切分策略，并按匹配词为查询排名。真实嵌入、余弦相似度及检索质量评估仍待接入。",
       "section": "Tools & Utilities"
     },
     {
@@ -1560,7 +1560,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。挂载工作流运行画布，显示生成、评估与再次执行的结果。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
@@ -1573,7 +1573,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。提供协调器执行记录，验证子任务拆分、聚合和失败恢复。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
@@ -1586,7 +1586,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。运行并行任务，展示各分支状态及一个分支失败时的合并策略。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
@@ -1599,7 +1599,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站提供 MIT 安装包与宿主要求。运行输入路由，标出实际采用的分支，检验无匹配时的回退。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
@@ -1626,7 +1626,7 @@
         "prompt-input"
       ],
       "section": "Composer",
-      "remaining": "支持草稿提交和取消；引用、命令菜单、文件整合等仍待补齐。"
+      "remaining": "输入框支持 @ 引用和 / 命令筛选插入、附件增删、密度切换和提交记录；接通真实检索、命令执行与文件上传后再验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-queue",
@@ -1638,7 +1638,7 @@
         "message-queue"
       ],
       "section": "Composer",
-      "remaining": "可调整、删除或分派候发提示；同真实流式请求和跨会话恢复联动待验收。"
+      "remaining": "SDK useChat 已联动队列发送、停止、失败重试和自动续发；跨刷新恢复和真实网络重连仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mode-switcher",
@@ -1686,7 +1686,7 @@
         "context-picker"
       ],
       "section": "Composer",
-      "remaining": "可选择上下文和检查预算；真实文档与模型 tokenizer 尚待接入。"
+      "remaining": "可按名称或类型筛选、选择上下文并检查预算；连接真实文档与模型 tokenizer 后再验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -1707,7 +1707,7 @@
         "prompt-enhancer"
       ],
       "section": "Composer",
-      "remaining": "可保留原文并改写结构；真实模型增强和可逆版本管理待接入。"
+      "remaining": "本地规则改写支持预览、应用或丢弃；待接入模型并保存跨会话修订历史。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/starter-prompts",
@@ -1720,7 +1720,7 @@
         "free-starter-prompts"
       ],
       "section": "Composer",
-      "remaining": "支持预设提示和修改；尚缺按用户使用历史个性化推荐。",
+      "remaining": "MIT 横排与竖排模式可选择、展开、按连接能力筛选建议；真实工作区建议生成、检索和跨会话上下文仍待接通。",
       "license": "MIT"
     },
     {
@@ -1733,7 +1733,7 @@
         "context-window"
       ],
       "section": "Composer",
-      "remaining": "本地预算和超限提示；真实 tokenizer 与长历史上下文同步尚待验证。"
+      "remaining": "场景切换、分类预算、文件用量拆解、历史压缩与清除可在本地演示；真实模型分词、持久会话和服务端历史压缩待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-mention",
@@ -1990,7 +1990,7 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "可切换本地回复版本；流式分支生成和持久化历史待实现。"
+      "remaining": "可查看父子分支、位置及前后导航并从选中回复创建新分支。流式分支生成、与真实会话绑定和持久化待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thinking-state",
@@ -2009,13 +2009,13 @@
       "group": "component",
       "label": "Markdown",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-markdown"
       ],
       "section": "Answers",
       "license": "MIT",
-      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
+      "remaining": "本站已运行带 MIT 授权的 Markdown 流式展示组件，可重放列表、表格、代码和引用。真实模型的分块边界、长文性能和异常文本待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/edit-region",
@@ -2127,7 +2127,7 @@
         "free-chat-thread"
       ],
       "section": "Screens",
-      "remaining": "可追加消息；待核验完整的流式消息生命周期与辅助功能。",
+      "remaining": "已运行 MIT ChatThread，显示 UIMessage 工具部分、结构化回答与跟进入口。真实流式会话、持久历史和断线恢复待验收。",
       "license": "MIT"
     },
     {
@@ -2167,7 +2167,7 @@
         "prose-diff"
       ],
       "section": "Writing",
-      "remaining": "可对照词级差异、接受或拒绝整篇修订并撤销决定；逐处裁决、流式更新和逐项键盘审阅尚缺。"
+      "remaining": "已支持词级差异、逐处或整篇接受和拒绝、前后项导航与撤销。流式修订和富文本格式保留待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inline-prompt",
@@ -2179,7 +2179,7 @@
         "inline-prompt"
       ],
       "section": "Writing",
-      "remaining": "可在选区或光标处应用本地编辑；在线提示请求、生成取消和编辑冲突待实现。"
+      "remaining": "可选中一段文字，用快捷选项或自定规则预览、应用和撤销；光标锚定的富文本浮层、模型执行与编辑冲突待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ghost-completion",
@@ -2233,7 +2233,7 @@
         "connector-sync"
       ],
       "section": "Configuration",
-      "remaining": "本地演示成功、错误与重试；外部连接器、增量同步和幂等性待补。"
+      "remaining": "演示三条独立来源的状态、单项重试和同步全部。真实连接器认证、同步任务、失败恢复和持久化待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/instructions-editor",
@@ -2672,7 +2672,7 @@
         "free-tool-call-card"
       ],
       "section": "Progress",
-      "remaining": "可展开样本工具状态；单次调用的参数、结果和真实事件流尚待联接。",
+      "remaining": "运行中、单次调用、审批和完成场景已挂载，可检查参数与结果，操作本地批准和拒绝。真实工具事件流、执行授权与持久化审计待接入。",
       "license": "MIT"
     },
     {
@@ -2832,7 +2832,7 @@
         "decision-inbox"
       ],
       "section": "Approvals",
-      "remaining": "支持接受、拒绝和查看本地历史；服务端并发决定、鉴权和审计持久化尚待实现。"
+      "remaining": "逐项展示待决请求、风险和参数，可导航并记录决定。真实任务归属、并发决定和持久化待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-approval",
@@ -2844,7 +2844,7 @@
         "approval-queue"
       ],
       "section": "Approvals",
-      "remaining": "本地请求显示对话背景和可展开参数，可编辑后批准或拒绝，并生成一次决定记录。倒计时、拒绝理由、快捷键和真实服务端待决调用尚缺。"
+      "remaining": "已演示对话背景、可编辑参数、倒计时、拒绝理由、快捷键和决定回执；独立高风险操作状态、服务端授权、幂等执行与持久化审计待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/generative-form",
@@ -2866,7 +2866,7 @@
         "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "可在提交草稿前编辑参数或说明；真实工具边界、参数校验和执行结果待验收。"
+      "remaining": "结构化输入支持校验并记录本地批准或拒绝。服务端授权、真实工具执行及持久化审计待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/guardrail-notice",
@@ -2887,7 +2887,7 @@
         "schedule-card"
       ],
       "section": "Approvals",
-      "remaining": "可编辑频率、时间和时区；服务端实际调度、夏令时和跨会话持久化待验证。"
+      "remaining": "已显示本地日历推算的下次日期，支持手动运行和记录历史。真实跨时区调度、服务端执行和持久化历史待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-plan",
@@ -3286,7 +3286,7 @@
         "custom-instructions"
       ],
       "section": "Personalization",
-      "remaining": "可在浏览器保存偏好并检查生成的说明；真实账户同步、服务端模型指令注入和访问控制待接入。"
+      "remaining": "已在浏览器保存启用开关和偏好；真实账户同步、服务端指令注入和跨设备权限待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-library",
@@ -3685,7 +3685,7 @@
         "spend-breakdown"
       ],
       "section": "Usage & billing",
-      "remaining": "可按工作负载筛选样本账单并计算小计；真实费用导入、币种和对账流程待核验。"
+      "remaining": "可查看四天或十天的分组趋势与汇总。使用真实消费数据后验证账期边界、费用归集和账单对账。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invoice-history",
