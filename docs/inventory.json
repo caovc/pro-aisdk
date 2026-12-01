@@ -1360,10 +1360,12 @@
       "access": "free",
       "status": "partial",
       "localIds": [
-        "starter-prompts"
+        "starter-prompts",
+        "free-starter-prompts"
       ],
       "section": "Composer",
-      "remaining": "支持预设提示和修改；尚缺按用户使用历史个性化推荐。"
+      "remaining": "支持预设提示和修改；尚缺按用户使用历史个性化推荐。",
+      "license": "MIT"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-window",
@@ -1487,9 +1489,12 @@
       "group": "component",
       "label": "Limit reached",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "limit-reached"
+      ],
+      "section": "Answers",
+      "remaining": "本地计时和容量请求已实现；服务端配额刷新、计费周期和跨端恢复尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-sources",
@@ -1622,9 +1627,13 @@
       "group": "component",
       "label": "Markdown",
       "access": "free",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "source-only",
+      "localIds": [
+        "free-markdown"
+      ],
+      "section": "Answers",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/edit-region",
@@ -1732,10 +1741,12 @@
       "access": "free",
       "status": "partial",
       "localIds": [
-        "chat-thread"
+        "chat-thread",
+        "free-chat-thread"
       ],
       "section": "Screens",
-      "remaining": "可追加消息；待核验完整的流式消息生命周期与辅助功能。"
+      "remaining": "可追加消息；待核验完整的流式消息生命周期与辅助功能。",
+      "license": "MIT"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/panel-dock",
@@ -1823,9 +1834,12 @@
       "group": "component",
       "label": "Connector sync",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "connector-sync"
+      ],
+      "section": "Configuration",
+      "remaining": "本地演示成功、错误与重试；外部连接器、增量同步和幂等性待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/instructions-editor",
@@ -2231,9 +2245,12 @@
       "group": "component",
       "label": "Agent run tree",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "agent-run-tree"
+      ],
+      "section": "Progress",
+      "remaining": "可展开样本步骤并检查结果；实际并发子任务事件与恢复流程尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-card",
@@ -2242,10 +2259,12 @@
       "access": "free",
       "status": "partial",
       "localIds": [
-        "thinking-state"
+        "thinking-state",
+        "free-tool-call-card"
       ],
       "section": "Progress",
-      "remaining": "可展开样本工具状态；单次调用的参数、结果和真实事件流尚待联接。"
+      "remaining": "可展开样本工具状态；单次调用的参数、结果和真实事件流尚待联接。",
+      "license": "MIT"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-inbox",
@@ -2378,9 +2397,12 @@
       "group": "component",
       "label": "Decision inbox",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "decision-inbox"
+      ],
+      "section": "Approvals",
+      "remaining": "支持接受、拒绝和查看本地历史；服务端并发决定、鉴权和审计持久化尚待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-approval",
@@ -2410,10 +2432,11 @@
       "access": "outside-free-filter",
       "status": "partial",
       "localIds": [
-        "approval-queue"
+        "approval-queue",
+        "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "已有审批前本地编辑；真实工具参数校验及执行前后追踪待完成。"
+      "remaining": "可在提交草稿前编辑参数或说明；真实工具边界、参数校验和执行结果待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/guardrail-notice",
@@ -2429,9 +2452,12 @@
       "group": "component",
       "label": "Schedule card",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "schedule-card"
+      ],
+      "section": "Approvals",
+      "remaining": "可编辑频率、时间和时区；服务端实际调度、夏令时和跨会话持久化待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-plan",
@@ -2546,9 +2572,12 @@
       "group": "component",
       "label": "File diff",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Code"
+      "status": "partial",
+      "localIds": [
+        "file-diff"
+      ],
+      "section": "Code",
+      "remaining": "可以切换变更上下文；真实文件版本解析、长文件和多段差异待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terminal-result",
@@ -2564,9 +2593,12 @@
       "group": "component",
       "label": "Test run result",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Code"
+      "status": "partial",
+      "localIds": [
+        "test-run-result"
+      ],
+      "section": "Code",
+      "remaining": "样本用例可按结果过滤并展示失败详情；真实执行器和测试历史尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/commit-history",
@@ -3158,9 +3190,12 @@
       "group": "component",
       "label": "Spend breakdown",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "spend-breakdown"
+      ],
+      "section": "Usage & billing",
+      "remaining": "可按工作负载筛选样本账单并计算小计；真实费用导入、币种和对账流程待核验。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invoice-history",
