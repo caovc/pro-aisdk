@@ -6,40 +6,65 @@
       "group": "block",
       "label": "ChatGPT",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-chat-gpt"
+      ],
+      "section": "Chat UIs",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-claude",
       "group": "block",
       "label": "Chat Claude",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-chat-claude"
+      ],
+      "section": "Chat UIs",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-grok",
       "group": "block",
       "label": "Chat Grok",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-chat-grok"
+      ],
+      "section": "Chat UIs",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-openai",
       "group": "block",
       "label": "Generate Speech (OpenAI)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-speech-openai"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-openai",
       "group": "block",
       "label": "Transcribe Audio (OpenAI)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-transcribe-openai"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-text",
@@ -48,9 +73,12 @@
       "access": "free",
       "status": "partial",
       "localIds": [
-        "gateway-chat"
+        "gateway-chat",
+        "free-basics-generate-text"
       ],
-      "remaining": "开发服务器支持文本问答；字符统计、提供商结果与真实凭证调用待核验。"
+      "remaining": "开发服务器支持文本问答；字符统计、提供商结果与真实凭证调用待核验。",
+      "section": "Basics",
+      "license": "MIT"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-stream-text",
@@ -60,153 +88,247 @@
       "status": "partial",
       "localIds": [
         "sdk-stream",
-        "gateway-chat"
+        "gateway-chat",
+        "free-basics-stream-text"
       ],
-      "remaining": "浏览器内 transport 和可选开发服务器覆盖流式文本；真实模型调用和错误重试待使用凭证验收。"
+      "remaining": "浏览器内 transport 和可选开发服务器覆盖流式文本；真实模型调用和错误重试待使用凭证验收。",
+      "section": "Basics",
+      "license": "MIT"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-stream-object",
       "group": "block",
       "label": "Streaming Structured Output",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-stream-object"
+      ],
+      "section": "Basics",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
       "group": "block",
       "label": "OpenAI Structured Output",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-object-openai"
+      ],
+      "section": "Basics",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
       "group": "block",
       "label": "Claude Structured Output",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-object-claude"
+      ],
+      "section": "Basics",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
       "group": "block",
       "label": "Gemini Structured Output",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-object-google"
+      ],
+      "section": "Basics",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
       "group": "block",
       "label": "Generate Image (OpenAI)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-image-openai"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-fal",
       "group": "block",
       "label": "Generate Image (Flux)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-image-fal"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-grok",
       "group": "block",
       "label": "Generate Image (Grok Imagine)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-image-grok"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-google",
       "group": "block",
       "label": "Generate Image (Google Gemini)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-image-google"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs",
       "group": "block",
       "label": "Generate Speech (ElevenLabs)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-generate-speech-elevenlabs"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs",
       "group": "block",
       "label": "Transcribe Audio (ElevenLabs)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-transcribe-elevenlabs"
+      ],
+      "section": "Media",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-exa",
       "group": "block",
       "label": "Search - Exa AI (robust)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-tool-search-exa"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-firecrawl",
       "group": "block",
       "label": "Search - Firecrawl (robust)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-tool-search-firecrawl"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-cheerio",
       "group": "block",
       "label": "Scrape - Cheerio (lightweight)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-tool-scrape-cheerio"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-jina",
       "group": "block",
       "label": "Scrape - Jina AI (advanced)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-tool-scrape-jina"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-markdown-new",
       "group": "block",
       "label": "Scrape - Markdown.new (free)",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-basics-tool-scrape-markdown-new"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-action-gate",
       "group": "block",
       "label": "Jev Action Gate",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-jev-action-gate"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-confidence-router",
       "group": "block",
       "label": "Jev Confidence Router",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "free-jev-confidence-router",
+        "confidence-router"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地按词汇证据和阈值分流；线上模型评分、路由监控与拒答效果待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-search-filter",
       "group": "block",
       "label": "Jev Search Filter",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-jev-search-filter"
+      ],
+      "section": "Tools & Utilities",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-memory-agent",
@@ -214,7 +336,8 @@
       "label": "Eve Long-Term Memory Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent",
@@ -222,7 +345,8 @@
       "label": "Eve Triage Orchestrator Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent",
@@ -230,7 +354,8 @@
       "label": "Eve Scheduled Digest Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-simple-agent",
@@ -238,7 +363,8 @@
       "label": "Eve Simple Tool Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-approval-operations-agent",
@@ -246,7 +372,8 @@
       "label": "Eve Approval-Gated Operations Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-routing",
@@ -254,7 +381,8 @@
       "label": "Agent Routing Pattern",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-email",
@@ -262,7 +390,8 @@
       "label": "JSON Render Email",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop",
@@ -273,7 +402,8 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。"
+      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-chat",
@@ -284,7 +414,8 @@
       "localIds": [
         "stream-chat"
       ],
-      "remaining": "已实现本地发送、停止和重试；同一对话中的模型选择、网络搜索与来源展示尚缺。"
+      "remaining": "已实现本地发送、停止和重试；同一对话中的模型选择、网络搜索与来源展示尚缺。",
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-plan",
@@ -292,7 +423,8 @@
       "label": "Plan",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-confirmation",
@@ -303,7 +435,8 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。"
+      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-sources-chat",
@@ -314,7 +447,8 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "可查看查询结果与证据；聊天消息和引文流的真实联动尚待验收。"
+      "remaining": "可查看查询结果与证据；聊天消息和引文流的真实联动尚待验收。",
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-task-demo",
@@ -322,7 +456,8 @@
       "label": "Task Management Demo",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-queue",
@@ -330,7 +465,8 @@
       "label": "Queue",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-parallel-processing",
@@ -338,7 +474,8 @@
       "label": "Parallel Processing Pattern",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-table",
@@ -346,7 +483,8 @@
       "label": "CSV Editor Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-agentic-context-builder",
@@ -354,7 +492,8 @@
       "label": "HIL Agentic Context Builder",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-chart",
@@ -365,7 +504,8 @@
       "localIds": [
         "data-bars"
       ],
-      "remaining": "已提供可编辑的本地柱状图；尚缺模型驱动的图表工具及跨图形更新。"
+      "remaining": "已提供可编辑的本地柱状图；尚缺模型驱动的图表工具及跨图形更新。",
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-tool",
@@ -373,7 +513,8 @@
       "label": "Tool Execution",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-reasoning-chat",
@@ -381,7 +522,8 @@
       "label": "Reasoning",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-prompt-few-shot",
@@ -389,7 +531,8 @@
       "label": "AI SDK Prompt Few-Shot Editor",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Basics"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/prompt-ui-improver",
@@ -397,7 +540,8 @@
       "label": "Prompt UI Improver",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-enrich-form",
@@ -405,7 +549,8 @@
       "label": "AI Profile Enrichment Form",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/cheerio-scraper",
@@ -413,7 +558,8 @@
       "label": "Cheerio Web Scraper",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jina-scraper",
@@ -421,7 +567,8 @@
       "label": "Jina AI Web Scraper",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-new-scraper",
@@ -429,7 +576,8 @@
       "label": "Cloudflare Markdown.new Web Scraper",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-websearch",
@@ -437,7 +585,8 @@
       "label": "Web Search Tool",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-pdf-ingest",
@@ -445,7 +594,8 @@
       "label": "PDF Analysis Tool",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-image",
@@ -453,7 +603,8 @@
       "label": "Image Generation Demo",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Media"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-inline-citation",
@@ -461,7 +612,8 @@
       "label": "Inline Citations Demo",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-text",
@@ -469,7 +621,8 @@
       "label": "AI SDK Gemini Flash Text",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Basics"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image",
@@ -477,7 +630,8 @@
       "label": "AI SDK Nano Banana Image",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Media"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image-edit",
@@ -485,7 +639,8 @@
       "label": "AI SDK Nano Banana Image Edit",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Media"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/gemini-flash-image-merge",
@@ -493,7 +648,8 @@
       "label": "AI SDK Nano Banana Image Merge",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Media"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern",
@@ -501,7 +657,8 @@
       "label": "Multi-Step Tool Pattern",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-orchestrater-pattern",
@@ -509,7 +666,8 @@
       "label": "Orchestrator-Worker Pattern",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-evaluator-optimizer-pattern",
@@ -517,7 +675,8 @@
       "label": "Evaluator-Optimizer Pattern",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-claude",
@@ -525,7 +684,8 @@
       "label": "Claude Web Search Tool",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-exa",
@@ -533,7 +693,8 @@
       "label": "Exa Web Search Tool",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-exa-2",
@@ -541,7 +702,8 @@
       "label": "@exalabs webSearch Tool",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-firecrawl",
@@ -549,7 +711,8 @@
       "label": "Firecrawl Scrape Tool Chat",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-workflow-basic",
@@ -557,7 +720,8 @@
       "label": "Workflow - URL Analysis",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Workflows"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-tool-approval",
@@ -568,7 +732,8 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。"
+      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-multiple-choice",
@@ -576,7 +741,8 @@
       "label": "HIL Inquire Multiple Choice",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-text",
@@ -584,7 +750,8 @@
       "label": "HIL Inquire Text Input",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-input-lifecycle-hooks",
@@ -592,7 +759,8 @@
       "label": "Tool Input Lifecycle Hooks",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-preliminary-tool-results",
@@ -600,7 +768,8 @@
       "label": "Preliminary Tool Results",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-context",
@@ -608,7 +777,8 @@
       "label": "Tool API Context",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-tool-call-repair",
@@ -616,7 +786,8 @@
       "label": "Tool Call Repair",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-dynamic-tool",
@@ -624,7 +795,8 @@
       "label": "Dynamic Tool",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-choice",
@@ -632,7 +804,8 @@
       "label": "Structured Agent Output: Output.choice",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-array",
@@ -640,7 +813,8 @@
       "label": "Structured Agent Output: Output.array",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-loop-control-stop-when",
@@ -648,7 +822,8 @@
       "label": "Loop Control: stopWhen",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-prepare-step-trim-messages",
@@ -656,7 +831,8 @@
       "label": "PrepareStep: Trim Message History",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-call-options-customer-context",
@@ -664,7 +840,8 @@
       "label": "Call Options: prepareCall",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-experimental-context-tools",
@@ -672,7 +849,8 @@
       "label": "Tool Context: experimental_context",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/examples-chat-base-clone",
@@ -680,7 +858,8 @@
       "label": "Chat-Base Clone",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Chat UIs"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/examples-form-generator",
@@ -688,7 +867,8 @@
       "label": "AI Form Generator",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/sub-agent-orchestrator",
@@ -696,7 +876,8 @@
       "label": "Sub-Agent Orchestrator",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-agent-workflow",
@@ -704,7 +885,8 @@
       "label": "Research Agent Chain",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Workflows"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-hil-plan",
@@ -712,7 +894,8 @@
       "label": "Human in the Loop Plan Builder Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Human-in-the-Loop"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-usecase-marketing-plan-implement",
@@ -720,7 +903,8 @@
       "label": "Marketing Plan & Implement Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-branding",
@@ -728,7 +912,8 @@
       "label": "Branding Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-image-generation",
@@ -736,7 +921,8 @@
       "label": "Brand Product Placement Generator (Nano Banana)",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-mood-image-generation",
@@ -744,7 +930,8 @@
       "label": "Brand Mood Board Generator",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-guidelines-image-generation",
@@ -752,7 +939,8 @@
       "label": "Brand Guidelines Image Generator",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-competitor",
@@ -760,7 +948,8 @@
       "label": "Competitor Research Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-data-analysis",
@@ -768,7 +957,8 @@
       "label": "Data Analysis Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-a11y-audit",
@@ -776,7 +966,8 @@
       "label": "Accessibility Audit Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-seo-audit",
@@ -784,7 +975,8 @@
       "label": "SEO Audit",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-just-bash-marketing",
@@ -792,7 +984,8 @@
       "label": "Marketing agent with skills + readFile",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pattern-just-bash",
@@ -800,7 +993,8 @@
       "label": "Just Bash Skills Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-reddit-validation",
@@ -808,7 +1002,8 @@
       "label": "Reddit Product Validation Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/levee-brand-strategy",
@@ -816,7 +1011,8 @@
       "label": "AI Wizard Brand Strategy",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/levee-user-research",
@@ -824,7 +1020,8 @@
       "label": "Levee User Research",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-shadcn",
@@ -832,7 +1029,8 @@
       "label": "JSON Render Shadcn",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-threejs",
@@ -840,7 +1038,8 @@
       "label": "JSON Render Three.js",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-table",
@@ -848,7 +1047,8 @@
       "label": "JSON Render Data Table",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-sheet-artifact",
@@ -856,7 +1056,8 @@
       "label": "Agent Sheet Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-xlsx-artifact",
@@ -864,7 +1065,8 @@
       "label": "Agent XLSX Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-docx-artifact",
@@ -872,7 +1074,8 @@
       "label": "Agent DOCX Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pdf-artifact",
@@ -880,7 +1083,8 @@
       "label": "Agent PDF Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-slides-artifact",
@@ -888,7 +1092,8 @@
       "label": "Agent Slides Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-text-artifact",
@@ -899,7 +1104,8 @@
       "localIds": [
         "markdown-brief"
       ],
-      "remaining": "可编写和导出摘要；尚缺模型生成与增量文档更新。"
+      "remaining": "可编写和导出摘要；尚缺模型生成与增量文档更新。",
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-document-editor",
@@ -907,7 +1113,8 @@
       "label": "Agent Document Editor",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-code-artifact",
@@ -915,7 +1122,8 @@
       "label": "Agent Code Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-mermaid-artifact",
@@ -923,7 +1131,8 @@
       "label": "Agent Mermaid Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-map-artifact",
@@ -931,7 +1140,8 @@
       "label": "Agent Map Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-canvas-draw-artifact",
@@ -939,7 +1149,8 @@
       "label": "Canvas Draw Artifact",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-generate",
@@ -947,7 +1158,8 @@
       "label": "JSON Render React",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-pdf",
@@ -955,7 +1167,8 @@
       "label": "JSON Render PDF",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-image",
@@ -963,7 +1176,8 @@
       "label": "JSON Render Image",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-brand-pdf",
@@ -971,7 +1185,8 @@
       "label": "Firecrawl Brand PDF",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-landing-page-teardown-pdf",
@@ -979,7 +1194,8 @@
       "label": "Firecrawl Landing Page Teardown PDF",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Real-world Examples"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-remotion",
@@ -987,7 +1203,8 @@
       "label": "JSON Render Remotion",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-parser-export",
@@ -995,7 +1212,8 @@
       "label": "Markdown multi-format file export",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/csv-tsv-json-export",
@@ -1006,7 +1224,8 @@
       "localIds": [
         "format-workbench"
       ],
-      "remaining": "浏览器内表格格式互转；待与公开行为逐项核对转义、文件格式及异常输入。"
+      "remaining": "浏览器内表格格式互转；待与公开行为逐项核对转义、文件格式及异常输入。",
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/xlsx-csv-export",
@@ -1014,7 +1233,8 @@
       "label": "XLSX → CSV export",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-gateway-cache-openai",
@@ -1022,7 +1242,8 @@
       "label": "OpenAI Prompt Caching (AI Gateway)",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-gateway-cache-anthropic",
@@ -1030,7 +1251,8 @@
       "label": "Anthropic Cache Control (AI Gateway)",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Agent Patterns"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-ingest",
@@ -1041,7 +1263,8 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "具备本地文本索引；待实现不同文件格式、索引持久化及入库错误管理。"
+      "remaining": "具备本地文本索引；待实现不同文件格式、索引持久化及入库错误管理。",
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-memory-supermemory",
@@ -1049,7 +1272,8 @@
       "label": "Supermemory Tools",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-chat",
@@ -1061,7 +1285,8 @@
         "retrieval-notebook",
         "knowledge-workbench"
       ],
-      "remaining": "支持本地关键词检索及引文；缺少持久化向量检索与模型基于上下文回答。"
+      "remaining": "支持本地关键词检索及引文；缺少持久化向量检索与模型基于上下文回答。",
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-image-ingest",
@@ -1069,7 +1294,8 @@
       "label": "Local Image Ingest",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-image-search",
@@ -1077,7 +1303,8 @@
       "label": "Local Image Search",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-chunk-compare",
@@ -1088,31 +1315,44 @@
       "localIds": [
         "chunk-inspector"
       ],
-      "remaining": "可比较两种切分结果；待核实原条目的策略、指标和检索影响。"
+      "remaining": "可比较两种切分结果；待核实原条目的策略、指标和检索影响。",
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-composite-scorecard",
       "group": "block",
       "label": "Jev Composite Scorecard",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "composite-scorecard"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "可调权重观察整体评分；真实评估数据与版本持久化待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-output-verifier",
       "group": "block",
       "label": "Jev Output Verifier",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "output-verifier"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "可编辑并验证 JSON 答案；真实模型输出、纠正重试和流式校验待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-loop-breaker",
       "group": "block",
       "label": "Jev Loop Breaker",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "loop-breaker"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "支持重复循环与预算判断；真实工具调用中断及可恢复执行待集成。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-sub-agent-delegation",
@@ -1120,15 +1360,20 @@
       "label": "Jev Sub-agent Delegation",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-best-of-n-judge",
       "group": "block",
       "label": "Jev Best-of-N Judge",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "best-of-n-judge"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "可用本地规则排序候选答案；多模型评委及质量校准待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-infinite-faq",
@@ -1136,7 +1381,8 @@
       "label": "Jev Infinite FAQ",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-tool-permissions",
@@ -1144,7 +1390,8 @@
       "label": "Jev Tool Permissions",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-json-render",
@@ -1152,7 +1399,8 @@
       "label": "Jev JSON Render",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/code-mode-compare",
@@ -1160,7 +1408,8 @@
       "label": "Code Mode Compare",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-aeo-audit",
@@ -1168,23 +1417,32 @@
       "label": "Jev AEO Audit",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-email-tags",
       "group": "block",
       "label": "Jev Email Tags",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "email-tags"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "可按主题和正文提取分类；真实邮箱连接、复杂语义与标签同步待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-table-query",
       "group": "block",
       "label": "Jev Table Query",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "table-query"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "可筛选库存、排序和汇总；模型生成查询和真实数据源适配待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-memory",
@@ -1192,7 +1450,8 @@
       "label": "Jev Memory",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-web-context",
@@ -1200,7 +1459,8 @@
       "label": "Jev + Web Context",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-evals",
@@ -1208,7 +1468,8 @@
       "label": "Jev Evals",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-semantic-clustering",
@@ -1216,15 +1477,20 @@
       "label": "Jev Semantic Clustering",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Tools & Utilities"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-entity-resolution",
       "group": "block",
       "label": "Jev Entity Resolution",
       "access": "pro",
-      "status": "open",
-      "localIds": []
+      "status": "partial",
+      "localIds": [
+        "entity-resolution"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "可比较组织名称辅助合并判断；跨字段消歧和持久化合并待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/spreadsheet-agent",
@@ -1232,39 +1498,60 @@
       "label": "Spreadsheet Agent",
       "access": "pro",
       "status": "open",
-      "localIds": []
+      "localIds": [],
+      "section": "Artifacts"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
       "group": "block",
       "label": "Evaluator Workflow Pattern",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-wdk-workflows-evaluator-workflow"
+      ],
+      "section": "Workflows",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
       "group": "block",
       "label": "Orchestrator-Worker Workflow Pattern",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-wdk-workflows-orchestrator-worfklow"
+      ],
+      "section": "Workflows",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
       "group": "block",
       "label": "Parallel Review Workflow Pattern",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-wdk-workflows-parallel-worfklow"
+      ],
+      "section": "Workflows",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
       "group": "block",
       "label": "Routing Workflow Pattern",
       "access": "free",
-      "status": "open",
-      "localIds": []
+      "status": "source-only",
+      "localIds": [
+        "free-wdk-workflows-routing-worfklow"
+      ],
+      "section": "Workflows",
+      "license": "MIT",
+      "remaining": "本地可查看或下载带许可的上游源码；运行依赖、宿主接入和端到端行为待逐项验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
@@ -1274,9 +1561,12 @@
       "status": "partial",
       "localIds": [
         "workflow-run",
-        "dispatch-room"
+        "dispatch-room",
+        "free-wdk-workflows-sequential-worfklow"
       ],
-      "remaining": "可顺序处理本地任务，查看状态并取消；尚需可恢复的服务端执行和失败重试。"
+      "remaining": "可顺序处理本地任务，查看状态并取消；尚需可恢复的服务端执行和失败重试。",
+      "section": "Workflows",
+      "license": "MIT"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-input",
@@ -1295,45 +1585,60 @@
       "group": "component",
       "label": "Message queue",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "message-queue"
+      ],
+      "section": "Composer",
+      "remaining": "可调整、删除或分派候发提示；同真实流式请求和跨会话恢复联动待验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mode-switcher",
       "group": "component",
       "label": "Mode switcher",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "mode-switcher"
+      ],
+      "section": "Composer",
+      "remaining": "支持本地模式和能力选择；真实工具授权、执行和权限撤销待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mention-menu",
       "group": "component",
       "label": "Mention menu",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "mention-menu"
+      ],
+      "section": "Composer",
+      "remaining": "可筛选并插入样本工作区引用；接入真实文件、成员目录和访问控制待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/slash-command-menu",
       "group": "component",
       "label": "Slash command menu",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "slash-command-menu"
+      ],
+      "section": "Composer",
+      "remaining": "可按名称选命令并插入语法；实际分派、参数校验和错误回报待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-picker",
       "group": "component",
       "label": "Context picker",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "context-picker"
+      ],
+      "section": "Composer",
+      "remaining": "可选择上下文和检查预算；真实文档与模型 tokenizer 尚待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -1349,9 +1654,12 @@
       "group": "component",
       "label": "Prompt enhancer",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "prompt-enhancer"
+      ],
+      "section": "Composer",
+      "remaining": "可保留原文并改写结构；真实模型增强和可逆版本管理待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/starter-prompts",
@@ -1384,9 +1692,12 @@
       "group": "component",
       "label": "Agent mention",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "agent-mention"
+      ],
+      "section": "Composer",
+      "remaining": "可引用样本代理并展示可用状态；实际可用性与任务调度待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-session",
@@ -1462,18 +1773,24 @@
       "group": "component",
       "label": "Follow-up suggestions",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "follow-up-suggestions"
+      ],
+      "section": "Answers",
+      "remaining": "可将建议加入本地对话；模型生成建议和完整流式对话待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/code-block",
       "group": "component",
       "label": "Code block",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "code-block"
+      ],
+      "section": "Answers",
+      "remaining": "支持代码显示、折叠和复制；多语言解析、超大文件及流式边界待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/read-aloud",
@@ -1522,18 +1839,24 @@
       "group": "component",
       "label": "Report output",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "report-output"
+      ],
+      "section": "Answers",
+      "remaining": "可录入分类与反馈；后台审核队列、留存和权限尚待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-compare",
       "group": "component",
       "label": "Model compare",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "model-compare"
+      ],
+      "section": "Answers",
+      "remaining": "支持本地结果对照和偏好选择；同一提示触发多个模型并发请求尚待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/interrupted-reply",
@@ -1542,28 +1865,35 @@
       "access": "outside-free-filter",
       "status": "partial",
       "localIds": [
-        "stream-chat"
+        "stream-chat",
+        "interrupted-reply"
       ],
       "section": "Answers",
-      "remaining": "允许在中途停止并重新生成；保存和恢复中断位置尚待补充。"
+      "remaining": "可保留并继续本地样例回复；真实网络断线重连与服务端续传待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-unavailable",
       "group": "component",
       "label": "Model unavailable",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "model-unavailable"
+      ],
+      "section": "Answers",
+      "remaining": "可选择备选模型；真实提供商容量探测与退避重试待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-answer",
       "group": "component",
       "label": "AI answer",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "ai-answer"
+      ],
+      "section": "Answers",
+      "remaining": "可查看示例回答的引用；流式回答与真实检索证据尚待整合。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-viewer",
@@ -1605,10 +1935,11 @@
       "access": "outside-free-filter",
       "status": "partial",
       "localIds": [
-        "branch-history"
+        "branch-history",
+        "message-branches"
       ],
       "section": "Answers",
-      "remaining": "支持选择和新增本地回答分支；版本持久化与真实回复生成待补。"
+      "remaining": "可切换本地回复版本；流式分支生成和持久化历史待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thinking-state",
@@ -2083,9 +2414,12 @@
       "group": "component",
       "label": "Eval dataset",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "eval-dataset"
+      ],
+      "section": "Evals",
+      "remaining": "可编辑和导出本地精确匹配数据集；团队共享、版本管理及外部评估器待集成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-case-editor",
@@ -2116,18 +2450,24 @@
       "group": "component",
       "label": "Eval run history",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "eval-run-history"
+      ],
+      "section": "Evals",
+      "remaining": "支持本地快照和历史比较；真实评估任务、持久化和重试待集成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-trend",
       "group": "component",
       "label": "Quality trend",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "quality-trend"
+      ],
+      "section": "Evals",
+      "remaining": "可切换观察区间计算样本通过率；真实运行数据和长期趋势存储待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-drop",
@@ -2155,18 +2495,24 @@
       "group": "component",
       "label": "Failure clusters",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "failure-clusters"
+      ],
+      "section": "Evals",
+      "remaining": "可按错误类别分组；真实评估故障采集及自动聚类待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-alerts",
       "group": "component",
       "label": "Quality alerts",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "quality-alerts"
+      ],
+      "section": "Evals",
+      "remaining": "可设置阈值、确认和重新打开告警；后端告警产生、推送和持久化待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/judge-sampling",
@@ -2370,9 +2716,12 @@
       "group": "component",
       "label": "Run estimate",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Bulk runs"
+      "status": "partial",
+      "localIds": [
+        "run-estimate"
+      ],
+      "section": "Bulk runs",
+      "remaining": "可改变输入、输出 token 和费率估价；实时价格、上下文估算和账单核对待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cell-inspector",
@@ -2650,18 +2999,24 @@
       "group": "component",
       "label": "Notification center",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "notification-center"
+      ],
+      "section": "Notifications",
+      "remaining": "可查看、已读、归档与恢复；跨用户授权、推送和跨端状态同步待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-preferences",
       "group": "component",
       "label": "Notification preferences",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "notification-preferences"
+      ],
+      "section": "Notifications",
+      "remaining": "可配置渠道并预览发送决策；真实渠道交付、重试和共享设置存储待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-channels",
@@ -2677,9 +3032,12 @@
       "group": "component",
       "label": "Quiet hours",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "quiet-hours"
+      ],
+      "section": "Notifications",
+      "remaining": "可检查 UTC 示例时间和跨夜时段；用户时区、夏令时和延期送达队列待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/email-unsubscribe",
@@ -3310,9 +3668,12 @@
       "group": "component",
       "label": "Audit log",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "audit-log"
+      ],
+      "section": "Governance",
+      "remaining": "可追加、过滤和导出样本事件；服务端权限、可靠事件源及不可篡改存储待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/moderation-queue",
