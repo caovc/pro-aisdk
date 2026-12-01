@@ -1,3 +1,4 @@
+import { verifyRecordings } from './recordings.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
@@ -315,6 +316,7 @@ try {
   await verifyCoverage(desktop)
   await verifyStream(desktop, url)
   await verifyDesk(desktop, url)
+  await verifyRecordings(desktop, url)
 
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },

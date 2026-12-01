@@ -1,3 +1,5 @@
+import { membershipEntries } from './workspace-members'
+import { recordingEntries } from './recordings'
 import { telemetryEntries } from './observability'
 import { decisionEntries } from './decisions'
 import { freeBlockEntries } from './free-blocks'
@@ -16,7 +18,7 @@ function sourced(entries: DemoEntry[], directory: string) {
 }
 export const groups = [
   { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks')] },
-  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability')] },
+  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members')] },
   { title: 'Templates', entries: sourced(templateEntries,'templates') },
 ]
 
