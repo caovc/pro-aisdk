@@ -1,3 +1,4 @@
+import { freeEntries } from './free'
 import { sdkEntries } from './sdk'
 import { liveEntries } from './live'
 import { artifactEntries } from './artifacts'
@@ -12,6 +13,6 @@ function sourced(entries: DemoEntry[], directory: string) {
 }
 export const groups = [
   { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live')] },
-  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation')] },
+  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free')] },
   { title: 'Templates', entries: sourced(templateEntries,'templates') },
 ]

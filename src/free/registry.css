@@ -1,0 +1,8 @@
+.registry-example {min-width:0;overflow-wrap:anywhere;font-family:inherit;}
+.registry-example pre {overflow:auto;max-width:100%;max-height:24rem;background:#18251f;color:#ecf4ef;padding:1rem;border-radius:.4rem;font: .8rem/1.55 ui-monospace,monospace;white-space:pre;overflow-wrap:normal;}
+.registry-example summary {cursor:pointer;font-weight:600;}
+.reg-links {display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0;}
+.registry-example small {display:block;}
+.reg-prompts {border-bottom:1px solid var(--line,#c8d0ca);padding-bottom:1rem;margin-bottom:1rem;}
+.reg-prompts [data-slot=starter-prompts-list] {list-style:none;padding:0;}
+.reg-prompts [data-slot=starter-prompts-prompt] {margin:.2rem 0;padding:.6rem;border:1px solid var(--line,#c8d0ca);background:var(--surface,#fff);color:inherit;cursor:pointer;border-radius:.4rem;text-align:left;}

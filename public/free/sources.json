@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "starter-prompts-horizontal",
+    "registry": "https://www.aisdkagents.com/r/styles/new-york-v4/starter-prompts-horizontal.json",
+    "page": "https://www.aisdkagents.com/ai-components/starter-prompts",
+    "sha256": "18c92ee4f95219a51f4d736c6555f4429a61bdbeed376a267c0e7e2dd563f9ba",
+    "date": "2026-12-02"
+  },
+  {
+    "slug": "starter-prompts-vertical",
+    "registry": "https://www.aisdkagents.com/r/styles/new-york-v4/starter-prompts-vertical.json",
+    "page": "https://www.aisdkagents.com/ai-components/starter-prompts",
+    "sha256": "9421f2034c4c5c3c9e59d1a69b38271127a99d2d584c00725cb99d55780bbb35",
+    "date": "2026-12-02"
+  },
+  {
+    "slug": "markdown",
+    "registry": "https://www.aisdkagents.com/r/styles/new-york-v4/markdown.json",
+    "page": "https://www.aisdkagents.com/ai-components/markdown",
+    "sha256": "81c62b75b29f78e748c49724a93069527679ec8cfca0724cb72f089601361e2d",
+    "date": "2026-12-02"
+  },
+  {
+    "slug": "chat-thread",
+    "registry": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-thread.json",
+    "page": "https://www.aisdkagents.com/ai-components/chat-thread",
+    "sha256": "9cabc057497db12f78476e5b451a68fbd85b12e79886f14e6f4d517d546c64bf",
+    "date": "2026-12-02"
+  },
+  {
+    "slug": "tool-call-card",
+    "registry": "https://www.aisdkagents.com/r/styles/new-york-v4/tool-call-card.json",
+    "page": "https://www.aisdkagents.com/ai-components/tool-call-card",
+    "sha256": "117d7996356ba7107ea23243f985d20459083c4165cbd2931621016a263b2779",
+    "date": "2026-12-02"
+  }
+]
