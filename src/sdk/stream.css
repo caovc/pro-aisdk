@@ -15,3 +15,4 @@
 .sdk-stream input{min-width:0;flex:1;border:1px solid var(--line,#d5d9d2);background:var(--surface,#fff);color:inherit}
 .sdk-stream form button{color:var(--surface,#fff);background:var(--ink,#20221f)}
 .sdk-stream .sdk-stream-retry{margin-top:10px}
+.sdk-stream{max-width:none;border-color:var(--ink);border-radius:4px;background:var(--paper);min-height:320px;display:flex;flex-direction:column}.sdk-stream-empty{flex:1}.sdk-stream header strong,.sdk-stream li b{color:var(--accent)}.sdk-stream form{margin-top:auto}.sdk-stream form button{background:#eba039;color:#251900;border-color:#cc8826}
