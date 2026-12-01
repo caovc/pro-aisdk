@@ -60,28 +60,34 @@ export function AuditLog() {
 
 const costFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 6 })
 
+const costFields = [
+  { key: 'inputTokens', label: 'Input tokens per run', step: 1 },
+  { key: 'inputRate', label: 'Input cost per million', step: 0.01 },
+  { key: 'outputTokens', label: 'Output tokens per run', step: 1 },
+  { key: 'outputRate', label: 'Output cost per million', step: 0.01 },
+  { key: 'runs', label: 'Runs', step: 1 },
+] as const
+
 export function RunEstimate() {
-  const [inputTokens, setInputTokens] = useState(12000)
-  const [outputTokens, setOutputTokens] = useState(4500)
-  const [inputRate, setInputRate] = useState(0.5)
-  const [outputRate, setOutputRate] = useState(2)
-  const [runs, setRuns] = useState(20)
-  const inputCost = inputTokens * inputRate * runs / 1_000_000
-  const outputCost = outputTokens * outputRate * runs / 1_000_000
+  const [inputs, setInputs] = useState({ inputTokens: '12000', inputRate: '0.5', outputTokens: '4500', outputRate: '2', runs: '20' })
+  const inputCost = Number(inputs.inputTokens) * Number(inputs.inputRate) * Number(inputs.runs) / 1_000_000
+  const outputCost = Number(inputs.outputTokens) * Number(inputs.outputRate) * Number(inputs.runs) / 1_000_000
+  const valid = costFields.every(field => {
+    const value = Number(inputs[field.key])
+    return inputs[field.key] !== '' && Number.isFinite(value) && value >= 0 && (field.step !== 1 || Number.isInteger(value))
+  }) && Number.isFinite(inputCost + outputCost)
 
   return <Notebook title="Run cost worksheet" context="USD · Example rates">
     <p>Enter rates per million tokens and the estimated tokens per run.</p>
     <div className="fwo-columns">
-      <label>Input tokens per run<input type="number" min="0" step="1" value={inputTokens} onChange={event => setInputTokens(Math.max(0, Math.round(Number(event.target.value))))} /></label>
-      <label>Input cost per million<input type="number" min="0" step="0.01" value={inputRate} onChange={event => setInputRate(Math.max(0, Number(event.target.value)))} /></label>
-      <label>Output tokens per run<input type="number" min="0" step="1" value={outputTokens} onChange={event => setOutputTokens(Math.max(0, Math.round(Number(event.target.value))))} /></label>
-      <label>Output cost per million<input type="number" min="0" step="0.01" value={outputRate} onChange={event => setOutputRate(Math.max(0, Number(event.target.value)))} /></label>
+      {costFields.map(field => <label key={field.key}>{field.label}
+        <input type="number" min="0" step={field.step} value={inputs[field.key]} onChange={event => setInputs({ ...inputs, [field.key]: event.target.value })} />
+      </label>)}
     </div>
-    <label>Runs<input type="number" min="0" step="1" value={runs} onChange={event => setRuns(Math.max(0, Math.round(Number(event.target.value))))} /></label>
-    <dl className="fwo-estimate" aria-live="polite">
+    {valid ? <dl className="fwo-estimate" aria-live="polite">
       <div><dt>Input cost</dt><dd>{costFormat.format(inputCost)}</dd></div>
       <div><dt>Output cost</dt><dd>{costFormat.format(outputCost)}</dd></div>
       <div><dt>Total estimate</dt><dd>{costFormat.format(inputCost + outputCost)}</dd></div>
-    </dl>
+    </dl> : <p role="status">Enter valid nonnegative rates, token counts, and run count.</p>}
   </Notebook>
 }

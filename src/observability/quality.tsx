@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { caseSeed, emptyCase, failureGroups, passes, rate, runSeed } from './quality-model'
 import type { CaseDraft, EvaluationCase, Run } from './quality-model'
@@ -36,6 +36,7 @@ function Cases({ items, onEdit, onRemove }: {
 }
 
 export function EvalDataset() {
+  const editor = useRef<HTMLFormElement>(null)
   const [items, setItems] = useState(caseSeed)
   const [draft, setDraft] = useState<CaseDraft>(emptyCase)
   const [editing, setEditing] = useState<string>()
@@ -68,6 +69,7 @@ export function EvalDataset() {
     setEditing(item.id)
     setDraft(item)
     setMessage(`Editing ${item.label}.`)
+    editor.current?.querySelector('input')?.focus()
   }
 
   function remove(item: EvaluationCase) {
@@ -77,7 +79,7 @@ export function EvalDataset() {
   }
 
   return <Notebook title="Pickup test cases" context={`${items.length} cases`}>
-    <form onSubmit={save} className="fwo-stack">
+    <form ref={editor} onSubmit={save} className="fwo-stack">
       <h4>{editing ? 'Edit test case' : 'Add a test case'}</h4>
       <CaseEditor draft={draft} onChange={setDraft} />
       <div className="fwo-actions"><button className="fwo-primary">{editing ? 'Update case' : 'Add case'}</button>
