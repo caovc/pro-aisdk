@@ -76,19 +76,17 @@ try {
     await view.evaluate(async node => {
       // Keep all demo styling, constrain the surrounding documentation canvas.
       Object.assign(node.style, { width: '528px', maxWidth: 'none', padding: '0', margin: '0', minHeight: '0', border: '0', background: '#fff', display: 'block' })
-      const colors = { '--ink': '#202128', '--surface': '#fff', '--surface-subtle': '#f6f6f8', '--paper': '#fff', '--line': '#d9dae0', '--muted': '#666873', '--accent': '#5748ac', '--accent-soft': '#efedfa' }
-      for (const [name, value] of Object.entries(colors)) node.style.setProperty(name, value)
       await document.fonts.ready
-      node.scrollIntoView({ block: 'start', behavior: 'instant' })
+      node.scrollIntoView({ block: 'center', behavior: 'instant' })
     })
-    const clip = await view.evaluate(node => {
+    const clip = await view.evaluate((node, heightLimit) => {
       const target = node.children.length === 1 ? node.firstElementChild : node
       const box = target.getBoundingClientRect()
       return {
         x: Math.max(0, Math.floor(box.left + scrollX)), y: Math.max(0, Math.floor(box.top + scrollY)),
-        width: Math.min(528, Math.ceil(box.width)), height: Math.min(310, Math.ceil(box.height)), scale: 1.08,
+        width: Math.min(528, Math.ceil(box.width)), height: Math.min(heightLimit, Math.ceil(box.height)), scale: 1.08,
       }
-    })
+    }, ['approval-queue', 'sdk-stream'].includes(entry.id) ? 410 : 310)
     if (clip.height < 35 || clip.width < 100) throw new Error('Unexpected preview dimensions for ' + entry.id)
     const { data } = await cdp.send('Page.captureScreenshot', {
       format: 'webp', quality: 78, clip, fromSurface: true, captureBeyondViewport: true,
