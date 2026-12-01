@@ -1,5 +1,6 @@
 import { verifyRecordings } from './recordings.mjs'
 import assert from 'node:assert/strict'
+import { verifyLicensed } from './licensed.mjs'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
@@ -50,9 +51,10 @@ function readCards(cards) {
 
 async function verifyGallery(page, url) {
   const main = page.getByRole('main')
-  const heading = entryHeading(page, 'Pattern library')
+  const heading = entryHeading(page, 'Pattern library for AI SDK')
   const cards = galleryCards(page)
   const search = main.getByRole('searchbox', { name: 'Search patterns' })
+  const topics = main.getByRole('combobox', { name: 'Filter by topic' })
 
   await page.goto(url.href)
   await heading.waitFor()
@@ -74,6 +76,23 @@ async function verifyGallery(page, url) {
     'Each card appears under exactly one category')
   await main.getByRole('button', { name: 'All', exact: true }).click()
   assert.equal(await cards.count(), links.length)
+
+  const writingIds = new Set(inventory.entries.filter(item => item.section === 'Writing').flatMap(item => item.localIds))
+  await topics.selectOption('Writing')
+  assert.deepEqual(await readCards(cards), links.filter(link => writingIds.has(link.href.slice(1))),
+    'Topic choices filter by the mapped catalog sections')
+  await search.fill('prose diff')
+  await cards.and(main.getByRole('link', { name: 'Prose diff', exact: true })).click()
+  await entryHeading(page, 'Prose diff').waitFor()
+  await page.goBack()
+  await heading.waitFor()
+  assert.equal(await topics.inputValue(), 'Writing', 'Back restores the gallery topic')
+  assert.equal(await cards.count(), 1, 'Topic and search filters combine')
+  await main.getByRole('button', { name: 'Blocks', exact: true }).click()
+  assert.equal(await topics.inputValue(), '', 'Changing the primary category clears the topic')
+  assert.equal(await topics.getByRole('option', { name: 'Writing', exact: true }).count(), 0,
+    'Only topics with entries in the selected category are offered')
+  await main.getByRole('button', { name: 'All', exact: true }).click()
 
   await search.fill('  sdk stream console  ')
   const streamCard = cards.and(main.getByRole('link', { name: 'SDK stream console', exact: true }))
@@ -164,7 +183,7 @@ async function verifyIndex(page, url, galleryLinks) {
   await page.goto(new URL('#missing-smoke-test-route', url).href)
   await main.getByRole('heading', { name: 'Entry unavailable' }).waitFor()
   await main.getByRole('link', { name: 'Return to the library' }).click()
-  await entryHeading(page, 'Pattern library').waitFor()
+  await entryHeading(page, 'Pattern library for AI SDK').waitFor()
 }
 
 async function verifyCoverage(page) {
@@ -264,7 +283,7 @@ async function verifyMobile(page, url, links) {
   const index = page.getByRole('complementary', { name: 'Library index' })
   const browse = page.getByRole('button', { name: /Browse library/ })
   await page.goto(url.href)
-  await entryHeading(page, 'Pattern library').waitFor()
+  await entryHeading(page, 'Pattern library for AI SDK').waitFor()
   const overflows = []
   await recordOverflow(page, 'Pattern library', overflows)
   await page.getByRole('main').getByRole('button', { name: 'Templates', exact: true }).click()
@@ -317,6 +336,7 @@ try {
   await verifyStream(desktop, url)
   await verifyDesk(desktop, url)
   await verifyRecordings(desktop, url)
+  await verifyLicensed(desktop, url)
 
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },

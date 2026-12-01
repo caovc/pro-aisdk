@@ -16,7 +16,7 @@ let entries
 try {
   const { groups } = await vite.ssrLoadModule('/src/library.ts')
   entries = groups.flatMap(group => group.entries).filter(entry =>
-    !['free', 'free-blocks', 'live'].includes(entry.directory))
+    !['free-blocks', 'live'].includes(entry.directory))
 } finally {
   await vite.close()
 }
@@ -72,6 +72,7 @@ try {
     await page.waitForFunction(title => document.title.includes(title), entry.title)
     const view = page.locator('.preview:visible')
     await view.waitFor()
+    if (entry.directory === 'free') await view.locator('.registry-stage').waitFor()
     await setDemoState(entry.id, view)
     await view.evaluate(async node => {
       // Keep all demo styling, constrain the surrounding documentation canvas.
@@ -80,13 +81,13 @@ try {
       node.scrollIntoView({ block: 'center', behavior: 'instant' })
     })
     const clip = await view.evaluate((node, heightLimit) => {
-      const target = node.children.length === 1 ? node.firstElementChild : node
+      const target = node.querySelector('.registry-stage') ?? (node.children.length === 1 ? node.firstElementChild : node)
       const box = target.getBoundingClientRect()
       return {
         x: Math.max(0, Math.floor(box.left + scrollX)), y: Math.max(0, Math.floor(box.top + scrollY)),
         width: Math.min(528, Math.ceil(box.width)), height: Math.min(heightLimit, Math.ceil(box.height)), scale: 1.08,
       }
-    }, ['approval-queue', 'sdk-stream'].includes(entry.id) ? 410 : 310)
+    }, 760)
     if (clip.height < 35 || clip.width < 100) throw new Error('Unexpected preview dimensions for ' + entry.id)
     const { data } = await cdp.send('Page.captureScreenshot', {
       format: 'webp', quality: 78, clip, fromSurface: true, captureBeyondViewport: true,

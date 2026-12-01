@@ -1,0 +1,25 @@
+.gallery-topics {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 520;
+}
+.gallery-topics select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.gallery-topics select:hover { border-color: #b6b6bf; }
+@media (max-width: 700px) {
+  .gallery-topics { font-size: 12px; }
+  .gallery-topics select { min-height: 35px; }
+}

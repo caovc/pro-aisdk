@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 're
 import { createRoot } from 'react-dom/client'
 import { catalog, groups, type CatalogEntry } from './library'
 import Gallery from './Gallery'
+import references from 'virtual:gallery-references'
 import './site.css'
 
 const repo = 'https://github.com/caovc/pro-aisdk'
@@ -37,6 +38,7 @@ function LibraryIndex({ route, open, close }: { route: string; open: boolean; cl
 
 function Example({ entry }: { entry: CatalogEntry }) {
   const [tab, setTab] = useState('Preview')
+  const referencePages = references[entry.id] ?? []
   const source = repo + '/tree/main/src/' + entry.directory
   const group = groups.find(group => group.title === entry.group)!
   const next = group.entries[group.entries.findIndex(item => item.id === entry.id) + 1]
@@ -48,7 +50,13 @@ function Example({ entry }: { entry: CatalogEntry }) {
       <div className="demo-toolbar">
         <div className="view-switch">{['Preview', 'Usage'].map(name =>
           <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</div>
-        <a href={source}>Source <i className="external-icon" aria-hidden="true"/></a>
+        <div className="example-links">
+          {referencePages.length === 1 && <a href={referencePages[0].url} target="_blank" rel="noreferrer">Reference ↗</a>}
+          {referencePages.length > 1 && <details><summary>References ({referencePages.length})</summary>
+            <div>{referencePages.map(page => <a key={page.url} href={page.url} target="_blank" rel="noreferrer">{page.label} ↗</a>)}</div>
+          </details>}
+          <a href={source}>Source ↗</a>
+        </div>
       </div>
       <div className="preview" hidden={tab !== 'Preview'}><entry.Demo /></div>
       {tab === 'Usage' && <section className="use"><h2>Usage</h2>
@@ -64,6 +72,7 @@ function App() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
+  const [topic, setTopic] = useState('')
   const galleryScroll = useRef(0)
   useEffect(() => {
     function navigate(event: HashChangeEvent) {
@@ -87,7 +96,8 @@ function App() {
       <a className="repo-link" href={repo}>GitHub <i className="external-icon" aria-hidden="true"/></a>
     </div></header>
     {isNotes ? <Suspense fallback={<p className="loading">Loading coverage…</p>}><ProjectNotes /></Suspense> :
-      route === 'library' ? <Gallery category={category} query={query} setCategory={setCategory} setQuery={setQuery}/> : <>
+      route === 'library' ? <Gallery category={category} query={query} topic={topic} setTopic={setTopic}
+        setCategory={value => { setCategory(value); setTopic('') }} setQuery={setQuery}/> : <>
         <button className="browse" aria-controls="detail-index" aria-expanded={open} onClick={() => setOpen(!open)}>
           Browse library <span aria-hidden="true">{open ? '−' : '+'}</span>
         </button>

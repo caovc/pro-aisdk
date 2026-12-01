@@ -1,0 +1,39 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./licensed";
+@source "./StarterPromptsVertical.tsx";
+@theme inline {
+  --color-background: var(--free-background);
+  --color-foreground: var(--free-foreground);
+  --color-card-foreground: var(--free-foreground);
+  --color-card: var(--free-background);
+  --color-muted-foreground: var(--free-muted-ink);
+  --color-muted: var(--free-soft);
+  --color-ring: var(--free-muted-ink);
+  --color-border: var(--free-line);
+}
+.registry-stage {
+  --free-background: #fff; --free-foreground: #202123; --free-muted-ink: #68696d; --free-soft: #f1f1f2; --free-line: #dedee0;
+  --background: var(--free-background); --foreground: var(--free-foreground); --card: white; --muted: var(--free-soft);
+  --muted-foreground: var(--free-muted-ink); --border: var(--free-line);
+  color: var(--free-foreground); min-height: 310px; display: grid; justify-items: center; align-content: center; gap: 15px;
+}
+.registry-stage button { color: inherit; }
+.registry-paper,.registry-chat,.registry-tool { width: min(100%,550px); background: white; border: 1px solid var(--free-line); border-radius: 15px; padding: 18px; }
+.registry-paper pre { margin: 0; border: 0; }
+.registry-stage :is(table,th,td) { border-collapse: collapse; }
+.registry-stage button:not(.registry-pill) { font-family: inherit; }
+.registry-modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.registry-modes button,.registry-pill { border: 0; border-radius: 18px; padding: 6px 10px; font-size: 12px; background: transparent; }
+.registry-modes button[aria-pressed=true],.registry-pill { background: #ececed; }
+.registry-thread-context { max-width: min(100%,550px); padding: 7px 12px; background: #f0f0f1; border-radius: 15px; font-size: 14px; }
+.registry-suggestions { width: min(100%,520px); }
+.registry-suggestions ul { list-style: none; padding-inline-start: 0; }
+.registry-stage [data-slot] button { border: 0; }
+.registry-chat { display: flex; flex-direction: column; gap: 12px; }
+.registry-chat [data-slot="chat-thread"] { height: 320px; }
+.registry-chat form { display: flex; gap: 8px; background: #f3f3f4; border-radius: 18px; padding: 5px; }
+.registry-chat form input { width: 0; flex: 1; border: 0; background: none; padding-inline: 10px; font-size: 13px; }
+.registry-chat form button { border: 0; border-radius: 15px; background: white; padding: 5px 12px; }
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

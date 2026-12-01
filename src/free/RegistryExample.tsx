@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
-import { StarterPromptsVertical } from './StarterPromptsVertical'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import './registry.css'
+
+const LiveExamples = lazy(() => import('./LiveExamples'))
 
 export const names = {
   'starter-prompts': 'Starter prompts',
@@ -10,19 +11,6 @@ export const names = {
 }
 export type Item = keyof typeof names
 
-const prompts = [
-  {id:'one', text:'Plan a new research notebook.',recent:true},
-  {id:'two', text:'Find a matching field note.',requires:'search'},
-  {id:'three', text:'Draft an editorial outline.'},
-]
-
-function Prompts() {
-  const [search, setSearch] = useState(false)
-  const [message, setMessage] = useState('')
-  return <div className="reg-prompts"><label><input type="checkbox" checked={search} onChange={e=>setSearch(e.target.checked)}/> Enable search tool</label>
-    <StarterPromptsVertical prompts={prompts} title="Start a session" max={2} tools={search ? ['search'] : []} onSelect={p => setMessage(p.text)}/>
-    {message && <p role="status">Selected prompt · {message}</p>}</div>
-}
 type Registry = {files:{path:string;content:string}[]; dependencies:string[]}
 function Source({slug}:{slug:string}) {
   const [registry,setRegistry] = useState<Registry | null>(null)
@@ -44,9 +32,9 @@ export function RegistryExample({item}:{item:Item}) {
   const slug = item === 'starter-prompts' ? item+'-'+variant : item
   const base = import.meta.env.BASE_URL+'free/'
   return <section className="registry-example" aria-label={names[item]+' source files'}>
-    {item === 'starter-prompts' && <Prompts/>}
-    {item === 'starter-prompts' && <label>Source variant <select value={variant} onChange={e=>setVariant(e.target.value)}><option>vertical</option><option>horizontal</option></select></label>}
-    <Source key={slug} slug={slug}/>
+    <Suspense fallback={<p>Loading preview…</p>}><LiveExamples item={item} variant={variant}/></Suspense>
+    {item === 'starter-prompts' && <label>Layout <select value={variant} onChange={e=>setVariant(e.target.value)}><option>vertical</option><option>horizontal</option></select></label>}
+    <details className="registry-files"><summary>Licensed source files</summary><Source key={slug} slug={slug}/></details>
     <div className="reg-links"><a href={base+slug+'.zip'} download>Download source + license</a><a href={'https://www.aisdkagents.com/ai-components/'+item}>Upstream component ↗</a></div>
     <small>Copyright (c) aisdkagents.com · <a href={base+'LICENSE.txt'}>MIT license</a></small>
   </section>
