@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { mediaHandler } from './media.mjs'
 import { streamText } from 'ai'
 
 const maxBytes = 32768
@@ -22,9 +23,11 @@ function textMessages(body) {
   if (result.at(-1).role === 'user') return result
 }
 
-export function createChatServer(model) {
+export function createChatServer(model, inferMedia) {
+  const handleMedia = mediaHandler(inferMedia)
   let active = 0
   return createServer(async (req, res) => {
+    if (req.url?.startsWith('/api/media/')) return handleMedia(req, res)
     if (req.url !== '/api/chat') return reject(res, 404, 'Unknown route.')
     if (req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
     try {

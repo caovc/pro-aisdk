@@ -1,4 +1,7 @@
+import { Button } from '../../ui/button'
+import { Textarea } from '../../ui/textarea'
 import { useEffect, useRef, useState } from 'react'
+import { DeviceSpeech, MediaProvider } from './media-service'
 import cues from './audio-fixtures/cues.json'
 import waveforms from './audio-fixtures/waveforms.json'
 import './audio.css'
@@ -97,15 +100,16 @@ function Speak({ initialVoice }: { initialVoice: Voice }) {
   return <>
     <p>Listen to an original script with an offline studio voice. New words are spelled aloud.</p>
     <div className="fwa-line"><label htmlFor="fwa-text">Script <small>{text.length}/200</small></label>
-      <div className="fwa-options" aria-label="Example scripts">{scripts.map((s,i) => <button key={s} disabled={busy} aria-label={'Use ' + titles[i]} aria-pressed={s === text} onClick={() => edit(s)}>{i + 1}</button>)}</div></div>
+      <div className="fwa-options" aria-label="Example scripts">{scripts.map((s,i) => <Button variant="ghost" key={s} disabled={busy} aria-label={'Use ' + titles[i]} aria-pressed={s === text} onClick={() => edit(s)}>{i + 1}</Button>)}</div></div>
     <form onSubmit={e => {e.preventDefault(); void generate()}}>
-      <textarea id="fwa-text" maxLength={200} value={text} disabled={busy} onChange={e => edit(e.target.value)}/>
+      <Textarea id="fwa-text" maxLength={200} value={text} disabled={busy} onChange={e => edit(e.target.value)}/>
       <div className="fwa-controls"><label>Voice<select disabled={busy} value={voice} onChange={e => {setVoice(e.target.value as Voice);setTrack(null)}}>{Object.entries(names).map(([value,name]) => <option key={value} value={value}>{name}</option>)}</select></label>
-        <button className="fwa-submit" disabled={!supported || busy}>{busy ? 'Preparing audio…' : 'Generate speech'}</button></div>
+        <Button type="submit" className="fwa-submit" disabled={!supported || busy}>{busy ? 'Preparing audio…' : 'Generate speech'}</Button></div>
       {!supported && <small>Enter an English script using letters, numbers and basic punctuation.</small>}
     </form>
     <div role="status">{error || (track ? 'Audio ready to play.' : '')}</div>
     {track && <Player track={track} label="Generated speech"/>}
+    <DeviceSpeech text={text}/>
   </>
 }
 
@@ -158,14 +162,14 @@ function Recording({
   return (
     <div className="fwa-recording">
       <div className="fwa-transport">
-        <button
+        <Button variant="ghost"
           type="button"
           className="fwa-play"
           aria-label={playing ? 'Pause recording' : 'Play recording'}
           onClick={() => void toggle()}
         >
           <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>
-        </button>
+        </Button>
         <span className="fwa-clock">
           {stamp(position)} <small>/ {duration ? stamp(duration) : '–:––'}</small>
         </span>
@@ -270,9 +274,9 @@ function Transcribe({ voice }: { voice: Voice }) {
           setVisible(false)
         }}
       />
-      <button className="fwa-submit" disabled={visible} onClick={() => setVisible(true)}>
+      <Button variant="outline" className="fwa-submit" disabled={visible} onClick={() => setVisible(true)}>
         Transcribe sample
-      </button>
+      </Button>
       <div aria-live="polite">
         {visible && (
           <div className="fwa-transcript">
@@ -292,5 +296,6 @@ export default function AudioPreview({ slug }: { slug: string }) {
   return <section key={slug} className={generate?'fwa':'fwa fwa-transcriber'} aria-label={generate ? 'Speech generator' : 'Audio transcription'}>
     <header><span aria-hidden="true">♫</span><div><small>{eleven ? 'ElevenLabs' : 'OpenAI'} pattern · local audio</small><h3>{generate ? 'Speech studio' : 'Audio transcript'}</h3></div></header>
     {generate ? <Speak initialVoice={voice}/> : <Transcribe voice={voice}/>}
+    <MediaProvider slug={slug} initialText={scripts[0]}/>
   </section>
 }

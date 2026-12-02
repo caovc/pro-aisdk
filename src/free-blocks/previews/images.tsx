@@ -1,4 +1,7 @@
+import { Textarea } from '../../ui/textarea'
+import { Button } from '../../ui/button'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { MediaProvider } from './media-service'
 import './images.css'
 
 const size = 1024
@@ -179,10 +182,10 @@ export function synthesizeLandscape(prompt: string, style: 'natural' | 'graphic'
 }
 
 export default function ImagePreview({ slug }: { slug: string }) {
-  return Object.hasOwn(variants, slug) ? <ImageWorkbench key={slug} variant={variants[slug]} /> : null
+  return Object.hasOwn(variants, slug) ? <ImageWorkbench key={slug} slug={slug} variant={variants[slug]} /> : null
 }
 
-function ImageWorkbench({ variant }: { variant: Variant }) {
+function ImageWorkbench({ slug, variant }: { slug: string; variant: Variant }) {
   const [prompt, setPrompt] = useState(variant.prompt)
   const [frame, setFrame] = useState<Frame>('Square')
   const [result, setResult] = useState<{ source: string; prompt: string; frame: Frame }>()
@@ -214,12 +217,12 @@ function ImageWorkbench({ variant }: { variant: Variant }) {
 
   return <section aria-label={variant.title} className="fw-image-workbench" data-layout={variant.layout} data-style={variant.id}>
     <header className="fw-image-heading">
-      <span className="fw-image-mark" aria-hidden="true" />
+      <div className="fw-image-symbols" aria-hidden="true"><span>✧</span><span className="fw-image-mark" /><span>◉</span></div>
       <div><h3>{variant.title}</h3><p>{variant.description}</p></div>
     </header>
     <form className="fw-image-form" onSubmit={generate}>
       <label htmlFor={field}>Image prompt</label>
-      <textarea id={field} rows={3} maxLength={limit} value={prompt} aria-describedby={description}
+      <Textarea id={field} rows={3} maxLength={limit} value={prompt} aria-describedby={description}
         onChange={event => setPrompt(event.currentTarget.value)} placeholder="Describe a landscape, color, or time of day" />
       <div className="fw-image-controls">
         <label className="fw-image-frame" htmlFor={field + '-framing'}>Framing
@@ -229,7 +232,7 @@ function ImageWorkbench({ variant }: { variant: Variant }) {
           </select>
         </label>
         <span className="fw-image-count" aria-label={`${prompt.length} of ${limit} characters`}>{prompt.length.toLocaleString('en-US')} / {limit.toLocaleString('en-US')}</span>
-        <button type="submit" disabled={!prompt.trim() || pending}>{pending ? 'Creating…' : 'Generate image'}</button></div>
+        <Button type="submit" aria-label={pending ? 'Creating image' : 'Generate image'} disabled={!prompt.trim() || pending}><span aria-hidden="true">{pending ? '…' : '↑'}</span></Button></div>
     </form>
     <p id={description} className="fw-image-note">Procedural image rendered in your browser from landscape and color keywords.</p>
     <p role="status" className="fw-image-status">{status}</p>
@@ -238,5 +241,6 @@ function ImageWorkbench({ variant }: { variant: Variant }) {
       <figcaption><span>{frames[result.frame].width} × {frames[result.frame].height} PNG</span>
         <a href={result.source} download={`fieldwork-${variant.id}.png`}>Download image</a></figcaption>
     </figure>}
+    <MediaProvider slug={slug} initialText={variant.prompt}/>
   </section>
 }

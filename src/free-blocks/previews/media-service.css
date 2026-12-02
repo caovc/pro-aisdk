@@ -1,0 +1,8 @@
+.fw-media-provider { margin-top:.6rem; padding-top:.65rem; border-top:1px solid var(--line,#ddd); font-size:.78rem; color:var(--muted,#5a5b63); }
+.fw-media-provider summary { width:fit-content; cursor:pointer; }
+.fw-media-provider form,.fw-media-provider[open]>label { display:grid; gap:.5rem; margin-top:.6rem; }
+.fw-media-provider p,.fw-media-provider output { margin:.35rem 0; line-height:1.5; }
+.fw-media-provider label { display:grid; gap:.3rem; font-weight:550; }
+.fw-media-provider :is(textarea,select,input) { box-sizing:border-box; min-width:0; width:100%; padding:.55rem; font:inherit; border:1px solid var(--line,#ddd); border-radius:6px; }
+.fw-media-provider button { margin:.25rem .5rem .25rem 0; padding:.4rem .65rem; border:1px solid var(--line,#ddd); border-radius:6px; background:var(--surface,#fff); font:inherit; color:var(--ink,#212121); }
+.fw-media-provider :is(img,audio) { max-width:100%; max-height:30rem; }
