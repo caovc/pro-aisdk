@@ -65,7 +65,7 @@ export function SharedConfirmations({prepared}:{prepared?:Proposal}={}) {
   const [queue, setQueue] = useState<Queue | null>(null)
   const [libraries, setLibraries] = useState<Library[]>([])
   const [login, setLogin] = useState(false)
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(Boolean(prepared))
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [subject, setSubject] = useState('Review the North Dock notes')
@@ -96,13 +96,19 @@ export function SharedConfirmations({prepared}:{prepared?:Proposal}={}) {
     const timer = window.setTimeout(() => { void run(() => load(queue.owner)) }, Math.max(100, next - Date.now() + 100))
     return () => window.clearTimeout(timer)
   }, [expanded, queue, busy, notice])
+  function libraryKey(name:string){return 'fieldwork.review-library.'+name+'.'+(prepared?.id??'queue')}
   async function connect() {
     const session = await workspaceRequest('session')
     if (!session) { setQueue(null); setLogin(true); return }
     const directory = await workspaceRequest('libraries')
     setLibraries(directory.libraries)
     setLogin(false)
-    await load(session.name)
+    let owner=session.name
+    try{
+      const saved=sessionStorage.getItem(libraryKey(session.name))
+      if(saved&&directory.libraries.some((library:Library)=>library.owner===saved))owner=saved
+    }catch{ /* Open the account's own library when tab storage is unavailable. */ }
+    await load(owner)
   }
   async function submit(action: object) {
     if (!queue) return
@@ -111,11 +117,13 @@ export function SharedConfirmations({prepared}:{prepared?:Proposal}={}) {
     return result
   }
 
-  return <details open={prepared?true:undefined} className="fwb-evidence fwb-shared-confirmations" onKeyDown={event => event.stopPropagation()}
-    onToggle={event => {
-      setExpanded(event.currentTarget.open)
-      if (event.currentTarget.open && workspaceService) void run(queue ? () => load(queue.owner) : connect)
-    }}>
+  // Programmatically open review panels may be mounted after the native toggle
+  // notification. Loading follows React state so a reload always reads the receipt.
+  useEffect(()=>{
+    if(expanded&&workspaceService)void run(queue?()=>load(queue.owner):connect)
+  },[expanded])
+  return <details open={expanded} className="fwb-evidence fwb-shared-confirmations" onKeyDown={event => event.stopPropagation()}
+    onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary>Shared approvals</summary>
     {workspaceService ? <>
       {login && <ServerAccount onEnter={() => { void run(connect) }} back={() => setLogin(false)}/>}
@@ -124,7 +132,11 @@ export function SharedConfirmations({prepared}:{prepared?:Proposal}={}) {
         <div className="fwb-actions">
           <label>Review library<NativeSelect value={queue.owner} disabled={busy} onChange={event => {
             const owner = event.target.value
-            void run(async () => { await load(owner); resetKey() })
+            void run(async () => {
+              await load(owner)
+              try{sessionStorage.setItem(libraryKey(queue.name),owner)}catch{ /* Keep the selected library in this tab. */ }
+              resetKey()
+            })
           }}>{libraries.map(library => <NativeSelectOption key={library.owner} value={library.owner}>{library.owner} · {library.role}</NativeSelectOption>)}</NativeSelect></label>
           <Button variant="outline" disabled={busy} onClick={() => void run(() => load(queue.owner))}>Refresh requests</Button>
         </div>

@@ -64,6 +64,16 @@ try{
   assert.equal(db.prepare('SELECT count(*) AS n FROM confirmed_documents').get().n,0)
   await button(review,'Approve request').click();await txt(review,'approved').waitFor()
   assert.equal((await action(editor,{type:'approved'})).status(),200)
+  // Receipt restoration must also work when an already-open details element
+  // mounts without a native toggle notification reaching React.
+  await page.addInitScript(()=>{
+    function skipInitialToggle(event){
+      if(!event.target.matches?.('details.fwb-shared-confirmations[open]'))return
+      event.stopImmediatePropagation()
+      document.removeEventListener('toggle',skipInitialToggle,true)
+    }
+    document.addEventListener('toggle',skipInitialToggle,true)
+  })
   await page.reload()
   await page.getByRole('article',{name:source}).getByText(/Reviewed by draft-editor/).waitFor()
   const documents=page.getByRole('region',{name:'Library documents'})
@@ -72,6 +82,16 @@ try{
   assert.equal(await documents.locator('dd').last().textContent(),instructions)
   assert.deepEqual(JSON.parse(db.prepare('SELECT content FROM confirmed_draft_content WHERE owner=? AND id=?').get(owner.name,id).content),
     {source,destination:'Review inbox',includeQuotes:true,body:instructions})
+  await open(editor,'edit-before-run')
+  await editor.page.getByLabel('Feedback source').fill('Member-owned proposal')
+  await editor.page.getByLabel('Request shared workspace review').check()
+  await button(editor.page,'Use these instructions').click()
+  await editor.page.getByLabel('Review library').selectOption(owner.name)
+  await button(editor.page,'Request shared approval').click()
+  await editor.page.getByRole('article',{name:'Member-owned proposal'}).getByText('pending',{exact:true}).waitFor()
+  await editor.page.reload()
+  await editor.page.getByRole('article',{name:'Member-owned proposal'}).getByText('pending',{exact:true}).waitFor()
+  assert.equal(await editor.page.getByLabel('Review library').inputValue(),owner.name)
   await open(reader,'edit-before-run');await reader.page.getByLabel('Request shared workspace review').check()
   await button(reader.page,'Use these instructions').click();await reader.page.getByLabel('Review library').selectOption(owner.name)
   await txt(reader.page,'Read-only library. An editor can submit this request.').waitFor()
