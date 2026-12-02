@@ -1,11 +1,22 @@
 export type Provider = 'Cedar' | 'Linden'
 export interface Span {
   id: string
+  parentId?: string
+  input?: unknown
+  output?: unknown
   label: string
   startMs: number
   durationMs: number
   detail: string
-  request?: { provider: Provider; status: number; input: number; output: number }
+  request?: { provider: Provider | 'Gallery HTTP' | 'Local HTTP'; status: number; input: number; output: number; http?: HttpExchange }
+}
+export interface HttpExchange {
+  target: 'gallery' | 'diagnostics'
+  method: 'GET'
+  path: string
+  startedAt: string
+  headers: Record<string, string>
+  body: unknown
 }
 export interface RunRecord {
   id: string
@@ -40,6 +51,7 @@ export const hasFailure = (span: Span) => (span.request?.status ?? 200) >= 400
 export function spanCost(span: Span) {
   if (!span.request) return 0
   const { provider, input, output } = span.request
+  if (provider !== 'Cedar' && provider !== 'Linden') return 0
   const rates = pricesPerMillion[provider]
   return (input * rates.input + output * rates.output) / 1_000_000
 }

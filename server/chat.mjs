@@ -1,6 +1,7 @@
 import { createServer } from 'node:http'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { recordingDiagnostics } from './recording-diagnostics.mjs'
 import { mediaHandler } from './media.mjs'
 import { streamText } from 'ai'
 
@@ -25,17 +26,20 @@ function textMessages(body) {
 
 export function createChatServer(model, inferMedia) {
   const handleMedia = mediaHandler(inferMedia)
+  const diagnose = recordingDiagnostics()
   let active = 0
   return createServer(async (req, res) => {
     if (req.url?.startsWith('/api/media/')) return handleMedia(req, res)
-    if (req.url !== '/api/chat') return reject(res, 404, 'Unknown route.')
-    if (req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
+    const diagnostics = req.url === '/api/chat/diagnostics'
+    if (req.url !== '/api/chat' && !diagnostics) return reject(res, 404, 'Unknown route.')
+    if (!diagnostics && req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
     try {
       if (!localHost.test(new URL('http://' + req.headers.host).hostname) ||
         (req.headers.origin && !localHost.test(new URL(req.headers.origin).hostname))) {
         return reject(res, 403, 'Use the local development server.')
       }
     } catch { return reject(res, 403, 'Invalid request origin.') }
+    if (diagnostics) return diagnose(req, res)
     if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return reject(res, 415, 'Expected JSON.')
     if (!model) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
     if (active >= 2) return reject(res, 429, 'Two replies are running. Try again shortly.')
