@@ -6,7 +6,7 @@ import { inviteDuration,inviteUrl,maxSeats,useLocalRecord,useRoster } from './lo
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Textarea } from '../ui/textarea'
-import {useState, type ReactNode} from 'react'
+import {useRef,useState, type ReactNode} from 'react'
 import {reviewEmails,lastOwner,inviteState,uniqueName,checkPolicy,policies,type Role,type Invitation,type Policy} from './membership'
 import './membership.css'
 
@@ -35,9 +35,16 @@ export function InviteMembers() {
   const [input,setInput]=useState('sage@studio.example, noor@studio.example'),[invited,setInvited]=useRoster(),[role,setRole]=useState<Role>('Editor'),[message,setMessage]=useState('')
   const checked=reviewEmails(input,invited), ready=checked.filter(c=>c.state==='ready'),invalid=checked.some(c=>c.state==='invalid')
   const [links,setLinks]=useState<{email:string;url:string}[]>([])
+  const addressField=useRef<HTMLTextAreaElement>(null)
+  function correct(index:number) {
+    const token=Array.from(input.matchAll(/[^\s,;]+/g))[index]
+    if(!token || token.index===undefined)return
+    addressField.current?.focus()
+    addressField.current?.setSelectionRange(token.index,token.index+token[0].length)
+  }
   const seats=maxSeats-invited.length
-  return <Pane title="Invite to the studio"><label>Email addresses<Textarea aria-label="Email addresses" placeholder="Paste a comma-separated list" value={input} onChange={e=>{setInput(e.target.value);setMessage('')}}/></label>
-    {checked.length>0 && <ul className="wm-email-chips">{checked.map((c,i)=><li data-state={c.state} key={i}>{c.email}<small>{c.state==='duplicate'?'already listed':c.state}</small><Button variant="ghost" size="icon-xs" aria-label={'Remove address '+c.email} onClick={()=>setInput(checked.filter((_,n)=>n!==i).map(item=>item.email).join(', '))}>×</Button></li>)}</ul>}
+  return <Pane title="Invite to the studio"><label>Email addresses<Textarea ref={addressField} aria-label="Email addresses" placeholder="Paste a comma-separated list" value={input} onChange={e=>{setInput(e.target.value);setMessage('')}}/></label>
+    {checked.length>0 && <ul className="wm-email-chips">{checked.map((c,i)=><li data-state={c.state} key={i}>{c.state==='invalid'?<Button variant="ghost" size="sm" aria-label={'Correct address '+c.email} onClick={()=>correct(i)}>{c.email}</Button>:c.email}<small>{c.state==='duplicate'?'already listed':c.state}</small><Button variant="ghost" size="icon-xs" aria-label={'Remove address '+c.email} onClick={()=>setInput(checked.filter((_,n)=>n!==i).map(item=>item.email).join(', '))}>×</Button></li>)}</ul>}
     <RoleSelect label="Invitation role" options={['Editor','Reader']} value={role} set={setRole}/>
     <p>{Math.max(0,seats)} of {maxSeats} seats open · {ready.length} requested</p>{ready.length>seats && <p role="alert">Remove addresses or release a reserved seat.</p>}
     <Button variant="outline" disabled={!ready.length||invalid||ready.length>seats} onClick={()=>{void setInvited(latest=>{

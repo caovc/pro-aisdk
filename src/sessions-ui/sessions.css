@@ -97,3 +97,7 @@
 .fws-session-sidebar .fws-primary[aria-label="New thread"],.fws-primary[aria-label="New tab"]{min-width:2.1rem;font-size:1.1rem;line-height:1}
 .fws-row-list button{height:auto;min-height:2.8rem;justify-content:flex-start}
 .fws-row-list button strong,.fws-row-list button small{white-space:normal}
+
+.fws-search-results mark{background:#f8e6ad;color:inherit;border-radius:2px}
+.fws-snippet{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal}
+.fws-thread-preview [data-match=true],.fws-chat-message[data-search-target=true]{border-inline-start:3px solid #7c6942;padding-inline-start:.6rem}

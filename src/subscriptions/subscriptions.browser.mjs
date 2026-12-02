@@ -83,7 +83,9 @@ try {
   // A fresh workspace anchors the proration example at day 15 of a 31-day period.
   const pricingContext=await browser.newContext({viewport:{width:1360,height:920}})
   const pricing=await pricingContext.newPage(),duplicate=await pricingContext.newPage();pricing.on('pageerror',e=>errors.push(e.message))
-  await open(pricing,ids[5]);await btn(pricing,'Preview price change').click()
+  await open(pricing,ids[5])
+  assert.equal(await pricing.getByRole('progressbar',{name:/token usage/}).count(),3)
+  await btn(pricing,'Preview price change').click()
   await txt(pricing,'Due now $19.74 · next renewal $60.00 · change effective Dec 15, 2026').waitFor()
   await open(duplicate,ids[5]);await btn(duplicate,'Preview price change').click()
   await Promise.all([pricing,duplicate].map(tab=>btn(tab,'Confirm plan').click()))

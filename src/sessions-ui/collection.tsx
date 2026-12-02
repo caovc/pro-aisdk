@@ -1,3 +1,5 @@
+import { NativeSelect } from '../ui/native-select'
+import { jumpKey, matchedText, matchingTurns } from './message-search'
 import { AccountThreads } from './share-tools'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -13,6 +15,10 @@ function SessionMeta({ session }: { session: Session }) {
   return <small className="fws-meta">{session.model} · {session.workspace} · {sessionAge(session.updatedAt)}</small>
 }
 
+function Match({text,query}:{text:string;query:string}){
+  return <>{matchedText(text,query).map((part,index)=>part.matched?<mark key={index}>{part.text}</mark>:part.text)}</>
+}
+
 export function ThreadSearch() {
   const { state, update } = useSessionsStore()
   const [query, setQuery] = useState('')
@@ -20,11 +26,16 @@ export function ThreadSearch() {
   const [workspace, setWorkspace] = useState('')
   const [since, setSince] = useState('')
   const [artifacts, setArtifacts] = useState(false)
+  const [matchIndex,setMatchIndex]=useState(0)
   const [selected, setSelected] = useState('')
   const [notice, setNotice] = useState('')
   const header = useId()
   const matches = selectVisibleSessions(state.sessions, { query, model, workspace, since, artifacts })
   const preview = matches.find((session) => session.id === selected) ?? matches[0]
+  const hits=preview?matchingTurns(preview.messages,query):[]
+  const chosen=hits[Math.min(matchIndex,hits.length-1)]
+  const start=chosen===undefined ? Math.max(0,(preview?.messages.length??0)-4) : Math.max(0,chosen-1)
+  const context=preview?.messages.slice(start,chosen===undefined?undefined:chosen+2)??[]
   const spaces = [...new Set(state.sessions.map((session) => session.workspace))]
   const options = ['release', 'proof', 'invitation', 'budget']
 
@@ -32,12 +43,17 @@ export function ThreadSearch() {
     if (!matches.length) return
     const current = matches.findIndex((session) => session.id === preview?.id)
     const next = (current + offset + matches.length) % matches.length
+    setMatchIndex(0)
     setSelected(matches[next].id)
     setNotice('')
   }
 
   function open() {
     if (!preview) return
+    try{
+      sessionStorage.removeItem(jumpKey)
+      if(chosen!==undefined)sessionStorage.setItem(jumpKey,JSON.stringify({session:preview.id,message:preview.messages[chosen].id}))
+    }catch{ /* Storage can be disabled in private browsing. */ }
     update((previous) => openSession(previous, preview.id))
     location.hash = 'chat-screen'
   }
@@ -46,6 +62,7 @@ export function ThreadSearch() {
     <div className="fws-search-head fws-row">
       <label className="fws-sr" htmlFor={header}>Search threads</label>
       <Input id={header} type="search" value={query} placeholder="Search messages, topics, or artifacts…" onChange={(event) => {
+        setMatchIndex(0)
         setQuery(event.currentTarget.value)
         setNotice('')
       }} onKeyDown={(event) => {
@@ -62,30 +79,35 @@ export function ThreadSearch() {
       <div className="fws-row" role="group" aria-label="Model filter">
         {sessionModels.map((entry) => <Button variant="ghost" key={entry} type="button" aria-pressed={model === entry} onClick={() => setModel(model === entry ? '' : entry)}>{entry}</Button>)}
       </div>
-      <label>Updated <select aria-label="Updated" value={since} onChange={(event) => setSince(event.currentTarget.value)}>
+      <label>Updated <NativeSelect aria-label="Updated" value={since} onChange={(event) => setSince(event.currentTarget.value)}>
         <option value="">Any time</option><option value="1">Past day</option><option value="7">Past week</option>
-      </select></label>
-      <label>Workspace <select aria-label="Workspace" value={workspace} onChange={(event) => setWorkspace(event.currentTarget.value)}>
+      </NativeSelect></label>
+      <label>Workspace <NativeSelect aria-label="Workspace" value={workspace} onChange={(event) => setWorkspace(event.currentTarget.value)}>
         <option value="">All</option>{spaces.map((entry) => <option key={entry}>{entry}</option>)}
-      </select></label>
+      </NativeSelect></label>
       <Button variant="ghost" type="button" aria-pressed={artifacts} onClick={() => setArtifacts(!artifacts)}>Artifacts only</Button>
     </div>
     <div className="fws-split fws-search-results">
       <ul className="fws-row-list" aria-label="Matching threads">
         {matches.map((session) => <li key={session.id}><Button variant="ghost" type="button" aria-pressed={preview?.id === session.id} onClick={() => {
+          setMatchIndex(0)
           setSelected(session.id)
           setNotice('')
         }}>
-          <span className="fws-row fws-between"><strong>{session.title}</strong><small>{sessionAge(session.updatedAt)}</small></span>
-          <span className="fws-ellipsis">{session.messages.at(-1)?.text || 'Empty conversation'}</span>
+          <span className="fws-row fws-between"><strong><Match text={session.title} query={query}/></strong><small>{sessionAge(session.updatedAt)}</small></span>
+          <span className="fws-snippet"><Match query={query} text={session.messages[matchingTurns(session.messages,query)[0]]?.text || session.messages.at(-1)?.text || 'Empty conversation'}/></span>
           <small>{session.workspace}{session.artifacts[0] ? ' · ' + session.artifacts[0] : ''}</small>
         </Button></li>)}
         {!matches.length ? <li className="fws-empty">No threads match these filters.</li> : null}
       </ul>
       {preview ? <article className="fws-thread-preview fws-stack" aria-label="Thread preview">
         <div><h3>{preview.title}</h3><SessionMeta session={preview} /></div>
+        {hits.length>1 && <div className="fws-row"><small>Match {hits.indexOf(chosen)+1} of {hits.length}</small>
+          <Button variant="ghost" aria-label="Previous matching turn" onClick={()=>setMatchIndex((hits.indexOf(chosen)+hits.length-1)%hits.length)}>↑</Button>
+          <Button variant="ghost" aria-label="Next matching turn" onClick={()=>setMatchIndex((hits.indexOf(chosen)+1)%hits.length)}>↓</Button></div>}
         <div className="fws-message-list">
-          {preview.messages.slice(-4).map((message) => <p key={message.id} data-role={message.role}>{message.text}</p>)}
+          {start>0 && <small>{start} earlier {start===1?'message':'messages'}</small>}
+          {context.map((message,i) => <p key={message.id} data-role={message.role} data-match={start+i===chosen}><Match text={message.text} query={query}/></p>)}
           {!preview.messages.length ? <p className="fws-meta">No messages yet.</p> : null}
         </div>
         {preview.artifacts.length ? <ul className="fws-file-tags" aria-label="Artifacts">{preview.artifacts.map((artifact) => <li key={artifact}>{artifact}</li>)}</ul> : null}
@@ -101,7 +123,7 @@ export function ThreadSearch() {
     </div>
     <footer className="fws-row fws-between">
       <div className="fws-row" role="group" aria-label="Example searches">{options.map((topic) => (
-        <Button variant="outline" key={topic} type="button" onClick={() => setQuery(topic)}>{topic}</Button>
+        <Button variant="outline" key={topic} type="button" onClick={() => {setMatchIndex(0);setQuery(topic)}}>{topic}</Button>
       ))}</div>
       <small id={`${header}-keys`}>Use ↑ and ↓ to browse, Enter to open.</small>
     </footer>

@@ -1,10 +1,11 @@
+import { jumpKey } from './message-search'
 import { Badge } from '../ui/badge'
 import { ShareTools } from './share-tools'
 import { GatewayDraft } from '../templates/GatewayDraft'
 import { Button } from '../ui/button'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { SessionSidebar } from './collection'
 import { releaseId, sessionModels, sessionTranscript, updateSession, useSessionsStore } from './store'
 import type { Session, SessionsState } from './store'
@@ -83,6 +84,16 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
   const input = useId()
   const body = useRef<HTMLDivElement>(null)
 
+  useEffect(()=>{
+    try{
+      const target=JSON.parse(sessionStorage.getItem(jumpKey) || 'null')
+      if(target?.session!==session.id)return
+      sessionStorage.removeItem(jumpKey)
+      const item=Array.from(body.current?.querySelectorAll<HTMLElement>('[data-message-id]')??[]).find(el=>el.dataset.messageId===target.message)
+      if(item){item.dataset.searchTarget='true';item.scrollIntoView({block:'nearest'});item.focus({preventScroll:true})}
+    }catch{ /* A saved handoff can be absent or expired. */ }
+  },[session.id])
+
   function send() {
     const prompt = draft.trim()
     if (!prompt) return
@@ -116,7 +127,7 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
       {session.id === releaseId ? <>
         <div className="fws-message-list">
           {session.messages.slice(0, 2).map((message, index) => (
-            <div className="fws-chat-message" key={message.id} data-role={message.role}>
+            <div className="fws-chat-message" tabIndex={-1} data-message-id={message.id} key={message.id} data-role={message.role}>
               {index === 1 ? <details className="fws-tool">
                 <summary><span aria-hidden="true">✓</span> Read release checklist</summary>
                 <p>Used the three local checklist categories. No external source was queried.</p>
@@ -134,7 +145,7 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
       </> : null}
       <ol className="fws-message-list fws-live-messages" aria-label="Conversation turns" aria-live="polite">
         {(session.id === releaseId ? session.messages.slice(2) : session.messages).map((message) => (
-          <li key={message.id} className="fws-chat-message" data-role={message.role}><p>{message.text}</p></li>
+          <li key={message.id} tabIndex={-1} data-message-id={message.id} className="fws-chat-message" data-role={message.role}><p>{message.text}</p></li>
         ))}
       </ol>
       {!session.messages.length ? <p className="fws-meta">Start a local conversation about a project task.</p> : null}
