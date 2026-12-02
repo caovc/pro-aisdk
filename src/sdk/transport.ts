@@ -22,10 +22,10 @@ function answer(messages: UIMessage[]) {
     ?? 'The transport opens a text part, yields a sequence of text-delta events and closes the part. The SDK assembles those chunks into the assistant message you are reading. Try asking about stopping, retrying or connecting a server.'
 }
 
-export function createLocalTransport(intervalMs = 32): ChatTransport<UIMessage> {
+export function createLocalTransport(intervalMs = 32, createAnswer: (messages: UIMessage[]) => string = answer): ChatTransport<UIMessage> {
   return {
     async sendMessages({ messages, abortSignal }) {
-      const tokens = answer(messages).match(/\S+\s*/g) ?? []
+      const tokens = createAnswer(messages).match(/\S+\s*/g) ?? []
       let position = 0
       let timer: ReturnType<typeof setTimeout> | undefined
       let release = () => {}

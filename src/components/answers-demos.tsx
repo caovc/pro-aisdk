@@ -1,3 +1,7 @@
+import type { UIMessage } from 'ai'
+import { FollowUpChoices } from './follow-up-choices'
+import { TranscriptContinuation } from './transcript-continuation'
+import { PendingDots, SDKInterruption } from './sdk-interruption'
 import { RecordedAnswer } from './recorded-answer'
 import { SourceAnswer } from './source-answer'
 import { Card } from '../ui/card'
@@ -149,15 +153,15 @@ function RecoveryRun({ reason }: { reason: keyof typeof stopped }) {
     <div className="ar-question">What should happen before the rollout?</div>
     {done ? <><p>{partial}{continuation}</p><small role="status">Reply complete</small>
       <Button variant="ghost" size="sm" type="button" onClick={() => setRunning(false)}>Reset demonstration</Button></> :
-      <ReplyRecovery draft={<p>{partial}{running ? continuation.slice(0, n) : ' …'}</p>}
+      <ReplyRecovery draft={<p>{partial}{running ? continuation.slice(0, n) : <PendingDots/>}</p>}
         title={running ? 'Continuing reply' : stopped[reason][0]} explanation={running ? 'Receiving the remaining text…' : stopped[reason][1]}
         pending={running} onResume={() => setRunning(true)} />}
   </div>
 }
 export function RecoveryDemo() {
-  const [reason, setReason] = useState<keyof typeof stopped | 'HTTP stream'>('Stopped')
-  return <Stage><Options label="Interruption" options={['Stopped', 'Connection lost', 'Length limit', 'HTTP stream']} value={reason} onChange={setReason} />
-    {reason === 'HTTP stream' ? <RecordedAnswer/> : <RecoveryRun key={reason} reason={reason} />}</Stage>
+  const [reason, setReason] = useState<keyof typeof stopped | 'HTTP stream' | 'SDK stream'>('Stopped')
+  return <Stage><Options label="Interruption" options={['Stopped', 'Connection lost', 'Length limit', 'HTTP stream', 'SDK stream']} value={reason} onChange={setReason} />
+    {reason === 'HTTP stream' ? <RecordedAnswer/> : reason === 'SDK stream' ? <SDKInterruption/> : <RecoveryRun key={reason} reason={reason} />}</Stage>
 }
 
 const availability = {
@@ -199,9 +203,19 @@ const reasonDetails: Record<string, string[]> = {
   'Incorrect information': ['Missing evidence', 'Wrong attribution', 'Outdated fact'],
   'Inappropriate output': ['Harassment', 'Harmful advice'],
   'Exposed sensitive information': ['Personal contact details', 'Private workspace material'],
+  'Immediate safety concern': [],
   Other: [],
 }
+const reasonHints = {
+  'Incorrect information':'Unsupported claims', 'Inappropriate output':'Conduct or abuse',
+  'Exposed sensitive information':'Private details', 'Immediate safety concern':'Urgent support', Other:'Another issue',
+}
 const excerpt = 'The meeting archive confirms the rollback check passed. The response points to a meeting summary that our archive cannot locate.'
+const reportThread:UIMessage[] = [
+  {id:'request',role:'user',parts:[{type:'text',text:'Did the release owner verify the rollback check?'}]},
+  {id:'flagged',role:'assistant',parts:[{type:'text',text:excerpt}]},
+  {id:'later',role:'user',parts:[{type:'text',text:'Please find the original minutes.'}]},
+]
 const reportStorage = 'fieldwork.answer-report.v1'
 function readReport(): OutputReport | undefined {
   try {
@@ -212,11 +226,18 @@ function readReport(): OutputReport | undefined {
 export function ReportDemo() {
   const [report, setReport] = useState(readReport)
   const [stored, setStored] = useState(true)
-  return <Stage><Card className="aui-panel aui-stack ar-card">
-    <ReportOutput reasons={Object.keys(reasonDetails)} details={reasonDetails} excerpt={excerpt} inline onSubmit={value => {
+  const [revealed,setRevealed] = useState(false)
+  const [newReport,setNewReport] = useState(false)
+  return <Stage><Card className="aui-panel aui-stack ar-card ar-report-card">
+    {report?.hidden && !revealed && <div className="aui-row aui-between"><small>Reported reply hidden</small><Button variant="outline" size="sm" onClick={()=>setRevealed(true)}>Show reported reply</Button></div>}
+    {(!report || newReport) && <ReportOutput reasons={Object.keys(reasonDetails)} reasonHints={reasonHints} details={reasonDetails} excerpt={report?.hidden && !revealed ? undefined : excerpt}
+      conversation={reportThread} targetId="flagged" urgentLinks={{'Immediate safety concern':{text:'Find a local support line',href:'https://findahelpline.com/'}}}
+      inline onSubmit={value => { setRevealed(false); setNewReport(false)
       setReport(value)
       try { localStorage.setItem(reportStorage, JSON.stringify(value)); setStored(true) } catch { setStored(false) }
-    }} />
+    }} />}
+    {report && !newReport && <><strong>Report received</strong>{(!report.hidden || revealed) && <blockquote>{excerpt}</blockquote>}
+      <Button size="sm" variant="outline" onClick={()=>setNewReport(true)}>File another report</Button></>}
     {report && <p role="status">{stored ? 'Report saved on this device' : 'Report received for this session'} · {report.reason}{report.detail && ' · ' + report.detail}{report.notes && ' · ' + report.notes}</p>}
   </Card></Stage>
 }
@@ -231,7 +252,7 @@ function ComparisonRun({ mode }: { mode: string }) {
   const [retrying, setRetrying] = useState(false)
   const elapsed = useReveal(125, mode === 'Stream', 32, 3)
   const retry = useReveal(100, retrying, 30, 3)
-  const results = comparison.map((result, i): ResultComparison => {
+  const results = comparison.slice(0,mode === 'Two models' ? 2 : 3).map((result, i): ResultComparison => {
     const failed = mode === 'One failed' && i === 1
     if (failed && !retrying) return { ...result, state: 'failed', response: 'The request timed out before this model returned an answer.' }
     const progress = failed ? retry : mode === 'Stream' ? Math.max(0, Math.min(100, elapsed - i * 12)) : 100
@@ -239,13 +260,14 @@ function ComparisonRun({ mode }: { mode: string }) {
   })
   return <Card className="aui-panel aui-stack ar-card ar-wide"><div className="aui-row aui-between"><strong>Compare</strong><small>Sample runs</small></div><p>How should I run the release review?</p>
     <ModelComparison results={results} selected={selected} onSelect={setSelected} onRetry={() => setRetrying(true)} />
-    {selected && <small role="status">Preferred response: {comparison.find(r => r.id === selected)?.model}</small>}
+    {selected && <><small role="status">Preferred response: {comparison.find(r => r.id === selected)?.model}</small>
+      <TranscriptContinuation key={selected} candidate={results.find(r=>r.id===selected)!}/></>}
   </Card>
 }
 export function CompareDemo() {
   const [mode, setMode] = useState('Complete')
   const [run, setRun] = useState(0)
-  return <Stage><Options label="Comparison state" options={['Stream', 'Complete', 'One failed']} value={mode}
+  return <Stage><Options label="Comparison state" options={['Stream', 'Complete', 'One failed', 'Two models']} value={mode}
     onChange={next => { setMode(next); setRun(n => n + 1) }} /><ComparisonRun key={run} mode={mode} /></Stage>
 }
 
@@ -265,7 +287,7 @@ export function FollowUpDemo() {
     <div className="aui-stack" aria-label="Follow-up conversation" role="log" aria-live="polite">
       {turns.map((turn, i) => <div className="aui-stack" key={i}><div className="ar-question">{turn.prompt}</div><p>{turn.reply}</p></div>)}
     </div>
-    <div className="ar-follow-links">{suggestions.map(prompt => <Button variant="ghost" size="sm" key={prompt} onClick={() => send(prompt)}>↳ {prompt}</Button>)}</div>
+    <FollowUpChoices initial={suggestions} onPick={send}/>
     <form className="ar-composer" onSubmit={event => { event.preventDefault(); send(draft) }}>
       <Input ref={input} value={draft} onChange={event => setDraft(event.target.value)} maxLength={600} aria-label="Ask a follow-up" placeholder="Ask a follow-up" />
       <Button variant="ghost" size="sm" type="submit" disabled={!draft.trim()} aria-label="Send follow-up">↑</Button>

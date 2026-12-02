@@ -1,3 +1,5 @@
+import type { UIMessage } from 'ai'
+import { reportedMessages, type ReportMessage } from './reply-actions'
 import { SourceReader } from './source-reader'
 import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Card } from '../ui/card'
@@ -137,11 +139,14 @@ export function CodeSnippet({ code, language, filename, markedLines = [], previe
   </Card>
 }
 
-export interface OutputReport { reason: string; notes: string; detail?: string }
+export interface OutputReport { reason: string; notes: string; detail?: string; includeChat?: boolean; messages?: ReportMessage[]; hidden?: boolean }
 
-export function ReportOutput({ reasons, onSubmit, details = {}, excerpt, inline = false }: {
+export function ReportOutput({ reasons, onSubmit, details = {}, excerpt, inline = false, conversation, targetId, urgentLinks = {}, reasonHints = {} }: {
   reasons: readonly string[]; onSubmit: (report: OutputReport) => void
   details?: Readonly<Record<string, readonly string[]>>; excerpt?: string; inline?: boolean
+  conversation?: readonly UIMessage[]; targetId?: string
+  reasonHints?: Readonly<Record<string,string>>
+  urgentLinks?: Readonly<Record<string,{text:string;href:string}>>
 }) {
   const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -149,26 +154,36 @@ export function ReportOutput({ reasons, onSubmit, details = {}, excerpt, inline 
   const [detail, setDetail] = useState('')
   const [notes, setNotes] = useState('')
   const [open, setOpen] = useState(false)
+  const [includeChat, setIncludeChat] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const context = conversation && targetId ? reportedMessages(conversation,targetId,includeChat) : undefined
   useEffect(() => { if (open && !dialog.current?.open) dialog.current?.showModal() }, [open])
-  const reset = () => { setReason(''); setDetail(''); setNotes('') }
+  const reset = () => { setReason(''); setDetail(''); setNotes(''); setIncludeChat(false); setHidden(false) }
   const form = <form className="aui-stack" onSubmit={event => {
         event.preventDefault()
         if (!reasons.includes(reason)) return
-        onSubmit({ reason, notes: notes.trim(), ...(detail && { detail }) })
+        onSubmit({ reason, notes: notes.trim(), ...(detail && { detail }), ...(context && { includeChat, messages:context, hidden }) })
         reset(); dialog.current?.close()
       }}>
-        <div className="aui-row aui-between"><strong id={id}>Report this response</strong>
+        <div className="aui-row aui-between"><strong className="ar-report-title" id={id}><span aria-hidden="true">⚑</span>Report this response</strong>
           {open && <Button variant="ghost" size="sm" type="button" onClick={() => dialog.current?.close()} aria-label="Close report form">×</Button>}
         </div>
         {excerpt && <blockquote>{excerpt}</blockquote>}
         <fieldset><legend>Reason</legend>
           {reasons.map(item => <label key={item}><input type="radio" name={id} checked={reason === item}
-            onChange={() => { setReason(item); setDetail('') }} />{item}</label>)}
+            onChange={() => { setReason(item); setDetail('') }} />{item}{reasonHints[item] && <small className="ar-reason-hint" aria-hidden="true">{reasonHints[item]}</small>}</label>)}
         </fieldset>
         {details[reason]?.length > 0 && <label>Specific issue<NativeSelect value={detail} onChange={event => setDetail(event.target.value)}>
           <NativeSelectOption value="">Choose a detail (optional)</NativeSelectOption>{details[reason].map(item => <NativeSelectOption key={item}>{item}</NativeSelectOption>)}
         </NativeSelect></label>}
-        <label>Notes (optional)<Textarea value={notes} onChange={event => setNotes(event.target.value)} maxLength={500} rows={2} /></label>
+        {urgentLinks[reason] && <aside role="note"><strong>Need immediate support?</strong><p>If anyone is in immediate danger, contact local emergency services.</p>
+          <a href={urgentLinks[reason].href} target="_blank" rel="noreferrer">{urgentLinks[reason].text}</a></aside>}
+        {context && reason && <fieldset><legend>What to include</legend>
+          <label><input type="checkbox" checked={includeChat} onChange={e=>setIncludeChat(e.target.checked)}/> Include conversation through this reply</label>
+          <label><input type="checkbox" checked={hidden} onChange={e=>setHidden(e.target.checked)}/> Hide this reply after reporting</label>
+          <details><summary>Preview report evidence ({context.length})</summary><ol>{context.map(m=><li key={m.id}><strong>{m.role}</strong> {m.text}</li>)}</ol></details>
+        </fieldset>}
+        {reason && <label>Notes (optional)<Textarea value={notes} onChange={event => setNotes(event.target.value)} maxLength={500} rows={2} /></label>}
         <div className="aui-row aui-between"><Button variant="ghost" size="sm" type="button" onClick={reset}>Start over</Button>
           <Button size="sm" type="submit" className="aui-primary" disabled={!reason}>Submit report</Button></div>
       </form>
@@ -188,8 +203,14 @@ export interface ResultComparison {
 export function ModelComparison({ results, selected, onSelect, onRetry }: {
   results: readonly ResultComparison[]; selected?: string; onSelect: (id: string) => void; onRetry?: (id: string) => void
 }) {
+  const complete = results.filter(row => !row.state || row.state === 'complete')
+  const fastest = Math.min(...complete.map(row=>row.timeMs))
+  const cheapest = Math.min(...complete.flatMap(row=>row.cost === undefined ? [] : [row.cost]))
   return <div className="aui-compare ar-compare">{results.map(result => <article key={result.id} className="aui-stack">
     <strong>{result.model}</strong><p>{result.response}</p>
+    {complete.includes(result) && <div className="aui-row aui-wrap">
+      {result.timeMs===fastest && <Badge variant="outline">Fastest</Badge>}{result.cost===cheapest && <Badge variant="outline">Lowest cost</Badge>}
+    </div>}
     <div className="aui-row aui-between aui-wrap ar-toolbar">
       <small>{result.state === 'failed' ? 'Request failed' : result.state === 'streaming' ? 'Streaming…' :
         [result.timeMs.toLocaleString('en') + ' ms', result.cost === undefined ? '' : '$' + result.cost.toFixed(4)].filter(Boolean).join(' · ')}</small>

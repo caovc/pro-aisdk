@@ -7,7 +7,24 @@ import { withEvidenceServer } from './evidence-server.browser.mjs'
 
 export async function checkAnswerEvidence(browser, site) {
   if (!['localhost','127.0.0.1','[::1]'].includes(site.hostname)) return
-  return withEvidenceServer(site, fixture=>acceptEvidence(browser,fixture))
+  await withEvidenceServer(site, fixture=>acceptEvidence(browser,fixture))
+  await withEvidenceServer(site,async ({root,file,firstLine,ranges})=>{
+    const context = await browser.newContext({viewport:{width:390,height:844}})
+    try {
+      const page = await context.newPage()
+      page.setDefaultTimeout(8000)
+      await page.goto(new URL('#interrupted-reply',root).href)
+      const stage = page.locator('.ar-stage')
+      await stage.getByRole('button',{name:'HTTP stream'}).click()
+      await stage.getByRole('button',{name:'Stream recording'}).click()
+      await stage.getByRole('alert').waitFor()
+      await context.setOffline(true)
+      await context.setOffline(false)
+      await stage.getByRole('status').filter({hasText:'Reply complete'}).waitFor()
+      assert.deepEqual(ranges,[0,firstLine])
+      assert.equal(await stage.getByLabel('Received reply').textContent(),file.toString().trim().split('\n').map(line=>JSON.parse(line).text).join(''))
+    } finally { await context.close() }
+  })
 }
 
 async function acceptEvidence(browser, {root,db,file,firstLine,ranges}) {
