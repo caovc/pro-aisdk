@@ -1966,7 +1966,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。",
+      "remaining": "接入真实翻译、评分模型和托管 WDK 运行环境，验证供应商重试。",
       "earlyBlockChecks": {
         "free-wdk-workflows-evaluator-workflow": {
           "observed": "切换语言并执行两次样句，分别验证直接通过和返回优化再评分。可缩放至 200%、拖动或键盘平移、一次适配整图，锁定后仍可运行流程。",
@@ -1985,7 +1985,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。",
+      "remaining": "配置托管 WDK 与真实工作代理，验证并发派工的延迟、外部写入和重试。",
       "earlyBlockChecks": {
         "free-wdk-workflows-orchestrator-worfklow": {
           "observed": "为协调器输入不同增改删任务并查看派发、各工作节点输出和合并结果，未分类行等待澄清；用鼠标和手机触控平移，适配后能看到全部节点。",
@@ -2004,7 +2004,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。",
+      "remaining": "配置托管 WDK 与三个真实审查调用，验证分布式调度和供应商取消。",
       "earlyBlockChecks": {
         "free-wdk-workflows-parallel-worfklow": {
           "observed": "编辑样例代码，同时启动三项本地检查，逐项打开节点输出并在结果处核对汇总。放大后可拖动图，锁定可阻止节点获取焦点。",
@@ -2023,7 +2023,7 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。",
+      "remaining": "部署托管 WDK，接入实际分类器和处理服务，验证边界问题的路由质量。",
       "earlyBlockChecks": {
         "free-wdk-workflows-routing-worfklow": {
           "observed": "分别提交一般、退款和上传问题，分类器只执行选中分支，另外两支显示跳过。在放大的手机视口滑动查看分支，适配可回到全图。",
@@ -2042,7 +2042,7 @@
         "dispatch-room",
         "free-wdk-workflows-sequential-worfklow"
       ],
-      "remaining": "任意图拓扑、外部评估、后台持久执行与跨设备工作流。 目前持久检查点属于当前浏览器，仍需托管后台队列、分布式重试、工具事件与跨工作机恢复；调用第三方模型需本地 Gateway 密钥。",
+      "remaining": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。",
       "section": "Workflows",
       "license": "MIT",
       "earlyBlockChecks": {

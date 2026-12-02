@@ -2598,11 +2598,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "评估与修订在上方形成独立回路，流程图现在位于表单上方。公开图留白更多，本站增加了有文字的画布按钮和节点检查区。",
+      "visualDifference": "桌面标题贴近左上角并保留上方复评回路；连接线、卡片文案和底部横向工具栏与公开图仍不同。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "切换语言并执行两次样句，分别验证直接通过和返回优化再评分。可缩放至 200%、拖动或键盘平移、一次适配整图，锁定后仍可运行流程。",
-      "remaining": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。",
-      "implementationGap": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。",
+      "evidence": "法语部分术语触发二次评分；浏览器丢弃服务器提交回执后按同一 ID 恢复，桌面暂停并关闭标签，独立移动会话通过链接恢复并得到完整翻译。",
+      "remaining": "接入真实翻译、评分模型和托管 WDK 运行环境，验证供应商重试。",
+      "implementationGap": "接入真实翻译、评分模型和托管 WDK 运行环境，验证供应商重试。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2614,7 +2614,7 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "visual/free-workflows.md"
     },
     {
       "localId": "free-wdk-workflows-orchestrator-worfklow",
@@ -2656,11 +2656,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "已直接画出协调器与三个工作节点之间的连接，并汇合至结果；公开图操作区更稀疏，本站保留任务输入和检查面板。",
+      "visualDifference": "工作者从协调器分为三路后重新汇合；原图有曲线和节点端口，本地使用对齐的直角连线。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "为协调器输入不同增改删任务并查看派发、各工作节点输出和合并结果，未分类行等待澄清；用鼠标和手机触控平移，适配后能看到全部节点。",
-      "remaining": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。",
-      "implementationGap": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。",
+      "evidence": "后台保存协调器派工、创建和归档阶段收据；修改分支跳过，未识别行随澄清提示留在最终交付。",
+      "remaining": "配置托管 WDK 与真实工作代理，验证并发派工的延迟、外部写入和重试。",
+      "implementationGap": "配置托管 WDK 与真实工作代理，验证并发派工的延迟、外部写入和重试。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2672,7 +2672,7 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "visual/free-workflows.md"
     },
     {
       "localId": "free-wdk-workflows-parallel-worfklow",
@@ -2714,11 +2714,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "三条独立的进入与汇合路径变得可见，画布与输入区分开。公开图有更大的绘图区、较轻的节点边框与图标工具。",
+      "visualDifference": "桌面保留三张分支卡和汇总节点；卡片内容、直角连线和横向按钮栏与公开图有差异。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "编辑样例代码，同时启动三项本地检查，逐项打开节点输出并在结果处核对汇总。放大后可拖动图，锁定可阻止节点获取焦点。",
-      "remaining": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。",
-      "implementationGap": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。",
+      "evidence": "三个审查步骤均持久化结果后汇入交付；另起一轮，独立桌面浏览器按移动端的运行 ID 取消，发起端刷新后仍为已取消且无交付。",
+      "remaining": "配置托管 WDK 与三个真实审查调用，验证分布式调度和供应商取消。",
+      "implementationGap": "配置托管 WDK 与三个真实审查调用，验证分布式调度和供应商取消。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2730,7 +2730,7 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "visual/free-workflows.md"
     },
     {
       "localId": "free-wdk-workflows-routing-worfklow",
@@ -2772,11 +2772,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "分类、三种处理器和共同结果同时在图上呈现。本站仍会展示可编辑问题和详细状态，公开图留给节点之间的空间更大。",
+      "visualDifference": "分类器位于三种处理节点之前和共同交付之前；本地节点使用原创资料、直角连线和底部横向控制。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "分别提交一般、退款和上传问题，分类器只执行选中分支，另外两支显示跳过。在放大的手机视口滑动查看分支，适配可回到全图。",
-      "remaining": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。",
-      "implementationGap": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。",
+      "evidence": "默认退款请求走退款分支；后台处理较长的上传问题时选择技术支持，跳过另两路；阶段收据和最终答复跨页面可读。",
+      "remaining": "部署托管 WDK，接入实际分类器和处理服务，验证边界问题的路由质量。",
+      "implementationGap": "部署托管 WDK，接入实际分类器和处理服务，验证边界问题的路由质量。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2788,7 +2788,7 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "visual/free-workflows.md"
     },
     {
       "localId": "free-wdk-workflows-sequential-worfklow",
@@ -2829,11 +2829,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "主链上方独立呈现修订回路，可平移缩放检查走向。本站保留文字状态与节点检查，公开参考的工具更小、画布更宽。",
+      "visualDifference": "保留上方修订分支和底部五个顺序节点；本地分支位置和线型与公开图不同，小屏改为上下排列。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "运行两种初始输入，分别验证略过修订及进入修订后回到检查。在运行中停止并重新开始，锁定画布时仍可操作表单。",
-      "remaining": "接入 DevKit 持久阶段输出和模型，验证运行中断后的恢复与重放。",
-      "implementationGap": "接入 DevKit 持久阶段输出和模型，验证运行中断后的恢复与重放。",
+      "evidence": "初稿缺失报名指引触发重写和二次质量门。杀死后台进程并从原数据库恢复，阶段写入故障回滚，两次重试后每个完成阶段仅一份输出。",
+      "remaining": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。",
+      "implementationGap": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2845,7 +2845,7 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "visual/free-workflows.md"
     },
     {
       "localId": "ai-elements-plan",
