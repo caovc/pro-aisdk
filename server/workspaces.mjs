@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
+import { changeReservation, initSupplies, supplyStatus } from './supply-reservations.mjs'
 import { archiveLimit, emptyThreads, isThreads } from '../src/templates/chat-data.ts'
 
 const derive = promisify(scrypt)
@@ -26,6 +27,7 @@ export function openWorkspaces(path) {
     );
     CREATE TABLE IF NOT EXISTS invites (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, name TEXT NOT NULL REFERENCES accounts(name), expires INTEGER NOT NULL);`)
+  initSupplies(db)
   return db
 }
 export function createInvite(db) {
@@ -115,6 +117,10 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
       let result
       if (req.method === 'POST' && ['register','login'].includes(route)) {
         result = await auth(req, res, await readBody(req), route === 'register')
+      } else if (route === 'supplies' && req.method === 'GET') {
+        result = supplyStatus(db,session?.name)
+      } else if (route === 'reservations' && ['POST','DELETE'].includes(req.method)) {
+        result = changeReservation(db,session?.name,await readBody(req),req.method === 'DELETE')
       } else if (route === 'session' && req.method === 'GET') {
         result = session ? snapshot(session.name) : null
       } else if (route === 'logout' && req.method === 'POST') {

@@ -197,3 +197,5 @@
 .lab-template .lab-model-draft summary { cursor:pointer; }
 .lab-template .lab-model-draft p { margin:.4rem 0; overflow-wrap:anywhere; }
 .lab-template .lab-model-text { white-space:pre-wrap; }
+.lab-template .lab-order-list { display:grid; gap:.55rem; margin-top:.5rem; }
+.lab-template .lab-order { padding:.65rem .8rem; gap:.2rem; border:1px solid var(--lab-line); }
