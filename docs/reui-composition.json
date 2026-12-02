@@ -1204,10 +1204,12 @@
     {
       "id": "before-after",
       "slots": [
-        "button"
+        "button",
+        "input"
       ],
       "mobileSlots": [
-        "button"
+        "button",
+        "input"
       ]
     },
     {
@@ -2844,10 +2846,20 @@
       "id": "free-basics-tool-scrape-cheerio",
       "slots": [
         "button",
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -2855,10 +2867,20 @@
       "id": "free-basics-tool-scrape-jina",
       "slots": [
         "button",
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -2866,10 +2888,20 @@
       "id": "free-basics-tool-scrape-markdown-new",
       "slots": [
         "button",
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -2877,22 +2909,38 @@
       "id": "free-basics-tool-search-exa",
       "slots": [
         "button",
-        "input"
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
-        "input"
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
       "id": "free-basics-tool-search-firecrawl",
       "slots": [
         "button",
-        "input"
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
-        "input"
+        "card",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
@@ -2979,33 +3027,51 @@
       "id": "free-jev-action-gate",
       "slots": [
         "button",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
       "id": "free-jev-confidence-router",
       "slots": [
         "button",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
       "id": "free-jev-search-filter",
       "slots": [
         "button",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
@@ -4137,10 +4203,18 @@
       "id": "message-queue",
       "slots": [
         "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -4681,10 +4755,12 @@
     {
       "id": "region-overlay",
       "slots": [
-        "button"
+        "button",
+        "input"
       ],
       "mobileSlots": [
-        "button"
+        "button",
+        "input"
       ]
     },
     {

@@ -1648,7 +1648,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "已验证本地分段、多格式解析、TF–IDF 索引与源快照导入导出。公开演示要求可直接携带已计算嵌入的索引；本站导出源文档后在目标浏览器重算向量。待补序列化向量、嵌入模型及分块元数据的兼容检查。公开契约无需托管向量库。",
+      "remaining": "已验证多格式导入、独立浏览器传送现成稀疏向量/词表/分块位置、维度与版本校验、旧源快照迁移。公开截图另有三阶段向导及 embedMany 的可恢复分批嵌入；本站采用确定性 TF–IDF，本轮未实现学习型向量或断点续跑。",
       "section": "Tools & Utilities"
     },
     {
@@ -1673,7 +1673,7 @@
         "retrieval-notebook",
         "knowledge-workbench"
       ],
-      "remaining": "已验证浏览器内文档选择、检索、逐处引用及账号快照重开。公开聊天仍需直接加载预构建示例或上传的向量索引，并在聊天入口逐段流出带引文答案；当前该入口显示检索摘录，另一个工作台提供可选的 Gateway 草拟。",
+      "remaining": "可载入三个预构建示例或上传实际下载的索引，直接使用存储向量浏览器内排序并定位 PDF 页、工作表行和文本行；本地 Gateway 的 AI SDK 流式草稿可使用带编号引用的答案。生产构建验证了协议夹具；真实提供商调用需要凭据，静态 Pages 输出引文摘录。本站从既有笔记模式切入索引检索，初始布局与公开样本选择页有差异。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -2093,7 +2093,7 @@
         "prompt-input"
       ],
       "section": "Composer",
-      "remaining": "输入框支持 @ 引用和 / 命令筛选插入、附件增删、密度切换和提交记录；接通真实检索、命令执行与文件上传后再验收。"
+      "remaining": "@ 来源、/ 动作、附件和两种密度可用。公开说明的模型选择、展开式输入及圆角/胶囊外观仍未在同一控件完整组合。服务器上传和真实检索并非展示控件的必要验收条件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-queue",
@@ -2105,7 +2105,7 @@
         "message-queue"
       ],
       "section": "Composer",
-      "remaining": "队列状态属于当前标签页；跨设备共享、云端任务交付及正在生成的商业模型流恢复尚需专门的后端。HTTP 录制有稳定字节游标，Gateway 重试会重新推理。"
+      "remaining": "已验证编辑不改序、排序、移除、折叠、重试与逐条派发。公开说明还包含队列项携带附件、立即插队发出、撤销移除，以及可复用 useMessageQueue 钩子；跨设备不是该契约。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mode-switcher",
@@ -2117,7 +2117,7 @@
         "mode-switcher"
       ],
       "section": "Composer",
-      "remaining": "分段和紧凑模式切换会改变提交的本地请求参数、搜索与审批选项。服务端模式路由和真实提供商行为待接入。"
+      "remaining": "可切换模式并查看工具、权限及请求预览。公开说明的推理努力参数、Shift+Tab 循环和滑动分段/弹出变体尚需完整核验；服务端授权不是选择器本身。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mention-menu",
@@ -2129,7 +2129,7 @@
         "mention-menu"
       ],
       "section": "Composer",
-      "remaining": "按四种实体分组、筛选与键盘选择，可在提交后解析本地引用。需要连接真实文件、成员目录与权限过滤。"
+      "remaining": "按类型分组、键盘导航及插入已实现。现阶段插入普通文本；待支持一次删除完整 mention 及输出有身份标识的 SDK data parts。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/slash-command-menu",
@@ -2141,7 +2141,7 @@
         "slash-command-menu"
       ],
       "section": "Composer",
-      "remaining": "跨设备命令目录及远程执行待接服务。"
+      "remaining": "可通过键盘插入命令、记录最近使用及运行本地示例。尚缺与 MCP prompt 形状兼容的参数提示和可选参数菜单、解析为 SDK sendMessage 可消费的消息。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-picker",
@@ -2153,7 +2153,7 @@
         "context-picker"
       ],
       "section": "Composer",
-      "remaining": "默认目录使用样例用量；实测模式按实际正文分词。实时外部目录发现、多人同步选取和模型账单尚需服务。"
+      "remaining": "来源标签、逐项成本、搜索分页和预算检查均可用。公开契约还包括选择一段文本、选取前使放不下的项变灰，以及将选择编码为 SDK data parts；服务端目录不是前提。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -2177,7 +2177,7 @@
         "prompt-enhancer"
       ],
       "section": "Composer",
-      "remaining": "本地异步建议支持取消、重生成、采纳、丢弃和恢复。模型生成、跨会话版本历史和并发编辑待接入。"
+      "remaining": "已有改写预览、使用及恢复原稿。公开说明还要求消费 SDK 流式 completion，并在原输入框上方渐进展示；现有接口等待整体字符串才展示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/starter-prompts",
@@ -2190,7 +2190,7 @@
         "free-starter-prompts"
       ],
       "section": "Composer",
-      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "remaining": "列表会按启用的来源筛选，点选后填入草稿。公开说明还包含按最近实际工作挑选和横向卡片变体；本站近期工作内容为固定示例。真实连接器登录不是该组件前提。",
       "license": "MIT",
       "acceptance": {
         "scope": "public-frontend-and-licensed-source",
@@ -2212,7 +2212,7 @@
         "context-window"
       ],
       "section": "Composer",
-      "remaining": "计量覆盖消息文本；服务端隐含消息框架、工具定义、供应商账单及跨设备实时会话同步仍需提供商或后台。"
+      "remaining": "已实现彩色预算矩阵、文件明细、实际 BPE、真实正文及历史压缩/撤销。公开说明的丢入文件到预算面板以及固定到 SDK usage 总数仍需补充；账单核对不属于展示契约。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-mention",
@@ -2224,7 +2224,7 @@
         "agent-mention"
       ],
       "section": "Composer",
-      "remaining": "可区分成员和在线或繁忙代理，并记录本地委派。真实存在状态、权限、队列分派和执行回报待接入。"
+      "remaining": "搜索、人员与代理选择已有演示。仍需动态显示正在执行多久、阻塞对象以及直接可用/忙时排队或打断的选择流程，并输出 SDK data parts。后台存在感服务不属于界面契约。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-session",
@@ -2248,7 +2248,7 @@
         "model-picker"
       ],
       "section": "Composer",
-      "remaining": "单选行展示上下文容量、样例价格、能力及推理力度。模型能力协商、实时价格与服务端请求待连接。"
+      "remaining": "可展示各个模型的上下文、成本、能力并选择模型与推理等级。演示当前仅显示两项选择；需验证向调用方一起交付可直接用于 SDK 请求的模型 ID 和推理参数。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/attachments-tray",
@@ -2260,7 +2260,7 @@
         "attachments-tray"
       ],
       "section": "Composer",
-      "remaining": "实际服务端上传、失败后的远端重传和跨设备恢复待接入。"
+      "remaining": "现有文件选择、拖放、缩略图、状态和本地重试。仍需按公开说明验证从剪贴板粘贴、内置媒体阅读器、附件与 SDK file parts 相互映射。远端上传托管不是完成这些 UI 交互的前提。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-input",
@@ -2332,7 +2332,7 @@
         "code-block"
       ],
       "section": "Answers",
-      "remaining": "当前着色器面向 JS/TS，其他语言显示纯文本，超大文件没有虚拟化。"
+      "remaining": "代码折叠、行号、Copy、换行、标行和逐步生长均可操作。尚需直接从 SDK 消息提取 fenced code blocks 并验证在持续追加长代码时保持阅读位置。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/read-aloud",
@@ -2356,7 +2356,7 @@
         "limit-reached"
       ],
       "section": "Answers",
-      "remaining": "本地包含工作区配额、模型降级、额度用尽和短时限流四个场景，恢复后可重发保留草稿。真实服务端额度、计费和跨会话恢复待接入。"
+      "remaining": "可演示不同配额原因、倒数及恢复动作。公开说明还要求读取 useChat 错误、按计划能力只给可用出路，并在限额解除时变为 Send now；接入真实支付并非 UI 验收要求。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-sources",
@@ -2368,7 +2368,7 @@
         "knowledge-sources"
       ],
       "section": "Answers",
-      "remaining": "设备导入限 8 个文件，文本 192 KiB，PDF 12 MB/12 页；跨设备需部署账户服务并显式同步，协同实时合并、稠密向量服务和生产托管未验收。"
+      "remaining": "实测导入、进度、失败原因、展开和移除可用，并有全文与定位。公开说明中的按来源重新索引、网站来源及聊天引用次数仍未在该组件内实现。大规模向量数据库与多人协作并非该卡片契约。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-graph",
@@ -2435,7 +2435,7 @@
         "model-unavailable"
       ],
       "section": "Answers",
-      "remaining": "实际服务的 Retry-After 与模型健康状态需接入供应商。"
+      "remaining": "已有具名模型、倒数、自动尝试和替代模型。公开说明还要求从 APICallError/RetryError/useChat 错误读取原因与 Retry-After，指数退避、长等待显示时间，以及有限次数后只提供备用模型。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-answer",
@@ -2447,7 +2447,7 @@
         "ai-answer"
       ],
       "section": "Answers",
-      "remaining": "Pages 可运行 TF-IDF 检索、原文与录制；自由生成需要配置 Gateway，商业模型正确性和稠密语义嵌入待验。"
+      "remaining": "已验证编号引用关联来源卡、从文件定位原文、加载与错误状态及反馈追问。公开说明还包括复制时附带出处、反馈原因和 SDK message mapping；生成质量或远程向量库不是呈现组件验收项。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-viewer",
@@ -2477,7 +2477,7 @@
         "message-actions"
       ],
       "section": "Answers",
-      "remaining": "真实模型需另配凭据，付费提供商输出未验证；跨设备投票及账户级举报审核未实现。"
+      "remaining": "已具备复制、编辑、换稿、反馈及可选模型再生成。真实版本树钩子、编辑后重发、按所选替代模型重试，以及保留并切换 useChat 丢弃的回复版本仍需对接该入口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/selection-actions",
@@ -2502,7 +2502,7 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "公开 Pages 的账户服务托管、同时编辑的实时合并及真实模型生成分支。 可控组件接受调用方的分支树；本演示的历史样本固定。",
+      "remaining": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。",
       "earlyBlockChecks": {
         "branch-history": {
           "observed": "两个独立浏览器共用真实账户，保存新增父子分支；第一端提交新版本后第二端过期保存返回冲突并保留本地改动。下载分支 JSON、载入账号新版，撤销后恢复分支，并验证导入同类型文件。",
@@ -2520,7 +2520,7 @@
         "thinking-state"
       ],
       "section": "Answers",
-      "remaining": "紧凑状态行显示耗时，展开可查看时间线并运行或暂停本地重放。真实 SDK 事件、计时和实际步骤附件待接入。"
+      "remaining": "可回放逐步状态、耗时和工具结果。此独立入口接收自有时间线数据；尚缺把 SDK 的 reasoning、tool、source 消息 parts 转成步骤以及单行状态胶囊。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/markdown",
@@ -2662,7 +2662,7 @@
         "agents-screen"
       ],
       "section": "Screens",
-      "remaining": "接入提供商的实际运行、耗时与实时成本采集。"
+      "remaining": "可切换代理、选择运行并检查追踪。公开说明中的按需关注程度排序、运行日志过滤和可替换侧栏插槽仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/board-screen",
@@ -2674,7 +2674,7 @@
         "board-screen"
       ],
       "section": "Screens",
-      "remaining": "接入远程讨论串、代理在线状态与实际任务分派。"
+      "remaining": "频道讨论和决策视图可操作。仍需在 Ask/Wait 中用提及选择收件代理，并在侧栏切换当前工作的人员、待谁处理、任务池和线程镜像。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-thread",
@@ -2687,7 +2687,7 @@
         "free-chat-thread"
       ],
       "section": "Screens",
-      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "remaining": "可追加提问和回复并滚动查看历史。公开契约还包括把新问题固定到阅读区顶端、折叠长粘贴、失败回复原地重试，以及直接接收 useChat 消息和状态；独立入口仍使用自有消息结构。",
       "license": "MIT",
       "acceptance": {
         "scope": "public-frontend-and-licensed-source",
@@ -2817,7 +2817,7 @@
         "connector-sync"
       ],
       "section": "Configuration",
-      "remaining": "演示三条独立来源的状态、单项重试和同步全部。真实连接器认证、同步任务、失败恢复和持久化待接入。"
+      "remaining": "可显示上次同步、文档数量以及逐项重连和重试。公开说明还要求上次变更明细、失败项自动展开指引，以及按每个应用汇总 SDK citations。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/instructions-editor",
@@ -3345,7 +3345,7 @@
         "agent-run-tree"
       ],
       "section": "Progress",
-      "remaining": "嵌套步骤记录时长、token 和证据，可开始或停止本地重放。真实遥测输入和服务端运行历史待接入。"
+      "remaining": "可展开嵌套代理、步骤、耗时、tokens 与状态并回放示例。公开说明的并行代理实时更新及 SDK tool parts 到树节点的映射仍待验证，外部监控平台不属于组件本身。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-card",
@@ -3358,7 +3358,7 @@
         "free-tool-call-card"
       ],
       "section": "Progress",
-      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "remaining": "该附加映射共用 thinking-state 的时间线。此入口仍缺基于 SDK 工具 part 的分步分组、语法着色参数/结果、单行耗时与审核重试组合；另有独立的 MIT 组件展示工具卡，应分别记录其覆盖。",
       "license": "MIT",
       "acceptance": {
         "scope": "public-frontend-and-licensed-source",
@@ -3548,7 +3548,7 @@
         "decision-inbox"
       ],
       "section": "Approvals",
-      "remaining": "远端审批身份、服务端来源和跨设备并发审计仍需接入。"
+      "remaining": "已有聚焦单项、参数、风险、剩余量、批准与拒绝理由。待补 SDK 工具审批 ID 与批准/拒绝响应的输入输出映射。真实身份服务并非该展示组件必需。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-approval",
@@ -3591,7 +3591,7 @@
         "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "已实现本站 save_review_draft 工具和固定参数契约。任意第三方工具、外部业务系统、支付退款与通用 schema 编辑器尚未接入。跨设备需部署 Commonroom 工作区服务，静态 Pages 的设备模式在同一浏览器内运行。",
+      "remaining": "自有工具已验证编辑参数、确认并执行。公开契约要求直接接收 AI SDK tool part 并返回编辑后输入与逐项差异；该入口当前以本地字段配置和表单回调驱动。对接第三方业务工具不是本项前提。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
@@ -3621,7 +3621,7 @@
         "schedule-card"
       ],
       "section": "Approvals",
-      "remaining": "后台调度器和跨设备任务记录仍需部署。"
+      "remaining": "已实现按时区算下次任务、暂停恢复、手动运行及本地历史。仍需按公开契约验证实时倒数、可擦选的历史运行条，以及从 SDK 消息读取运行结果；后台调度执行并非卡片契约。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-plan",
@@ -3777,7 +3777,7 @@
         "file-diff"
       ],
       "section": "Code",
-      "remaining": "远端仓库读取和提交、二进制、仅重命名及合并冲突的 combined diff 尚未接入。"
+      "remaining": "文本 unified diff 导入、多文件、行号、折叠及接受导出已验。公开说明还包含词级高亮、固定行号、Shiki 着色和拒绝操作；读取远端仓库不是此前端组件前提。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terminal-result",
@@ -3801,7 +3801,7 @@
         "test-run-result"
       ],
       "section": "Code",
-      "remaining": "本地按测试套件分组，展示预期、实际及差异，可重跑单条或全部失败案例。外部测试进程、修复动作和执行记录待接入。"
+      "remaining": "现可直接执行本站断言，查看失败、期望及实际值。尚缺 Jest/Vitest JSON 与 SDK tool parts 导入，以及逐条 Fix 回调交付可直接给代理的提示。替用户修改外部项目并非该组件契约。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/commit-history",
@@ -3825,7 +3825,7 @@
         "command-bar"
       ],
       "section": "App shell",
-      "remaining": "接入外部检索与动态命令建议。"
+      "remaining": "已有内联与模态搜索、资源过滤及方向键导航。还需全局 ⌘/Ctrl+K、内联询问助手、带上下文继续聊天及 AI SDK useChat 对接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/channel-tree",
@@ -3837,7 +3837,7 @@
         "channel-tree"
       ],
       "section": "App shell",
-      "remaining": "接入跨工作区计数与团队在线状态。"
+      "remaining": "已有分组折叠、过滤、选择和标记已读。待补提及置顶、路径跳转或创建、方向键树导航、无未读时显示活跃代理及 AI SDK 元数据计数。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/app-sidebar",
@@ -3897,7 +3897,7 @@
         "notification-channels"
       ],
       "section": "Notifications",
-      "remaining": "接入电子邮件验证、外部中继 OAuth 和设备推送。"
+      "remaining": "当前验证、连接和测试是本地状态。待补按下后才请求浏览器权限、被拒时的解除说明、各就绪渠道独立测试，以及实际验证邮件和 Slack 私信连接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quiet-hours",
@@ -3921,7 +3921,7 @@
         "email-unsubscribe"
       ],
       "section": "Notifications",
-      "remaining": "验证签名退订链接，并实际更新邮件订阅名单。"
+      "remaining": "已有免登录本地退订、撤销、降频、全部停用、过期和设置入口。待补由新链接实际应用对应邮件类别，以及请求失败的反馈和恢复。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/away-digest",
@@ -3933,7 +3933,7 @@
         "away-digest"
       ],
       "section": "Notifications",
-      "remaining": "接入离开时段追踪、任务聚合与收件箱投递。"
+      "remaining": "已有审批优先、完成项折叠、按项跳转与关闭。仍需接收通知中心 ActivityEvent，按上次离开时间筛选并在持久已读记录后避免重复展示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notify-when-done",
@@ -3945,7 +3945,7 @@
         "notify-when-done"
       ],
       "section": "Notifications",
-      "remaining": "接入操作系统推送、可见性限流和后台 worker。"
+      "remaining": "已有运行倒计时与标签标题提示。待补复用上次渠道选择、浏览器/邮件/Slack 菜单、需要时才请求权限、页面隐藏时发系统通知，以及从 useChat 状态驱动。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-finished-toast",
@@ -3957,7 +3957,7 @@
         "run-finished-toast"
       ],
       "section": "Notifications",
-      "remaining": "连接真实运行事件，并验证移动端滑动关闭。"
+      "remaining": "已有完成、失败、待审批状态和结果入口。同时结束的运行仍拆成多个提示，待补原位合并计数、避免重复触发及从运行列表驱动的调用接口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/email-layout",
@@ -3969,7 +3969,7 @@
         "email-layout"
       ],
       "section": "Notifications",
-      "remaining": "接入邮件投递服务及自有品牌模板。"
+      "remaining": "已有品牌区、消息卡片、指标、动作和设置/退订链接。待补可复用的邮件内容部件、发送原因、内联样式 HTML 与 Gmail/Outlook、支持客户端的暗色渲染验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/connector-setup",
@@ -3981,7 +3981,7 @@
         "connector-setup"
       ],
       "section": "Onboarding",
-      "remaining": "接入 OAuth、权限审批队列和真实资料检索。"
+      "remaining": "已有逐项连接、受限来源提示和样例问答。待补登录与读取进度、失败原因、可始终跳过、AI SDK 数据片段驱动与 activeTools 输出。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/sign-up-card",
@@ -3993,7 +3993,7 @@
         "sign-up-card"
       ],
       "section": "Onboarding",
-      "remaining": "接入真实登录、令牌交换及草稿迁移。"
+      "remaining": "已有提供商按钮、邮箱输入、验证码和待发消息示例。待补上次登录方式提示、常见邮箱误写纠正、打开收件箱、验证码自动填充及登录后恢复发送 AI SDK 消息。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/role-goal-picker",
@@ -4005,7 +4005,7 @@
         "role-goal-picker"
       ],
       "section": "Onboarding",
-      "remaining": "让角色与目标选择实际影响服务端的新用户引导。"
+      "remaining": "已有角色、目标两步及本地保存。目标清单尚不随角色改变，仍需组合后的设置预览、接收 AI SDK 流式目标并返回模型指示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/setup-checklist",
@@ -4017,7 +4017,7 @@
         "setup-checklist"
       ],
       "section": "Onboarding",
-      "remaining": "将完成状态与真实工作区设置任务绑定。"
+      "remaining": "已有逐步展开、重试和进度。待补从真实 AI SDK 消息/工具调用自动勾选、完成后自动离开，以及避免已完成清单重新出现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terms-consent",
@@ -4029,7 +4029,7 @@
         "terms-consent"
       ],
       "section": "Onboarding",
-      "remaining": "接入带版本的法律条文、签署记录及组织政策。"
+      "remaining": "已有使用提示、工作区训练策略、年龄确认和同意。待补条款链接、可选年龄门槛、按版本仅展示修订差异并重新同意，以及模态展示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-whats-new-dialog",
@@ -4041,7 +4041,7 @@
         "openai-whats-new-dialog"
       ],
       "section": "Onboarding",
-      "remaining": "接入真实版本更新的受众筛选及自有媒体素材。"
+      "remaining": "已有自制主视觉、多步说明、下一步与完成的对话框。公开介绍未要求发布受众服务；互动契约在本地可演示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-create",
@@ -4053,7 +4053,7 @@
         "workspace-create"
       ],
       "section": "Onboarding",
-      "remaining": "接入 DNS、租户创建及目标数据区域的资源配置。"
+      "remaining": "已有名称、地址格式和本地保留名检查。仍需在手动改址前由名称派生地址、冲突时给出可用替代、实时可用性以及根据企业邮箱显示加入开关。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invite-accept",
@@ -4077,7 +4077,7 @@
         "whats-new"
       ],
       "section": "Onboarding",
-      "remaining": "接入按受众过滤的发布动态与阅读回执。"
+      "remaining": "已有变更清单、打开与持久关闭。待补带主图的单条发布公告、逐版本已读与菜单未读点、可复用 seen 状态以及模态版本。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-controls",
@@ -4089,7 +4089,7 @@
         "data-controls"
       ],
       "section": "Personalization",
-      "remaining": "将训练偏好和数据删除接入提供商与服务端。"
+      "remaining": "已有训练和历史开关、JSON 导出及确认删除。待补输入指定词后删除、保存失败回滚、从 AI SDK 消息构造导出及把所选偏好用于实际 SDK 请求。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/memory-manager",
@@ -4101,7 +4101,7 @@
         "memory-manager"
       ],
       "section": "Personalization",
-      "remaining": "接入外部记忆检索和后端保留策略。"
+      "remaining": "已有分组、新增、编辑和删除。本入口尚缺记忆来源查看、删除后撤销，以及从 AI SDK 工具调用读取记忆。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/scheduled-tasks",
@@ -4113,7 +4113,7 @@
         "scheduled-tasks"
       ],
       "section": "Personalization",
-      "remaining": "接入定时执行 worker，验证时区和任务实际运行。"
+      "remaining": "已有周期、暂停和失败重试。待补每项下次运行时间、最早即将运行项目的摘要、具体失败原因，以及从 AI SDK 消息读取上次结果。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/custom-instructions",
@@ -4137,7 +4137,7 @@
         "skill-library"
       ],
       "section": "Extensions",
-      "remaining": "接入安装机制与权限检查。"
+      "remaining": "已有搜索、发现、添加、启停和详情。待补按创建者分组、原位展开、自动/按需策略、更新与移除、首次发现引导及模型 instructions 输出。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-detail",
@@ -4149,7 +4149,7 @@
         "skill-detail"
       ],
       "section": "Extensions",
-      "remaining": "接入技能运行、软件包来源校验及版本迁移。"
+      "remaining": "已有版本、工具与文件示例及启停。待补从 SKILL.md 读取允许工具、信任边界与触发说明，并标出可运行的文件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/extension-directory",
@@ -4161,7 +4161,7 @@
         "extension-directory"
       ],
       "section": "Extensions",
-      "remaining": "接入 OAuth 和实际扩展运行环境。"
+      "remaining": "已有分类过滤及本地添加/移除。待补显示添加进度、失败重试和将已安装扩展转换为 AI SDK activeTools。标识使用独立视觉。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invite-members",
@@ -4221,7 +4221,7 @@
         "profile-settings"
       ],
       "section": "Account",
-      "remaining": "接入邮箱验证和头像上传。"
+      "remaining": "已有姓名、邮箱、时区、语言与头像预览。待补失焦保存、新邮箱验证后生效、设备时区切换提示与实际可复用的 profileInstructions 输出。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/account-security",
@@ -4233,7 +4233,7 @@
         "account-security"
       ],
       "section": "Account",
-      "remaining": "接入真实认证、凭证管理与多因素认证服务。"
+      "remaining": "已有样例登录方式、两步验证和最后一种方式不可移除。恢复码目前可重复显示，待补仅展示一次、Authenticator/通行密钥的真实路径及优先呈现工作区保护缺口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/device-sessions",
@@ -4245,7 +4245,7 @@
         "device-sessions"
       ],
       "section": "Account",
-      "remaining": "接入服务端会话、令牌撤销与风险评分。"
+      "remaining": "已有设备位置、上次活动、本机标记和未识别设备优先。待补其他设备批量退出的再次确认，以及列出用令牌登录的 CLI/MCP 客户端。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/leave-workspace",
@@ -4257,7 +4257,7 @@
         "leave-workspace"
       ],
       "section": "Account",
-      "remaining": "接入成员权限检查、数据删除与各后端系统对账。"
+      "remaining": "已有唯一所有者交接及二次确认。唯一成员目前走归档示例，待明确离开即删除工作区，并在删除账号前列出聊天、代理及 API 密钥的影响。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/checkout-summary",
@@ -4365,7 +4365,7 @@
         "share-thread"
       ],
       "section": "Collaboration",
-      "remaining": "建立真实分享网址，验证访问身份和跨设备撤销。"
+      "remaining": "已有消息截断、受众和工具/文件开关及 JSON 快照。待补可拖动的截断标记、读者与范围摘要、一键创建并复制分享链接，以及 AI SDK 消息裁剪接口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/multiplayer-thread",
@@ -4377,7 +4377,7 @@
         "multiplayer-thread"
       ],
       "section": "Collaboration",
-      "remaining": "接入实时协作事件与跨用户冲突处理。"
+      "remaining": "已有按作者发送、排队和移除待发内容。待补实际在线状态、回复流期间自动排队、拖动重排和根据 AI SDK chat status 出队。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/handoff-card",
@@ -4389,7 +4389,7 @@
         "handoff-card"
       ],
       "section": "Collaboration",
-      "remaining": "接入远端所有权变更及实际任务派发。"
+      "remaining": "已有交接说明、已做与受阻项及接受操作。待补从 AI SDK partial object 增量更新、展示待决事项，以及接手时把该运行的审批一并转移。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/actor-byline",
@@ -4401,7 +4401,7 @@
         "actor-byline"
       ],
       "section": "Collaboration",
-      "remaining": "根据真实账户上下文解析参与者与集成身份。"
+      "remaining": "已有不同作者类型及归属详情。待补代理头像角标与 via 归属组合、叠放人物头像、独立生成的代理标记和 AI SDK 消息适配。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-sync",
@@ -4413,7 +4413,7 @@
         "thread-sync"
       ],
       "section": "Collaboration",
-      "remaining": "接入目标平台授权、真实镜像传输和重复事件消除。"
+      "remaining": "已有目的地、受众人数、公开和失败情景。待补访客/公开/失败的逐行自动展开、暂停/恢复、两次确认停止，以及 AI SDK data parts 适配。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/answer-comments",
@@ -4425,7 +4425,7 @@
         "answer-comments"
       ],
       "section": "Collaboration",
-      "remaining": "实现随编辑移动的批注锚点，并接入模型修订与多用户评论。"
+      "remaining": "已有评论新增、解决、重新打开和汇总修改指令。待补任意选区锚点、线程回复、修订后重新定位，以及与 AI SDK chat status 的联动。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-library",
@@ -4437,7 +4437,7 @@
         "prompt-library"
       ],
       "section": "Collaboration",
-      "remaining": "接入发布、权限和组织范围的提示词检索。"
+      "remaining": "已有模板搜索、变量填写与复制。待补归属和使用次数、输入时实时填充、改自己模板/另存他人副本，以及交给 AI SDK sendMessage。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-receipt",
@@ -4593,7 +4593,7 @@
         "spend-breakdown"
       ],
       "section": "Usage & billing",
-      "remaining": "真实账单和账号目录仍需接供应商。"
+      "remaining": "已有按模型/功能/用户筛选、累计图和日明细。公开契约还需验证悬停查看当日、点击排名行只追踪该系列，以及直接读取 SDK 用量日志或 Gateway 花费报告。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invoice-history",
