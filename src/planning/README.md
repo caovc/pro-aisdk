@@ -17,6 +17,6 @@ These six blocks are independent implementations of the capabilities described b
 
 Run `node --test src/planning/model.test.ts` for plan order, task prerequisites, serial processing, retry order, cancellation, inquiry resolution and approved-run transitions.
 
-The six demo routes were exercised in Chromium at 1440 × 1000. At 390 × 844 every route fit the viewport without horizontal scrolling. The browser run inspected the actual downloaded Markdown from both plan demos, and recorded no uncaught page errors.
+The current six-route browser suite uses a 1360 × 920 desktop viewport. At 390 × 844 every route fit the viewport without horizontal scrolling. The browser run inspected the actual downloaded Markdown from both plan demos, and recorded no uncaught page errors.
 
 Run `CHROMIUM_PATH=/usr/bin/chromium node src/planning/planning.browser.mjs <built-site-url>` to exercise the six routes at desktop and 390px, test simultaneous checklist edits, verify stable inquiry receipts, and download the resumed approved plan. The browser stores pending edits per tab so a reload can recover a transaction that was still being committed.
