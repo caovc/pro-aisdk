@@ -35,3 +35,19 @@ test('runtime registration selects a dynamic tool and preserves its typed data a
   assert.deepEqual(await runDynamic('wordCount','Letter press'),{name:'wordCount',dynamic:true,output:2})
   assert.deepEqual(await runDynamic('initials','Letter press'),{name:'initials',dynamic:true,output:'LP'})
 })
+
+import {runRepairJson} from './operations.ts'
+
+test('raw model JSON invokes the real repair hook and refuses extra fields and ambiguous values',async()=>{
+  assert.deepEqual((await runRepairJson('{"copies":"8",}',true)).events,['repair attempted','input normalized','execute'])
+  for(const raw of ['{"copies":4,"other":true}','{"copies":"8", "copies":2,}', '{"copies":-4,}','{"copies":"1.2",}']){
+    assert.equal((await runRepairJson(raw,true)).calls,0)
+  }
+  assert.equal((await runRepairJson('{"copies":"8",}',false)).calls,0)
+})
+
+test('a saved preliminary checkpoint resumes at the next proof with only one new final event',async()=>{
+  const checks:ProofEvent[]=[]
+  await runPreliminary(4,e=>checks.push(e),0,undefined,2)
+  assert.deepEqual(checks.map(e=>[e.done,e.preliminary]),[[3,true],[4,true],[4,false]])
+})
