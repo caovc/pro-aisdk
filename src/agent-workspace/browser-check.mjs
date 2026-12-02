@@ -4,7 +4,8 @@ import { chromium } from 'playwright-core'
 const base = new URL(process.env.SMOKE_SITE_URL || process.argv[2] || 'http://127.0.0.1:5173/')
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 850 } })
+  const context = await browser.newContext({ viewport: { width: 1280, height: 850 } })
+  const page = await context.newPage()
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.setDefaultTimeout(7000)
@@ -246,15 +247,48 @@ try {
       await field('Destination channel').fill('evening-edition')
       await button('Resume from step 4').click()
       await text('The summary was delivered to evening-edition.').waitFor()
+      await page.reload()
+      await text('The summary was delivered to evening-edition.').waitFor()
+      await text('Delivery receipt').click()
+      await demo.locator('pre').getByText(/"channel": "evening-edition"/).waitFor()
+      await button('Start another run').click()
+      await button('Expired').click()
+      await field('Destination channel').fill('night-shift')
+      await field('Destination channel').press('Tab')
+      await page.reload()
+      await button('Restart run').waitFor()
+      assert.equal(await field('Destination channel').inputValue(),'night-shift')
+      const peer = await page.context().newPage()
+      try {
+        await peer.goto(page.url())
+        await peer.getByRole('button',{name:'Restart run',exact:true}).waitFor()
+        await Promise.all([page,peer].map(tab=>tab.evaluate(()=>{
+          Array.from(document.querySelectorAll('.aw-recovery button')).find(b=>b.textContent==='Restart run')?.click()
+        })))
+        for (const tab of [page,peer]) await tab.getByText('The summary was delivered to night-shift.',{exact:true}).waitFor()
+        const delivered = await page.evaluate(()=>new Promise((resolve,reject)=>{
+          const open=indexedDB.open('fieldwork.dispatch.recovery')
+          open.onerror=()=>reject(open.error)
+          open.onsuccess=()=>{
+            const db=open.result
+            const request=db.transaction('outbox').objectStore('outbox').getAll()
+            request.onsuccess=()=>{ db.close(); resolve(request.result.map(r=>r.channel)) }
+          }
+        }))
+        assert.deepEqual(delivered.sort(),['evening-edition','night-shift'])
+      } finally { await peer.close() }
     },
   }
   for (const [id, check] of Object.entries(checks)) {
     await page.goto(new URL('#' + id, base).href)
     await demo.waitFor()
+    await demo.locator('[data-slot="card"]').first().waitFor()
+    assert.ok(await demo.locator('[data-slot="button"]').count() > 0, id + ' uses the shared button')
     await check().catch((cause) => {
       throw new Error('Interaction failed for ' + id, { cause })
     })
     await page.setViewportSize({ width: 390, height: 844 })
+    await page.waitForFunction(() => document.querySelector('.aw-demo')?.getBoundingClientRect().width >= 250)
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,

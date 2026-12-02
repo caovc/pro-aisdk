@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Output, Panel, Segments } from './ui'
 export { FlowDiagram } from './flow-diagram'
@@ -19,18 +22,18 @@ export function StepPicker() {
   )
   return (
     <div className="aw-demo">
-      <Panel title="Workflow steps" aside={<button onClick={() => setOpen(!open)}>Add step</button>}>
+      <Panel title="Workflow steps" aside={<Button size="sm" variant="outline" onClick={() => setOpen(!open)}>Add step</Button>}>
         {steps.length ? (
           <ol>
             {steps.map((s, i) => (
               <li key={i}>
                 {s}{' '}
-                <button
+                <Button size="sm" variant="outline"
                   aria-label={'Remove step ' + (i + 1)}
                   onClick={() => setSteps(steps.filter((_, j) => j !== i))}
                 >
                   Remove
-                </button>
+                </Button>
               </li>
             ))}
           </ol>
@@ -40,7 +43,7 @@ export function StepPicker() {
         {open && (
           <>
             <Field label="Find steps and tools">
-              <input
+              <Input
                 autoComplete="off"
                 type="search"
                 value={query}
@@ -53,7 +56,7 @@ export function StepPicker() {
                 {options
                   .filter((n) => (i === 0 ? nodeTypes.indexOf(n) < 3 : nodeTypes.indexOf(n) >= 3))
                   .map((n) => (
-                    <button
+                    <Button size="sm" variant="outline"
                       className="aw-list-button"
                       key={n}
                       onClick={() => {
@@ -63,7 +66,7 @@ export function StepPicker() {
                       }}
                     >
                       <strong>{n}</strong> · {instructions[n]}
-                    </button>
+                    </Button>
                   ))}
               </section>
             ))}
@@ -95,7 +98,7 @@ export function StepInspector() {
         <Field
           label={kind === 'Condition' ? 'Match value' : kind === 'Model' ? 'Prompt template' : 'Message'}
         >
-          <textarea
+          <Textarea
             value={text}
             onChange={(e) => {
               setText(e.target.value)
@@ -117,7 +120,7 @@ export function StepInspector() {
             <option>Press room</option>
           </select>
         </Field>
-        <button
+        <Button size="sm" variant="outline"
           disabled={!text.trim()}
           onClick={() =>
             setTested({
@@ -130,7 +133,7 @@ export function StepInspector() {
           }
         >
           Test step
-        </button>
+        </Button>
         {tested !== undefined && <Output value={tested} />}
       </Panel>
     </div>
@@ -200,12 +203,12 @@ export function SourceIngest() {
             }}
           >
             <Field label="Source title">
-              <input value={name} onChange={(e) => setName(e.target.value)} />
+              <Input value={name} onChange={(e) => setName(e.target.value)} />
             </Field>
             <Field label="Passage">
-              <textarea required value={draft} onChange={(e) => setDraft(e.target.value)} />
+              <Textarea required value={draft} onChange={(e) => setDraft(e.target.value)} />
             </Field>
-            <button>Add source</button>
+            <Button type="submit" size="sm" variant="outline">Add source</Button>
           </form>
         </details>
         {rows.map((row) => (
@@ -217,7 +220,7 @@ export function SourceIngest() {
             {row.state === 'Indexed' ? (
               <span className="aw-pill">{row.text.trim().split(/\s+/).length} words</span>
             ) : (
-              <button onClick={() => process(row.id)}>{row.state === 'Failed' ? 'Retry' : 'Index'}</button>
+              <Button size="sm" variant="outline" onClick={() => process(row.id)}>{row.state === 'Failed' ? 'Retry' : 'Index'}</Button>
             )}
           </div>
         ))}
@@ -267,13 +270,13 @@ export function RetrievalInspector() {
             setQuery(draft)
           }}
         >
-          <input
+          <Input
             type="search"
             aria-label="Search passages"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
           />
-          <button>Retrieve</button>
+          <Button type="submit" size="sm" variant="outline">Retrieve</Button>
         </form>
         <Field label={'Minimum score · ' + threshold.toFixed(2)}>
           <input
@@ -287,14 +290,14 @@ export function RetrievalInspector() {
         </Field>
         {results.map((p, i) => (
           <div key={p.title}>
-            <button
+            <Button size="sm" variant="outline"
               className="aw-list-button"
               aria-pressed={selected === p.title}
               onClick={() => setSelected(p.title)}
             >
               {i + 1}. {p.title} · {p.score.toFixed(2)} ·{' '}
               {p.score >= threshold && p.score > 0 ? 'Used' : 'Passed over'}
-            </button>
+            </Button>
             {selected === p.title && <blockquote>{p.text}</blockquote>}
           </div>
         ))}

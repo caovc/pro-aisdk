@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Panel, Segments, Spark, Toggle, usePlayback } from './ui'
 
@@ -18,11 +21,11 @@ export function TestRunPanel() {
     <div className="aw-demo">
       <Panel title="Test run" aside={<span className="aw-pill">Draft 5</span>}>
         <Field label="Test message">
-          <input value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+          <Input value={prompt} onChange={(e) => setPrompt(e.target.value)} />
         </Field>
-        <button className="aw-primary" disabled={!prompt.trim() || trace.playing} onClick={run}>
+        <Button size="sm" variant="default" className="aw-primary" disabled={!prompt.trim() || trace.playing} onClick={run}>
           Rerun on draft
-        </button>
+        </Button>
         <div className="aw-code">
           {['Read edition notebook', 'Find matching passage', 'Write response'].map((name, i) => (
             <div key={name}>
@@ -31,12 +34,12 @@ export function TestRunPanel() {
           ))}
         </div>
         <p role="status">{trace.playing ? 'Running the local draft…' : answer}</p>
-        <button onClick={() => setEditing(!editing)}>
+        <Button size="sm" variant="outline" onClick={() => setEditing(!editing)}>
           {editing ? 'Close instructions' : 'Edit instructions'}
-        </button>
+        </Button>
         {editing && (
           <Field label="Draft instructions">
-            <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} />
+            <Textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} />
           </Field>
         )}
       </Panel>
@@ -91,26 +94,26 @@ export function ReviewQueue() {
                 <strong>{d}</strong>
               </div>
             ))}
-            <button
+            <Button size="sm" variant="outline"
               onClick={() => {
                 setPosition(0)
                 setDecisions([])
               }}
             >
               Start over
-            </button>
+            </Button>
           </>
         ) : (
           <>
             <small>{reviews[position][0]}</small>
             <p>{reviews[position][1]}</p>
             <div className="aw-row">
-              <button onClick={() => grade('Skip')}>Skip · S</button>
+              <Button size="sm" variant="outline" onClick={() => grade('Skip')}>Skip · S</Button>
               <div className="aw-tools">
-                <button onClick={() => grade('Fail')}>Fail · F</button>
-                <button className="aw-primary" onClick={() => grade('Pass')}>
+                <Button size="sm" variant="outline" onClick={() => grade('Fail')}>Fail · F</Button>
+                <Button size="sm" variant="default" className="aw-primary" onClick={() => grade('Pass')}>
                   Pass · P
-                </button>
+                </Button>
               </div>
             </div>
           </>
@@ -154,13 +157,13 @@ export function QualityDrop() {
               <p>Cover stock recommendation · 70/100</p>
               <p>Dispatch deadline explanation · 72/100</p>
             </details>
-            <button
+            <Button size="sm" variant="default"
               className="aw-primary"
               disabled={mode !== 'Model change'}
               onClick={() => setReverted(true)}
             >
               Roll back model
-            </button>
+            </Button>
           </>
         )}
         {reverted && <small role="status">Previous model restored for this preview.</small>}

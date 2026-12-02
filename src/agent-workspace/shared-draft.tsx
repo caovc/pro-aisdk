@@ -1,3 +1,4 @@
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Button } from '../ui/button'
 import { isWorkflow, type Workflow } from './graph-runtime'
@@ -40,7 +41,7 @@ export function SharedDraft({ graph, replace, disabled, storage }: {
     <summary>Shared draft</summary>
     <p>Share the draft code with another editor on this service. Loading replaces the graph in this tab.</p>
     <fieldset className="aw-studio-form" disabled={busy || disabled}>
-      <label className="aw-studio-full">Draft code<input value={code} onChange={e=>setCode(e.target.value)} /></label>
+      <label className="aw-studio-full">Draft code<Input value={code} onChange={e=>setCode(e.target.value)} /></label>
       <Button variant="outline" size="sm" onClick={()=>void sync('create')}>Create shared draft</Button>
       <Button variant="outline" size="sm" disabled={!code} onClick={()=>void sync('load')}>Load draft</Button>
       <Button variant="outline" size="sm" disabled={!saved.revision || saved.id !== code.trim()} onClick={()=>void sync('save')}>Publish changes</Button>

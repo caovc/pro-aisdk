@@ -1,3 +1,5 @@
+import { Card, CardHeader } from '../ui/card'
+import { Button } from '../ui/button'
 import { cloneElement, useEffect, useId, useState, type ReactElement, type ReactNode } from 'react'
 import './workspace.css'
 
@@ -13,13 +15,13 @@ export function Panel({
   wide?: boolean
 }) {
   return (
-    <article className={'aw-panel' + (wide ? ' aw-wide' : '')}>
-      <header>
+    <Card role="article" className={'aw-panel' + (wide ? ' aw-wide' : '')}>
+      <CardHeader>
         <h3>{title}</h3>
         {aside}
-      </header>
+      </CardHeader>
       {children}
-    </article>
+    </Card>
   )
 }
 export function Segments<T extends string>({
@@ -36,16 +38,16 @@ export function Segments<T extends string>({
   return (
     <div className="aw-segments" role="group" aria-label={label}>
       {values.map((item) => (
-        <button key={item} type="button" aria-pressed={value === item} onClick={() => onChange(item)}>
+        <Button size="sm" variant="outline" key={item} type="button" aria-pressed={value === item} onClick={() => onChange(item)}>
           {item}
-        </button>
+        </Button>
       ))}
     </div>
   )
 }
 export function Toggle({ label, on, change }: { label: string; on: boolean; change: () => void }) {
   return (
-    <button
+    <Button size="sm" variant="outline"
       className="aw-toggle"
       type="button"
       role="switch"
@@ -54,7 +56,7 @@ export function Toggle({ label, on, change }: { label: string; on: boolean; chan
       onClick={change}
     >
       <span />
-    </button>
+    </Button>
   )
 }
 export function Output({ value }: { value: unknown }) {

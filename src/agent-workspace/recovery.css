@@ -1,0 +1,13 @@
+.aw-recovery { width: min(100%, 34rem); margin-inline:auto; }
+.aw-recovery-card { border-radius: 15px; border: 1px solid #dce1dd; background:white; padding:14px; }
+.aw-recovery-header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 0 12px; }
+.aw-recovery-header [data-slot='card-title'] { font-size:14px; font-weight:600; }
+.aw-recovery-card [data-slot='card-content'] { padding:0; }
+.aw-recovery-steps { padding:10px 12px; border-radius:9px; background:#f2f4f2; font-size:12px; line-height:1.5; }
+.aw-recovery-steps details:first-child { border-bottom:1px solid #dce1dc; margin-bottom:8px; padding-bottom:7px; }
+.aw-recovery-steps summary { cursor:pointer; }
+.aw-recovery-steps strong { display:block; }
+.aw-recovery-steps small { display:block; color:#5a685f; margin-top:8px; }
+.aw-recovery-steps pre { max-height:10rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-size:11px; }
+.aw-recovery-card label { display:grid; gap:4px; margin:8px 0; font-size:11px; }
+.aw-recovery-footer { display:flex; justify-content:flex-end; padding:10px 0 0; }

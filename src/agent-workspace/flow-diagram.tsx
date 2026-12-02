@@ -1,3 +1,4 @@
+import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
@@ -424,7 +425,7 @@ function EditionDiagram({ storage, single }: { storage: string; single: boolean 
             <legend>Order and branch rules</legend>
             <label>
               Requested sheets
-              <input
+              <Input
                 inputMode="numeric"
                 maxLength={8}
                 value={settings.quantity}
@@ -433,7 +434,7 @@ function EditionDiagram({ storage, single }: { storage: string; single: boolean 
             </label>
             <label>
               Available sheets
-              <input
+              <Input
                 inputMode="numeric"
                 maxLength={8}
                 value={settings.stock}

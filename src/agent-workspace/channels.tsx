@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Panel, Segments, Toggle } from './ui'
 
@@ -14,7 +17,7 @@ export function TriggerList() {
     setItems((prev) => prev.map((item, i) => (i === index ? { ...item, ...change } : item)))
   return (
     <div className="aw-demo">
-      <Panel title="Triggers" aside={<button onClick={() => setAdding(!adding)}>Add trigger</button>}>
+      <Panel title="Triggers" aside={<Button size="sm" variant="outline" onClick={() => setAdding(!adding)}>Add trigger</Button>}>
         <p>{items.filter((i) => i.on).length} enabled</p>
         {items.map((t, i) => (
           <div className="aw-row" key={i}>
@@ -23,7 +26,7 @@ export function TriggerList() {
               <small>{t.state}</small>
             </div>
             {t.state.includes('failed') && (
-              <button onClick={() => edit(i, { state: 'Retried successfully' })}>Retry</button>
+              <Button size="sm" variant="outline" onClick={() => edit(i, { state: 'Retried successfully' })}>Retry</Button>
             )}
             <Toggle
               label={t.name}
@@ -44,18 +47,18 @@ export function TriggerList() {
               }
             }}
           >
-            <input
+            <Input
               aria-label="Trigger name"
               required
               value={label}
               onChange={(e) => setLabel(e.target.value)}
             />
-            <button>Create trigger</button>
+            <Button type="submit" size="sm" variant="outline">Create trigger</Button>
           </form>
         )}
         <div className="aw-row">
           <span>{runs ? 'Manual runs: ' + runs : 'Manual trigger'}</span>
-          <button onClick={() => setRuns(runs + 1)}>Run now</button>
+          <Button size="sm" variant="outline" onClick={() => setRuns(runs + 1)}>Run now</Button>
         </div>
       </Panel>
     </div>
@@ -82,7 +85,7 @@ export function WebhookTrigger() {
       >
         <div className="aw-row">
           <code>POST {address}</code>
-          <button
+          <Button size="sm" variant="outline"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(address)
@@ -93,16 +96,16 @@ export function WebhookTrigger() {
             }}
           >
             Copy
-          </button>
+          </Button>
         </div>
         <small>{copy}</small>
         <div className="aw-row">
           <span>Sample signing key · {show ? 'demo-' + key : '••••••'}</span>
-          <button onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
-          <button onClick={() => setKey(key + 1)}>Rotate</button>
+          <Button size="sm" variant="outline" onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</Button>
+          <Button size="sm" variant="outline" onClick={() => setKey(key + 1)}>Rotate</Button>
         </div>
         <Field label="Prompt">
-          <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+          <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} />
         </Field>
         <div className="aw-row">
           <Segments
@@ -111,14 +114,14 @@ export function WebhookTrigger() {
             value={filter}
             onChange={setFilter}
           />
-          <button
+          <Button size="sm" variant="outline"
             disabled={!on}
             onClick={() =>
               setAttempts([{ id: attempts[0].id + 1, code: prompt.trim() ? 200 : 422 }, ...attempts])
             }
           >
             Send test
-          </button>
+          </Button>
         </div>
         {attempts
           .filter((a) => filter === 'All' || a.code !== 200)
@@ -175,17 +178,17 @@ export function EventTrigger() {
         </div>
         {extra && (
           <Field label="Label contains">
-            <input value={phrase} onChange={(e) => setPhrase(e.target.value)} />
+            <Input value={phrase} onChange={(e) => setPhrase(e.target.value)} />
           </Field>
         )}
-        <button onClick={() => setExtra(!extra)}>{extra ? 'Remove condition' : 'Add condition'}</button>
+        <Button size="sm" variant="outline" onClick={() => setExtra(!extra)}>{extra ? 'Remove condition' : 'Add condition'}</Button>
         <div className="aw-row">
           <span>{on ? matches.length : 0} matching recent events</span>
-          <button onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show'}</button>
+          <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Show'}</Button>
         </div>
         {open && <ul>{on && matches.map((e) => <li key={e.label}>{e.label}</li>)}</ul>}
         <Field label="Prompt">
-          <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+          <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} />
         </Field>
         {open && on && matches[0] && <p>{prompt.replaceAll('{{event}}', matches[0].label)}</p>}
       </Panel>
@@ -226,22 +229,22 @@ export function PublishReview() {
               : 'Archive connector is unavailable.'}
         </p>
         {state !== 'Ready' && !issue && (
-          <button onClick={() => setIssue(true)}>
+          <Button size="sm" variant="outline" onClick={() => setIssue(true)}>
             {state === 'Regression' ? 'Acknowledge regression' : 'Reconnect sample connector'}
-          </button>
+          </Button>
         )}
         <h4>Goes live on</h4>
         <p>Studio site · Dispatch channel</p>
         <Field label="Release note">
-          <input value={note} onChange={(e) => setNote(e.target.value)} />
+          <Input value={note} onChange={(e) => setNote(e.target.value)} />
         </Field>
-        <button
+        <Button size="sm" variant="default"
           className="aw-primary"
           disabled={published || (state !== 'Ready' && !issue)}
           onClick={() => setPublished(true)}
         >
           Publish locally
-        </button>
+        </Button>
         {published && <p role="status">{note || 'Version 7 published.'}</p>}
       </Panel>
     </div>
@@ -273,9 +276,9 @@ export function DeployChannels() {
                 change={() => change(i, r.state === 'Live' ? 'Paused' : 'Live')}
               />
             ) : (
-              <button onClick={() => change(i, 'Live')}>
+              <Button size="sm" variant="outline" onClick={() => change(i, 'Live')}>
                 {r.state === 'Failed' ? 'Repair' : 'Set up'}
-              </button>
+              </Button>
             )}
           </div>
         ))}
@@ -297,14 +300,14 @@ export function ChannelSetup() {
             <strong>Studio workspace</strong>
             <small>{connected ? 'Connected' : 'Disconnected'}</small>
           </div>
-          <button
+          <Button size="sm" variant="outline"
             onClick={() => {
               setConnected(!connected)
               setSaved('')
             }}
           >
             {connected ? 'Disconnect' : 'Connect'}
-          </button>
+          </Button>
         </div>
         <h4>Reply behavior</h4>
         {['When mentioned', 'Every message', 'Direct messages'].map((p) => (
@@ -334,12 +337,12 @@ export function ChannelSetup() {
             />
           </label>
         ))}
-        <button
+        <Button size="sm" variant="outline"
           disabled={!connected || !rooms.length}
           onClick={() => setSaved(policy + ' in ' + rooms.join(', '))}
         >
           Save settings
-        </button>
+        </Button>
         <p role="status">{saved}</p>
       </Panel>
     </div>
@@ -368,9 +371,9 @@ function Widget({ title, hello, color }: { title: string; hello: string; color: 
           <header style={{ borderTop: '3px solid ' + color }}>
             <div className="aw-widget-identity"><i aria-hidden="true" style={{ background: color }} />
               <div><strong>{title}</strong><small>Edition support</small></div></div>
-            <button aria-label="Close widget" onClick={() => setOpen(false)}>
+            <Button size="sm" variant="outline" aria-label="Close widget" onClick={() => setOpen(false)}>
               ×
-            </button>
+            </Button>
           </header>
           <div className="aw-messages">
             <p>{hello}</p>
@@ -383,9 +386,9 @@ function Widget({ title, hello, color }: { title: string; hello: string; color: 
           {!messages.length && (
             <div className="aw-tools">
               {['Where are my proofs?', 'Check a shipment'].map((q) => (
-                <button key={q} onClick={() => send(q)}>
+                <Button size="sm" variant="outline" key={q} onClick={() => send(q)}>
                   {q}
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -396,23 +399,23 @@ function Widget({ title, hello, color }: { title: string; hello: string; color: 
               send(question)
             }}
           >
-            <input
+            <Input
               aria-label="Widget message"
               placeholder="Write a message…"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
             />
-            <button disabled={!question.trim()}>Send</button>
+            <Button type="submit" size="sm" variant="outline" disabled={!question.trim()}>Send</Button>
           </form>
         </section>
       )}
-      <button
+      <Button size="sm" variant="outline"
         aria-label={open ? 'Minimize chat' : 'Open chat'}
         style={{ background: color, color: 'white' }}
         onClick={() => setOpen(!open)}
       >
         <span aria-hidden="true" className={open ? 'aw-chat-chevron' : 'aw-chat-bubble'} />
-      </button>
+      </Button>
     </div>
   )
 }
@@ -428,17 +431,17 @@ export function Embed({ configure = false }: { configure?: boolean }) {
           {configure && (
             <div>
               <Field label="Assistant name">
-                <input value={name} onChange={(e) => setName(e.target.value)} />
+                <Input value={name} onChange={(e) => setName(e.target.value)} />
               </Field>
               <Field label="First message">
-                <textarea value={greeting} onChange={(e) => setGreeting(e.target.value)} />
+                <Textarea value={greeting} onChange={(e) => setGreeting(e.target.value)} />
               </Field>
               <Field label="Accent color">
                 <input type="color" value={color} onChange={(e) => setColor(e.target.value)} />
               </Field>
               <div className="aw-color-presets" role="group" aria-label="Accent presets">
                 {[['Pine', '#3e776e'], ['Ink', '#282a32'], ['Blue', '#496bca'], ['Violet', '#7962a9'], ['Berry', '#af5174'], ['Amber', '#ad7129']].map(([label, value]) =>
-                  <button key={value} aria-label={label} aria-pressed={color === value} style={{ background: value }} onClick={() => setColor(value)} />)}
+                  <Button size="sm" variant="outline" key={value} aria-label={label} aria-pressed={color === value} style={{ background: value }} onClick={() => setColor(value)} />)}
               </div>
               <Segments label="Widget corner" values={['Left', 'Right']} value={side} onChange={setSide} />
               <h4>Embed configuration</h4>

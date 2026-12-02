@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Panel, Segments, Spark, Toggle } from './ui'
 
@@ -22,9 +25,9 @@ export function AgentList() {
       <Panel
         title="Workspace agents"
         aside={
-          <button className="aw-primary" onClick={() => setAdding((v) => !v)}>
+          <Button size="sm" variant="default" className="aw-primary" onClick={() => setAdding((v) => !v)}>
             New agent
-          </button>
+          </Button>
         }
       >
         <strong>{agents.length} agents</strong>
@@ -42,17 +45,17 @@ export function AgentList() {
               setAdding(false)
             }}
           >
-            <input
+            <Input
               aria-label="New agent name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
             />
-            <button>Create draft</button>
+            <Button type="submit" size="sm" variant="outline">Create draft</Button>
           </form>
         )}
         <Field label="Find an agent">
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
         </Field>
         {agents
           .filter((a) => (a.name + ' ' + a.job).toLowerCase().includes(query.toLowerCase()))
@@ -69,12 +72,12 @@ export function AgentList() {
                   </p>
                 )}
               </div>
-              <button
+              <Button size="sm" variant="outline"
                 onClick={() => setSelected(selected === a.name ? '' : a.name)}
                 aria-expanded={selected === a.name}
               >
                 {a.state}
-              </button>
+              </Button>
             </div>
           ))}
       </Panel>
@@ -91,28 +94,28 @@ export function AgentCreate() {
         {draft ? (
           <>
             <Field label="Agent name">
-              <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+              <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             </Field>
             <Field label="Instructions">
-              <textarea value={draft.job} onChange={(e) => setDraft({ ...draft, job: e.target.value })} />
+              <Textarea value={draft.job} onChange={(e) => setDraft({ ...draft, job: e.target.value })} />
             </Field>
             <strong>Tool</strong> <span className="aw-pill">{draft.tool}</span>
             <div className="aw-row">
-              <button
+              <Button size="sm" variant="outline"
                 onClick={() => {
                   setDraft(null)
                   setLive(false)
                 }}
               >
                 Back to brief
-              </button>
-              <button
+              </Button>
+              <Button size="sm" variant="default"
                 className="aw-primary"
                 disabled={live || !draft.name.trim() || !draft.job.trim()}
                 onClick={() => setLive(true)}
               >
                 {live ? 'Created' : 'Create agent'}
-              </button>
+              </Button>
             </div>
           </>
         ) : (
@@ -128,20 +131,20 @@ export function AgentCreate() {
             }}
           >
             <Field label="What should it do?">
-              <textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} required />
+              <Textarea rows={3} value={prompt} onChange={(e) => setPrompt(e.target.value)} required />
             </Field>
             <div className="aw-tools">
               {['Find missing proofs', 'Write a weekly handoff', 'Review paper samples'].map((t) => (
-                <button type="button" key={t} onClick={() => setPrompt(t)}>
+                <Button size="sm" variant="outline" type="button" key={t} onClick={() => setPrompt(t)}>
                   {t}
-                </button>
+                </Button>
               ))}
             </div>
             <div className="aw-row">
               <small>Creates an editable local draft.</small>
-              <button className="aw-primary" disabled={!prompt.trim()}>
+              <Button type="submit" size="sm" variant="default" className="aw-primary" disabled={!prompt.trim()}>
                 Build draft
-              </button>
+              </Button>
             </div>
           </form>
         )}
@@ -177,9 +180,9 @@ export function AgentSummary() {
           {values.reduce((a, b) => a + b, 0)} runs in two weeks · {scene === 'Failing' ? 7 : 0} failed
         </small>
         <div className="aw-row">
-          <button onClick={() => setEditing(!editing)}>{editing ? 'Done' : 'Rename agent'}</button>
+          <Button size="sm" variant="outline" onClick={() => setEditing(!editing)}>{editing ? 'Done' : 'Rename agent'}</Button>
           {editing && (
-            <input aria-label="Agent name" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input aria-label="Agent name" value={name} onChange={(e) => setName(e.target.value)} />
           )}
         </div>
       </Panel>
@@ -201,7 +204,7 @@ export function VersionHistory() {
     <div className="aw-demo">
       <Panel title="Version history" aside={<span className="aw-pill">v{live} live</span>}>
         {versions.map((v) => (
-          <button
+          <Button size="sm" variant="outline"
             className="aw-list-button"
             key={v.id}
             aria-pressed={v.id === selected}
@@ -211,7 +214,7 @@ export function VersionHistory() {
             }}
           >
             v{v.id} · {v.id === live ? 'Live' : v.id > live ? 'Draft' : 'Previous'} · {v.change}
-          </button>
+          </Button>
         ))}
         <section className="aw-code">
           <strong>
@@ -234,7 +237,7 @@ export function VersionHistory() {
         </section>
         <div className="aw-row">
           <small>{message || 'Changes affect this preview only.'}</small>
-          <button
+          <Button size="sm" variant="default"
             className="aw-primary"
             disabled={live === selected}
             onClick={() => {
@@ -243,7 +246,7 @@ export function VersionHistory() {
             }}
           >
             {selected < live ? 'Restore' : 'Publish'} v{selected}
-          </button>
+          </Button>
         </div>
       </Panel>
     </div>
@@ -271,14 +274,14 @@ export function SecretsManager() {
       <Panel
         title="Secret bindings"
         aside={
-          <button
+          <Button size="sm" variant="outline"
             onClick={() => {
               setEditing('new')
               setValue('')
             }}
           >
             Add binding
-          </button>
+          </Button>
         }
       >
         <p>
@@ -292,14 +295,14 @@ export function SecretsManager() {
                 {records[env + ':' + k] ? 'Configured · ••••••••' : 'Missing · tool unavailable'}
               </small>
             </div>
-            <button
+            <Button size="sm" variant="outline"
               onClick={() => {
                 setEditing(k)
                 setValue('')
               }}
             >
               {records[env + ':' + k] ? 'Rotate' : 'Set value'}
-            </button>
+            </Button>
           </div>
         ))}
         <form
@@ -319,7 +322,7 @@ export function SecretsManager() {
             <>
               {editing === 'new' && (
                 <Field label="Binding name">
-                  <input
+                  <Input
                     value={newName}
                     pattern="[A-Za-z][A-Za-z0-9_]*"
                     required
@@ -328,7 +331,7 @@ export function SecretsManager() {
                 </Field>
               )}
               <Field label={'Sample value · ' + (editing === 'new' ? 'new binding' : editing)}>
-                <input
+                <Input
                   type="password"
                   autoComplete="off"
                   value={value}
@@ -337,9 +340,9 @@ export function SecretsManager() {
                   placeholder="Enter a made-up value"
                 />
               </Field>
-              <button disabled={!value}>Save binding</button>
+              <Button type="submit" size="sm" variant="outline" disabled={!value}>Save binding</Button>
               {records[activeKey] && (
-                <button
+                <Button size="sm" variant="outline"
                   type="button"
                   onClick={() => {
                     setRecords({ ...records, [activeKey]: false })
@@ -347,7 +350,7 @@ export function SecretsManager() {
                   }}
                 >
                   Remove binding
-                </button>
+                </Button>
               )}
             </>
           )}

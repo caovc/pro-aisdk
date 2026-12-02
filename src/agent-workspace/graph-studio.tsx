@@ -1,3 +1,5 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { useEffect, useId, useMemo, useState } from 'react'
@@ -119,7 +121,7 @@ export function GraphStudio({ storage }: { storage: string }) {
       <span className="aw-graph-percent">{zoom}%</span>
       <Button size="sm" variant="outline" disabled={zoom >= 175} onClick={() => setZoom(v => v+25)}>Zoom in</Button>
       <Button size="sm" variant="outline" onClick={e => {
-        const view = e.currentTarget.closest('article')?.querySelector('.aw-studio-view')
+        const view = e.currentTarget.closest('.aw-panel')?.querySelector('.aw-studio-view')
         if (view) { setZoom(Math.max(10, Math.min(100, Math.floor(view.clientWidth / width * 100)))); view.scrollTo(0, 0) }
       }}>Fit graph</Button>
     </div>
@@ -129,19 +131,19 @@ export function GraphStudio({ storage }: { storage: string }) {
       <label>New node type<select value={newKind} onChange={e => setNewKind(e.target.value as Operation)}>
         {operations.map(k => <option key={k} value={k}>{operationLabels[k]}</option>)}</select></label>
       <Button size="sm" variant="outline" onClick={add}>Add node</Button>
-      <label className="aw-studio-full">Input JSON<textarea rows={3} value={graph.input} onChange={e => edit({ input: e.target.value })} /></label>
+      <label className="aw-studio-full">Input JSON<Textarea rows={3} value={graph.input} onChange={e => edit({ input: e.target.value })} /></label>
     </fieldset>
     {chosen && <fieldset className="aw-studio-form" disabled={running}>
       <legend>Selected node</legend>
-      <label>Node name<input value={chosen.name} onChange={e => editNode({ name: e.target.value })} /></label>
+      <label>Node name<Input value={chosen.name} onChange={e => editNode({ name: e.target.value })} /></label>
       <label>Operation<select value={chosen.kind} onChange={e => editNode({ kind: e.target.value as Operation })}>
         {operations.map(k => <option key={k} value={k}>{operationLabels[k]}</option>)}</select></label>
-      {['assign','condition'].includes(chosen.kind) && <label>Field name<input value={chosen.field} onChange={e => editNode({ field: e.target.value })} /></label>}
+      {['assign','condition'].includes(chosen.kind) && <label>Field name<Input value={chosen.field} onChange={e => editNode({ field: e.target.value })} /></label>}
       {chosen.kind === 'condition' && <label>Comparison<select value={chosen.operator} onChange={e => editNode({ operator: e.target.value as GraphNode['operator'] })}>
         <option value="equals">Equals</option><option value="above">Greater than</option><option value="below">Less than</option><option value="exists">Exists</option>
       </select></label>}
       {(chosen.kind === 'assign' || chosen.kind === 'note' || chosen.kind === 'condition' && chosen.operator !== 'exists') &&
-        <label>{chosen.kind === 'note' ? 'Journal text' : 'Value'}<input value={chosen.value} onChange={e => editNode({ value: e.target.value })} /></label>}
+        <label>{chosen.kind === 'note' ? 'Journal text' : 'Value'}<Input value={chosen.value} onChange={e => editNode({ value: e.target.value })} /></label>}
       {chosen.kind !== 'end' && <label>{chosen.kind === 'condition' ? 'Yes destination' : 'Next node'}
         <select value={chosen.next} onChange={e => editNode({ next: e.target.value })}>{nodeOptions()}</select></label>}
       {chosen.kind === 'condition' && <label>No destination<select value={chosen.otherwise} onChange={e => editNode({ otherwise: e.target.value })}>{nodeOptions()}</select></label>}

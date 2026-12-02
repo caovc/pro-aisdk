@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Output, Panel, Segments, Toggle } from './ui'
 
@@ -19,7 +22,7 @@ export function ServerList() {
     <div className="aw-demo">
       <Panel
         title="Connected servers"
-        aside={<button onClick={() => setAdding((v) => !v)}>Add server</button>}
+        aside={<Button size="sm" variant="outline" onClick={() => setAdding((v) => !v)}>Add server</Button>}
       >
         {items.map((item) => (
           <div key={item.name}>
@@ -51,9 +54,9 @@ export function ServerList() {
             }}
           >
             <Field label="Server name">
-              <input required value={name} onChange={(e) => setName(e.target.value)} />
+              <Input required value={name} onChange={(e) => setName(e.target.value)} />
             </Field>
-            <button>Add connection</button>
+            <Button type="submit" size="sm" variant="outline">Add connection</Button>
           </form>
         )}
       </Panel>
@@ -97,12 +100,12 @@ export function ToolInspector() {
         <div className="aw-split">
           <div>
             <Field label="Find a tool">
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
             </Field>
             {Object.keys(implementations)
               .filter((id) => id.includes(query.toLowerCase()))
               .map((id) => (
-                <button
+                <Button size="sm" variant="outline"
                   className="aw-list-button"
                   key={id}
                   aria-pressed={id === tool}
@@ -114,7 +117,7 @@ export function ToolInspector() {
                   }}
                 >
                   {id}
-                </button>
+                </Button>
               ))}
           </div>
           <form
@@ -126,9 +129,9 @@ export function ToolInspector() {
             <h4>{tool}</h4>
             <code>{active.arg}: string</code>
             <Field label={active.arg}>
-              <input required value={value} onChange={(e) => setValue(e.target.value)} />
+              <Input required value={value} onChange={(e) => setValue(e.target.value)} />
             </Field>
-            <button className="aw-primary">Run tool</button>
+            <Button type="submit" size="sm" variant="default" className="aw-primary">Run tool</Button>
             {result !== null && (
               <>
                 <h4>Result</h4>
@@ -170,14 +173,14 @@ export function InstructionsEditor() {
       >
         {tab === 'Edit' ? (
           <Field label="System instructions">
-            <textarea rows={5} value={text} onChange={(e) => apply(e.target.value)} />
+            <Textarea rows={5} value={text} onChange={(e) => apply(e.target.value)} />
           </Field>
         ) : (
           <p>{text.replace(/\{\{(\w+)\}\}/g, (token, key) => vars[key] || token)}</p>
         )}
         <div className="aw-tools">
           {available.map((key) => (
-            <button
+            <Button size="sm" variant="outline"
               key={key}
               onClick={() => {
                 apply(text + ' {{' + key + '}}')
@@ -185,12 +188,12 @@ export function InstructionsEditor() {
               }}
             >
               {key}
-            </button>
+            </Button>
           ))}
         </div>
         {missing.map((key) => (
           <Field key={key} label={'Define ' + key}>
-            <input
+            <Input
               onBlur={(e) => {
                 if (e.target.value.trim()) {
                   setVars({ ...vars, [key]: e.target.value.trim() })
@@ -205,12 +208,12 @@ export function InstructionsEditor() {
           <small className={missing.length || text.length > 600 ? 'aw-error' : ''}>
             {missing.length ? 'Undefined: ' + missing.join(', ') : text.length + ' / 600 characters'}
           </small>
-          <button
+          <Button size="sm" variant="outline"
             disabled={!!missing.length || !text.trim() || text.length > 600}
             onClick={() => setSaved('Instructions saved for this session.')}
           >
             Save
-          </button>
+          </Button>
         </div>
         <output>{saved}</output>
       </Panel>
@@ -243,17 +246,17 @@ export function ToolPicker({ permissions = false }: { permissions?: boolean }) {
       >
         {permissions ? (
           <div className="aw-tools">
-            <button
+            <Button size="sm" variant="outline"
               onClick={() =>
                 setRules(Object.fromEntries(servers.flatMap((s) => s.tools).map((t) => [t, 'Ask'])))
               }
             >
               Ask for all
-            </button>
+            </Button>
           </div>
         ) : (
           <Field label="Filter tools">
-            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
           </Field>
         )}
         {groups.map((s) => (
@@ -332,13 +335,13 @@ export function ModelSettings() {
         <div className="aw-row">
           <strong>Step limit</strong>
           <div className="aw-tools">
-            <button aria-label="Decrease steps" disabled={limit <= 1} onClick={() => setLimit(limit - 1)}>
+            <Button size="sm" variant="outline" aria-label="Decrease steps" disabled={limit <= 1} onClick={() => setLimit(limit - 1)}>
               −
-            </button>
+            </Button>
             {limit}
-            <button aria-label="Increase steps" disabled={limit >= 50} onClick={() => setLimit(limit + 1)}>
+            <Button size="sm" variant="outline" aria-label="Increase steps" disabled={limit >= 50} onClick={() => setLimit(limit + 1)}>
               +
-            </button>
+            </Button>
           </div>
         </div>
         <Field label="Fallback">

@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Panel, Segments, usePlayback } from './ui'
 const tasks = ['Check cover stock', 'Reserve press time', 'Send proofs to editor', 'Update dispatch notes']
@@ -29,7 +31,7 @@ export function TaskPool() {
                 <strong>{t.name}</strong>
                 <small>{t.done ? 'Done' : t.owner || 'Unclaimed'}</small>
               </div>
-              <button
+              <Button size="sm" variant="outline"
                 disabled={t.done}
                 onClick={() =>
                   setRows(
@@ -40,7 +42,7 @@ export function TaskPool() {
                 }
               >
                 {t.done ? 'Done' : t.owner ? 'Complete' : 'Claim'}
-              </button>
+              </Button>
             </div>
           ))}
         <form
@@ -53,13 +55,13 @@ export function TaskPool() {
             }
           }}
         >
-          <input
+          <Input
             aria-label="New task"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="New task"
           />
-          <button disabled={!name.trim()}>Add</button>
+          <Button type="submit" size="sm" variant="outline" disabled={!name.trim()}>Add</Button>
         </form>
       </Panel>
     </div>
@@ -81,9 +83,9 @@ export function SwarmRoster() {
       <Panel
         title="Studio workers"
         aside={
-          <button onClick={() => setExtra([...extra, 'Assistant ' + (extra.length + 1) + ' · Support'])}>
+          <Button size="sm" variant="outline" onClick={() => setExtra([...extra, 'Assistant ' + (extra.length + 1) + ' · Support'])}>
             Add worker
-          </button>
+          </Button>
         }
       >
         <strong>
@@ -91,7 +93,7 @@ export function SwarmRoster() {
         </strong>
         {workers.map((w, i) => (
           <div key={w}>
-            <button
+            <Button size="sm" variant="outline"
               className="aw-list-button"
               aria-pressed={w === selected}
               onClick={() => setSelected(w === selected ? '' : w)}
@@ -102,7 +104,7 @@ export function SwarmRoster() {
                 : i === 1 && scenario !== 'Working'
                   ? scenario
                   : tasks[i % tasks.length]}
-            </button>
+            </Button>
             {selected === w && (
               <div className="aw-code">
                 {w} ·{' '}
@@ -112,7 +114,7 @@ export function SwarmRoster() {
                     ? 'Last attempt failed'
                     : 'Assigned to local edition workflow'}
                 {scenario === 'Worker failed' && (
-                  <button onClick={() => setScenario('Working')}>Retry worker</button>
+                  <Button size="sm" variant="outline" onClick={() => setScenario('Working')}>Retry worker</Button>
                 )}
               </div>
             )}
@@ -158,15 +160,15 @@ export function TaskThread() {
             }
           }}
         >
-          <input
+          <Input
             aria-label="Task reply"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Reply in thread…"
           />
-          <button disabled={!text.trim()}>Send</button>
+          <Button type="submit" size="sm" variant="outline" disabled={!text.trim()}>Send</Button>
         </form>
-        {state !== 'Done' && <button onClick={() => setState('Done')}>Mark done</button>}
+        {state !== 'Done' && <Button size="sm" variant="outline" onClick={() => setState('Done')}>Mark done</Button>}
       </Panel>
     </div>
   )
@@ -217,7 +219,7 @@ export function ResearchJob() {
             : 'The delivery ledger lists three proof batches for this week.'}
         </div>
         <div className="aw-row">
-          <button
+          <Button size="sm" variant="outline"
             onClick={() => {
               if (job.playing) {
                 job.stop()
@@ -228,10 +230,10 @@ export function ResearchJob() {
             }}
           >
             {job.playing ? 'Pause' : scenario === 'Failed' ? 'Retry' : 'Run research'}
-          </button>
-          <button aria-pressed={notify} onClick={() => setNotify(!notify)}>
+          </Button>
+          <Button size="sm" variant="outline" aria-pressed={notify} onClick={() => setNotify(!notify)}>
             {notify ? 'Notification set' : 'Notify me'}
-          </button>
+          </Button>
         </div>
       </Panel>
     </div>
@@ -245,7 +247,7 @@ export function TaskTray() {
     <div className="aw-demo">
       <Panel title="Studio workspace">
         <p>Background tasks continue while the edition is open.</p>
-        <button
+        <Button size="sm" variant="outline"
           onClick={() => {
             setDone([])
             setCurrent('')
@@ -253,11 +255,11 @@ export function TaskTray() {
           }}
         >
           Start again
-        </button>
+        </Button>
         <div className="aw-tray">
-          <button aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button size="sm" variant="outline" aria-expanded={open} onClick={() => setOpen(!open)}>
             {3 - done.length} background tasks
-          </button>
+          </Button>
           {open && (
             <div>
               {tasks.slice(0, 3).map((name) => (
@@ -272,14 +274,14 @@ export function TaskTray() {
                           : 'Working'}
                     </small>
                   </div>
-                  <button
+                  <Button size="sm" variant="outline"
                     disabled={done.includes(name)}
                     onClick={() =>
                       current === name ? (setDone([...done, name]), setCurrent('')) : setCurrent(name)
                     }
                   >
                     {done.includes(name) ? 'Done' : current === name ? 'Approve' : 'Inspect'}
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
@@ -319,28 +321,28 @@ export function BrowserSession() {
             <span>Status</span>
             <strong>{i >= 4 ? 'Recorded' : 'Ready'}</strong>
           </div>
-          {control && <button onClick={() => move(4)}>Record handoff</button>}
+          {control && <Button size="sm" variant="outline" onClick={() => move(4)}>Record handoff</Button>}
         </div>
         <p role="status">{scenes[i]}</p>
         <div className="aw-tools">
-          <button disabled={i <= 0} onClick={() => move(i - 1)}>
+          <Button size="sm" variant="outline" disabled={i <= 0} onClick={() => move(i - 1)}>
             Previous
-          </button>
+          </Button>
           <span>
             {i + 1}/{scenes.length}
           </span>
-          <button disabled={i >= scenes.length - 1} onClick={() => move(i + 1)}>
+          <Button size="sm" variant="outline" disabled={i >= scenes.length - 1} onClick={() => move(i + 1)}>
             Next
-          </button>
-          <button
+          </Button>
+          <Button size="sm" variant="outline"
             onClick={() => {
               setControl(false)
               replay.start()
             }}
           >
             Replay
-          </button>
-          <button
+          </Button>
+          <Button size="sm" variant="outline"
             onClick={() => {
               setStep(i)
               replay.reset()
@@ -348,66 +350,10 @@ export function BrowserSession() {
             }}
           >
             {control ? 'Release control' : 'Take over'}
-          </button>
+          </Button>
         </div>
       </Panel>
     </div>
   )
 }
-export function RunRecovery() {
-  const [mode, setMode] = useState('Can resume'),
-    [channel, setChannel] = useState('press-updates'),
-    [recovered, setRecovered] = useState(false)
-  return (
-    <div className="aw-demo">
-      <Segments
-        label="Checkpoint state"
-        values={['Can resume', 'Expired']}
-        value={mode}
-        onChange={(v) => {
-          setMode(v)
-          setRecovered(false)
-        }}
-      />
-      <Panel
-        title="Weekly dispatch summary"
-        aside={<small>{recovered ? 'Completed' : 'Stopped at step 4 of 5'}</small>}
-      >
-        <details>
-          <summary>3 completed steps</summary>
-          <ol>
-            <li>Load notes</li>
-            <li>Sort delivery dates</li>
-            <li>Write summary</li>
-          </ol>
-        </details>
-        <div className="aw-code">
-          <strong>{recovered ? 'Delivered' : 'Send to channel failed'}</strong>
-          <p>
-            {recovered
-              ? 'The summary was delivered to ' + channel + '.'
-              : mode === 'Expired'
-                ? 'The checkpoint expired; restart the workflow.'
-                : 'The worker is missing from the original channel.'}
-          </p>
-        </div>
-        <Field label="Destination channel">
-          <input
-            value={channel}
-            onChange={(e) => {
-              setChannel(e.target.value)
-              setRecovered(false)
-            }}
-          />
-        </Field>
-        <button
-          className="aw-primary"
-          disabled={!channel.trim() || recovered}
-          onClick={() => setRecovered(true)}
-        >
-          {mode === 'Expired' ? 'Restart run' : 'Resume from step 4'}
-        </button>
-      </Panel>
-    </div>
-  )
-}
+export { RunRecovery } from './run-recovery'
