@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useId, type ReactNode } from 'react'
 import { Controls, ImageDesk, Status } from '../image-interactions/surface'
 import './display.css'
@@ -12,11 +13,11 @@ export function Choice({ label, options, value, onChange }: { label: string; opt
     onChange={event => onChange(event.currentTarget.value)}>{options.map(option => <option key={option}>{option}</option>)}</select></label>
 }
 export function Download({ file, content, mime = 'text/plain', label }: { file: string; content: string; mime?: string; label: string }) {
-  return <button type="button" onClick={() => {
+  return <Button variant="outline" size="sm" type="button" onClick={() => {
     const url = URL.createObjectURL(new Blob([content], { type: mime }))
     const link = document.createElement('a'); link.href = url; link.download = file; link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }}>{label}</button>
+  }}>{label}</Button>
 }
 export async function copyText(text: string) {
   try { await navigator.clipboard.writeText(text); return 'Copied.' }

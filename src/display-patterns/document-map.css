@@ -62,3 +62,16 @@
 .fwd-stop-detail small,.fwd-stop-detail p { font-size: 12px; }
 .fwd-route-legs { margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px; padding: 0; }
 @media (max-width: 560px) { .fwd-terrain-itinerary .fwd-itinerary-layout { grid-template-columns: minmax(0,1fr); } }
+.fwd-scan-control { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; margin-block: .55rem; font-size: .8rem; }
+.fwd-pdf-notes { border-top: 1px solid var(--fwi-line); padding: .6rem .1rem; font-size: .85rem; }
+.fwd-pdf-notes summary { cursor: pointer; font-weight: 650; }
+.fwd-pdf-notes label { display: grid; gap: .3rem; margin-block: .6rem; }
+.fwd-pdf-notes textarea { width: 100%; }
+.fwd-pdf-notes ul { list-style: none; padding: 0; }
+.fwd-pdf-notes li button { overflow-wrap: anywhere; text-align: left; }
+.fwd-street-map { display: grid; gap: .3rem; align-self: start; font-size: .74rem; }
+.fwd-street-map iframe { width: 100%; aspect-ratio: 720/530; border: 1px solid var(--fwi-line); border-radius: 8px; }
+.fwd-stop-detail:not(:has(img)) { grid-template-columns: 1fr; }
+.fwd-place-lookup { margin-top: .5rem; }
+.fwd-place-lookup ul { display: grid; list-style: none; padding: 0; }
+.fwd-place-lookup li button { white-space: normal; text-align: start; }

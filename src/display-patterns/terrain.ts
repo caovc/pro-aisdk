@@ -1,6 +1,6 @@
-export interface MapPoint { x: number; y: number }
+export interface MapPoint { x: number; y: number; coordinates?: [number, number] }
 export interface Stop extends MapPoint { title: string; time: string; note: string; condition: string; minutes: number }
-export interface Itinerary { title: string; description: string; stops: Stop[]; waypoints: MapPoint[][] }
+export interface Itinerary { title: string; description: string; geographic?: boolean; stops: Stop[]; waypoints: MapPoint[][] }
 const width = 720
 const height = 530
 
@@ -20,6 +20,7 @@ export const itineraries: Itinerary[] = [
 ]
 
 export function toCoordinates(point: MapPoint): [number, number] {
+  if (point.coordinates) return point.coordinates
   return [Number((-121.24 + point.x * .00034).toFixed(6)), Number((47.42 - point.y * .00017).toFixed(6))]
 }
 
@@ -70,9 +71,7 @@ const roads = [
   [{ x: 13, y: 64 }, { x: 21, y: 43 }, { x: 29, y: 31 }, { x: 45, y: 19 }, { x: 61, y: 21 }, { x: 77, y: 22 }],
 ]
 
-export function paintMap(canvas: HTMLCanvasElement, legs: ReturnType<typeof routeLegs>, current: number) {
-  const context = canvas.getContext('2d')
-  if (!context) return
+function paintTerrain(context: CanvasRenderingContext2D) {
   context.fillStyle = '#eef0e4'
   context.fillRect(0, 0, width, height)
   polygon(context, [{ x: 18, y: 52 }, { x: 36, y: 19 }, { x: 56, y: 21 }, { x: 61, y: 45 }, { x: 44, y: 72 }, { x: 23, y: 73 }], '#d7e4cc')
@@ -112,6 +111,17 @@ export function paintMap(canvas: HTMLCanvasElement, legs: ReturnType<typeof rout
   context.fillText('NORTH LAKE', width * .1, height * .16)
   context.fillStyle = '#3f5746'
   context.fillText('FIELD STATION', width * .15, height * .87)
+}
+
+export function paintMap(canvas: HTMLCanvasElement, legs: ReturnType<typeof routeLegs>, current: number, geographic = false) {
+  const context = canvas.getContext('2d')
+  if (!context) return
+  if (geographic) {
+    context.fillStyle = '#f2f5f5'; context.fillRect(0, 0, width, height)
+    context.strokeStyle = '#d6e1e2'; context.lineWidth = 1
+    for (let x = 0; x < width; x += 48) { context.beginPath(); context.moveTo(x, 0); context.lineTo(x, height); context.stroke() }
+    for (let y = 0; y < height; y += 48) { context.beginPath(); context.moveTo(0, y); context.lineTo(width, y); context.stroke() }
+  } else paintTerrain(context)
   context.lineJoin = 'round'
   context.lineCap = 'round'
   for (const [index, leg] of legs.entries()) {
@@ -123,6 +133,7 @@ export function paintMap(canvas: HTMLCanvasElement, legs: ReturnType<typeof rout
     context.strokeStyle = index === current - 1 ? '#1b626a' : '#547892'
     context.stroke()
   }
+  if (geographic) return
   context.fillStyle = '#f9fbf7'
   context.fillRect(width - 102, height - 44, 87, 30)
   context.strokeStyle = '#476254'

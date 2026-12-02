@@ -1,0 +1,10 @@
+The on-demand optical character recognition feature uses Tesseract.js and
+Tesseract.js-core, distributed under the Apache License, Version 2.0.
+The English LSTM traineddata originates from the Tesseract project and is
+distributed by @tesseract.js-data/eng. The upstream traineddata license
+is included in traineddata-LICENSE.txt. See the bundled worker and
+browser notices here as well.
+
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+https://github.com/naptha/tessdata
