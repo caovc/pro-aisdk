@@ -15,10 +15,10 @@
   gap: .45rem .85rem;
 }
 
-.fwk-title { justify-content: space-between; }
+.fwk-title { position: relative; display: grid; justify-items: start; gap: .38rem; width: fit-content; max-width: min(22rem, 90%); margin: .6rem; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); }
 .fwk-preview :is(h3, h4, p) { margin: 0; }
-.fwk-title h3 { font-size: 1.2rem; letter-spacing: -.025em; }
-.fwk-title p { font-size: .87rem; color: var(--muted); }
+.fwk-title h3 { font-size: .96rem; letter-spacing: -.025em; }
+.fwk-title p { font-size: .74rem; color: var(--muted); }
 .fwk-title .fwk-run-state { padding: .2rem .55rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--accent); background: var(--accent-soft); }
 .fwk-input, .fwk-inspector, .fwk-trace { display: grid; gap: .55rem; padding: .8rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
 .fwk-input label:not(.fwk-checkbox) { display: grid; gap: .35rem; font-weight: 600; font-size: .85rem; }
@@ -37,7 +37,7 @@
   min-width: 0;
   border: 1px solid var(--line);
   border-radius: .65rem;
-  background: var(--surface);
+  background: radial-gradient(circle, color-mix(in srgb, var(--muted) 30%, transparent) .65px, transparent .8px) 1px 1px / 11px 11px, var(--surface);
 }
 
 .fwk-canvas-viewport {
@@ -46,7 +46,7 @@
   overflow: auto;
   overscroll-behavior-inline: contain;
   container-type: inline-size;
-  background: radial-gradient(circle, #c9c8d0 .65px, transparent .9px) 1px 1px / 14px 14px, var(--surface-subtle);
+
   border-radius: .65rem .65rem 0 0;
 }
 
@@ -101,7 +101,12 @@
 .fwk-preview .fwk-node {
   width: 100%;
   min-width: 0;
-  min-height: 5.65rem;
+  white-space: normal;
+  height: auto;
+  justify-content: stretch;
+  justify-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
   display: grid;
   align-content: start;
   gap: .2rem;
@@ -140,6 +145,16 @@
 .fwk-worker-links { display: none; }
 
 @container (min-width: 505px) {
+  .fwk-canvas { position: relative; padding-bottom: 2.5rem; }
+  .fwk-canvas-controls { position: absolute; left: .65rem; bottom: .5rem; border: 0; padding: 0; gap: .15rem; }
+  .fwk-preview .fwk-canvas-controls button { min-inline-size: 1.75rem; min-block-size: 1.75rem; height: 1.75rem; padding: .2rem; }
+  .fwk-diagram { min-height: 16rem; align-content: center; }
+  .fwk-canvas .fwk-node { padding: 0; gap: 0; overflow: hidden; box-shadow: 0 1px 2px #1111; }
+  .fwk-node strong, .fwk-node > span, .fwk-node small { display: block; padding: .36rem .45rem; }
+  .fwk-node strong, .fwk-node small { background: var(--surface-subtle); }
+  .fwk-node strong { font-size: clamp(.64rem, 1.5cqi, .84rem); }
+  .fwk-node > span { border-block: 1px solid var(--line); font-size: clamp(.6rem, 1.35cqi, .76rem); }
+  .fwk-node small { margin: 0; color: var(--muted); font-size: .64rem; }
   .fwk-graph {
     grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
     gap: 1.2rem;
@@ -263,3 +278,17 @@
   .fwk-canvas-controls { gap: .25rem; padding-inline: .45rem; }
   .fwk-preview .fwk-canvas-controls button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
 }
+
+.fwk-worker { border-top: 1px solid var(--border, #d8dde3); padding-top: .85rem; font-size: .86rem; }
+.fwk-worker summary { cursor: pointer; font-weight: 600; }
+.fwk-worker .fwk-worker-body { margin-top: .7rem; padding: .85rem; border: 1px solid var(--border, #d8dde3); border-radius: .65rem; gap: .8rem; min-width: 0; }
+.fwk-worker-body p { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.fwk-worker-actions, .fwk-worker-restore, .fwk-worker-checkpoint header { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.fwk-worker-actions:empty { display: none; }
+.fwk-worker-restore { align-items: end; }
+.fwk-worker-restore label { display: grid; gap: .3rem; flex: 1 1 15rem; }
+.fwk-worker-checkpoint { display: grid; gap: .55rem; min-width: 0; }
+.fwk-worker-checkpoint ol { display: grid; padding-left: 1.45rem; gap: .35rem; }
+.fwk-worker-checkpoint code { overflow-wrap: anywhere; }
+.fwk-worker-checkpoint a { text-decoration: underline; }
+.fwk-worker-checkpoint details p { margin-top: .25rem; }

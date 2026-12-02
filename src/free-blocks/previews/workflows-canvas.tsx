@@ -1,3 +1,5 @@
+import { Maximize01Icon, SquareLock01Icon, SquareUnlock01Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { Button } from '../../ui/button'
 import { useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent, ReactNode } from 'react'
@@ -6,7 +8,7 @@ const minZoom = 25
 const maxZoom = 200
 const zoomStep = 25
 
-export function WorkflowCanvas({ topology, children }: { topology: 'branch' | 'loop'; children: ReactNode }) {
+export function WorkflowCanvas({ topology, caption, children }: { topology: 'branch' | 'loop'; caption: ReactNode; children: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null)
   const diagram = useRef<HTMLDivElement>(null)
   const drag = useRef<{ pointer: number; x: number; y: number; left: number; top: number } | null>(null)
@@ -48,6 +50,7 @@ export function WorkflowCanvas({ topology, children }: { topology: 'branch' | 'l
   }
 
   return <section className="fwk-canvas" aria-label="Workflow topology" data-topology={topology}>
+    {caption}
     <div className="fwk-canvas-viewport" ref={viewport}
       role="group" aria-label="Diagram viewport" tabIndex={locked ? -1 : 0} inert={locked}
       data-locked={locked} data-dragging={dragging}
@@ -60,8 +63,8 @@ export function WorkflowCanvas({ topology, children }: { topology: 'branch' | 'l
       <span className="fwk-zoom" aria-live="polite">{zoom}%</span>
       <Button variant="ghost" type="button" aria-label="Zoom in" title="Zoom in" disabled={locked || zoom >= maxZoom}
         onClick={() => setZoom(value => Math.min(maxZoom, value + zoomStep))}>+</Button>
-      <Button variant="outline" type="button" disabled={locked} onClick={fit}>Fit view</Button>
-      <Button variant="ghost" type="button" aria-pressed={locked} onClick={() => setLocked(value => !value)}>Lock view</Button>
+      <Button variant="outline" type="button" aria-label="Fit view" title="Fit view" disabled={locked} onClick={fit}><HugeiconsIcon icon={Maximize01Icon} size={15} /></Button>
+      <Button variant="ghost" type="button" aria-label="Lock view" title={locked ? 'Unlock view' : 'Lock view'} aria-pressed={locked} onClick={() => setLocked(value => !value)}><HugeiconsIcon icon={locked ? SquareLock01Icon : SquareUnlock01Icon} size={15} /></Button>
     </div>
   </section>
 }

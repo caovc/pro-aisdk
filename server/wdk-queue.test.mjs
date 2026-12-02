@@ -53,11 +53,11 @@ test('WDK survives a killed worker, retries a rolled-back output exactly once, a
   async function kill(){if(worker?.exitCode===null && worker.signalCode===null){const ended=once(worker,'exit');worker.kill('SIGKILL');await ended}}
   t.after(async()=>{await kill();db.close();await rm(dir,{recursive:true})})
   await launch(80)
+  db.exec("CREATE TRIGGER block_draft BEFORE INSERT ON wdk_outputs WHEN NEW.key='draft/1' BEGIN SELECT RAISE(ABORT,'fixture storage unavailable'); END")
   const body=make('wdk-workflows-sequential-worfklow')
   await post(base,body)
   await until(base+'/'+body.id,job=>job.receipts.some(row=>row.state==='done'))
   await kill()
-  db.exec("CREATE TRIGGER block_draft BEFORE INSERT ON wdk_outputs WHEN NEW.key='draft/1' BEGIN SELECT RAISE(ABORT,'fixture storage unavailable'); END")
   const saved=db.prepare('SELECT count(*) AS n FROM wdk_outputs WHERE run=?').get(body.id).n
   assert.ok(saved>=1)
   await launch(12)

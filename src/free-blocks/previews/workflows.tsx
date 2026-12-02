@@ -5,6 +5,7 @@ import type { FormEvent } from 'react'
 import { patterns, translationExamples } from './workflow-model'
 import type { Pattern, StageEvent, WorkflowNode } from './workflow-model'
 import { WorkflowCanvas } from './workflows-canvas'
+import { WorkflowWorker } from './workflows-worker'
 import './workflows.css'
 
 const labels = { running: 'Running', done: 'Complete', skipped: 'Skipped', stopped: 'Stopped' }
@@ -100,14 +101,12 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
   }
 
   return <section className="fwk-preview" aria-labelledby={id + '-title'}>
-    <header className="fwk-title">
+    <WorkflowCanvas topology={pattern.loop ? 'loop' : 'branch'} caption={<header className="fwk-title">
       <div><h3 id={id + '-title'}>{pattern.title}</h3><p>{pattern.description}</p></div>
       <p className="fwk-run-state" role="status">
         {phase === 'running' ? 'Workflow running' : phase === 'complete' ? 'Workflow complete' : phase === 'stopped' ? 'Workflow stopped' : phase === 'failed' ? 'Workflow failed' : 'Ready to run'}
       </p>
-    </header>
-
-    <WorkflowCanvas topology={pattern.loop ? 'loop' : 'branch'}>
+    </header>}>
       {pattern.loop && <div className="fwk-loop">
         <span>{pattern.loop.title}</span>
         <Stage node={pattern.loop.node} state={latest.get(pattern.loop.node.id)?.state} selected={selected === pattern.loop.node.id} onSelect={setSelected} />
@@ -169,6 +168,7 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
       </li>)}</ol>
     </details> : null}
 
+    <WorkflowWorker slug={slug} options={{ input, language, firstDraftAction, completeGlossary }} nodes={nodes} />
     {output ? <section className="fwk-inspector" aria-label="Workflow output"><h4>Handoff output</h4><p>{output}</p></section> : null}
   </section>
 }

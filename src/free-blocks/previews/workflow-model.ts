@@ -6,7 +6,7 @@ export interface StageEvent {
 }
 export interface WorkflowNode { id: string; title: string; description: string }
 interface Lane { title: string; nodes: WorkflowNode[] }
-type RunOptions = { input: string; language: 'es' | 'fr'; firstDraftAction: boolean; completeGlossary: boolean }
+export type RunOptions = { input: string; language: 'es' | 'fr'; firstDraftAction: boolean; completeGlossary: boolean }
 type Advance = (node: string, detail: string, delay?: number) => Promise<void>
 type Skip = (node: string) => void
 

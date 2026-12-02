@@ -41,6 +41,13 @@ try {
     const activate = name => mobile ? action(name).tap() : action(name).click()
     const width = () => diagram.evaluate(element => element.getBoundingClientRect().width)
     await canvas.getByText('100%', { exact: true }).waitFor()
+    assert.ok(await diagram.locator('.fwk-node').evaluateAll(cards => cards.every(card =>
+      card.scrollWidth <= card.clientWidth + 1 && [...card.children].every(child => {
+        if (!child.getBoundingClientRect().width) return true
+        const box = child.getBoundingClientRect(), bounds = card.getBoundingClientRect()
+        return box.left >= bounds.left - 1 && box.right <= bounds.right + 1 && box.bottom <= bounds.bottom + 1
+      })
+    )), slug + ' keeps node labels inside their cards')
     const initialWidth = await width()
     await activate('Zoom in')
     await canvas.getByText('125%', { exact: true }).waitFor()
