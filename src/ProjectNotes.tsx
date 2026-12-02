@@ -11,7 +11,7 @@ const primitivesById = new Map(composition.entries.map(row => [row.id, row]))
 const reviewsById = new Map(visualReview.entries.map(row => [row.localId, row]))
 const docs = 'https://github.com/caovc/pro-aisdk/blob/main/docs/'
 const entries = inventory.entries
-const statuses = [...new Set(['partial', 'open', 'source-only', ...entries.map(item => item.status)])]
+const statuses = [...new Set(['verified', 'partial', 'open', 'source-only', ...entries.map(item => item.status)])]
 const accessLevels = [...new Set(entries.map(item => item.access))]
 const searchText = new Map(entries.map(item => [item.url, [
   item.label, item.section, ...item.localIds, item.remaining,
@@ -24,10 +24,11 @@ const searchText = new Map(entries.map(item => [item.url, [
 const handoff = docs + 'COVERAGE.md'
 const names: Record<string,string> = {
   block: 'Block', component: 'Component', template: 'Template',
-  free: 'Free', pro: 'Pro', 'premium-bundle': 'Premium bundle', paid: 'Paid',
+  verified: 'Verified', free: 'Free', pro: 'Pro', 'premium-bundle': 'Premium bundle', paid: 'Paid',
   'outside-free-filter': 'Outside free filter', partial: 'Partial', 'source-only': 'Source only', open: 'Open',
 }
 const meanings: Record<string,string> = {
+  verified: 'Public component behavior and licensed source delivery passed acceptance.',
   partial: 'A local demonstration is available.',
   'source-only': 'Licensed source is available. Runtime validation is pending.',
   open: 'Implementation and acceptance checks are pending.',
@@ -90,6 +91,7 @@ export default function ProjectNotes() {
       <td><span className="ledger-column-label" aria-hidden="true">Access</span>{pretty(item.access)}</td>
       <td><span className="ledger-column-label" aria-hidden="true">Status</span><details><summary><i data-tone={item.status} aria-hidden="true"/>{pretty(item.status)}</summary>
         <p>{meanings[item.status]} {item.remaining && <span lang="zh-CN">{item.remaining}</span>}</p>
+        {'acceptance' in item && item.acceptance && <p><a href={'https://github.com/caovc/pro-aisdk/blob/' + item.acceptance.commit + '/' + item.acceptance.test}>Acceptance test · {item.acceptance.commit} ↗</a></p>}
         {item.localIds.map(id => {
           const observed = primitivesById.get(id)
           return observed && <section key={'reui-' + id} className="ledger-review"><strong>ReUI · {id}</strong>

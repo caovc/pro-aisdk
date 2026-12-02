@@ -25,6 +25,10 @@ await access(resolve(root, 'public/qa/early-blocks.pdf'))
 const upstream = new Set(inventory.entries.map(row => row.url))
 assert.equal(upstream.size, inventory.entries.length, 'Every reference must appear once in the development ledger.')
 for (const row of inventory.entries) {
+  if (row.status === 'verified') {
+    assert.ok(row.acceptance?.scope && /^[a-f0-9]{7,40}$/.test(row.acceptance.commit), row.url + ' needs a scoped, versioned acceptance record.')
+    await Promise.all([row.acceptance.test,row.acceptance.notes].map(file => access(resolve(root,file))))
+  }
   for (const id of row.localIds) assert.ok(ids.has(id), row.url + ' points to unknown #' + id)
 }
 const expected = catalog.filter(item => item.group !== 'Templates').map(item => item.id).sort()

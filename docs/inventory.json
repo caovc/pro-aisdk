@@ -2157,14 +2157,20 @@
       "group": "component",
       "label": "Starter prompts",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "starter-prompts",
         "free-starter-prompts"
       ],
       "section": "Composer",
-      "remaining": "原创建议含来源筛选、更多建议和可编辑草稿，MIT 版本另有横排与竖排。真实工作区连接与建议生成待接入。",
-      "license": "MIT"
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "license": "MIT",
+      "acceptance": {
+        "scope": "public-frontend-and-licensed-source",
+        "commit": "01fba2b",
+        "test": "src/free/licensed.browser.mjs",
+        "notes": "docs/visual/families/licensed.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-window",
@@ -2491,13 +2497,19 @@
       "group": "component",
       "label": "Markdown",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-markdown"
       ],
       "section": "Answers",
       "license": "MIT",
-      "remaining": "本站已运行带 MIT 授权的 Markdown 流式展示组件，可重放列表、表格、代码和引用。真实模型的分块边界、长文性能和异常文本待验收。"
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "acceptance": {
+        "scope": "public-frontend-and-licensed-source",
+        "commit": "01fba2b",
+        "test": "src/free/licensed.browser.mjs",
+        "notes": "docs/visual/families/licensed.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/edit-region",
@@ -2636,14 +2648,20 @@
       "group": "component",
       "label": "Chat thread",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "chat-thread",
         "free-chat-thread"
       ],
       "section": "Screens",
-      "remaining": "远程工具调用、模型生成和跨设备历史仍需服务。",
-      "license": "MIT"
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "license": "MIT",
+      "acceptance": {
+        "scope": "public-frontend-and-licensed-source",
+        "commit": "01fba2b",
+        "test": "src/free/licensed.browser.mjs",
+        "notes": "docs/visual/families/licensed.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/panel-dock",
@@ -3298,14 +3316,20 @@
       "group": "component",
       "label": "Tool call card",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "thinking-state",
         "free-tool-call-card"
       ],
       "section": "Progress",
-      "remaining": "运行中、单次调用、审批和完成场景已挂载，可检查参数与结果，操作本地批准和拒绝。真实工具事件流、执行授权与持久化审计待接入。",
-      "license": "MIT"
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
+      "license": "MIT",
+      "acceptance": {
+        "scope": "public-frontend-and-licensed-source",
+        "commit": "01fba2b",
+        "test": "src/free/licensed.browser.mjs",
+        "notes": "docs/visual/families/licensed.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-inbox",
@@ -3810,7 +3834,7 @@
         "notification-center"
       ],
       "section": "Notifications",
-      "remaining": "可查看、已读、归档与恢复；跨用户授权、推送和跨端状态同步待补。"
+      "remaining": "账号级收件箱、跨设备同步和外部送达回执。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-preferences",
@@ -3822,7 +3846,7 @@
         "notification-preferences"
       ],
       "section": "Notifications",
-      "remaining": "可配置渠道并预览发送决策；真实渠道交付、重试和共享设置存储待补。"
+      "remaining": "真实邮件、Slack 和推送需要账号与收件人授权、设备注册和服务端投递。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-channels",
@@ -3846,7 +3870,7 @@
         "quiet-hours"
       ],
       "section": "Notifications",
-      "remaining": "可检查 UTC 示例时间和跨夜时段；用户时区、夏令时和延期送达队列待实现。"
+      "remaining": "所有标签关闭时的后台调度和多设备时区偏好同步。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/email-unsubscribe",

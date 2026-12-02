@@ -19,6 +19,7 @@
 .ledger-stats span {font-size:.78rem;color:var(--muted,#5a5b63);display:flex;align-items:center;gap:.45rem;}
 .ledger-stats strong {display:block;font-size:clamp(1.6rem,3.8vw,2.35rem);font-weight:550;letter-spacing:-.055em;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:.3rem;}
 .coverage-ledger i[data-tone] {height:.48rem;width:.48rem;display:inline-block;flex:0 0 auto;border-radius:100%;background:#90929f;}
+.coverage-ledger i[data-tone=verified] {background:#27865a;}
 .coverage-ledger i[data-tone=partial] {background:var(--accent,#7251c8);}
 .coverage-ledger i[data-tone=source-only] {background:#348774;}
 .ledger-tools {display:grid;grid-template-columns:minmax(14rem,1.8fr) repeat(3,minmax(0,1fr));gap:.75rem;}

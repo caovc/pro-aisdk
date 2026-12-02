@@ -5088,7 +5088,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/starter-prompts-vertical-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5113,10 +5113,11 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
-      "evidence": "状态切换、提示行、行尾提示和换一组操作。参考 切换场景、选择和翻页。Layout 可切换实际运行的横排与竖排组件。",
-      "remaining": "建议来自本地清单。公开目录首图展示竖排。",
+      "evidence": "Chromium 在桌面和手机实际切换两个 MIT 布局，验证键盘选择、近期排序、工具筛选、翻页、空态、禁用和加载。两种布局各自的 JSON、ZIP、MIT 许可与 SHA-256 均已核验。",
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "切换横排布局并选择建议。",
-      "implementationGap": "原创建议含来源筛选、更多建议和可编辑草稿，MIT 版本另有横排与竖排。真实工作区连接与建议生成待接入。"
+      "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
+      "visualDifference": "原创选项与来源提示采用同一套横竖布局。加载和禁用演示置于可展开的附加状态中。"
     },
     {
       "localId": "free-markdown",
@@ -5132,7 +5133,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/markdown-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5157,10 +5158,11 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
-      "evidence": "白底报告内有加粗文字、编号、表格、带复制按钮的代码块、引文和重播。参考 实际 Markdown 渲染器展示原创交货记录。Replay writing 逐段写入，Finish now 立即显示全文。",
-      "remaining": "回放使用固定文本。",
+      "evidence": "Chromium 在两个视口使用授权 Markdown 渲染器编辑含表格、链接、引文及代码的新文本，并核验流式回放、恢复和真实剪贴板。实际下载的原始 JSON、ZIP 和 MIT 许可已核验。",
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "重放 Markdown 增量写入并结束回放。",
-      "implementationGap": "本站已运行带 MIT 授权的 Markdown 流式展示组件，可重放列表、表格、代码和引用。真实模型的分块边界、长文性能和异常文本待验收。"
+      "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
+      "visualDifference": "报告卡内保留表格、代码复制和引文，使用编辑部交货文案，附加编辑器默认折叠。"
     },
     {
       "localId": "free-chat-thread",
@@ -5176,7 +5178,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/chat-thread-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5199,10 +5201,11 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
-      "evidence": "用户消息靠右，工具记录与包含表格的回复靠左，追问框固定在卡片底部。参考 线程组件读取 AI SDK 消息，展示工具结果和表格。发送追问会追加一轮消息。",
-      "remaining": "回复使用本地交货记录。",
+      "evidence": "Chromium 在两个视口验证 AI SDK 消息、工具行和表格、复制回复、空线程、提交等待、报错、重试、流式完成、长消息展开及回到滚动底部。原始 JSON、ZIP 和 MIT 许可已核验。",
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "提交追问后显示新增的一轮消息。",
-      "implementationGap": "原创线程及 MIT 线程均已运行，可展开本地工具结果、显示表格并提交追问。真实流式会话、持久历史和断线恢复待验收。"
+      "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
+      "visualDifference": "独立滚动的线程、工具行、右侧用户气泡与底部输入框使用获许可实现，演示内容和失败回放来自本地。"
     },
     {
       "localId": "free-tool-call-card",
@@ -5218,7 +5221,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/tool-call-card-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5241,10 +5244,11 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
-      "evidence": "场景切换、提问气泡、可折叠的调用组、耗时及逐项状态。参考 运行中自动转到完成。可切换单项、审批、完成状态，展开参数和结果并批准或拒绝。",
-      "remaining": "工具运行与审批只作用于本页内存。",
+      "evidence": "Chromium 在两个视口验证独立工具卡、组折叠、部分输入、运行转完成、审批、拒绝、错误及重试，检查参数与结果的真实剪贴板内容。原始 JSON、ZIP 和 MIT 许可已核验。",
+      "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "切换工具审批并记录决定。",
-      "implementationGap": "运行中、单次调用、审批和完成场景已挂载，可检查参数与结果，操作本地批准和拒绝。真实工具事件流、执行授权与持久化审计待接入。"
+      "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
+      "visualDifference": "采用单卡及调用组组件，提问内容和工具名为原创；额外预备与失败状态位于默认折叠区。"
     },
     {
       "localId": "eval-dataset",
@@ -5585,10 +5589,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Compact inbox with filters, unread markers and mark-all action. Narrow inbox, compact titles and local bulk mark-read complement archive/restore.",
-      "remaining": "Popover trigger, event grouping and persistent delivery state.",
-      "implementationGap": "可查看、已读、归档与恢复；跨用户授权、推送和跨端状态同步待补。"
+      "notesFile": "../src/observability/NOTIFICATIONS.md",
+      "evidence": "真实运行与工作区事件在另一标签页出现；浏览器验证静默队列、释放、外部待投递、归档刷新、批量已读和撤销。",
+      "remaining": "账号级收件箱、跨设备同步和外部送达回执。",
+      "implementationGap": "账号级收件箱、跨设备同步和外部送达回执。",
+      "visualDifference": "可收起的日分组消息面板、主题标记、状态过滤和操作行，桌面与手机实测。"
     },
     {
       "localId": "notification-preferences",
@@ -5626,10 +5631,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Topic rows and channel columns. Accessible two-channel matrix; test control previews the active routing decision.",
-      "remaining": "Other channels, scheduled persistence and delivery integrations.",
-      "implementationGap": "可配置渠道并预览发送决策；真实渠道交付、重试和共享设置存储待补。"
+      "notesFile": "../src/observability/NOTIFICATIONS.md",
+      "evidence": "四渠道按主题持久化配置；启用工作区站内通知并生成真实审计事件，验证跨标签入箱；关闭渠道后事件静默，邮件留在待投递队列。",
+      "remaining": "真实邮件、Slack 和推送需要账号与收件人授权、设备注册和服务端投递。",
+      "implementationGap": "真实邮件、Slack 和推送需要账号与收件人授权、设备注册和服务端投递。",
+      "visualDifference": "紧凑事件行与四列渠道矩阵，测试控件折叠，词句和图标为独立实现。"
     },
     {
       "localId": "quiet-hours",
@@ -5668,10 +5674,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Schedule status, from/to controls and weekday exceptions. Current window heads the UTC form; sample clock tests overnight behavior.",
-      "remaining": "Weekly scheduling, timezone/DST handling and priority bypass.",
-      "implementationGap": "可检查 UTC 示例时间和跨夜时段；用户时区、夏令时和延期送达队列待实现。"
+      "notesFile": "../src/observability/NOTIFICATIONS.md",
+      "evidence": "纽约星期一跨夜窗口将两条实际通知留队，测试时钟以 UTC 推进至星期二本地 07:00 后释放；验证重要质量事件绕过以及夏令时双向切换。",
+      "remaining": "所有标签关闭时的后台调度和多设备时区偏好同步。",
+      "implementationGap": "所有标签关闭时的后台调度和多设备时区偏好同步。",
+      "visualDifference": "星期选择、起止时间、时区、临时暂停和重要通知例外并排，增加可复现的测试时钟。"
     },
     {
       "localId": "run-receipt",
