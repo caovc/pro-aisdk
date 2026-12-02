@@ -4,9 +4,9 @@
 
 | 本地入口与公开参考 | 公开画面中可见的结构 | 本站实现 | 下一项验收 |
 | --- | --- | --- | --- |
-| [`free-chat-gpt`](https://www.aisdkagents.com/patterns/chat-gpt) | 可见多段回答、项目列表、代码块和底部输入工具。 | 预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。 | 待接入真实在线检索、语音、模型及持久对话。 [验收记录](../free-chat.md) |
-| [`free-chat-claude`](https://www.aisdkagents.com/patterns/chat-claude) | 偏暖的单列消息区中出现提问、分节回答和底部输入栏。 | 暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。 | 接通真实 Claude 服务、文件上传和跨设备历史后验收。 [验收记录](../free-chat.md) |
-| [`free-chat-grok`](https://www.aisdkagents.com/patterns/chat-grok) | 浅色单栏中可见右对齐提问、标题分级的回答和贴底工具栏。 | 窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。 | 本地查找和步骤样例尚需接入真实网络、工具与代理推理。 [验收记录](../free-chat.md) |
+| [`free-chat-gpt`](https://www.aisdkagents.com/patterns/chat-gpt) | 右侧提问、分节答复、来源、代码与快捷建议。 | 快捷建议立即发送。验证回答版本、笔记下载、搜索与语音模式、附件单独发送、滚动返回、持久多会话与停止再生。 | 公开前端及适配 MIT 注册包已验收。扩展 Gateway 的受控 HTTP 回归和外部模式见[验收记录](../free-chat.md)。 |
+| [`free-chat-claude`](https://www.aisdkagents.com/patterns/chat-claude) | 暖色单列和衬线答复，底部有附件和模型选择。 | 验证三档本地回复配置、来源、版本、四类附件操作、只发附件、会话恢复和完整文件上下文。 | 公开前端及适配 MIT 注册包已验收。真机摄像和商业提供商响应单列于[验收记录](../free-chat.md)。 |
+| [`free-chat-grok`](https://www.aisdkagents.com/patterns/chat-grok) | 中性浅灰背景、右对齐提问，底部提供检索、复核和模式选择。 | 验证两档本地配置、语音模式、检索、复核、版本和滚动，实际 HTTP 流含较早轮次的文件全文。 | 公开前端及适配 MIT 注册包已验收。额外服务和浏览器权限的范围见[验收记录](../free-chat.md)。 |
 | [`free-basics-generate-speech-openai`](https://www.aisdkagents.com/patterns/basics-generate-speech-openai) | 朗读文本占据上方输入区域，下方并列音色选择与生成按钮。 | 文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。 | 接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。 [验收记录](../free-audio.md) |
 | [`free-basics-transcribe-openai`](https://www.aisdkagents.com/patterns/basics-transcribe-openai) | 音频输入与浅色操作条上下排列，输出区域初始留白。 | 选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。 | 目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。 |
 | [`free-basics-generate-text`](https://www.aisdkagents.com/patterns/basics-generate-text) | 图标和用途居中，底部输入框显示空提示、字数和发送。 | 居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。 | 配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。 [验收记录](../free-chat.md) |

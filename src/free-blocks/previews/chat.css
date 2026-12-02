@@ -47,3 +47,30 @@
 .fw-free-text-output { display:block; white-space:pre-wrap; padding:.65rem .8rem; border:1px solid var(--line,#e4e5e7); border-radius:8px; background:#f7f7fa; }
 .fw-free-error { color:#a52b16; margin:0; }
 .fw-free-sr { position:absolute; clip-path:inset(50%); width:1px; height:1px; white-space:nowrap; overflow:hidden; }
+.fw-free-chat { --fw-chat-tint:#f1f1f2; --fw-chat-action:#222; gap:.55rem; border:0; border-radius:12px; padding:clamp(.7rem,3vw,1.8rem); }
+.fw-free-chat[data-chat-style=notebook] { --fw-chat-tint:#f0ece5; background:#faf8f4; }
+.fw-free-chat[data-chat-style=investigation] { --fw-chat-tint:#e9e9ea; --fw-chat-action:#1e1e1e; background:#f7f7f8; }
+.fw-free-chat .fw-free-transcript { min-height:22rem; max-height:27rem; padding:1rem .2rem; border:0; gap:1.3rem; }
+.fw-free-chat .fw-free-transcript > li[data-author=user] { justify-self:end; border-radius:1rem; padding:.4rem .8rem; }
+.fw-free-chat[data-chat-style=investigation] [data-author=assistant] { border:0; padding:0; background:transparent; }
+.fw-free-chat .fw-free-compose { border-radius:1rem; }
+.fw-free-chat .fw-free-compose textarea { min-height:3rem; }
+.fw-free-chat .fw-free-chat-header { align-items:center; }
+.fw-free-chat-header > .fw-free-sessions { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+.fw-free-sessions details { position:relative; font-size:.8rem; }
+.fw-free-sessions summary,.fw-free-connection summary,.fw-free-document summary { cursor:pointer; }
+.fw-free-sessions details > div { position:absolute; right:0; z-index:2; width:min(13rem,65vw); max-height:15rem; overflow:auto; padding:.35rem; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 6px 16px #0001; }
+.fw-free-sessions details button { display:block; width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; border:0; }
+.fw-free-connection { font-size:.8rem; color:var(--muted); }
+.fw-free-connection[open] > label { display:flex; align-items:center; gap:.5rem; margin-top:.5rem; }
+.fw-free-connection p { margin:.5rem 0 0; }
+.fw-free-document { font-size:.85rem; }
+.fw-free-document pre { margin:.5rem 0; white-space:pre-wrap; overflow-wrap:anywhere; max-height:11rem; overflow:auto; }
+.fw-free-regenerate { justify-self:start; }
+@media(max-width:540px) { .fw-free-chat .fw-free-transcript { min-height:18rem; } .fw-free-sessions details > div {left:0;right:auto;} }
+.fw-free-seed nav,.fw-free-picture-actions,.fw-free-picture { display:flex; align-items:center; flex-wrap:wrap; gap:.35rem; }
+.fw-free-seed nav { margin-top:.4rem; color:var(--muted); font:.75rem/1.4 system-ui,sans-serif; }
+.fw-free-seed nav button { padding:.15rem .4rem; background:transparent; border:0; }
+.fw-free-picture-actions { margin:.35rem 0; }
+.fw-free-picture img,.fw-free-document img { max-width:8rem; max-height:5rem; object-fit:contain; border-radius:4px; }
+.fw-free-seed a { color:inherit; text-underline-offset:2px; }

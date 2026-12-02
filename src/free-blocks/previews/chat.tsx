@@ -1,8 +1,12 @@
 import { Textarea } from '../../ui/textarea'
 import { Button } from '../../ui/button'
+import { describePhoto, takeScreenshot } from './chat-images'
+import { NativeSelect } from '../../ui/native-select'
+import { conversations, gatewayMessages, matchingPassages, openConversation, saveConversation, selectConversation, turnText } from './chat-history'
+import type { ChatDocument, ChatTurn, SavedChat, TurnOptions } from './chat-history'
 import { useChat } from '@ai-sdk/react'
-import { DirectChatTransport, ToolLoopAgent, generateText } from 'ai'
-import type { UIMessage } from 'ai'
+import { DefaultChatTransport, DirectChatTransport, ToolLoopAgent, generateText } from 'ai'
+import type { ChatTransport } from 'ai'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { fixtureModel, latestUserText } from '../../agent-controls/model'
@@ -25,7 +29,7 @@ const notes = [
 ]
 const starters = ['Summarize the release plan', 'Find open checks', 'Draft a handoff note', 'Explain stopping a stream']
 
-const seedMessages: UIMessage<unknown, never, {}>[] = [
+const seedMessages: ChatTurn[] = [
   { id: 'seed-question', role: 'user', parts: [{ type: 'text', text: 'What should we review before the import screen ships?' }] },
   { id: 'seed-answer', role: 'assistant', parts: [{ type: 'text', text: 'Check the last two duplicate cases, then hand the results to the release owner.' }] },
 ]
@@ -33,7 +37,8 @@ const seedMessages: UIMessage<unknown, never, {}>[] = [
 interface FixtureOptions {
   references?: boolean
   detailed?: boolean
-  attachments?: string[]
+  concise?: boolean
+  documents?: ChatDocument[]
 }
 
 const textFixtures = [
@@ -64,6 +69,7 @@ function responseFor(prompt: string, options: FixtureOptions = {}) {
   const fixture = textFixtures.find(({ match }) => match.test(prompt))
   let body = fixture?.answer ?? `For “${key}”, start by defining the result you need. List the evidence you already have, then pick one concrete action you can verify. This is a deterministic browser fixture.`
 
+  if (options.concise) body = body.split(/(?<=[.!?])\s/)[0]
   if (options.references) {
     const matches = notes.filter((note) => note.vocabulary.test(prompt))
     body += matches.length
@@ -71,7 +77,7 @@ function responseFor(prompt: string, options: FixtureOptions = {}) {
       : '\n\nNo matching terms appeared in the sample notes.'
   }
   if (options.detailed) body += '\n\nReview checklist\n• Name the owner.\n• Record a completion check.\n• Revisit any result that still depends on an assumption.'
-  if (options.attachments?.length) body += '\n\nAttached text snippets\n' + options.attachments.map((entry) => '• ' + entry).join('\n')
+  if (options.documents?.length) body += '\n\nAttached text passages\n' + matchingPassages(prompt, options.documents).map(entry => '• ' + entry).join('\n')
   return body
 }
 
@@ -155,19 +161,18 @@ function previewModel(settings: () => FixtureOptions = () => ({})): LocalModel {
   }
 }
 
-function usePreviewStream(seeded: boolean) {
-  const settings = useRef<FixtureOptions>({})
+function usePreviewStream() {
   const [transport] = useState(() => new DirectChatTransport({
-    agent: new ToolLoopAgent({ model: previewModel(() => settings.current), maxRetries: 0 }),
+    agent: new ToolLoopAgent({ model: previewModel(), maxRetries: 0 }),
     onError: () => 'The local stream stopped unexpectedly.',
   }))
-  const chat = useChat({ transport, messages: seeded ? seedMessages : [] })
+  const chat = useChat({ transport })
   const { stop } = chat
   useEffect(() => () => { void stop() }, [stop])
-  return { ...chat, settings, busy: chat.status === 'submitted' || chat.status === 'streaming' }
+  return { ...chat, busy: chat.status === 'submitted' || chat.status === 'streaming' }
 }
 
-function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, action = 'Send', blocked = false }: {
+function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, action = 'Send', blocked = false, allowEmpty = false }: {
   draft: string
   setDraft: (text: string) => void
   submit: () => void
@@ -177,10 +182,11 @@ function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, a
   placeholder: string
   action?: string
   blocked?: boolean
+  allowEmpty?: boolean
 }) {
   const id = useId()
   function send() {
-    if (!busy && !blocked && draft.trim()) submit()
+    if (!busy && !blocked && (allowEmpty || draft.trim())) submit()
   }
 
   return <form className="fw-free-compose" onSubmit={(event) => { event.preventDefault(); send() }}>
@@ -198,41 +204,124 @@ function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, a
       <div className="fw-free-actions">
         <span className="fw-free-count">{draft.length}/{maxPromptLength}</span>
         {busy ? <Button variant="outline" key="stop" type="button" onClick={onStop}>Stop</Button> :
-          <Button key="send" type="submit" className="fw-free-primary" disabled={blocked || !draft.trim()}>{action}</Button>}
+          <Button key="send" type="submit" className="fw-free-primary" disabled={blocked || (!allowEmpty && !draft.trim())}>{action}</Button>}
       </div>
     </div>
   </form>
 }
 
 function SeedAnswer({ code }: { code: boolean }) {
+  const [version,setVersion] = useState(0)
   return <div className="fw-free-seed">
     <details><summary>2 project notes</summary>
-      <ul>{notes.map((note) => <li key={note.title}><strong>{note.title}</strong> {note.detail}</li>)}</ul>
+      <ul>{notes.map((note) => <li key={note.title}><a download={note.title+'.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(note.title+'\n'+note.detail)}>{note.title}</a> {note.detail}</li>)}</ul>
     </details>
+    {version === 0 ? <>
     <h4>Review the import handoff</h4>
     <p>Two duplicate cases are open. Confirm both outcomes before scheduling the release.</p>
-    <h5>Checks to run</h5>
+    <h5>Validation steps</h5>
     <ul><li>Import the same row twice and compare the record IDs.</li><li>Merge two rows with conflicting values and check the review log.</li></ul>
+    <h5>Before the handoff</h5>
+    <p>Record the expected result for each case and send the reviewed checklist to the release owner.</p>
     {code ? <pre><code>{'checks.filter(check => check.status === "open")'}</code></pre> : null}
+    </> : <><h4>Prepare a review packet</h4><p>Attach examples of both repeated rows, identify the reviewer and schedule a final verification.</p></>}
+    <details><summary>Review rationale</summary><p>Both cases affect existing records, so verify merge behavior before assigning the handoff.</p></details>
+    <nav aria-label="Response versions">
+      <Button variant="ghost" aria-label="Previous version" disabled={!version} onClick={()=>setVersion(0)}>‹</Button>
+      <span>{version+1} / 2</span>
+      <Button variant="ghost" aria-label="Next version" disabled={Boolean(version)} onClick={()=>setVersion(1)}>›</Button>
+    </nav>
   </div>
 }
 
-function LocalConversation({ slug }: { slug: ChatSlug }) {
+function ConversationSet({slug}:{slug:ChatSlug}) {
+  const [current, setCurrent] = useState(() => openConversation(slug, seedMessages))
+  function open(chat:SavedChat) {
+    selectConversation(slug, chat.id)
+    setCurrent(chat)
+  }
+  return <LocalConversation key={current.id} slug={slug} session={current} open={open}/>
+}
+
+function LocalConversation({ slug, session, open }: { slug: ChatSlug; session:SavedChat; open:(chat:SavedChat)=>void }) {
   const profile = chatProfiles[slug]
-  const { messages, sendMessage, stop, setMessages, clearError, error, busy, settings } = usePreviewStream(true)
+  const [mode,setMode] = useState<'browser'|'gateway'>('browser')
+  const modeRef = useRef(mode)
+  const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+  const [history, setHistory] = useState(() => conversations(slug))
+  const [durable,setDurable] = useState(true)
+  const [transport] = useState<ChatTransport<ChatTurn>>(() => {
+    let settings: TurnOptions = {}
+    const offline = new DirectChatTransport({agent:new ToolLoopAgent({model:previewModel(() => settings),maxRetries:0})})
+    const online = new DefaultChatTransport<ChatTurn>({api:'/api/chat',prepareSendMessagesRequest:({messages}) => ({body:{messages:gatewayMessages(messages)}})})
+    return {
+      sendMessages(request) {
+        if (modeRef.current === 'gateway') return online.sendMessages(request)
+        const userTurns = request.messages.filter(m=>m.role === 'user')
+        const documents = new Map<string,ChatDocument>()
+        for (const m of userTurns) for (const doc of m.metadata?.documents ?? []) documents.set(doc.name,doc)
+        settings = {...userTurns.at(-1)?.metadata,documents:[...documents.values()]}
+        return offline.sendMessages(request)
+      },
+      async reconnectToStream() {return null},
+    }
+  })
+  const {messages,sendMessage,stop,regenerate,clearError,error,status} = useChat<ChatTurn>({transport,id:session.id,messages:session.messages})
+  const busy = status === 'submitted' || status === 'streaming'
+  const saved = useRef(session)
+  const snapshot = useRef(messages)
+  snapshot.current = messages
+  useEffect(() => {
+    const record = () => {
+      const result = saveConversation(slug, {...saved.current,messages:snapshot.current}, saved.current.updated)
+      saved.current = result.chat
+      setDurable(result.durable)
+    }
+    if (!busy) record()
+    const timer = busy ? window.setTimeout(record,250) : undefined
+    window.addEventListener('pagehide',record)
+    return () => {window.clearTimeout(timer); window.removeEventListener('pagehide',record)}
+  }, [messages, busy, slug])
+  useEffect(() => () => {
+    void stop()
+    saveConversation(slug, {...saved.current,messages:snapshot.current}, saved.current.updated)
+  }, [slug,stop])
   const [draft, setDraft] = useState('')
-  const [files, setFiles] = useState<{ file: File; snippet: string }[]>([])
+  const [files, setFiles] = useState<{ file: File; text: string }[]>([])
   const [attachmentNotice, setAttachmentNotice] = useState('')
+  const [picture,setPicture] = useState<ChatDocument>()
+  const imageInput = useRef<HTMLInputElement>(null)
+  const cameraInput = useRef<HTMLInputElement>(null)
+  const [voice,setVoice] = useState(false)
+  const [style,setStyle] = useState('balanced')
+  async function pictureAction(read:()=>Promise<ChatDocument>) {
+    setReadingFiles(true)
+    try {
+      setPicture(await read())
+      setAttachmentNotice('Image preview ready. The model receives its name and dimensions.')
+    } catch (cause) {
+      setAttachmentNotice(cause instanceof Error && cause.name !== 'NotAllowedError' ? cause.message : 'Screen sharing was cancelled or unavailable.')
+    } finally {setReadingFiles(false)}
+  }
   const [references, setReferences] = useState(false)
   const [detailed, setDetailed] = useState(false)
   const [readingFiles, setReadingFiles] = useState(false)
   const fileRevision = useRef(0)
   const transcript = useRef<HTMLOListElement>(null)
 
-  useEffect(() => {
-    if (messages.length < 3) return
+  const follow = useRef(true)
+  const [away,setAway] = useState(false)
+  function checkScroll() {
     const log = transcript.current
-    if (log) log.scrollTop = log.scrollHeight
+    if (!log) return
+    const behind = log.scrollHeight - log.scrollTop - log.clientHeight > 24
+    follow.current = !behind
+    setAway(behind)
+  }
+  useEffect(() => {
+    const log = transcript.current
+    if (log && messages.length > 2 && follow.current) log.scrollTop = log.scrollHeight
+    checkScroll()
   }, [messages])
 
   async function attach(next: File[]) {
@@ -241,7 +330,7 @@ function LocalConversation({ slug }: { slug: ChatSlug }) {
     try {
       const eligible = next.filter((file) => /\.(txt|md|csv)$/i.test(file.name) && file.size <= maxLocalFileBytes)
       const prepared = await Promise.all(eligible.map(async (file) => ({
-        file, snippet: (await file.text()).replace(/\s+/g, ' ').trim().slice(0, 120),
+        file, text: await file.text(),
       })))
       if (revision !== fileRevision.current) return
       setFiles(prepared)
@@ -253,59 +342,94 @@ function LocalConversation({ slug }: { slug: ChatSlug }) {
     }
   }
 
-  function send() {
+  function send(suggestion?:string) {
     if (readingFiles) return
-    settings.current = {
-      references, detailed,
-      attachments: files.map(({ file, snippet }) => `${file.name}${snippet ? ': ' + snippet : ''}`),
-    }
+    const documents:ChatDocument[] = files.map(({file,text})=>({name:file.name,text}))
+    if (picture) documents.push(picture)
+    const metadata:TurnOptions = {references, detailed:detailed || style === 'thorough', concise:voice || style==='brief', documents}
+    const text = suggestion ?? (draft.trim() || (documents.length ? 'Review the attached material.' : ''))
+    if (!text || busy) return
     setDraft('')
     setFiles([])
-    setAttachmentNotice('')
-    void sendMessage({ text: draft.trim() })
-  }
-
-  function reset() {
-    fileRevision.current += 1
-    setMessages([])
-    setDraft('')
-    setFiles([])
-    setReadingFiles(false)
+    setPicture(undefined)
     setAttachmentNotice('')
     clearError()
+    follow.current = true
+    void sendMessage({text,metadata})
   }
 
   return <section className="fw-free-chat" data-chat-style={profile.style} aria-label={profile.name}>
     <header className="fw-free-chat-header">
-      <div><strong>{profile.name}</strong><small role="status">{busy ? 'Streaming local reply' : 'Browser fixture'}</small></div>
-      <Button variant="outline" type="button" disabled={busy || readingFiles} onClick={reset}>New conversation</Button>
+      <div><strong>{profile.name}</strong><small role="status">{busy ? 'Streaming reply' : mode === 'browser' ? 'Browser fixture' : 'Local Gateway API'}</small></div>
+      <div className="fw-free-sessions">
+        <details onToggle={e=>{if(e.currentTarget.open) setHistory(conversations(slug))}}>
+          <summary>Conversations</summary>
+          <div>{history.map(row => <Button variant="ghost" key={row.id} type="button" disabled={busy || row.id === session.id}
+            onClick={()=>open(row)}>{row.messages.find(m=>m.role==='user')?.parts.flatMap(p=>p.type==='text'?[p.text]:[]).join('').slice(0,54) || 'Untitled conversation'}</Button>)}</div>
+        </details>
+        <Button variant="ghost" type="button" disabled={busy || readingFiles} onClick={()=>open({id:crypto.randomUUID(),updated:0,messages:[]})}>New conversation</Button>
+      </div>
     </header>
-    <ol ref={transcript} className="fw-free-transcript" aria-label="Conversation" aria-live="polite">
+    {!durable && <p role="status">Browser storage is full or unavailable. This tab still holds the conversation.</p>}
+    <ol ref={transcript} tabIndex={0} onScroll={checkScroll} className="fw-free-transcript" aria-label="Conversation" aria-live="polite">
       {messages.length === 0 ? <li className="fw-free-empty">Start with a question about the sample release.</li> : messages.map((message) => (
         <li key={message.id} data-author={message.role}>
-          <small>{message.role === 'user' ? 'You' : 'Local assistant'}</small>
+          <small className="fw-free-sr">{message.role === 'user' ? 'You' : 'Assistant'}</small>
+          {message.metadata?.documents?.map((doc,index)=><details key={index} className="fw-free-document">
+            <summary>{doc.name}</summary>{doc.preview && <img src={doc.preview} alt={doc.name}/>}<pre>{doc.text}</pre></details>)}
           {message.id === 'seed-answer' ? <SeedAnswer code={slug === 'chat-gpt'} /> :
-            <p>{message.parts.flatMap((part) => part.type === 'text' ? [part.text] : []).join('')}</p>}
+            <p>{turnText(message)}</p>}
         </li>
       ))}
     </ol>
-    {error ? <p className="fw-free-error" role="alert">The preview could not complete the reply.</p> : null}
-    <Composer draft={draft} setDraft={setDraft} submit={send} busy={busy} blocked={readingFiles} onStop={() => void stop()} placeholder={profile.placeholder} tools={<>
+    {away && <Button variant="ghost" className="fw-free-regenerate" onClick={()=>{
+      const log=transcript.current
+      if (log) log.scrollTop=log.scrollHeight
+      checkScroll()
+    }}>Jump to latest</Button>}
+    {error ? <p className="fw-free-error" role="alert">{error.message}</p> : null}
+    {messages.some(m=>m.role==='user' && m.id!=='seed-question') && !busy &&
+      <Button variant="ghost" className="fw-free-regenerate" onClick={()=>{clearError(); void regenerate()}}>Regenerate reply</Button>}
+    <Composer draft={draft} setDraft={setDraft} submit={send} busy={busy} blocked={readingFiles} allowEmpty={Boolean(files.length || picture)} onStop={() => void stop()} placeholder={voice ? 'Type a spoken question…' : profile.placeholder} tools={<>
       <details className="fw-free-file">
-        <summary>Attach{files.length ? ` · ${files.length}` : ''}</summary>
+        <summary>Attach{files.length || picture ? ` · ${files.length+Number(Boolean(picture))}` : ''}</summary>
         <div>
           <AttachmentPicker files={files.map((item) => item.file)} onChange={(next) => { void attach(next) }} accept=".txt,.md,.csv" limit={2} />
+          <div className="fw-free-picture-actions">
+            <Button variant="ghost" disabled={readingFiles} onClick={()=>imageInput.current?.click()}>Upload photo</Button>
+            <Button variant="ghost" disabled={readingFiles} onClick={()=>{void pictureAction(takeScreenshot)}}>Take screenshot</Button>
+            <Button variant="ghost" disabled={readingFiles} onClick={()=>cameraInput.current?.click()}>Take photo</Button>
+          </div>
+          <input ref={imageInput} aria-label="Upload image" type="file" accept="image/*" hidden
+            onChange={e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(f) void pictureAction(()=>describePhoto(f))}}/>
+          <input ref={cameraInput} aria-label="Camera image" type="file" accept="image/*" capture="environment" hidden
+            onChange={e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(f) void pictureAction(()=>describePhoto(f))}}/>
+          {picture && <div className="fw-free-picture"><img src={picture.preview} alt={picture.name}/><Button variant="ghost" onClick={()=>setPicture(undefined)}>Remove photo</Button></div>}
           <small role="status">{readingFiles ? 'Reading local files…' : attachmentNotice}</small>
         </div>
       </details>
       {slug !== 'chat-claude' ? <Button variant="ghost" type="button" aria-pressed={references} onClick={() => setReferences(!references)}>Sample sources</Button> : null}
+      {slug !== 'chat-claude' && <Button variant="ghost" aria-pressed={voice} onClick={()=>setVoice(!voice)}>Voice mode</Button>}
+      {slug !== 'chat-gpt' && <NativeSelect aria-label="Response profile" value={style} onChange={e=>setStyle(e.target.value)}>
+        <option value="balanced">Balanced</option><option value="brief">Brief</option>
+        {slug==='chat-claude' && <option value="thorough">Thorough</option>}
+      </NativeSelect>}
       {slug !== 'chat-gpt' ? <Button variant="ghost" type="button" aria-pressed={detailed} onClick={() => setDetailed(!detailed)}>
         {slug === 'chat-claude' ? 'Detailed notes' : 'Review steps'}
       </Button> : null}
     </>} />
     {slug === 'chat-gpt' ? <div className="fw-free-starters" role="group" aria-label="Sample prompts">
-      {starters.map((starter) => <Button variant="outline" key={starter} type="button" onClick={() => setDraft(starter)}>{starter}</Button>)}
+      {starters.map((starter) => <Button variant="outline" key={starter} type="button" disabled={busy || readingFiles} onClick={() => send(starter)}>{starter}</Button>)}
     </div> : null}
+    <details className="fw-free-connection"><summary>Model connection</summary>
+      <label>Reply source <NativeSelect aria-label="Reply source" value={mode} disabled={busy}
+        onChange={e=>{const next = e.target.value === 'gateway' ? 'gateway' : 'browser'; modeRef.current=next; setMode(next); clearError()}}>
+        <option value="browser">Browser fixture</option><option value="gateway" disabled={!local}>Local Gateway API</option>
+      </NativeSelect></label>
+      <p>Run the gallery locally with <code>npm run dev</code> and <code>npm run dev:api</code>.
+        Configure <code>AI_GATEWAY_API_KEY</code> and <code>AI_GATEWAY_MODEL</code> on the server.
+        Gateway mode sends conversation text, complete text attachments, and image descriptions to the selected model.</p>
+    </details>
   </section>
 }
 
@@ -317,7 +441,7 @@ export function BasicText({ stream, examplePrompts }: { stream: boolean; example
   const [working, setWorking] = useState(false)
   const [status, setStatus] = useState('')
   const active = useRef<AbortController | null>(null)
-  const chat = usePreviewStream(false)
+  const chat = usePreviewStream()
   const busy = stream ? chat.busy : working
   const latest = chat.messages.at(-1)
   const streamed = latest?.role === 'assistant'
@@ -386,7 +510,7 @@ export default function ChatPreview({ slug }: { slug: string }) {
     return <BasicText stream={slug === 'basics-stream-text'} />
   }
   if (slug === 'chat-gpt' || slug === 'chat-claude' || slug === 'chat-grok') {
-    return <LocalConversation slug={slug} />
+    return <ConversationSet key={slug} slug={slug} />
   }
   return null
 }
