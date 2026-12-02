@@ -290,7 +290,7 @@ const ids = process.argv.length > 3 ? process.argv.slice(3) : Object.keys(checks
 const output = process.env.ADMIN_SCREENSHOTS
 if (output) await mkdir(output, { recursive: true })
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  executablePath: process.env.CHROMIUM_PATH || process.env.CHROMIUM || chromium.executablePath(),
   args: ['--no-sandbox'],
 })
 const failures = []
@@ -305,7 +305,7 @@ try {
         try {
           const errors = []
           page.on('pageerror', (e) => errors.push(e.message))
-          await page.goto(base + '/#' + id, { waitUntil: 'domcontentloaded' })
+          await page.goto(new URL('#' + id, base.endsWith('/') ? base : base + '/').href, { waitUntil: 'domcontentloaded' })
           const panel = page.locator('.adm').first()
           await panel.waitFor()
           const text = (name) => panel.getByText(name, { exact: true }),

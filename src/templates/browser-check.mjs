@@ -114,7 +114,7 @@ const base = process.argv[2] || 'http://localhost:4197',
   out = process.env.TEMPLATE_SCREENSHOTS
 if (out) await mkdir(out, { recursive: true })
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  executablePath: process.env.CHROMIUM_PATH || process.env.CHROMIUM || chromium.executablePath(),
   args: ['--no-sandbox'],
 })
 const failures = []
@@ -126,7 +126,7 @@ try {
       try {
         const errors = []
         p.on('pageerror', (e) => errors.push(e.message))
-        await p.goto(base + '/#' + id, { waitUntil: 'domcontentloaded' })
+        await p.goto(new URL('#' + id, base.endsWith('/') ? base : base + '/').href, { waitUntil: 'domcontentloaded' })
         const s = p.locator('.lab-template')
         await s.waitFor()
         const b = (name) => s.getByRole('button', { name, exact: true }),

@@ -1,0 +1,16 @@
+.fwm-prompt-studio .fwi-head { background: #e9eef0; }
+.fwm-scenes .fwi-head { background: #f2eeeb; }
+.fwm-edit .fwi-head { background: #e6edf5; }
+.fwm-merge .fwi-head { background: #f0eaf2; }
+.fwm-media .fwm-instruction { color: #4d605b; font-size: 13px; }
+.fwm-two-up { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.fwm-figure { margin: 0; min-width: 0; overflow: hidden; border: 1px solid #d9e1dc; border-radius: 9px; background: #f8faf8; }
+.fwm-scenes > .fwi-body > .fwm-figure,.fwm-prompt-studio .fwm-figure { max-width: 430px; justify-self: center; }
+.fwm-figure img,.fwm-slot img { width: 100%; height: auto; display: block; object-fit: contain; max-height: 340px; background: #e8eeea; }
+.fwm-figure figcaption { padding: 7px 9px; font-size: 13px; font-weight: 620; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.fwm-slot { background: #f8f7f9; border: 1px dashed #cfc5d7; border-radius: 9px; min-width: 0; min-height: 135px; padding: 9px; display: grid; gap: 7px; align-content: start; }
+.fwm-slot p,.fwm-slot h4 { font-size: 13px; }
+.fwm-slot img { border-radius: 5px; aspect-ratio: 1.3; object-fit: cover; }
+.fwm-file { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 8px; border: 1px solid #d0dbd4; border-radius: 7px; background: white; font-size: 13px; position: relative; cursor: pointer; }
+.fwm-file input[type=file] { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.fwm-file:focus-within { outline: 2px solid var(--fwi-accent); outline-offset: 2px; }

@@ -174,6 +174,10 @@ function renderImage(prompt: string, variant: Variant, frame: Frame) {
   return canvas.toDataURL('image/png')
 }
 
+export function synthesizeLandscape(prompt: string, style: 'natural' | 'graphic' = 'natural') {
+  return renderImage(prompt, variants[style === 'natural' ? 'basics-generate-image-google' : 'basics-generate-image-fal'], 'Square')
+}
+
 export default function ImagePreview({ slug }: { slug: string }) {
   return Object.hasOwn(variants, slug) ? <ImageWorkbench key={slug} variant={variants[slug]} /> : null
 }

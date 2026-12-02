@@ -407,9 +407,12 @@
       "group": "block",
       "label": "JSON Render Email",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-email"
+      ],
+      "section": "Artifacts",
+      "remaining": "接入模型起草，并在实际邮件客户端核验呈现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop",
@@ -512,9 +515,12 @@
       "group": "block",
       "label": "CSV Editor Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "ai-artifact-table"
+      ],
+      "section": "Artifacts",
+      "remaining": "加入代理发起的编辑操作和大表虚拟化。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-agentic-context-builder",
@@ -581,18 +587,24 @@
       "group": "block",
       "label": "Prompt UI Improver",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "prompt-ui-improver"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入模型撰写设计需求和多轮修订。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-enrich-form",
       "group": "block",
       "label": "AI Profile Enrichment Form",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "ai-sdk-enrich-form"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入外部数据验证，扩展分类体系和模型生成的资料档案。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/cheerio-scraper",
@@ -659,9 +671,12 @@
       "group": "block",
       "label": "Image Generation Demo",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Media"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-image"
+      ],
+      "section": "Media",
+      "remaining": "接入托管图像模型，验证超出当前场景预设的提示及提供商故障。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-inline-citation",
@@ -692,27 +707,36 @@
       "group": "block",
       "label": "AI SDK Nano Banana Image",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Media"
+      "status": "partial",
+      "localIds": [
+        "ai-sdk-gemini-flash-image"
+      ],
+      "section": "Media",
+      "remaining": "接入提供商实际图像文件输出与模型选项。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image-edit",
       "group": "block",
       "label": "AI SDK Nano Banana Image Edit",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Media"
+      "status": "partial",
+      "localIds": [
+        "ai-sdk-gemini-flash-image-edit"
+      ],
+      "section": "Media",
+      "remaining": "接入物体移除、生成式修复与提供商请求。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/gemini-flash-image-merge",
       "group": "block",
       "label": "AI SDK Nano Banana Image Merge",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Media"
+      "status": "partial",
+      "localIds": [
+        "gemini-flash-image-merge"
+      ],
+      "section": "Media",
+      "remaining": "接入语义图像融合及提供商端的图像生成。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern",
@@ -995,9 +1019,12 @@
       "group": "block",
       "label": "AI Form Generator",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "examples-form-generator"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入由自然语言生成表单 schema 和托管的提交收集。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/sub-agent-orchestrator",
@@ -1040,90 +1067,120 @@
       "group": "block",
       "label": "Marketing Plan & Implement Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "agent-usecase-marketing-plan-implement"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入模型编排任务、真实内容发布和持久化审批。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-branding",
       "group": "block",
       "label": "Branding Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-branding"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "抽取实际网页内容，验证模型对任意品牌的分析。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-image-generation",
       "group": "block",
       "label": "Brand Product Placement Generator (Nano Banana)",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-brand-image-generation"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入图像生成模型，并支持权利明确的产品摄影输入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-mood-image-generation",
       "group": "block",
       "label": "Brand Mood Board Generator",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-brand-mood-image-generation"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入模型生成的情绪板，覆盖超出当前有限预设的视觉变化。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-guidelines-image-generation",
       "group": "block",
       "label": "Brand Guidelines Image Generator",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-brand-guidelines-image-generation"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "补充多页品牌指南生成和自有品牌资产导入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-competitor",
       "group": "block",
       "label": "Competitor Research Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-competitor"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入真实企业调研和可核验引用，扩展对手比较。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-data-analysis",
       "group": "block",
       "label": "Data Analysis Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-data-analysis"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "补充通用查询规划、外部数据与更多分析图型。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-a11y-audit",
       "group": "block",
       "label": "Accessibility Audit Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-a11y-audit"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入浏览器无障碍树、色彩对比和真实页面导航，扩展 WCAG 检查。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-seo-audit",
       "group": "block",
       "label": "SEO Audit",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-seo-audit"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "补充真实抓取、规范网址、性能指标与搜索数据。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-just-bash-marketing",
       "group": "block",
       "label": "Marketing agent with skills + readFile",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-just-bash-marketing"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "当前只处理示例笔记与命令，真实项目操作及技能驱动的代理执行待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pattern-just-bash",
@@ -1142,99 +1199,132 @@
       "group": "block",
       "label": "Reddit Product Validation Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "example-agent-reddit-validation"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入实际社区数据、相关性排序、长期趋势验证和可核验来源。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/levee-brand-strategy",
       "group": "block",
       "label": "AI Wizard Brand Strategy",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "levee-brand-strategy"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入模型研究、更多策略阶段及持久化草稿。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/levee-user-research",
       "group": "block",
       "label": "Levee User Research",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "levee-user-research"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入访谈生成、参与者招募服务和项目持久化。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-shadcn",
       "group": "block",
       "label": "JSON Render Shadcn",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-shadcn"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充完整的组件注册表，接入流式生成的规范。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-threejs",
       "group": "block",
       "label": "JSON Render Three.js",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-threejs"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充 Three.js 灯光与复杂几何，接入模型生成的场景规范。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-table",
       "group": "block",
       "label": "JSON Render Data Table",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-table"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充 schema 生成、大表虚拟化排序和复杂单元格类型。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-sheet-artifact",
       "group": "block",
       "label": "Agent Sheet Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-sheet-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充公式编辑、工作表切换、协作和已有工作表导入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-xlsx-artifact",
       "group": "block",
       "label": "Agent XLSX Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-xlsx-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充多工作表、公式和代理生成工作簿。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-docx-artifact",
       "group": "block",
       "label": "Agent DOCX Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-docx-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充富文本格式和模板，接入提供商起草内容。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pdf-artifact",
       "group": "block",
       "label": "Agent PDF Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-pdf-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充复杂排版和 Unicode 字体，并接入模型生成的正文。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-slides-artifact",
       "group": "block",
       "label": "Agent Slides Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-slides-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充 PPTX 输出、幻灯片主题和生成。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-text-artifact",
@@ -1253,99 +1343,132 @@
       "group": "block",
       "label": "Agent Document Editor",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-document-editor"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充富文本、批注、模型修订和持久化版本记录。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-code-artifact",
       "group": "block",
       "label": "Agent Code Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-code-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充语法高亮、诊断和隔离运行环境。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-mermaid-artifact",
       "group": "block",
       "label": "Agent Mermaid Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-mermaid-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充完整 Mermaid 语法、图形布局和 SVG 导出。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-map-artifact",
       "group": "block",
       "label": "Agent Map Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-map-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "接入地图瓦片、地理编码和实际路线规划。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-canvas-draw-artifact",
       "group": "block",
       "label": "Canvas Draw Artifact",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "agent-canvas-draw-artifact"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充形状及文字工具和已有白板数据导入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-generate",
       "group": "block",
       "label": "JSON Render React",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-generate"
+      ],
+      "section": "Artifacts",
+      "remaining": "接入提示词生成 schema，以及用户组件导入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-pdf",
       "group": "block",
       "label": "JSON Render PDF",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-pdf"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充完整的渲染组件、复杂分页和 Unicode 字体。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-image",
       "group": "block",
       "label": "JSON Render Image",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-image"
+      ],
+      "section": "Artifacts",
+      "remaining": "补充多组件排版和模型出图。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-brand-pdf",
       "group": "block",
       "label": "Firecrawl Brand PDF",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "firecrawl-brand-pdf"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入 Firecrawl 与实际资产抽取，补充多页报告排版。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-landing-page-teardown-pdf",
       "group": "block",
       "label": "Firecrawl Landing Page Teardown PDF",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Real-world Examples"
+      "status": "partial",
+      "localIds": [
+        "firecrawl-landing-page-teardown-pdf"
+      ],
+      "section": "Real-world Examples",
+      "remaining": "接入真实抓取、对照截图、完整 schema 与具体的视觉改进建议。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-remotion",
       "group": "block",
       "label": "JSON Render Remotion",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "json-render-remotion"
+      ],
+      "section": "Artifacts",
+      "remaining": "接入 Remotion 合成、声音、多场景和服务端渲染。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-parser-export",
@@ -1569,9 +1692,12 @@
       "group": "block",
       "label": "Jev JSON Render",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "jev-json-render"
+      ],
+      "section": "Artifacts",
+      "remaining": "接入服务端表单生成和工作区服务。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/code-mode-compare",
@@ -1686,9 +1812,12 @@
       "group": "block",
       "label": "Spreadsheet Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Artifacts"
+      "status": "partial",
+      "localIds": [
+        "spreadsheet-agent"
+      ],
+      "section": "Artifacts",
+      "remaining": "接入代理规划、公式求值及外部数据导入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
@@ -1834,9 +1963,12 @@
       "group": "component",
       "label": "Voice dictation",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "voice-dictation"
+      ],
+      "section": "Composer",
+      "remaining": "接入真实音频转写，并验证文本持久化。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-enhancer",
@@ -1893,9 +2025,12 @@
       "group": "component",
       "label": "Voice session",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "voice-session"
+      ],
+      "section": "Composer",
+      "remaining": "接入远端通话、麦克风流和实际工具执行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-picker",
@@ -1926,36 +2061,48 @@
       "group": "component",
       "label": "Claude composer input",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "claude-input"
+      ],
+      "section": "Composer",
+      "remaining": "接入文件上传处理、语音输入及实时答复。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-chat-image",
       "group": "component",
       "label": "OpenAI image chat",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Composer"
+      "status": "partial",
+      "localIds": [
+        "openai-chat-image"
+      ],
+      "section": "Composer",
+      "remaining": "接入托管视觉模型与生成式图像编辑。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/research-report",
       "group": "component",
       "label": "Research report",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "research-report"
+      ],
+      "section": "Answers",
+      "remaining": "接入实时研究、真实来源解析及打印排版。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/pdf-viewer",
       "group": "component",
       "label": "PDF viewer",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "pdf-viewer"
+      ],
+      "section": "Answers",
+      "remaining": "支持任意 PDF 的解析、批注与 OCR。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/follow-up-suggestions",
@@ -1986,9 +2133,12 @@
       "group": "component",
       "label": "Read aloud",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "read-aloud"
+      ],
+      "section": "Answers",
+      "remaining": "接入任意文字的语音生成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/limit-reached",
@@ -2019,9 +2169,12 @@
       "group": "component",
       "label": "Knowledge graph",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Answers"
+      "status": "partial",
+      "localIds": [
+        "knowledge-graph"
+      ],
+      "section": "Answers",
+      "remaining": "接入图谱生成、布局持久化与外部来源。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/report-output",
@@ -2271,18 +2424,24 @@
       "group": "component",
       "label": "Agents screen",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Screens"
+      "status": "partial",
+      "localIds": [
+        "agents-screen"
+      ],
+      "section": "Screens",
+      "remaining": "接入提供商的实际运行、耗时与实时成本采集。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/board-screen",
       "group": "component",
       "label": "Board screen",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Screens"
+      "status": "partial",
+      "localIds": [
+        "board-screen"
+      ],
+      "section": "Screens",
+      "remaining": "接入远程讨论串、代理在线状态与实际任务分派。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-thread",
@@ -2303,9 +2462,12 @@
       "group": "component",
       "label": "Panel dock",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Screens"
+      "status": "partial",
+      "localIds": [
+        "panel-dock"
+      ],
+      "section": "Screens",
+      "remaining": "接入文件摄取和外部资源链接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-header",
@@ -2384,18 +2546,24 @@
       "group": "component",
       "label": "MCP server list",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "mcp-server-list"
+      ],
+      "section": "Configuration",
+      "remaining": "接入 MCP 传输，核验服务发现、认证和连接错误事件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-tool-inspector",
       "group": "component",
       "label": "MCP tool inspector",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "mcp-tool-inspector"
+      ],
+      "section": "Configuration",
+      "remaining": "接入远端 schema 协商和实际流式工具结果。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/connector-sync",
@@ -2414,225 +2582,300 @@
       "group": "component",
       "label": "Instructions editor",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "instructions-editor"
+      ],
+      "section": "Configuration",
+      "remaining": "补充指令版本的持久化，以及各模型提供商的参数校验。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-picker",
       "group": "component",
       "label": "Tool picker",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "tool-picker"
+      ],
+      "section": "Configuration",
+      "remaining": "从实际连接器动态发现工具，再检查选择结果。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-permissions",
       "group": "component",
       "label": "Tool permissions",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "tool-permissions"
+      ],
+      "section": "Configuration",
+      "remaining": "将浏览器内的规则应用到服务端，核验每次工具授权与审计。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-list",
       "group": "component",
       "label": "Agent list",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "agent-list"
+      ],
+      "section": "Configuration",
+      "remaining": "增加组织权限及持久存储，使草稿和搜索跨会话有效。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-create",
       "group": "component",
       "label": "Agent create",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "agent-create"
+      ],
+      "section": "Configuration",
+      "remaining": "接入提供商辅助创建与配置实际代理的流程。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-summary",
       "group": "component",
       "label": "Agent summary",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "agent-summary"
+      ],
+      "section": "Configuration",
+      "remaining": "以真实运行遥测更新图表，接入共享配置。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-settings",
       "group": "component",
       "label": "Model settings",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "model-settings"
+      ],
+      "section": "Configuration",
+      "remaining": "接入模型发现、可用性和提供商限制。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-step",
       "group": "component",
       "label": "Workflow step",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "workflow-step"
+      ],
+      "section": "Configuration",
+      "remaining": "补充嵌套条件，并由运行时投递执行事件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-canvas",
       "group": "component",
       "label": "Workflow canvas",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "workflow-canvas"
+      ],
+      "section": "Configuration",
+      "remaining": "支持自由连线、平移及可持久化的图执行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-picker",
       "group": "component",
       "label": "Step picker",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "step-picker"
+      ],
+      "section": "Configuration",
+      "remaining": "接入实时工具发现与跨工作流步骤插入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-inspector",
       "group": "component",
       "label": "Step inspector",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "step-inspector"
+      ],
+      "section": "Configuration",
+      "remaining": "补充运行时内省及通用输入绑定表达式。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/version-history",
       "group": "component",
       "label": "Version history",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "version-history"
+      ],
+      "section": "Configuration",
+      "remaining": "将版本存至共享仓库，并核验并发发布与恢复的冲突。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-ingest",
       "group": "component",
       "label": "Source ingest",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "source-ingest"
+      ],
+      "section": "Configuration",
+      "remaining": "接入远端抓取、后台索引和向量存储。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/retrieval-inspector",
       "group": "component",
       "label": "Retrieval inspector",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "retrieval-inspector"
+      ],
+      "section": "Configuration",
+      "remaining": "接入语义向量和远端集合，核验检索顺序。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/secrets-manager",
       "group": "component",
       "label": "Secrets manager",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Configuration"
+      "status": "partial",
+      "localIds": [
+        "secrets-manager"
+      ],
+      "section": "Configuration",
+      "remaining": "接入安全密钥库，验证实际轮换及向授权运行环境投递。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trigger-list",
       "group": "component",
       "label": "Trigger list",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Triggers"
+      "status": "partial",
+      "localIds": [
+        "trigger-list"
+      ],
+      "section": "Triggers",
+      "remaining": "接入持久化排程与事件分发。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/webhook-trigger",
       "group": "component",
       "label": "Webhook trigger",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Triggers"
+      "status": "partial",
+      "localIds": [
+        "webhook-trigger"
+      ],
+      "section": "Triggers",
+      "remaining": "接入实际 HTTP 入站、签名验证与重试。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/event-trigger",
       "group": "component",
       "label": "Event trigger",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Triggers"
+      "status": "partial",
+      "localIds": [
+        "event-trigger"
+      ],
+      "section": "Triggers",
+      "remaining": "接入实时流的订阅投递与重放。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/publish-review",
       "group": "component",
       "label": "Publish review",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Deploy"
+      "status": "partial",
+      "localIds": [
+        "publish-review"
+      ],
+      "section": "Deploy",
+      "remaining": "接入共享版本仓库与实际构建执行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/deploy-channels",
       "group": "component",
       "label": "Deploy channels",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Deploy"
+      "status": "partial",
+      "localIds": [
+        "deploy-channels"
+      ],
+      "section": "Deploy",
+      "remaining": "接入外部渠道安装并读取实际健康状态。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/channel-setup",
       "group": "component",
       "label": "Channel setup",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Deploy"
+      "status": "partial",
+      "localIds": [
+        "channel-setup"
+      ],
+      "section": "Deploy",
+      "remaining": "接入 OAuth，核验实际频道授权。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-configurator",
       "group": "component",
       "label": "Embed configurator",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Deploy"
+      "status": "partial",
+      "localIds": [
+        "embed-configurator"
+      ],
+      "section": "Deploy",
+      "remaining": "发布可托管的小部件，验证跨域安装和配置。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-widget",
       "group": "component",
       "label": "Embed widget",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Deploy"
+      "status": "partial",
+      "localIds": [
+        "embed-widget"
+      ],
+      "section": "Deploy",
+      "remaining": "接入实际响应及服务端会话持久化。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/test-run-panel",
       "group": "component",
       "label": "Test run panel",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "test-run-panel"
+      ],
+      "section": "Evals",
+      "remaining": "接入任意模型调用与实际执行轨迹采集。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/review-queue",
       "group": "component",
       "label": "Review queue",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "review-queue"
+      ],
+      "section": "Evals",
+      "remaining": "接入共享审核队列、任务分配和评分持久化。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-scorecard",
@@ -2711,9 +2954,12 @@
       "group": "component",
       "label": "Quality drop",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "quality-drop"
+      ],
+      "section": "Evals",
+      "remaining": "接入线上回归检测，验证提供商侧真实回滚。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/change-impact",
@@ -2756,72 +3002,96 @@
       "group": "component",
       "label": "Judge sampling",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Evals"
+      "status": "partial",
+      "localIds": [
+        "judge-sampling"
+      ],
+      "section": "Evals",
+      "remaining": "执行实际抽样评估，并与账单费用对账。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-pool",
       "group": "component",
       "label": "Task pool",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "task-pool"
+      ],
+      "section": "Progress",
+      "remaining": "核验多用户同时认领时的原子性。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/swarm-roster",
       "group": "component",
       "label": "Swarm roster",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "swarm-roster"
+      ],
+      "section": "Progress",
+      "remaining": "接入实际 worker 调度及分布式健康状态。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-thread",
       "group": "component",
       "label": "Task thread",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "task-thread"
+      ],
+      "section": "Progress",
+      "remaining": "接入真实参与者、消息订阅与投递。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/research-job",
       "group": "component",
       "label": "Research job",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "research-job"
+      ],
+      "section": "Progress",
+      "remaining": "接入外部研究和后台进度通知。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-tray",
       "group": "component",
       "label": "Task tray",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "task-tray"
+      ],
+      "section": "Progress",
+      "remaining": "接入跨页面持续执行的后台调度。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/browser-session",
       "group": "component",
       "label": "Browser session",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "browser-session"
+      ],
+      "section": "Progress",
+      "remaining": "当前仅回放预定页面；需接入可交互远端浏览器与真实接管。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-recovery",
       "group": "component",
       "label": "Run recovery",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Progress"
+      "status": "partial",
+      "localIds": [
+        "run-recovery"
+      ],
+      "section": "Progress",
+      "remaining": "接入持久化检查点，核验外部投递幂等性。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-run-tree",
@@ -2859,7 +3129,7 @@
         "agent-inbox"
       ],
       "section": "Inbox",
-      "remaining": "Server threads, scheduled wake-up and external agent events remain open."
+      "remaining": "接入服务端线程、计划唤醒和外部代理事件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-thread",
@@ -2871,7 +3141,7 @@
         "agent-thread"
       ],
       "section": "Inbox",
-      "remaining": "Server-backed tool results, live messages and durable history remain open."
+      "remaining": "接入服务端工具结果、实时消息及持久化历史。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inbox-views",
@@ -2883,7 +3153,7 @@
         "inbox-views"
       ],
       "section": "Inbox",
-      "remaining": "Real mailbox synchronization and saved server filters remain open."
+      "remaining": "接入真实收件箱同步与服务端筛选条件存储。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/waiting-on",
@@ -2895,7 +3165,7 @@
         "waiting-on"
       ],
       "section": "Inbox",
-      "remaining": "Live agent resumption, assignment and durable deadlines remain open."
+      "remaining": "接入代理恢复、任务分配和持久的答复截止时间。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ask-and-wait",
@@ -2907,7 +3177,7 @@
         "ask-and-wait"
       ],
       "section": "Inbox",
-      "remaining": "Actual delivery, eventual replies, tool wake-up and persistence remain open."
+      "remaining": "接入真实投递、延迟回复、工具唤醒及持久化。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inbox-screen",
@@ -2919,7 +3189,7 @@
         "inbox-screen"
       ],
       "section": "Inbox",
-      "remaining": "Multi-user synchronization and AI SDK streaming remain open."
+      "remaining": "接入多用户同步及 AI SDK 流式消息。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/file-import",
@@ -3015,7 +3285,7 @@
         "agent-gate"
       ],
       "section": "Approvals",
-      "remaining": "Agent tool approval, provider setup and scheduler integration remain open."
+      "remaining": "接入真实代理工具批准、模型提供商与调度器。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/decision-inbox",
@@ -3051,7 +3321,7 @@
         "generative-form"
       ],
       "section": "Approvals",
-      "remaining": "General schema-driven rendering and provider streaming remain open."
+      "remaining": "接入通用 schema 表单渲染和提供商流式输出。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/edit-before-run",
@@ -3076,7 +3346,7 @@
         "guardrail-notice"
       ],
       "section": "Approvals",
-      "remaining": "Policy enforcement, reviewer queues and real guardrail data parts remain open."
+      "remaining": "接入实际策略执行、审核队列及安全策略结果数据。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/schedule-card",
@@ -3100,7 +3370,7 @@
         "agent-plan"
       ],
       "section": "Approvals",
-      "remaining": "Real tool events, background execution and durable recovery remain open."
+      "remaining": "接入真实工具事件、后台执行及持久化恢复。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cursor-questions-panel",
@@ -3112,97 +3382,127 @@
         "cursor-questions-panel"
       ],
       "section": "Approvals",
-      "remaining": "Live tool-call serialization and durable sessions remain open."
+      "remaining": "接入实际工具调用序列化与持久会话。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/line-items",
       "group": "component",
       "label": "Line items",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "line-items"
+      ],
+      "section": "Results",
+      "remaining": "接入实际订单和付款状态。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/artifact-panel",
       "group": "component",
       "label": "Artifact panel",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "artifact-panel"
+      ],
+      "section": "Results",
+      "remaining": "接入流式产物并持久化修订版本。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/live-preview",
       "group": "component",
       "label": "Live preview",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "live-preview"
+      ],
+      "section": "Results",
+      "remaining": "接入通用编译、远端构建及自动修复。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-table-result",
       "group": "component",
       "label": "Data table result",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "data-table-result"
+      ],
+      "section": "Results",
+      "remaining": "接入实际 SQL 执行、分页及远端查询结果。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chart-result",
       "group": "component",
       "label": "Chart result",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "chart-result"
+      ],
+      "section": "Results",
+      "remaining": "接入模型创建的图表及自定义数据输入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-map-itinerary-tool",
       "group": "component",
       "label": "Claude map itinerary",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "claude-map-itinerary-tool"
+      ],
+      "section": "Results",
+      "remaining": "接入地图瓦片、地理编码及真实路线规划。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-recipe-tool",
       "group": "component",
       "label": "Claude recipe tool",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "claude-recipe-tool"
+      ],
+      "section": "Results",
+      "remaining": "接入远端食谱数据与烹饪定时器。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-text-tool",
       "group": "component",
       "label": "Claude text message tool",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "claude-text-tool"
+      ],
+      "section": "Results",
+      "remaining": "接入通讯录、消息发送及草稿持久化。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-email-tool",
       "group": "component",
       "label": "Claude email tool",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "claude-email-tool"
+      ],
+      "section": "Results",
+      "remaining": "接入邮件账户授权与实际投递。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-image-search-tool",
       "group": "component",
       "label": "Claude image search tool",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Results"
+      "status": "partial",
+      "localIds": [
+        "claude-image-search-tool"
+      ],
+      "section": "Results",
+      "remaining": "接入外部索引，展示可验证的图片来源。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/file-diff",
@@ -3221,9 +3521,12 @@
       "group": "component",
       "label": "Terminal result",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Code"
+      "status": "partial",
+      "localIds": [
+        "terminal-result"
+      ],
+      "section": "Code",
+      "remaining": "当前回放固定命令记录，实际受控运行环境与作业分发待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/test-run-result",
@@ -3242,45 +3545,60 @@
       "group": "component",
       "label": "Commit history",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Code"
+      "status": "partial",
+      "localIds": [
+        "commit-history"
+      ],
+      "section": "Code",
+      "remaining": "接入实际 Git 历史或持久化的数据源。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/command-bar",
       "group": "component",
       "label": "Command bar",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "App shell"
+      "status": "partial",
+      "localIds": [
+        "command-bar"
+      ],
+      "section": "App shell",
+      "remaining": "接入外部检索与动态命令建议。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/channel-tree",
       "group": "component",
       "label": "Channel tree",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "App shell"
+      "status": "partial",
+      "localIds": [
+        "channel-tree"
+      ],
+      "section": "App shell",
+      "remaining": "接入跨工作区计数与团队在线状态。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/app-sidebar",
       "group": "component",
       "label": "App sidebar",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "App shell"
+      "status": "partial",
+      "localIds": [
+        "app-sidebar"
+      ],
+      "section": "App shell",
+      "remaining": "接入服务端权限与实际用量统计。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-layout",
       "group": "component",
       "label": "Chat layout",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "App shell"
+      "status": "partial",
+      "localIds": [
+        "chat-layout"
+      ],
+      "section": "App shell",
+      "remaining": "补充任意拆分停靠，并接入云端协同编辑。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-center",
@@ -3311,9 +3629,12 @@
       "group": "component",
       "label": "Notification channels",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "notification-channels"
+      ],
+      "section": "Notifications",
+      "remaining": "接入电子邮件验证、外部中继 OAuth 和设备推送。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quiet-hours",
@@ -3332,108 +3653,144 @@
       "group": "component",
       "label": "Email unsubscribe",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "email-unsubscribe"
+      ],
+      "section": "Notifications",
+      "remaining": "验证签名退订链接，并实际更新邮件订阅名单。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/away-digest",
       "group": "component",
       "label": "Away digest",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "away-digest"
+      ],
+      "section": "Notifications",
+      "remaining": "接入离开时段追踪、任务聚合与收件箱投递。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notify-when-done",
       "group": "component",
       "label": "Notify when done",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "notify-when-done"
+      ],
+      "section": "Notifications",
+      "remaining": "接入操作系统推送、可见性限流和后台 worker。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-finished-toast",
       "group": "component",
       "label": "Run finished toast",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "run-finished-toast"
+      ],
+      "section": "Notifications",
+      "remaining": "连接真实运行事件，并验证移动端滑动关闭。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/email-layout",
       "group": "component",
       "label": "Email layout",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Notifications"
+      "status": "partial",
+      "localIds": [
+        "email-layout"
+      ],
+      "section": "Notifications",
+      "remaining": "接入邮件投递服务及自有品牌模板。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/connector-setup",
       "group": "component",
       "label": "Connector setup",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "connector-setup"
+      ],
+      "section": "Onboarding",
+      "remaining": "接入 OAuth、权限审批队列和真实资料检索。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/sign-up-card",
       "group": "component",
       "label": "Sign-up card",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "sign-up-card"
+      ],
+      "section": "Onboarding",
+      "remaining": "接入真实登录、令牌交换及草稿迁移。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/role-goal-picker",
       "group": "component",
       "label": "Role and goal picker",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "role-goal-picker"
+      ],
+      "section": "Onboarding",
+      "remaining": "让角色与目标选择实际影响服务端的新用户引导。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/setup-checklist",
       "group": "component",
       "label": "Setup checklist",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "setup-checklist"
+      ],
+      "section": "Onboarding",
+      "remaining": "将完成状态与真实工作区设置任务绑定。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terms-consent",
       "group": "component",
       "label": "Terms consent",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "terms-consent"
+      ],
+      "section": "Onboarding",
+      "remaining": "接入带版本的法律条文、签署记录及组织政策。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-whats-new-dialog",
       "group": "component",
       "label": "OpenAI What's New dialog",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "openai-whats-new-dialog"
+      ],
+      "section": "Onboarding",
+      "remaining": "接入真实版本更新的受众筛选及自有媒体素材。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-create",
       "group": "component",
       "label": "Workspace create",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "workspace-create"
+      ],
+      "section": "Onboarding",
+      "remaining": "接入 DNS、租户创建及目标数据区域的资源配置。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invite-accept",
@@ -3452,36 +3809,48 @@
       "group": "component",
       "label": "What's new",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Onboarding"
+      "status": "partial",
+      "localIds": [
+        "whats-new"
+      ],
+      "section": "Onboarding",
+      "remaining": "接入按受众过滤的发布动态与阅读回执。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-controls",
       "group": "component",
       "label": "Data controls",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Personalization"
+      "status": "partial",
+      "localIds": [
+        "data-controls"
+      ],
+      "section": "Personalization",
+      "remaining": "将训练偏好和数据删除接入提供商与服务端。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/memory-manager",
       "group": "component",
       "label": "Memory manager",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Personalization"
+      "status": "partial",
+      "localIds": [
+        "memory-manager"
+      ],
+      "section": "Personalization",
+      "remaining": "接入外部记忆检索和后端保留策略。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/scheduled-tasks",
       "group": "component",
       "label": "Scheduled tasks",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Personalization"
+      "status": "partial",
+      "localIds": [
+        "scheduled-tasks"
+      ],
+      "section": "Personalization",
+      "remaining": "接入定时执行 worker，验证时区和任务实际运行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/custom-instructions",
@@ -3500,27 +3869,36 @@
       "group": "component",
       "label": "Skill library",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Extensions"
+      "status": "partial",
+      "localIds": [
+        "skill-library"
+      ],
+      "section": "Extensions",
+      "remaining": "接入安装机制与权限检查。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-detail",
       "group": "component",
       "label": "Skill detail",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Extensions"
+      "status": "partial",
+      "localIds": [
+        "skill-detail"
+      ],
+      "section": "Extensions",
+      "remaining": "接入技能运行、软件包来源校验及版本迁移。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/extension-directory",
       "group": "component",
       "label": "Extension directory",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Extensions"
+      "status": "partial",
+      "localIds": [
+        "extension-directory"
+      ],
+      "section": "Extensions",
+      "remaining": "接入 OAuth 和实际扩展运行环境。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invite-members",
@@ -3575,36 +3953,48 @@
       "group": "component",
       "label": "Profile settings",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Account"
+      "status": "partial",
+      "localIds": [
+        "profile-settings"
+      ],
+      "section": "Account",
+      "remaining": "接入邮箱验证和头像上传。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/account-security",
       "group": "component",
       "label": "Account security",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Account"
+      "status": "partial",
+      "localIds": [
+        "account-security"
+      ],
+      "section": "Account",
+      "remaining": "接入真实认证、凭证管理与多因素认证服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/device-sessions",
       "group": "component",
       "label": "Device sessions",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Account"
+      "status": "partial",
+      "localIds": [
+        "device-sessions"
+      ],
+      "section": "Account",
+      "remaining": "接入服务端会话、令牌撤销与风险评分。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/leave-workspace",
       "group": "component",
       "label": "Leave workspace",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Account"
+      "status": "partial",
+      "localIds": [
+        "leave-workspace"
+      ],
+      "section": "Account",
+      "remaining": "接入成员权限检查、数据删除与各后端系统对账。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/checkout-summary",
@@ -3707,63 +4097,84 @@
       "group": "component",
       "label": "Share thread",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "share-thread"
+      ],
+      "section": "Collaboration",
+      "remaining": "建立真实分享网址，验证访问身份和跨设备撤销。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/multiplayer-thread",
       "group": "component",
       "label": "Multiplayer thread",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "multiplayer-thread"
+      ],
+      "section": "Collaboration",
+      "remaining": "接入实时协作事件与跨用户冲突处理。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/handoff-card",
       "group": "component",
       "label": "Handoff card",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "handoff-card"
+      ],
+      "section": "Collaboration",
+      "remaining": "接入远端所有权变更及实际任务派发。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/actor-byline",
       "group": "component",
       "label": "Actor byline",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "actor-byline"
+      ],
+      "section": "Collaboration",
+      "remaining": "根据真实账户上下文解析参与者与集成身份。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-sync",
       "group": "component",
       "label": "Thread sync",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "thread-sync"
+      ],
+      "section": "Collaboration",
+      "remaining": "接入目标平台授权、真实镜像传输和重复事件消除。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/answer-comments",
       "group": "component",
       "label": "Answer comments",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "answer-comments"
+      ],
+      "section": "Collaboration",
+      "remaining": "实现随编辑移动的批注锚点，并接入模型修订与多用户评论。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-library",
       "group": "component",
       "label": "Prompt library",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Collaboration"
+      "status": "partial",
+      "localIds": [
+        "prompt-library"
+      ],
+      "section": "Collaboration",
+      "remaining": "接入发布、权限和组织范围的提示词检索。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-receipt",
@@ -3835,7 +4246,7 @@
         "api-key-manager"
       ],
       "section": "API",
-      "remaining": "Provider BYOK, secret storage and authorization remain open."
+      "remaining": "接入用户自带密钥、服务端密钥存储及授权。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quickstart",
@@ -3847,7 +4258,7 @@
         "quickstart"
       ],
       "section": "API",
-      "remaining": "Live credentials, SDK responses and terminal request detection remain open."
+      "remaining": "使用真实凭证验证 SDK 响应，并检测终端发出的请求。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/endpoint-bar",
@@ -3859,7 +4270,7 @@
         "endpoint-bar"
       ],
       "section": "API",
-      "remaining": "HTTP transport and streaming remain open."
+      "remaining": "接入实际 HTTP 传输与流式响应。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/schema-fields",
@@ -3871,7 +4282,7 @@
         "schema-fields"
       ],
       "section": "API",
-      "remaining": "General JSON Schema ingestion and arbitrary recursive schemas remain open."
+      "remaining": "扩展为可解析通用及任意递归 JSON Schema。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/response-examples",
@@ -3883,7 +4294,7 @@
         "response-examples"
       ],
       "section": "API",
-      "remaining": "SDK error normalization and generation from schemas remain open."
+      "remaining": "接入 SDK 错误标准化及基于 schema 的样例生成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/api-reference-nav",
@@ -3895,7 +4306,7 @@
         "api-reference-nav"
       ],
       "section": "API",
-      "remaining": "Generated navigation from a live OpenAPI or tool schema remains open."
+      "remaining": "接入实时 OpenAPI 或工具 schema，并据此生成目录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/copy-page-menu",
@@ -3907,7 +4318,7 @@
         "copy-page-menu"
       ],
       "section": "API",
-      "remaining": "External assistant handoff and a site-wide reference index remain open."
+      "remaining": "接入外部助手交接和全站参考索引。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/spend-breakdown",
@@ -3955,7 +4366,7 @@
         "budget-alerts"
       ],
       "section": "Usage & billing",
-      "remaining": "Multiple independently scheduled alerts, delivery and server enforcement remain open."
+      "remaining": "接入独立的告警排程、实际消息投递及服务端预算限制。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/spend-limits",
@@ -3967,7 +4378,7 @@
         "spend-limits"
       ],
       "section": "Usage & billing",
-      "remaining": "Real-time owner attribution and atomic cap enforcement require a usage service."
+      "remaining": "接入按负责人实时归集的用量与原子上限检查。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/plan-compare",
@@ -3979,7 +4390,7 @@
         "plan-compare"
       ],
       "section": "Usage & billing",
-      "remaining": "Historical usage and provider proration remain open."
+      "remaining": "使用历史用量核验报价，并与计费商的按比例结算结果交叉检查。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/payment-method",
@@ -3991,7 +4402,7 @@
         "payment-method"
       ],
       "section": "Usage & billing",
-      "remaining": "Real card collection, expiry and provider retry events remain open."
+      "remaining": "接入真实收款方式、卡片失效和支付商重试事件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/credit-top-up",
@@ -4003,7 +4414,7 @@
         "credit-top-up"
       ],
       "section": "Usage & billing",
-      "remaining": "Actual purchases, refund handling and payment reconciliation remain open."
+      "remaining": "接入实际购买、退款与余额对账。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/top-spenders",
@@ -4015,7 +4426,7 @@
         "top-spenders"
       ],
       "section": "Usage & billing",
-      "remaining": "Live cost attribution and arbitrary reporting periods remain open."
+      "remaining": "接入实时成本归属与自定义报表时段。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/seat-usage",
@@ -4027,7 +4438,7 @@
         "seat-usage"
       ],
       "section": "Usage & billing",
-      "remaining": "Actual member deactivation, billing changes and reinstatement require a backend."
+      "remaining": "接入成员停用与恢复，并核验席位账单的实际变动。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cost-anomaly",
@@ -4039,7 +4450,7 @@
         "cost-anomaly"
       ],
       "section": "Usage & billing",
-      "remaining": "Historical baselines, anomaly alerts and multi-dimension causal analysis remain open."
+      "remaining": "增加历史基线、异常通知和多维度原因分析。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-retention",
@@ -4051,7 +4462,7 @@
         "data-retention"
       ],
       "section": "Governance",
-      "remaining": "Scheduled deletion, legal holds and backups remain open."
+      "remaining": "实现计划删除、诉讼保全与备份保留规则。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-access",
@@ -4063,7 +4474,7 @@
         "model-access"
       ],
       "section": "Governance",
-      "remaining": "A live model catalog and request enforcement remain open."
+      "remaining": "接入实时模型目录，在请求端执行访问规则。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/audit-log",
@@ -4087,7 +4498,7 @@
         "moderation-queue"
       ],
       "section": "Governance",
-      "remaining": "Real takedowns, moderation audit logs and reviewer permissions remain open."
+      "remaining": "接入内容下架、审核员权限和审计记录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-data-policy",
@@ -4099,7 +4510,7 @@
         "workspace-data-policy"
       ],
       "section": "Governance",
-      "remaining": "Provider-side guarantees, authorization and policy propagation remain open."
+      "remaining": "核验服务端授权、策略传播和提供商的数据处理保证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trust-center",
@@ -4111,7 +4522,7 @@
         "trust-center"
       ],
       "section": "Governance",
-      "remaining": "Real certifications, NDA access and legal signatures remain open."
+      "remaining": "接入可验证的认证文件、保密协议访问控制和法律签署服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subprocessor-list",
@@ -4123,7 +4534,7 @@
         "subprocessor-list"
       ],
       "section": "Governance",
-      "remaining": "Real supplier inventories and notifications remain open."
+      "remaining": "接入实际供应商清单和变更通知。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-region",
@@ -4135,7 +4546,7 @@
         "data-region"
       ],
       "section": "Governance",
-      "remaining": "Server migration, downtime and residency guarantees remain open."
+      "remaining": "实现服务端迁移，验证可用性与数据驻留约束。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/role-editor",
@@ -4159,7 +4570,7 @@
         "domain-verification"
       ],
       "section": "Identity",
-      "remaining": "Real DNS polling, public-suffix validation and account enrollment remain open."
+      "remaining": "接入 DNS 轮询、公共后缀校验和实际账户登记。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/sso-setup",
@@ -4171,7 +4582,7 @@
         "sso-setup"
       ],
       "section": "Identity",
-      "remaining": "Provider metadata fetching, cryptographic validation and real authentication remain open."
+      "remaining": "核验身份提供商元数据、密码学签名和真实登录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/scim-provisioning",
@@ -4183,79 +4594,103 @@
         "scim-provisioning"
       ],
       "section": "Identity",
-      "remaining": "Directory synchronization, credential storage and role reconciliation remain open."
+      "remaining": "接入目录同步、凭证存储与角色对账。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-feature-code-block",
       "group": "component",
       "label": "3 variants",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sections"
+      "status": "partial",
+      "localIds": [
+        "marketing-feature-code-block"
+      ],
+      "section": "Sections",
+      "remaining": "接入发布版 SDK 并验证示例的实际服务端执行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-feature-grid-1",
       "group": "component",
       "label": "Feature Grid 1",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sections"
+      "status": "partial",
+      "localIds": [
+        "marketing-feature-grid-1"
+      ],
+      "section": "Sections",
+      "remaining": "接入分析数据与外部活动内容。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-bento-1",
       "group": "component",
       "label": "Bento Layout 1",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sections"
+      "status": "partial",
+      "localIds": [
+        "marketing-bento-1"
+      ],
+      "section": "Sections",
+      "remaining": "补充安装包并接入真实商业方案。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-integrations-1",
       "group": "component",
       "label": "Integration Showcase 1",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sections"
+      "status": "partial",
+      "localIds": [
+        "marketing-integrations-1"
+      ],
+      "section": "Sections",
+      "remaining": "接入实际服务与账户授权。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-integrations-2",
       "group": "component",
       "label": "AI Integrations Circle",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sections"
+      "status": "partial",
+      "localIds": [
+        "marketing-integrations-2"
+      ],
+      "section": "Sections",
+      "remaining": "接入可发现的连接与实时服务健康状态。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-model-comparison",
       "group": "component",
       "label": "3 variants",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Comparison"
+      "status": "partial",
+      "localIds": [
+        "marketing-model-comparison"
+      ],
+      "section": "Comparison",
+      "remaining": "接入真实基准数据与最新价格。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-model-comparison-table-1",
       "group": "component",
       "label": "Comparison Table 1",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Comparison"
+      "status": "partial",
+      "localIds": [
+        "marketing-model-comparison-table-1"
+      ],
+      "section": "Comparison",
+      "remaining": "接入提供商模型目录，并持久化用户的候选模型。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-calculator-agent-roi",
       "group": "component",
       "label": "Agent ROI Calculator",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Comparison"
+      "status": "partial",
+      "localIds": [
+        "marketing-calculator-agent-roi"
+      ],
+      "section": "Comparison",
+      "remaining": "结合真实账单和合同条件核验实际节省金额。"
     },
     {
       "url": "https://www.aisdkagents.com/templates/ecommerce-sub-agent-template",

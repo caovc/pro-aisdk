@@ -28,7 +28,7 @@ node scripts/verify-catalog.mjs
 
 CI 检查拉取请求和 main。Pages 工作流在 main 推送后或手动触发时部署静态站。当前仓库已启用 GitHub Actions 作为 Pages 来源。工作流部署环境的 URL 指向正式站点。
 
-浏览器冒烟测试可使用项目安装的 Playwright Chromium，运行 `npm exec -- playwright-core install chromium`，再运行 `node tests/browser.mjs`。已安装系统 Chromium 时，可通过 CHROMIUM_PATH 指定路径。
+浏览器冒烟测试可使用项目安装的 Playwright Chromium，运行 `npm exec -- playwright-core install chromium`，再运行 `node tests/browser.mjs`。已安装系统 Chromium 时，可通过 CHROMIUM_PATH 指定路径。每次推送会运行全目录导航与代表性交互检查。在 GitHub Actions 手动运行 CI 并勾选全量浏览器检查，可进一步验证各分组的编辑、上传下载、审批和恢复等流程。本地构建后运行 `FAMILY_SCOPE=all node tests/browser-families.mjs` 可执行同一套分组检查。
 
 ## 后续开发
 

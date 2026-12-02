@@ -1,0 +1,207 @@
+.aw-workflow .aw-graph-viewport {
+  --wire: #799b91;
+  --port: #287762;
+  overflow: auto;
+  container-type: inline-size;
+  border: 1px solid #e2e6e3;
+  border-radius: 9px;
+  background:
+    radial-gradient(#ced7d0 0.8px, transparent 1px) 0 0 / 12px 12px,
+    #f7f9f7;
+}
+.aw-workflow .aw-graph {
+  --gap: clamp(16px, 4cqw, 30px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1fr;
+  gap: var(--gap);
+  align-items: center;
+  padding: 24px 16px;
+}
+.aw-workflow [data-expanded='true'] .aw-graph {
+  min-width: 760px;
+}
+.aw-graph-trunk,
+.aw-graph-branch,
+.aw-graph-review {
+  position: relative;
+}
+.aw-graph-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.aw-graph-wires path {
+  stroke: var(--wire);
+  stroke-width: 1.5px;
+  fill: none;
+}
+.aw-graph-wires path[data-routed='false'] {
+  stroke: #aebbb3;
+  stroke-dasharray: 3 2;
+}
+.aw-graph-fork {
+  display: grid;
+  gap: 24px;
+}
+.aw-graph-port-label {
+  display: block;
+  position: absolute;
+  top: -14px;
+  left: 2px;
+  color: #617269;
+  font:
+    600 9px/1.2 system-ui,
+    sans-serif;
+}
+.aw-graph-review {
+  margin-top: 14px;
+}
+.aw-workflow .aw-graph-node {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: 7px 9px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #d5ddd7;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px #2637300f;
+  z-index: 1;
+}
+.aw-workflow .aw-graph-node::before,
+.aw-workflow .aw-graph-trunk .aw-graph-node::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 3px);
+  left: -4px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: var(--port);
+}
+.aw-workflow .aw-graph-trunk:first-child .aw-graph-node::before,
+.aw-workflow .aw-graph-review .aw-graph-node::before {
+  display: none;
+}
+.aw-workflow .aw-graph-trunk .aw-graph-node::after {
+  left: auto;
+  right: -4px;
+}
+.aw-workflow .aw-graph-node[aria-pressed='true'] {
+  border-color: #769a8b;
+  outline: 2px solid #b9d9c956;
+}
+.aw-workflow .aw-graph-node[data-state='Running'] {
+  border-color: #1e775b;
+  background: #eaf6ed;
+}
+.aw-graph-kicker,
+.aw-graph-state {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  line-height: 1.3;
+  color: #536257;
+}
+.aw-graph-kicker i {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #708ba6;
+  border-radius: 2px;
+}
+.aw-graph-node[data-kind='Condition'] .aw-graph-kicker i {
+  transform: rotate(45deg);
+  border-radius: 1px;
+  border-color: #8c79af;
+}
+.aw-graph-node[data-kind='Action'] .aw-graph-kicker i {
+  border-radius: 50%;
+  border-color: #448671;
+}
+.aw-graph-node[data-kind='Handoff'] .aw-graph-kicker i,
+.aw-graph-node[data-kind='Error handler'] .aw-graph-kicker i {
+  border-color: #b58655;
+}
+.aw-workflow .aw-graph-node strong {
+  font-size: 12px;
+  line-height: 1.3;
+}
+.aw-graph-value {
+  font-size: 10px;
+  line-height: 1.3;
+  color: #526259;
+  overflow-wrap: anywhere;
+}
+.aw-graph-state {
+  border-top: 1px solid #edf0ed;
+  margin-top: 3px;
+  padding-top: 3px;
+}
+.aw-graph-state::before,
+.aw-graph-trace::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a3afa7;
+}
+.aw-graph-node[data-state='Running'] .aw-graph-state::before,
+.aw-graph-node[data-state='Processed'] .aw-graph-state::before {
+  background: var(--port);
+}
+.aw-graph-node[data-state='Bypassed'] {
+  --port: #9ea8a3;
+}
+.aw-graph-trace {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.aw-graph-inspector {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 8px 0;
+}
+.aw-graph-inspector strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+.aw-graph-inspector span {
+  font-size: 10px;
+  color: #5d6b61;
+}
+.aw-graph-inspector p {
+  width: 100%;
+  font-size: 11px;
+  color: #5c655f;
+}
+.aw-workflow .aw-tools {
+  margin: 6px 0;
+}
+@container (max-width: 420px) {
+  .aw-workflow .aw-graph {
+    --gap: 17px;
+    padding: 20px 6px;
+    grid-template-columns: 0.9fr 1fr 1fr;
+  }
+  .aw-workflow .aw-graph-node {
+    padding: 5px 4px;
+  }
+  .aw-workflow .aw-graph-node strong {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .aw-workflow .aw-graph-kicker,
+  .aw-workflow .aw-graph-state,
+  .aw-workflow .aw-graph-value {
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,270 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+
+const base = new URL(process.env.SMOKE_SITE_URL || process.argv[2] || 'http://127.0.0.1:5173/')
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 850 } })
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.setDefaultTimeout(7000)
+  const demo = page.locator('.aw-demo')
+  const button = (name) => demo.getByRole('button', { name, exact: true })
+  const text = (name) => demo.getByText(name, { exact: true })
+  const field = (name) => demo.getByLabel(name, { exact: true })
+  const toggle = (name) => demo.getByRole('switch', { name, exact: true })
+  const expectText = async (value) => assert.ok((await demo.innerText()).includes(value), value)
+  const checks = {
+    'mcp-server-list': async () => {
+      await toggle('Studio archive').click()
+      assert.equal(await toggle('Studio archive').getAttribute('aria-checked'), 'false')
+      await button('Add server').click()
+      await field('Server name').fill('Paper tools')
+      await button('Add connection').click()
+      await toggle('Paper tools').waitFor()
+    },
+    'mcp-tool-inspector': async () => {
+      await button('list_sessions').click()
+      await field('day').fill('Friday')
+      await button('Run tool').click()
+      await expectText('"day": "Friday"')
+    },
+    'instructions-editor': async () => {
+      await field('Define owner').fill('Vale')
+      await field('Define owner').press('Tab')
+      await button('Preview').click()
+      await expectText('send the result to Vale')
+      await button('Save').click()
+      await text('Instructions saved for this session.').waitFor()
+    },
+    'tool-picker': async () => {
+      await field('Filter tools').fill('proof')
+      await toggle('find_proofs').click()
+      assert.equal(await toggle('find_proofs').getAttribute('aria-checked'), 'false')
+    },
+    'tool-permissions': async () => {
+      await button('Ask for all').click()
+      await field('find proofs permission').selectOption('Never')
+      await expectText('"find_proofs": "Never"')
+    },
+    'agent-list': async () => {
+      await button('New agent').click()
+      await field('New agent name').fill('Proof reader')
+      await button('Create draft').click()
+      await text('Proof reader').waitFor()
+    },
+    'agent-create': async () => {
+      await button('Find missing proofs').click()
+      await button('Build draft').click()
+      await field('Agent name').fill('Bindery')
+      await button('Create agent').click()
+      await button('Created').waitFor()
+    },
+    'agent-summary': async () => {
+      await button('Failing').click()
+      await expectText('7 failed')
+      await button('Rename agent').click()
+      await field('Agent name').fill('Editor')
+      await demo.getByRole('heading', { name: 'Editor' }).waitFor()
+    },
+    'model-settings': async () => {
+      await button('High').click()
+      await button('Increase steps').click()
+      await expectText('"maxSteps": 13')
+      await expectText('"reasoning": "high"')
+    },
+    'workflow-step': async () => {
+      await button('Escalated').click()
+      await demo.getByRole('button', { name: /Hand off to editor/ }).click()
+      await expectText('Path: Escalated')
+    },
+    'workflow-canvas': async () => {
+      await button('Add step').click()
+      await button('Run example').click()
+      await demo.getByText('Trace available', { exact: true }).waitFor()
+      await expectText('Step 4 of 4')
+    },
+    'step-picker': async () => {
+      await field('Find steps and tools').fill('archive')
+      await demo.getByRole('button', { name: /Search archive/ }).click()
+      await expectText('Search archive')
+      await button('Remove step 1').click()
+      await text('No steps added.').waitFor()
+    },
+    'step-inspector': async () => {
+      await button('Condition').click()
+      await field('Match value').fill('B2')
+      await button('Test step').click()
+      await expectText('"testResult": true')
+    },
+    'version-history': async () => {
+      await button('Publish v6').click()
+      await text('v6 live').waitFor()
+      await demo.getByRole('button', { name: /v4 · Previous/ }).click()
+      await button('Restore v4').click()
+      await text('v4 live').waitFor()
+    },
+    'source-ingest': async () => {
+      await button('Retry').click()
+      await field('Browse text files').setInputFiles({
+        name: 'notes.txt',
+        mimeType: 'text/plain',
+        buffer: Buffer.from('A new paper sample'),
+      })
+      await button('Index').click()
+      await text('4 words').waitFor()
+    },
+    'retrieval-inspector': async () => {
+      await field('Search passages').fill('delivery')
+      await button('Retrieve').click()
+      await demo.getByRole('button', { name: /1. Delivery record/ }).click()
+      await text('The studio received twelve proofs and ten paper samples.').waitFor()
+    },
+    'secrets-manager': async () => {
+      await field('Sample value · ARCHIVE_TOKEN').fill('mock-binding')
+      await button('Save binding').click()
+      await expectText('0 missing')
+      assert.equal((await demo.innerText()).includes('mock-binding'), false)
+    },
+    'trigger-list': async () => {
+      await button('Retry').click()
+      await text('Retried successfully').waitFor()
+      await button('Run now').click()
+      await text('Manual runs: 1').waitFor()
+    },
+    'webhook-trigger': async () => {
+      await button('Rotate').click()
+      await expectText('proof-2')
+      await field('Prompt').fill('')
+      await button('Send test').click()
+      await button('Failed').click()
+      assert.equal(await text('Invalid prompt').count(), 2)
+    },
+    'event-trigger': async () => {
+      await field('Event team').selectOption('Studio')
+      await field('Event state').selectOption('Received')
+      await button('Show').click()
+      await text('Paper stock').waitFor()
+    },
+    'publish-review': async () => {
+      await button('Blocked').click()
+      assert.equal(await button('Publish locally').isDisabled(), true)
+      await button('Reconnect sample connector').click()
+      await button('Publish locally').click()
+      await demo.getByRole('heading', { name: 'Draft 7 is live' }).waitFor()
+    },
+    'deploy-channels': async () => {
+      await button('Repair').click()
+      await toggle('Email').waitFor()
+      await toggle('Email').click()
+      assert.equal(await toggle('Email').getAttribute('aria-checked'), 'false')
+    },
+    'channel-setup': async () => {
+      await field('Direct messages').check()
+      await button('Save settings').click()
+      await demo
+        .getByRole('status')
+        .getByText(/Direct messages/)
+        .waitFor()
+    },
+    'embed-configurator': async () => {
+      await field('Assistant name').fill('Press assistant')
+      await field('First message').fill('Ask us about paper')
+      await text('Press assistant').waitFor()
+      await demo.locator('.aw-widget').getByText('Ask us about paper', { exact: true }).waitFor()
+    },
+    'embed-widget': async () => {
+      await button('Close widget').click()
+      await button('Open chat').click()
+      await button('Where are my proofs?').click()
+      await text('Your proofs are at the editing desk.').waitFor()
+    },
+    'test-run-panel': async () => {
+      await button('Edit instructions').click()
+      await field('Draft instructions').fill('Cite the proof')
+      await button('Rerun on draft').click()
+      await text('The two paper samples are on shelf B2. [Delivery record, p. 2]').waitFor()
+    },
+    'review-queue': async () => {
+      await demo.focus()
+      await page.keyboard.press('p')
+      await page.keyboard.press('f')
+      await page.keyboard.press('s')
+      await text('Review complete').waitFor()
+      await button('Start over').click()
+      await text('1 of 3').waitFor()
+    },
+    'quality-drop': async () => {
+      await button('Roll back model').click()
+      await text('Previous model restored for this preview.').waitFor()
+    },
+    'judge-sampling': async () => {
+      await button('25%').click()
+      await field('Judge model').selectOption('Detailed judge')
+      await expectText('618 of')
+      await expectText('$2.47')
+    },
+    'task-pool': async () => {
+      await button('Unclaimed').click()
+      await button('Claim').first().click()
+      await button('Active').click()
+      await text('You').waitFor()
+    },
+    'swarm-roster': async () => {
+      await button('Worker failed').click()
+      await demo.getByRole('button', { name: /Reed · Archive/ }).click()
+      await button('Retry worker').click()
+      await expectText('Assigned to local edition workflow')
+    },
+    'task-thread': async () => {
+      await button('Needs reply').click()
+      await field('Task reply').fill('Delivery is confirmed.')
+      await button('Send').click()
+      await text('Delivery is confirmed.').waitFor()
+      await button('Mark done').click()
+    },
+    'research-job': async () => {
+      await button('Failed').click()
+      await button('Retry').click()
+      await text('Brief available').waitFor()
+      await button('Notify me').click()
+      await button('Notification set').waitFor()
+    },
+    'task-tray': async () => {
+      await button('Inspect').first().click()
+      await button('Approve').click()
+      await button('2 background tasks').waitFor()
+    },
+    'browser-session': async () => {
+      await button('Take over').click()
+      await button('Record handoff').click()
+      await text('Handoff recorded').waitFor()
+      await button('Replay').click()
+      await text('Opening the dispatch page').waitFor()
+    },
+    'run-recovery': async () => {
+      await field('Destination channel').fill('evening-edition')
+      await button('Resume from step 4').click()
+      await text('The summary was delivered to evening-edition.').waitFor()
+    },
+  }
+  for (const [id, check] of Object.entries(checks)) {
+    await page.goto(new URL('#' + id, base).href)
+    await demo.waitFor()
+    await check().catch((cause) => {
+      throw new Error('Interaction failed for ' + id, { cause })
+    })
+    await page.setViewportSize({ width: 390, height: 844 })
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      ),
+      id + ' overflows at 390px',
+    )
+    await page.setViewportSize({ width: 1280, height: 850 })
+  }
+  assert.deepEqual(errors, [])
+  console.log(Object.keys(checks).length + ' agent workspace routes passed interaction and mobile checks.')
+} finally {
+  await browser.close()
+}

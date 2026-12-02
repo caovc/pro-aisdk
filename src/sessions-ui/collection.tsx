@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   closeSessionTab, createSession, openSession, reorderSessionTab, selectSession,
   selectVisibleSessions, sessionAge, sessionGroup, sessionModels, sessionTranscript,
@@ -172,9 +172,21 @@ export function SessionTabs() {
   const tabMime = 'application/x-fieldwork-session'
   const label = useId()
   const tabRefs = useRef(new Map<string, HTMLButtonElement>())
+  const strip = useRef<HTMLDivElement>(null)
   const indexed = new Map(state.sessions.map((session) => [session.id, session]))
   const selected = indexed.get(state.tabs.includes(state.active) ? state.active : state.tabs[0])
+  const selectedId = selected?.id
   const selectedIndex = selected ? state.tabs.indexOf(selected.id) : -1
+
+  useEffect(() => {
+    const host = strip.current
+    const active = selectedId ? tabRefs.current.get(selectedId)?.parentElement : undefined
+    if (!host || !active) return
+    const bounds = host.getBoundingClientRect()
+    const item = active.getBoundingClientRect()
+    if (item.left < bounds.left) host.scrollLeft -= bounds.left - item.left + 4
+    else if (item.right > bounds.right) host.scrollLeft += item.right - bounds.right + 4
+  }, [selectedId, selectedIndex])
 
   function shift(target: number) {
     const id = state.tabs[target]
@@ -183,7 +195,7 @@ export function SessionTabs() {
 
   return <section className="fws-surface fws-stack fws-tabs-example" aria-label="Open conversations">
     <div className="fws-row fws-tabs-top">
-      <div role="tablist" aria-label="Session tabs" className="fws-tab-strip">
+      <div ref={strip} role="tablist" aria-label="Session tabs" className="fws-tab-strip">
         {state.tabs.map((id, index) => {
           const session = indexed.get(id)
           if (!session) return null
