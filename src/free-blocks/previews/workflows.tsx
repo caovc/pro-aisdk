@@ -121,8 +121,8 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
         Include a registration instruction in the first draft
       </label> : null}
       <div className="fwk-actions">
-        {phase === 'running' ? <button type="button" onClick={stop}>Stop workflow</button>
-          : <button type="submit" className="fwk-primary" disabled={!input.trim()}>{phase === 'idle' ? 'Run workflow' : 'Run again'}</button>}
+        {phase === 'running' ? <button key="stop" type="button" onClick={stop}>Stop workflow</button>
+          : <button key="start" type="submit" className="fwk-primary" disabled={!input.trim()}>{phase === 'idle' ? 'Run workflow' : 'Run again'}</button>}
       </div>
     </form>
 

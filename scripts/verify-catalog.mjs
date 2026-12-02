@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict'
+import { access, readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { createServer } from 'vite'
+
+const root = resolve(import.meta.dirname, '..')
+const readJson = async name => JSON.parse(await readFile(resolve(root, name), 'utf8'))
+const inventory = await readJson('docs/inventory.json')
+const visual = await readJson('docs/visual-review.json')
+const vite = await createServer({root, server:{middlewareMode:true, hmr:false}, appType:'custom'})
+let catalog
+try {
+  catalog = (await vite.ssrLoadModule('/src/library.ts')).catalog
+} finally {
+  await vite.close()
+}
+const ids = new Set(catalog.map(item => item.id))
+assert.equal(ids.size, catalog.length, 'Every published example needs a unique route.')
+const upstream = new Set(inventory.entries.map(row => row.url))
+assert.equal(upstream.size, inventory.entries.length, 'Every reference must appear once in the development ledger.')
+for (const row of inventory.entries) {
+  for (const id of row.localIds) assert.ok(ids.has(id), row.url + ' points to unknown #' + id)
+}
+const expected = catalog.filter(item => item.group !== 'Templates').map(item => item.id).sort()
+const recorded = visual.entries.map(item => item.localId).sort()
+assert.deepEqual(recorded, expected, 'The visual ledger must cover exactly the published Block and Component routes.')
+assert.equal(visual.summary.routes, expected.length)
+const previews = catalog.filter(item => item.directory !== 'live')
+await Promise.all(previews.map(item => access(resolve(root,'public/previews/' + item.id + '.webp'))))
+for (const row of visual.entries) {
+  assert.ok(row.evidence?.trim() && row.remaining?.trim(), row.localId + ' is missing visual observations or the remaining scope.')
+  await access(resolve(root,'docs',row.notesFile))
+  for (const ref of row.publicReferences) assert.ok(upstream.has(ref.detail), row.localId + ' has a missing public reference.')
+}
+console.log(catalog.length + ' entries, ' + expected.length + ' visual records, ' + previews.length + ' preview images and ' + upstream.size + ' public references verified.')

@@ -1,0 +1,238 @@
+import { useId, useRef, useState } from 'react'
+import {
+  closeSessionTab, createSession, openSession, reorderSessionTab, selectSession,
+  selectVisibleSessions, sessionAge, sessionGroup, sessionModels, sessionTranscript,
+  updateSession, useSessionsStore,
+} from './store'
+import type { Session, SessionsState } from './store'
+
+function SessionMeta({ session }: { session: Session }) {
+  return <small className="fws-meta">{session.model} · {session.workspace} · {sessionAge(session.updatedAt)}</small>
+}
+
+export function ThreadSearch() {
+  const { state, update } = useSessionsStore()
+  const [query, setQuery] = useState('')
+  const [model, setModel] = useState('')
+  const [workspace, setWorkspace] = useState('')
+  const [since, setSince] = useState('')
+  const [artifacts, setArtifacts] = useState(false)
+  const [selected, setSelected] = useState('')
+  const [notice, setNotice] = useState('')
+  const header = useId()
+  const matches = selectVisibleSessions(state.sessions, { query, model, workspace, since, artifacts })
+  const preview = matches.find((session) => session.id === selected) ?? matches[0]
+  const spaces = [...new Set(state.sessions.map((session) => session.workspace))]
+  const options = ['release', 'proof', 'invitation', 'budget']
+
+  function move(offset: number) {
+    if (!matches.length) return
+    const current = matches.findIndex((session) => session.id === preview?.id)
+    const next = (current + offset + matches.length) % matches.length
+    setSelected(matches[next].id)
+    setNotice('')
+  }
+
+  function open() {
+    if (!preview) return
+    update((previous) => openSession(previous, preview.id))
+    location.hash = 'chat-screen'
+  }
+
+  return <section className="fws-surface fws-stack" aria-label="Conversation search">
+    <div className="fws-search-head fws-row">
+      <label className="fws-sr" htmlFor={header}>Search threads</label>
+      <input id={header} type="search" value={query} placeholder="Search messages, topics, or artifacts…" onChange={(event) => {
+        setQuery(event.currentTarget.value)
+        setNotice('')
+      }} onKeyDown={(event) => {
+        if (event.nativeEvent.isComposing) return
+        if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+          event.preventDefault()
+          move(event.key === 'ArrowDown' ? 1 : -1)
+        }
+        if (event.key === 'Enter') { event.preventDefault(); open() }
+      }} aria-describedby={`${header}-keys`} />
+      <small role="status">{matches.length} {matches.length === 1 ? 'thread' : 'threads'}</small>
+    </div>
+    <div className="fws-row fws-filters">
+      <div className="fws-row" role="group" aria-label="Model filter">
+        {sessionModels.map((entry) => <button key={entry} type="button" aria-pressed={model === entry} onClick={() => setModel(model === entry ? '' : entry)}>{entry}</button>)}
+      </div>
+      <label>Updated <select aria-label="Updated" value={since} onChange={(event) => setSince(event.currentTarget.value)}>
+        <option value="">Any time</option><option value="1">Past day</option><option value="7">Past week</option>
+      </select></label>
+      <label>Workspace <select aria-label="Workspace" value={workspace} onChange={(event) => setWorkspace(event.currentTarget.value)}>
+        <option value="">All</option>{spaces.map((entry) => <option key={entry}>{entry}</option>)}
+      </select></label>
+      <button type="button" aria-pressed={artifacts} onClick={() => setArtifacts(!artifacts)}>Artifacts only</button>
+    </div>
+    <div className="fws-split fws-search-results">
+      <ul className="fws-row-list" aria-label="Matching threads">
+        {matches.map((session) => <li key={session.id}><button type="button" aria-pressed={preview?.id === session.id} onClick={() => {
+          setSelected(session.id)
+          setNotice('')
+        }}>
+          <span className="fws-row fws-between"><strong>{session.title}</strong><small>{sessionAge(session.updatedAt)}</small></span>
+          <span className="fws-ellipsis">{session.messages.at(-1)?.text || 'Empty conversation'}</span>
+          <small>{session.workspace}{session.artifacts[0] ? ' · ' + session.artifacts[0] : ''}</small>
+        </button></li>)}
+        {!matches.length ? <li className="fws-empty">No threads match these filters.</li> : null}
+      </ul>
+      {preview ? <article className="fws-thread-preview fws-stack" aria-label="Thread preview">
+        <div><h3>{preview.title}</h3><SessionMeta session={preview} /></div>
+        <div className="fws-message-list">
+          {preview.messages.slice(-4).map((message) => <p key={message.id} data-role={message.role}>{message.text}</p>)}
+          {!preview.messages.length ? <p className="fws-meta">No messages yet.</p> : null}
+        </div>
+        {preview.artifacts.length ? <ul className="fws-file-tags" aria-label="Artifacts">{preview.artifacts.map((artifact) => <li key={artifact}>{artifact}</li>)}</ul> : null}
+        <div className="fws-row fws-between">
+          <button type="button" onClick={async () => {
+            try { await navigator.clipboard.writeText(sessionTranscript(preview)); setNotice('Transcript copied.') }
+            catch { setNotice('Clipboard unavailable.') }
+          }}>Copy transcript</button>
+          <button type="button" className="fws-primary" onClick={open}>Open thread</button>
+        </div>
+        {notice ? <small role="status">{notice}</small> : null}
+      </article> : null}
+    </div>
+    <footer className="fws-row fws-between">
+      <div className="fws-row" role="group" aria-label="Example searches">{options.map((topic) => (
+        <button key={topic} type="button" onClick={() => setQuery(topic)}>{topic}</button>
+      ))}</div>
+      <small id={`${header}-keys`}>Use ↑ and ↓ to browse, Enter to open.</small>
+    </footer>
+  </section>
+}
+
+export function SessionSidebar({ state, update }: {
+  state: SessionsState
+  update: (transform: (state: SessionsState) => SessionsState) => void
+}) {
+  const [query, setQuery] = useState('')
+  const [editing, setEditing] = useState(false)
+  const [title, setTitle] = useState('')
+  const search = useId()
+  const edit = useId()
+  const selected = state.sessions.find((session) => session.id === state.active)
+  const entries = selectVisibleSessions(state.sessions, { query })
+  const groups = ['Pinned', 'Today', 'Yesterday', 'Past week', 'Older']
+
+  return <aside className="fws-session-sidebar fws-stack" aria-label="Sessions">
+    <div className="fws-row fws-sidebar-search">
+      <label htmlFor={search} className="fws-sr">Search sessions</label>
+      <input id={search} type="search" placeholder="Search sessions" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
+      <button type="button" className="fws-primary" onClick={() => {
+        setQuery('')
+        setEditing(false)
+        update(createSession)
+      }}>New thread</button>
+    </div>
+    <div className="fws-groups">
+      {groups.map((group) => {
+        const rows = entries.filter((session) => sessionGroup(session) === group)
+        if (!rows.length) return null
+        return <section key={group} className="fws-group" aria-label={group}>
+          <h4>{group}</h4>
+          {rows.map((session) => <button key={session.id} type="button" aria-pressed={session.id === state.active} onClick={() => {
+            setEditing(false)
+            update((previous) => selectSession(previous, session.id))
+          }}><span>{session.title}</span>{session.unread ? <i aria-label="Unread" /> : null}</button>)}
+        </section>
+      })}
+      {!entries.length ? <p className="fws-empty">No matching sessions.</p> : null}
+    </div>
+    {selected && entries.some((session) => session.id === selected.id) ? <div className="fws-session-actions fws-stack">
+      {editing ? <form className="fws-stack" onSubmit={(event) => {
+        event.preventDefault()
+        if (!title.trim()) return
+        update((previous) => updateSession(previous, selected.id, (session) => ({ ...session, title: title.trim() })))
+        setEditing(false)
+      }}>
+        <label htmlFor={edit}>Thread title</label><input id={edit} value={title} maxLength={80} onChange={(event) => setTitle(event.currentTarget.value)} />
+        <div className="fws-row"><button type="submit" className="fws-primary" disabled={!title.trim()}>Save title</button><button type="button" onClick={() => setEditing(false)}>Cancel</button></div>
+      </form> : <div className="fws-row">
+        <button type="button" onClick={() => update((previous) => updateSession(previous, selected.id, (session) => ({ ...session, pinned: !session.pinned })))}>
+          {selected.pinned ? 'Unpin' : 'Pin'} selected
+        </button>
+        <button type="button" onClick={() => { setTitle(selected.title); setEditing(true) }}>Rename</button>
+      </div>}
+    </div> : null}
+  </aside>
+}
+
+export function SessionList() {
+  const { state, update } = useSessionsStore()
+  return <div className="fws-session-standalone fws-surface"><SessionSidebar state={state} update={update} /></div>
+}
+
+export function SessionTabs() {
+  const { state, update } = useSessionsStore()
+  const [dragged, setDragged] = useState('')
+  const tabMime = 'application/x-fieldwork-session'
+  const label = useId()
+  const tabRefs = useRef(new Map<string, HTMLButtonElement>())
+  const indexed = new Map(state.sessions.map((session) => [session.id, session]))
+  const selected = indexed.get(state.tabs.includes(state.active) ? state.active : state.tabs[0])
+  const selectedIndex = selected ? state.tabs.indexOf(selected.id) : -1
+
+  function shift(target: number) {
+    const id = state.tabs[target]
+    if (selected && id) update((previous) => reorderSessionTab(previous, selected.id, id))
+  }
+
+  return <section className="fws-surface fws-stack fws-tabs-example" aria-label="Open conversations">
+    <div className="fws-row fws-tabs-top">
+      <div role="tablist" aria-label="Session tabs" className="fws-tab-strip">
+        {state.tabs.map((id, index) => {
+          const session = indexed.get(id)
+          if (!session) return null
+          return <div key={id} className="fws-tab-item" data-selected={id === selected?.id} data-dragging={dragged === id}
+            onDragOver={(event) => {
+              if (event.dataTransfer.types.includes(tabMime)) {
+                event.preventDefault()
+                event.dataTransfer.dropEffect = 'move'
+              }
+            }}
+            onDrop={(event) => {
+              event.preventDefault()
+              const moved = event.dataTransfer.getData(tabMime)
+              if (moved) update((previous) => reorderSessionTab(previous, moved, id))
+              setDragged('')
+            }}>
+            <span className="fws-tab-grip" draggable aria-hidden="true" onDragStart={(event) => {
+              event.dataTransfer.setData(tabMime, id)
+              event.dataTransfer.effectAllowed = 'move'
+              setDragged(id)
+            }} onDragEnd={() => setDragged('')}>⋮</span>
+            <button
+              id={`${label}-${id}`} type="button" role="tab" aria-selected={id === selected?.id}
+              aria-controls={`${label}-panel`} tabIndex={id === selected?.id ? 0 : -1}
+              ref={(element) => { if (element) tabRefs.current.set(id, element); else tabRefs.current.delete(id) }}
+              onClick={() => update((previous) => selectSession(previous, id))}
+              onKeyDown={(event) => {
+                if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+                event.preventDefault()
+                const position = event.key === 'Home' ? 0 : event.key === 'End' ? state.tabs.length - 1
+                  : (index + state.tabs.length + (event.key === 'ArrowLeft' ? -1 : 1)) % state.tabs.length
+                const next = state.tabs[position]
+                update((previous) => selectSession(previous, next))
+                tabRefs.current.get(next)?.focus()
+              }}
+            >{session.title}</button>
+            <button type="button" className="fws-close" aria-label={`Close ${session.title}`} onClick={() => update((previous) => closeSessionTab(previous, id))}>×</button>
+          </div>
+        })}
+      </div>
+      <button type="button" className="fws-primary" onClick={() => update(createSession)}>New tab</button>
+    </div>
+    {selected ? <div className="fws-tab-content fws-stack" role="tabpanel" id={`${label}-panel`} aria-labelledby={`${label}-${selected.id}`}>
+      <div><h3>{selected.title}</h3><SessionMeta session={selected} /></div>
+      <p>{selected.messages.at(-1)?.text || 'Ready for the first message.'}</p>
+      <div className="fws-row">
+        <button type="button" disabled={selectedIndex === 0} onClick={() => shift(selectedIndex - 1)}>Move left</button>
+        <button type="button" disabled={selectedIndex === state.tabs.length - 1} onClick={() => shift(selectedIndex + 1)}>Move right</button>
+      </div>
+    </div> : <p className="fws-empty">All tabs are closed.</p>}
+  </section>
+}

@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      - run: node scripts/verify-catalog.mjs
       - run: npm run build -- --base "$SMOKE_BASE_PATH"
       - run: npm exec -- playwright-core install --with-deps chromium
       - run: node tests/browser.mjs

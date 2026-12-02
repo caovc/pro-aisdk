@@ -2,7 +2,7 @@
 
 可交互的 AI 应用模式库。站点包含可复用的 React 组件、组合工作流和应用模板。公开目录、实现映射和未完成项维护在 [覆盖台账](docs/COVERAGE.md) 和 [机器可读清单](docs/inventory.json)。页面内选择 **Coverage** 可搜索覆盖情况。
 
-[在线演示](https://caovc.github.io/pro-aisdk/) · [在线进度与缺口](https://caovc.github.io/pro-aisdk/#project-notes) · [147 个已有入口的视觉差距与证据](docs/VISUAL-REVIEW.md) · [目录改版与实拍截图](docs/qa/README.md)
+[在线演示](https://caovc.github.io/pro-aisdk/) · [在线进度与缺口](https://caovc.github.io/pro-aisdk/#project-notes) · [已有入口的视觉差距与证据](docs/VISUAL-REVIEW.md) · [目录改版与实拍截图](docs/qa/README.md)
 
 ## 本地运行
 
@@ -23,6 +23,7 @@ npm run dev
 npm run check
 npm test
 npm run build
+node scripts/verify-catalog.mjs
 ```
 
 CI 检查拉取请求和 main。Pages 工作流在 main 推送后或手动触发时部署静态站。当前仓库已启用 GitHub Actions 作为 Pages 来源。工作流部署环境的 URL 指向正式站点。

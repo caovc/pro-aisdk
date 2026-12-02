@@ -1,3 +1,8 @@
+import { approvalWorkflowEntries } from './approval-workflows'
+import { imageInteractionEntries } from './image-interactions'
+import { sessionUiEntries } from './sessions-ui'
+import { chatPatternEntries } from './chat-patterns'
+import { billingUiEntries } from './billing-ui'
 import { subscriptionEntries } from './subscriptions'
 import { toolLifecycleEntries } from './tool-lifecycle'
 import { importEntries } from './imports'
@@ -23,8 +28,8 @@ function sourced(entries: DemoEntry[], directory: string) {
   return entries.map(entry => ({...entry, directory}))
 }
 export const groups = [
-  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks'), ...sourced(planningEntries,'planning'), ...sourced(agentControlEntries,'agent-controls'), ...sourced(toolLifecycleEntries,'tool-lifecycle')] },
-  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members'), ...sourced(writingEntries,'writing'), ...sourced(importEntries,'imports'), ...sourced(subscriptionEntries,'subscriptions')] },
+  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks'), ...sourced(planningEntries,'planning'), ...sourced(agentControlEntries,'agent-controls'), ...sourced(toolLifecycleEntries,'tool-lifecycle'), ...sourced(chatPatternEntries,'chat-patterns'), ...sourced(approvalWorkflowEntries,'approval-workflows')] },
+  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members'), ...sourced(writingEntries,'writing'), ...sourced(importEntries,'imports'), ...sourced(subscriptionEntries,'subscriptions'), ...sourced(billingUiEntries,'billing-ui'), ...sourced(sessionUiEntries,'sessions-ui'), ...sourced(imageInteractionEntries,'image-interactions')] },
   { title: 'Templates', entries: sourced(templateEntries,'templates') },
 ]
 

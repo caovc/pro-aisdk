@@ -371,9 +371,12 @@
       "group": "block",
       "label": "Eve Approval-Gated Operations Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Human-in-the-Loop"
+      "status": "partial",
+      "localIds": [
+        "eve-approval-operations-agent"
+      ],
+      "section": "Human-in-the-Loop",
+      "remaining": "公开操作卡与审批策略并排。本站按金额阈值、每次审批或会话一次等规则决定本地操作是否待批。接入已认证的真实操作、会话策略和持久审计，验证幂等执行。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-routing",
@@ -500,9 +503,12 @@
       "group": "block",
       "label": "HIL Agentic Context Builder",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Human-in-the-Loop"
+      "status": "partial",
+      "localIds": [
+        "ai-human-in-the-loop-agentic-context-builder"
+      ],
+      "section": "Human-in-the-Loop",
+      "remaining": "参考把网站分析结果嵌进对话。本站从可编辑项目请求开始，经本地资料和用户回答形成可复核草稿。接入真实站点分析、模型和可恢复的人类答复流程，补验资料引用。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-chart",
@@ -521,27 +527,36 @@
       "group": "block",
       "label": "Tool Execution",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-tool"
+      ],
+      "section": "Chat UIs",
+      "remaining": "参考图以一次天气查询演示工具。本站提供两个站点和失败样例，SDK 回复内可展开参数和工具结果。接入真实天气服务和外部模型工具选择，验证限流、异常与重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-reasoning-chat",
       "group": "block",
       "label": "Reasoning",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-reasoning-chat"
+      ],
+      "section": "Chat UIs",
+      "remaining": "提示词和编辑器之间保留会话区域。本地示例把可展开的运算说明和最终回答分段流式显示。本地计算说明来自固定模型，需要真实提供商的公开推理摘要事件、取消和断流验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-prompt-few-shot",
       "group": "block",
       "label": "AI SDK Prompt Few-Shot Editor",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Basics"
+      "status": "partial",
+      "localIds": [
+        "ai-sdk-prompt-few-shot"
+      ],
+      "section": "Basics",
+      "remaining": "五阶段流程从角色与示例配置转向运行、评估、改进和导出。本站支持增删成对示例，在本地 SDK 测试提示词。用真实模型对独立测试集评分，保存提示版本并比较模型差异。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/prompt-ui-improver",
@@ -620,18 +635,24 @@
       "group": "block",
       "label": "Inline Citations Demo",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "ai-elements-inline-citation"
+      ],
+      "section": "Chat UIs",
+      "remaining": "公开图提供示例问题并提示在正文中打开编号引用。本站的流式回答包含可操作的编号和逐项来源卡。将引用绑定真实检索文档与稳定段落，在流式重连后核验定位。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-text",
       "group": "block",
       "label": "AI SDK Gemini Flash Text",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Basics"
+      "status": "partial",
+      "localIds": [
+        "ai-sdk-gemini-flash-text"
+      ],
+      "section": "Basics",
+      "remaining": "市场调研空状态带研究问题输入，本站也可选择行业、读流式报告与季度图表。接入真实 Gemini、实时市场数据和引用，对报告来源及更新时点进行验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image",
@@ -728,9 +749,12 @@
       "group": "block",
       "label": "Workflow - URL Analysis",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Workflows"
+      "status": "partial",
+      "localIds": [
+        "ai-workflow-basic"
+      ],
+      "section": "Workflows",
+      "remaining": "单一 URL 输入和开始操作构成公开起点。本站可从样例网址触发本地分析并检查阶段结果。用线上网页验证下载、解析、超时及任务恢复。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-tool-approval",
@@ -902,9 +926,12 @@
       "group": "block",
       "label": "Chat-Base Clone",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Chat UIs"
+      "status": "partial",
+      "localIds": [
+        "examples-chat-base-clone"
+      ],
+      "section": "Chat UIs",
+      "remaining": "紧凑聊天窗口由标题、建议问题和输入栏构成。本站支持最小化窗口并提交本地售后问题。集成真实客服工单、身份和跨会话聊天，验证网络失败与升级人工。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/examples-form-generator",
@@ -929,9 +956,12 @@
       "group": "block",
       "label": "Research Agent Chain",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Workflows"
+      "status": "partial",
+      "localIds": [
+        "agent-agent-workflow"
+      ],
+      "section": "Workflows",
+      "remaining": "参考以水平节点展示研究链。本站从问题、样例查询与研究设置进入多阶段卡片并展示输出。接入真实检索、模型及并发任务，增加可操作画布与跨进程运行历史。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-hil-plan",
@@ -2022,81 +2052,108 @@
       "group": "component",
       "label": "Edit region",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Images"
+      "status": "partial",
+      "localIds": [
+        "edit-region"
+      ],
+      "section": "Images",
+      "remaining": "参考在图像上标出指定编辑区并接收短指令。本地照片可拖动或按坐标选择区域，效果仅作用于该范围并可导出 PNG。接入模型图像编辑与自由形状遮罩，验证模型失败和持久版本。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/point-and-ask",
       "group": "component",
       "label": "Point and ask",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Images"
+      "status": "partial",
+      "localIds": [
+        "point-and-ask"
+      ],
+      "section": "Images",
+      "remaining": "参考在界面截图上编号标点后追问。本站可在调度表标记多个位置，再用标记对应的本地事实回答。连接视觉模型、上传图片和自由问题，验证不相关问题与读图误差。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/region-overlay",
       "group": "component",
       "label": "Region overlay",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Images"
+      "status": "partial",
+      "localIds": [
+        "region-overlay"
+      ],
+      "section": "Images",
+      "remaining": "凭证与提取字段并列，选中字段会在凭证上标出对应位置。本地用原创收据支持读取、复核与位置映射。接入实际 OCR、用户上传、置信度与字段定位修正。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/before-after",
       "group": "component",
       "label": "Before and after",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Images"
+      "status": "partial",
+      "localIds": [
+        "before-after"
+      ],
+      "section": "Images",
+      "remaining": "参考在两张图之间拖动分界线并选择变体。本站以同一原创湖景演示前后版本，支持键盘调整及导出。接入实际编辑结果、多幅用户图片和可持久化的编辑记录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/image-results",
       "group": "component",
       "label": "Image results",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Images"
+      "status": "partial",
+      "localIds": [
+        "image-results"
+      ],
+      "section": "Images",
+      "remaining": "四张图组成结果清单，下方提供提示和重新生成。本站以本地画面变体演示选择与重新生成。通过模型生成结果并验证排队、部分失败、下载与远端缓存。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-image-loader",
       "group": "component",
       "label": "OpenAI image loader",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Images"
+      "status": "partial",
+      "localIds": [
+        "openai-image-loader"
+      ],
+      "section": "Images",
+      "remaining": "公开示例并排显示自动揭示、手动揭示和 SDK 加载三个状态。本站使用原创湖景与像素网格重现三类进度。接通真实图像 SDK 流与进度事件，验收中止、错误和重试。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-search",
       "group": "component",
       "label": "Thread search",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sessions"
+      "status": "partial",
+      "localIds": [
+        "thread-search"
+      ],
+      "section": "Sessions",
+      "remaining": "左侧命中列表与右侧会话片段并列，顶部集中筛选。本站可组合关键词和条件、预览并打开所选线程。接入已授权消息索引、异步查询和高亮真实命中。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-list",
       "group": "component",
       "label": "Session list",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sessions"
+      "status": "partial",
+      "localIds": [
+        "session-list"
+      ],
+      "section": "Sessions",
+      "remaining": "侧栏以固定、当天和往期分类展示线程。本站支持过滤、选择、新建、置顶和重命名。接入真实会话历史、分页和跨设备未读状态。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-tabs",
       "group": "component",
       "label": "Session tabs",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Sessions"
+      "status": "partial",
+      "localIds": [
+        "session-tabs"
+      ],
+      "section": "Sessions",
+      "remaining": "横向标签提供关闭和新增操作，并显示当前会话。本站支持切换、关闭、添加和调整顺序。保存跨设备标签状态与正在生成的请求，验证大量标签的键盘和溢出行为。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agents-screen",
@@ -2144,18 +2201,24 @@
       "group": "component",
       "label": "Thread header",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Screens"
+      "status": "partial",
+      "localIds": [
+        "thread-header"
+      ],
+      "section": "Screens",
+      "remaining": "会话标题与模型标签位于内容上方，右侧提供分享与详情。本站以选定的本地会话数据驱动标题和操作。建立真实分享权限、可撤销链接和服务端线程元数据。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-screen",
       "group": "component",
       "label": "Chat screen",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Screens"
+      "status": "partial",
+      "localIds": [
+        "chat-screen"
+      ],
+      "section": "Screens",
+      "remaining": "公开和本地均由侧栏、对话头部、消息区域与输入区组成。本站组合线程选择、工具审批和追问。接入鉴权、真实模型流和持久消息，验证多客户端状态与工具执行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prose-diff",
@@ -3404,18 +3467,24 @@
       "group": "component",
       "label": "Checkout summary",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "checkout-summary"
+      ],
+      "section": "Billing",
+      "remaining": "摘要依据席位和付款周期列出小计、抵扣、税及应付金额，能切换升级、试用和固定费率三种场景。接入支付与发票服务以核对真实税额、订阅周期、失败和重试。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/upgrade-paywall",
       "group": "component",
       "label": "Upgrade paywall",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Billing"
+      "status": "partial",
+      "localIds": [
+        "upgrade-paywall"
+      ],
+      "section": "Billing",
+      "remaining": "功能拦截弹层内展示价格、权益、用量和行动按钮。本站切换周期和席位后可以预览解锁再撤销。接通真实套餐购买、服务端授权变更和支付失败处理。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/plan-picker",
@@ -3692,18 +3761,24 @@
       "group": "component",
       "label": "Invoice history",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "invoice-history"
+      ],
+      "section": "Usage & billing",
+      "remaining": "账单按月折叠并在展开处展示明细与占比。本站区分已付、待付、失败并可导出本地账单和模拟重试。接入账单服务、实际 PDF、支付事件与幂等对账。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/usage-meter",
       "group": "component",
       "label": "Usage meter",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "usage-meter"
+      ],
+      "section": "Usage & billing",
+      "remaining": "四种场景切换用量条、百分比、余额和升级入口。本站区分套餐内额度与信用余额，耗尽后阻止本地操作。连接真实消耗事件、计费周期和服务端配额，验证并发计量。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/budget-alerts",
