@@ -1267,7 +1267,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-gpt-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1297,11 +1297,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "两边均以对话和底部输入为主，本站默认问题及分段答复较短，正文下有单独的本地来源与注册包区域。",
+      "visualDifference": "中性白底、右对齐提问、来源、分节答案、代码和快捷建议，对话与图标使用原创内容。",
       "notesFile": "visual/free-chat.md",
-      "evidence": "可见多段回答、项目列表、代码块和底部输入工具。 预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。",
-      "remaining": "待接入真实在线检索、语音、模型及持久对话。",
-      "implementationGap": "预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。待接入真实在线检索、语音、模型及持久对话。",
+      "evidence": "两种视口验证点击快捷建议立即提交、来源和语音状态、回答分支与依据、真实文件及只发附件、刷新/切换会话、停止/再生、滚动到底部。实际 HTTP 模型收到跨轮附件完整多段正文，页面下载的适配 JSON 含 MIT 许可。",
+      "remaining": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
+      "implementationGap": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
       "hostRequirements": [],
       "earlyBaseline": {
         "commit": "3179609",
@@ -1326,7 +1326,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-claude-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1352,11 +1352,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考是长文式回答和底部编辑器，本站保留暖色对话外观，初始回复较短，附本地笔记和下载入口。",
+      "visualDifference": "暖色阅读区及衬线回答、右侧问题和底部工具，三档选择使用本地配置名称。",
       "notesFile": "visual/free-chat.md",
-      "evidence": "偏暖的单列消息区中出现提问、分节回答和底部输入栏。 暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。",
-      "remaining": "接通真实 Claude 服务、文件上传和跨设备历史后验收。",
-      "implementationGap": "暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。接通真实 Claude 服务、文件上传和跨设备历史后验收。",
+      "evidence": "两种视口验证三档本地回复配置、详细笔记、两版回答、来源下载、四种附件入口、单发附件、恢复历史及 Gateway 错误重试和多段附件输入。页面实下适配 JSON，内含 MIT 许可。",
+      "remaining": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
+      "implementationGap": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
       "hostRequirements": [],
       "earlyBaseline": {
         "commit": "3179609",
@@ -1381,7 +1381,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-grok-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1408,11 +1408,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考对话区域留白较多，本站在紧凑画布中常驻示例来源、复核操作和本地软件包入口。",
+      "visualDifference": "中性浅灰、右侧问题、分级回答和底部检索、复核、模式选择保留，使用原创语料与图标。",
       "notesFile": "visual/free-chat.md",
-      "evidence": "浅色单栏中可见右对齐提问、标题分级的回答和贴底工具栏。 窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。",
-      "remaining": "本地查找和步骤样例尚需接入真实网络、工具与代理推理。",
-      "implementationGap": "窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。本地查找和步骤样例尚需接入真实网络、工具与代理推理。",
+      "evidence": "两种视口验证两档回复配置、来源、复核和语音状态、回答版本、只发附件、真实文件续问、持久多会话、停止和再生、受控 Gateway 流与滚动。实际下载适配 JSON 并核验 MIT 许可。",
+      "remaining": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
+      "implementationGap": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
       "hostRequirements": [],
       "earlyBaseline": {
         "commit": "3179609",
@@ -3979,11 +3979,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "知识卡现在可导入 Markdown、文本、CSV 与 JSON，按实际读取字节展示进度，失败文件显示逐项原因。本地索引可搜索、标亮匹配、移除并在刷新后恢复。",
-      "remaining": "远端授权、协同更新、语义向量检索和超过本地配额的数据源尚待连接。",
-      "implementationGap": "远端授权、协同更新、语义向量检索和超过本地配额的数据源尚待连接。",
-      "visualDifference": "原站卡片有添加、索引进度与失败状态，旧站只有两个静态来源。新版从选中的本地文件真实生成内容和状态。"
+      "notesFile": "visual/families/source-answers.md",
+      "evidence": "真实导入 UTF-8、Markdown、CSV、JSON，新增复用 PDF 提取与英文 OCR；实测两页 PDF 和含中英文/CRLF 的 Markdown。前后定位同一词的两处出现，可查看行、字符区间、PDF 页。SQLite 账户快照从 1360px 设备传至 390px 独立设备，旧版本更新被拒，第三个账户读不到来源。",
+      "remaining": "设备导入限 8 个文件，文本 192 KiB，PDF 12 MB/12 页；跨设备需部署账户服务并显式同步，协同实时合并、稠密向量服务和生产托管未验收。",
+      "implementationGap": "设备导入限 8 个文件，文本 192 KiB，PDF 12 MB/12 页；跨设备需部署账户服务并显式同步，协同实时合并、稠密向量服务和生产托管未验收。",
+      "visualDifference": "比对公开文件行、文档来源、导入状态与错误。本站保留独立来源列表与搜索，在匹配行内展开上下文，账户传递收在折叠面板。"
     },
     {
       "localId": "attachments-tray",
@@ -4066,11 +4066,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "在指定回复上编辑内容、投票和打开摘录举报表单。刷新后该回复仍保留修改、选择的模型版本、票和举报原因；更换样例回复重置票与举报。",
-      "remaining": "账号级审核队列及真实模型重生成仍需服务。",
-      "implementationGap": "账号级审核队列及真实模型重生成仍需服务。",
-      "visualDifference": "公开回复下有逐条反馈和举报，本轮将原本仅在内存中的反馈及缺失的举报接进该条回复。"
+      "notesFile": "visual/families/source-answers.md",
+      "evidence": "在原有按消息编辑、复制、换稿、举报与投票的基础上，通过真实 HTTP Gateway 验证模型再生成：预览、确认、只替换对应消息、重置旧反馈并刷新保留新正文和模型标签。1360px/390px 回归通过。",
+      "remaining": "真实模型需另配凭据，付费提供商输出未验证；跨设备投票及账户级举报审核未实现。",
+      "implementationGap": "真实模型需另配凭据，付费提供商输出未验证；跨设备投票及账户级举报审核未实现。",
+      "visualDifference": "沿用公开图中问题与回复交替的消息布局、每条回复下的独立操作行。可选模型草稿默认折叠，维持原来问题和回复的顺序。"
     },
     {
       "localId": "context-window",
@@ -4864,11 +4864,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/answers.md",
-      "evidence": "切换流式、完整和错误示例。点来源卡或正文编号打开引文和外链，重试保留到达顺序，支持复制、反馈和两条按主题回答的追问。",
-      "remaining": "流式与错误来自示例数据，生产回答需要模型及检索。",
-      "implementationGap": "流式与错误来自示例数据，生产回答需要模型及检索。",
-      "visualDifference": "公开卡片顶部有状态选择、横排来源，底部有反馈、重试和追问。旧版仅在正文中提供来源编号。"
+      "notesFile": "visual/families/source-answers.md",
+      "evidence": "Chromium 在 390px 浏览器从独立设备私有来源中查询实际上传的 Markdown 和两页 PDF，点击编号分别定位原文第 5 行和 PDF 第 2 页；未知查询明确为空。Gateway 实际 HTTP 调用注入测试模型，验证基于选中证据生成独立综合答复。录制模式验证分片及恢复。",
+      "remaining": "Pages 可运行 TF-IDF 检索、原文与录制；自由生成需要配置 Gateway，商业模型正确性和稠密语义嵌入待验。",
+      "implementationGap": "Pages 可运行 TF-IDF 检索、原文与录制；自由生成需要配置 Gateway，商业模型正确性和稠密语义嵌入待验。",
+      "visualDifference": "保留公开图的状态选择、顶部来源带、正文编号、反馈与追问。新增独立的 From sources 及 HTTP stream 状态，原文在卡片内按位置高亮，手机无需横向滚动。"
     },
     {
       "localId": "message-branches",
@@ -4994,11 +4994,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/answers.md",
-      "evidence": "三种原因各有说明，继续时逐段追加剩余正文，完整保留前缀，完成后可重置。",
-      "remaining": "同一服务器流的断点续传需要服务端恢复协议。",
-      "implementationGap": "同一服务器流的断点续传需要服务端恢复协议。",
-      "visualDifference": "公开预览分为手动停止、断线及长度受限三种状态，在未完文本下操作。旧版只有单个暂停状态和延时跳转。"
+      "notesFile": "visual/families/source-answers.md",
+      "evidence": "真实 TCP 服务器发送含 UTF-8 的一条完整 NDJSON 记录和下一条部分字节后断开。Chromium 刷新后发送精确 Range，从已确认偏移恢复并与原始文件逐字比对；覆盖跨包汉字、无重复/跳片。单测覆盖 200 回退检查已收前缀、缺号、重排和短响应。",
+      "remaining": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
+      "implementationGap": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
+      "visualDifference": "保留公开图的停止、断线、限长和继续按钮。额外 HTTP stream 面板显示已收分片与字节数，错误后保留原正文与恢复入口。"
     },
     {
       "localId": "model-unavailable",
@@ -5842,10 +5842,11 @@
         "revision": "434c539"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Prominent estimate with scope controls and remaining allowance. Calculated USD total and volume precede editable rates and token breakdown.",
-      "remaining": "Credit balance, observed run samples and provider-specific pricing.",
-      "implementationGap": "可改变输入、输出 token 和费率估价；实时价格、上下文估算和账单核对待接入。"
+      "notesFile": "../src/observability/ESTIMATES.md",
+      "evidence": "桌面与 390px Chromium 导入两条 SDK 测量值，计算十行 0.15 美元。14 分余额阻止 15 分预留，选 4 行可预留 6 分，刷新读回 8 分可用余额，导出可检查 JSON 后撤回。",
+      "remaining": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。",
+      "implementationGap": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。",
+      "visualDifference": "按公开图的金额、样本范围、行选择、余额与动作垂直排布。本站允许美元/积分切换，把测量值和价格详情放入折叠区。"
     },
     {
       "localId": "notification-center",

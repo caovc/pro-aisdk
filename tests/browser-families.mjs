@@ -11,8 +11,10 @@ const suites = [
   ['SDK tools, citations and prompt editing', 'src/chat-patterns/browser-check.mjs'],
   ['Agent and utility workflows', 'src/agent-utilities/browser-check.mjs', ...(extended ? [] : ['ai-pdf-ingest', 'xlsx-csv-export', 'local-image-ingest', 'local-image-search'])],
   ...(extended ? [
+    ['Free chat controls, attachments and source delivery', 'src/free-blocks/previews/chat.browser.mjs'],
     ['Licensed component behavior and source packages', 'src/free/licensed.browser.mjs'],
     ['Notification delivery and quiet hours', 'src/observability/notifications.browser.mjs'],
+    ['Receipt-based batch estimates and credit reservations', 'src/observability/estimate.browser.mjs'],
     ['Metered usage, invoice reconciliation and checkout estimates', 'src/billing-ui/billing.browser.mjs'],
     ['Subscription renewals and resource limits', 'src/subscriptions/subscriptions.browser.mjs'],
     ['Quality history, datasets and alerts', 'src/observability/quality.browser.mjs'],

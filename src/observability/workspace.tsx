@@ -57,36 +57,4 @@ export function AuditLog() {
   </Notebook>
 }
 
-const costFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 6 })
-
-const costFields = [
-  { key: 'inputTokens', label: 'Input tokens per run', step: 1 },
-  { key: 'inputRate', label: 'Input cost per million', step: 0.01 },
-  { key: 'outputTokens', label: 'Output tokens per run', step: 1 },
-  { key: 'outputRate', label: 'Output cost per million', step: 0.01 },
-  { key: 'runs', label: 'Runs', step: 1 },
-] as const
-
-export function RunEstimate() {
-  const [inputs, setInputs] = useState({ inputTokens: '12000', inputRate: '0.5', outputTokens: '4500', outputRate: '2', runs: '20' })
-  const inputCost = Number(inputs.inputTokens) * Number(inputs.inputRate) * Number(inputs.runs) / 1_000_000
-  const outputCost = Number(inputs.outputTokens) * Number(inputs.outputRate) * Number(inputs.runs) / 1_000_000
-  const valid = costFields.every(field => {
-    const value = Number(inputs[field.key])
-    return inputs[field.key] !== '' && Number.isFinite(value) && value >= 0 && (field.step !== 1 || Number.isInteger(value))
-  }) && Number.isFinite(inputCost + outputCost)
-
-  return <Notebook title="Run cost worksheet" context="USD · Example rates">
-    <div className="fwo-headline">{valid?costFormat.format(inputCost+outputCost):'—'}<small>Estimated for {inputs.runs || 0} runs</small></div>
-    <div className="fwo-columns">
-      {costFields.map(field => <label key={field.key}>{field.label}
-        <Input type="number" min="0" step={field.step} value={inputs[field.key]} onChange={event => setInputs({ ...inputs, [field.key]: event.target.value })} />
-      </label>)}
-    </div>
-    {valid ? <dl className="fwo-estimate" aria-live="polite">
-      <div><dt>Input cost</dt><dd>{costFormat.format(inputCost)}</dd></div>
-      <div><dt>Output cost</dt><dd>{costFormat.format(outputCost)}</dd></div>
-      <div><dt>Total estimate</dt><dd>{costFormat.format(inputCost + outputCost)}</dd></div>
-    </dl> : <p role="status">Enter valid nonnegative rates, token counts, and run count.</p>}
-  </Notebook>
-}
+export { RunEstimate } from './run-estimate'

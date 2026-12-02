@@ -6,39 +6,66 @@
       "group": "block",
       "label": "ChatGPT",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-chat-gpt"
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。待接入真实在线检索、语音、模型及持久对话。"
+      "remaining": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "9d8196f",
+        "test": "src/free-blocks/previews/chat.browser.mjs",
+        "notes": "docs/visual/free-chat.md",
+        "localIds": [
+          "free-chat-gpt"
+        ]
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-claude",
       "group": "block",
       "label": "Chat Claude",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-chat-claude"
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。接通真实 Claude 服务、文件上传和跨设备历史后验收。"
+      "remaining": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "9d8196f",
+        "test": "src/free-blocks/previews/chat.browser.mjs",
+        "notes": "docs/visual/free-chat.md",
+        "localIds": [
+          "free-chat-claude"
+        ]
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-grok",
       "group": "block",
       "label": "Chat Grok",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-chat-grok"
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。本地查找和步骤样例尚需接入真实网络、工具与代理推理。"
+      "remaining": "公开免费聊天前端及适配源码交付已验收。商业提供商、真机摄像、语音识别与跨设备历史属于扩展服务，未经端到端验证。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "9d8196f",
+        "test": "src/free-blocks/previews/chat.browser.mjs",
+        "notes": "docs/visual/free-chat.md",
+        "localIds": [
+          "free-chat-grok"
+        ]
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-openai",
@@ -2341,7 +2368,7 @@
         "knowledge-sources"
       ],
       "section": "Answers",
-      "remaining": "远端授权、协同更新、语义向量检索和超过本地配额的数据源尚待连接。"
+      "remaining": "设备导入限 8 个文件，文本 192 KiB，PDF 12 MB/12 页；跨设备需部署账户服务并显式同步，协同实时合并、稠密向量服务和生产托管未验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-graph",
@@ -2390,7 +2417,7 @@
         "interrupted-reply"
       ],
       "section": "Answers",
-      "remaining": "同一服务器流的断点续传需要服务端恢复协议。",
+      "remaining": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
       "earlyBlockChecks": {
         "stream-chat": {
           "observed": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。",
@@ -2420,7 +2447,7 @@
         "ai-answer"
       ],
       "section": "Answers",
-      "remaining": "流式与错误来自示例数据，生产回答需要模型及检索。"
+      "remaining": "Pages 可运行 TF-IDF 检索、原文与录制；自由生成需要配置 Gateway，商业模型正确性和稠密语义嵌入待验。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-viewer",
@@ -2450,7 +2477,7 @@
         "message-actions"
       ],
       "section": "Answers",
-      "remaining": "账号级审核队列及真实模型重生成仍需服务。"
+      "remaining": "真实模型需另配凭据，付费提供商输出未验证；跨设备投票及账户级举报审核未实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/selection-actions",
@@ -3485,7 +3512,7 @@
         "run-estimate"
       ],
       "section": "Bulk runs",
-      "remaining": "可改变输入、输出 token 和费率估价；实时价格、上下文估算和账单核对待接入。"
+      "remaining": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cell-inspector",

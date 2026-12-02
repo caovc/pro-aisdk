@@ -101,3 +101,13 @@
 .fwo-actions[aria-label="Mismatch categories"] button{display:flex;justify-self:stretch;justify-content:space-between;align-items:center;gap:.75rem;}
 .fwo-notebook[aria-label="Workspace inbox"],.fwo-notebook[aria-label="Quiet hours schedule"]{max-width:34rem;}
 .fwo-notebook[aria-label="Workspace inbox"] .fwo-row-head button{border:0;background:none;padding:0;text-align:left;}
+
+.fwo-price-stage{display:grid;justify-items:center;align-content:center;padding:clamp(.6rem,3vw,2rem);background:#f4f4f5;gap:.7rem;border-radius:.65rem;min-height:18rem}
+.fwo-price-card{display:grid;width:min(100%,27rem);min-width:0;gap:.55rem;padding:1rem;font-size:.85rem}
+.fwo-price-card header,.fwo-price-actions,.fwo-price-balance{display:flex;align-items:center;gap:.55rem;justify-content:space-between;flex-wrap:wrap}
+.fwo-price-card header{padding:0}.fwo-price-card header h3,.fwo-price-card p{margin:0}.fwo-price-card header h3{font-size:1rem}
+.fwo-price-total{font-size:1.65rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.2}
+.fwo-price-card :is(small,header span,.fwo-price-balance,details p){color:var(--muted);font-size:.78rem}
+.fwo-price-card progress{width:100%;height:.45rem;border:none;accent-color:#745ccb}
+.fwo-price-card details>summary{cursor:pointer}.fwo-price-card details[open]{display:grid;gap:.6rem}
+.fwo-price-card label{display:grid;gap:.22rem}.fwo-price-card output:empty{display:none}
