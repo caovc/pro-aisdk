@@ -523,7 +523,7 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "嵌入检索、基于证据的真实模型生成、线上账户服务托管。",
+      "remaining": "外部托管向量库、学习型嵌入、提供商在线模型及服务端逐文档授权；当前是可迁移源快照和浏览器内重建 TF–IDF 检索。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -974,7 +974,7 @@
         "tool-api-context"
       ],
       "section": "Tools & Utilities",
-      "remaining": "实际工具调用可读取本地注入的上下文；真实服务端授权、请求范围隔离和审计待验收。"
+      "remaining": "工作区权限和真实排期/天气查询需外部服务，线上模型选择可选工具参数待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-tool-call-repair",
@@ -1010,7 +1010,7 @@
         "agent-api-structured-agent-output-choice"
       ],
       "section": "Agent Patterns",
-      "remaining": "本地 SDK 可选择有限结果；真实模型返回无效枚举时的生产重试与可观测性待验证。"
+      "remaining": "真实托管模型的 schema 支持、领域分类准确度及费用待验。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-array",
@@ -1022,7 +1022,7 @@
         "agent-api-structured-agent-output-array"
       ],
       "section": "Agent Patterns",
-      "remaining": "本地 SDK 可验证数组结果；线上模型、长结果和部分失败的恢复待验证。"
+      "remaining": "需部署兼容的模型，评估自由文本结构化抽取和供应商 schema 的质量。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-loop-control-stop-when",
@@ -1034,7 +1034,7 @@
         "agent-api-loop-control-stop-when"
       ],
       "section": "Agent Patterns",
-      "remaining": "SDK 通过本地模型执行循环和停止条件；线上模型的不确定性、超时和成本上限待验证。"
+      "remaining": "需真实供应商验证不确定工具选择、延迟和计费上限。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-prepare-step-trim-messages",
@@ -1046,7 +1046,7 @@
         "agent-api-prepare-step-trim-messages"
       ],
       "section": "Agent Patterns",
-      "remaining": "可缩减传给本地模型的历史窗口；真实上下文预算、token 计数和跨轮工具调用兼容性待验证。"
+      "remaining": "需基于实际供应商分词对开销计量；外部历史存储和跨设备恢复尚未实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-call-options-customer-context",
@@ -1058,7 +1058,7 @@
         "agent-api-call-options-customer-context"
       ],
       "section": "Agent Patterns",
-      "remaining": "本地 SDK 将调用选项传给示例代理；身份鉴别、客户数据来源及租户访问边界待接入。"
+      "remaining": "需真实账户认证、CRM 和通知服务接通，验证真实提供商对指令和工具的执行。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-experimental-context-tools",
@@ -1621,7 +1621,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "仍需外部文档连接器和多格式解析、跨设备持久向量库、学习型语义嵌入、管理权限及代理部署。实时第三方模型需服务端密钥。",
+      "remaining": "外部向量数据库、学习型嵌入、自动文档连接器、服务端逐文档授权和代理部署需要部署对应服务。Pages 本身可本地构建与导出。",
       "section": "Tools & Utilities"
     },
     {
@@ -1646,7 +1646,7 @@
         "retrieval-notebook",
         "knowledge-workbench"
       ],
-      "remaining": "仍需外部文档连接器和多格式解析、跨设备持久向量库、学习型语义嵌入、管理权限及代理部署。实时第三方模型需服务端密钥。",
+      "remaining": "外部向量数据库、学习型嵌入、自动文档连接器、服务端逐文档授权和代理部署需要部署对应服务。Pages 本身可本地构建与导出。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -3564,7 +3564,7 @@
         "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "共享审批入口已通过服务端授权、并发单次执行与持久回执验收。独立的结构化参数编辑入口仍需接入该服务；第三方工具执行与托管部署待验。",
+      "remaining": "已实现本站 save_review_draft 工具和固定参数契约。任意第三方工具、外部业务系统、支付退款与通用 schema 编辑器尚未接入。跨设备需部署 Commonroom 工作区服务，静态 Pages 的设备模式在同一浏览器内运行。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
@@ -4960,7 +4960,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "仍需外部文档连接器和多格式解析、跨设备持久向量库、学习型语义嵌入、管理权限及代理部署。实时第三方模型需服务端密钥。"
+      "remaining": "外部向量数据库、学习型嵌入、自动文档连接器、服务端逐文档授权和代理部署需要部署对应服务。Pages 本身可本地构建与导出。"
     },
     {
       "url": "https://www.aisdkagents.com/templates/better-auth-postgres",
