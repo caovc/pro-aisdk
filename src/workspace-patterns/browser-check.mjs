@@ -13,11 +13,20 @@ const checks = {
     await button('Post').click()
     await text('Verify panel 8 before review.').waitFor()
   },
-  'panel-dock': async ({ button, role, label }) => {
+  'panel-dock': async ({ page,button, role, label }) => {
     await role('checkbox', 'Confirm repeated rows').check()
     await button('Close Proof plan').click()
     await label('Open a panel').selectOption('Proof plan')
     await role('article', 'Active dock panel').getByText(/Compare margins/).waitFor()
+    await label('Open a panel').selectOption('Browser preview')
+    const margin=page.frameLocator('iframe[title="Local proof page"]').getByLabel('Proof margin')
+    await margin.fill('12 mm')
+    const frame=await page.locator('iframe[title="Local proof page"]').elementHandle()
+    await button('Release checklist').click();await button('Browser preview').click()
+    assert.equal(await margin.inputValue(),'12 mm')
+    assert.ok(await frame.evaluate(node=>node===document.querySelector('iframe[title="Local proof page"]')))
+    await button('Close Browser preview').click();await label('Open a panel').selectOption('Browser preview')
+    assert.equal(await margin.inputValue(),'')
   },
   'command-bar': async ({ button, role, label, page }) => {
     await button('Open as dialog').click()
@@ -33,17 +42,44 @@ const checks = {
     await button('Mark channel read').click()
     await text('4 unread').waitFor()
   },
-  'app-sidebar': async ({ button, text }) => {
+  'app-sidebar': async ({ page,button,role,text }) => {
+    const mark=role('link','Chats').locator('svg')
+    const before=await mark.boundingBox()
     await button('Collapse sidebar').click()
     assert.equal(await text('Recent').count(), 0)
+    assert.equal(await role('link','Chats').getAttribute('title'),'Chats')
+    const compact=await mark.boundingBox()
+    assert.ok(Math.abs(before.x-compact.x)<2 && Math.abs(before.y-compact.y)<2,'navigation mark moved when collapsed')
+    assert.ok(await role('link','Account').isVisible());assert.ok(await role('link','Search').isVisible())
     await button('Expand sidebar').click()
     await text('Recent').waitFor()
+    await role('link','Print proof handoff').click()
+    await page.waitForURL(url=>url.hash==='#chat-screen')
+    await page.getByRole('heading',{name:'Print proof handoff',exact:true}).waitFor()
+    await page.goBack();await text('Recent').waitFor()
+    await role('link','New chat').click()
+    await page.waitForURL(url=>url.hash==='#chat-screen')
+    await page.getByRole('heading',{name:'Untitled conversation',exact:true}).waitFor()
   },
-  'chat-layout': async ({ button, role }) => {
+  'chat-layout': async ({ page,button,role,label }) => {
     await role('slider', 'Notes width').press('End')
     assert.equal(await role('slider', 'Notes width').inputValue(), '50')
     await button('Hide notes').click()
     assert.equal(await role('region', 'Notes panel').count(), 0)
+    await button('Show notes').click()
+    const notes=await role('textbox','Notes').elementHandle()
+    await role('textbox','Notes').fill('Preserve this mounted pane.')
+    const grip=role('separator','Resize notes'),rect=await grip.boundingBox()
+    await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);await page.mouse.down()
+    await page.mouse.move(rect.x+rect.width/2+90,rect.y+rect.height/2,{steps:5});await page.mouse.up()
+    assert.ok(Number(await grip.getAttribute('aria-valuenow'))<50)
+    await grip.dblclick();assert.equal(await grip.getAttribute('aria-valuenow'),'34')
+    await page.setViewportSize({width:390,height:844})
+    await button('Navigation').click();await button('Close navigation').press('Escape')
+    await button('Show notes').click();await button('Close notes').waitFor()
+    assert.equal(await role('textbox','Notes').inputValue(),'Preserve this mounted pane.')
+    assert.ok(await notes.evaluate(n=>n.isConnected&&n===document.activeElement?.closest('section')?.querySelector('textarea')))
+    await button('Close notes').click();assert.ok(await button('Show notes').evaluate(el=>document.activeElement===el))
   },
   'notification-channels': async ({ button, text, role }) => {
     await button('Verify sample address').click()

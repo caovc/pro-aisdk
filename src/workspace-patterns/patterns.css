@@ -82,3 +82,44 @@
 .fww-share-turns [data-included=false] { color:var(--muted,#5f6269); background:var(--surface-subtle,#f7f7f9); }
 .fww-share-turns .fww-row { flex-wrap:nowrap; align-items:baseline; }
 .fww-card mark { background:#fff1c3; color:#392a11; padding:.1rem .2rem; border-radius:3px; }
+
+.fww-card [hidden]{display:none!important;}
+.fww-document iframe{width:100%;min-height:10rem;border:1px solid var(--line,#dedee3);background:white;border-radius:.5rem;}
+.fww-sidebar-frame{width:min(100%,20rem);min-height:28rem;margin-inline:auto;align-content:start;}
+.fww-sidebar-frame .fww-sidebar-example{display:flex;flex-direction:column;min-height:28rem;align-items:stretch;margin-inline:0;padding:.65rem;width:100%;}
+.fww-sidebar-example header{min-height:1.75rem;flex-wrap:nowrap;}
+.fww-sidebar-example .fww-card-title:before,.fww-product-mark{content:"F";display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;color:white;background:#282732;border-radius:.35rem;font:700 .8rem/1 system-ui;}
+.fww-sidebar-example .fww-card-title:before{margin-inline-end:.42rem;}
+.fww-sidebar-frame[data-compact=true] .fww-sidebar-example{width:3.35rem;}
+.fww-sidebar-frame[data-compact=true] .fww-card-title{display:none;}
+.fww-sidebar-example .fww-rail{border:0;padding:0;background:transparent;display:grid;grid-auto-rows:2rem;gap:.08rem;}
+.fww-icon-link{display:flex;align-items:center;gap:.65rem;padding:.38rem .32rem;border-radius:.35rem;text-decoration:none;color:inherit;min-height:1.9rem;}
+.fww-icon-link:hover,.fww-icon-link:focus-visible{background:var(--surface-subtle,#f1f1f4);}
+.fww-sidebar-example footer{margin-top:auto;border-top:1px solid var(--line,#dedee3);padding-top:.5rem;}
+.fww-recent{font-size:.82rem;}
+.fww-recent a{text-decoration:none;}
+.fww-chat-frame{position:relative;isolation:isolate;min-height:15rem;gap:0;grid-template-columns:minmax(5rem,.5fr) minmax(0,1.5fr) .6rem minmax(0,var(--fww-notes-size));}
+.fww-chat-frame[data-notes=false]{grid-template-columns:minmax(5rem,.5fr) minmax(0,1.5fr);}
+.fww-chat-frame .fww-thread{align-content:start;background:var(--surface,#fff);}
+.fww-chat-frame .fww-thread p:first-of-type{justify-self:end;padding:.45rem .65rem;background:var(--surface-subtle,#f4f4f6);border-radius:.6rem;}
+.fww-chat-frame .fww-rail{align-content:start;margin-inline-end:.45rem;}
+.fww-divider{position:relative;cursor:col-resize;touch-action:none;}
+.fww-divider:before{position:absolute;content:"";inset:.3rem 40%;border-radius:.3rem;background:var(--line,#d8d8df);}
+.fww-chat-frame[data-narrow=true]{display:block;min-height:19rem;}
+.fww-chat-frame[data-narrow=true] .fww-thread{min-height:19rem;}
+.fww-chat-frame[data-narrow=true] .fww-sheet{position:absolute;top:0;bottom:0;inset-inline-end:0;z-index:2;width:min(86%,19rem);overflow:auto;align-content:start;background:var(--surface,#fff);box-shadow:-3px 0 16px #10101c20;}
+.fww-chat-frame[data-narrow=true] nav.fww-sheet{inset-inline-start:0;inset-inline-end:auto;}
+.fww-chat-frame .fww-sheet-backdrop{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;border-radius:.55rem;background:#15151e42;}
+
+.fww-card:has(>.fww-tabs){gap:.45rem;padding:.65rem;}
+.fww-card .fww-tabs{gap:.18rem;padding:.2rem 0;border-radius:0;border-bottom:1px solid var(--line,#e4e5e7);background:transparent;}
+.fww-tabs>.fww-row{gap:0;border-radius:.43rem;}
+.fww-tabs>.fww-row:has([aria-pressed=true]){background:var(--surface-subtle,#f1f1f4);}
+.fww-card .fww-tabs button{height:1.85rem;padding:.2rem .38rem;color:inherit;border:0;box-shadow:none;background:transparent;font-size:.78rem;}
+.fww-card .fww-tabs button[aria-label]{padding-inline:.24rem;}
+.fww-card .fww-document{min-height:18rem;padding:.7rem .4rem;border:0;background:transparent;}
+.fww-chat-frame .fww-sheet,.fww-chat-frame .fww-thread{border-color:var(--line,#e4e5e7);background:var(--surface,#fff);}
+.fww-chat-frame nav a{display:block;text-decoration:none;}
+.fww-chat-frame nav a:hover,.fww-chat-frame nav a:focus-visible{border-radius:.35rem;background:var(--surface-subtle,#f1f1f4);}
+.fww-chat-frame[data-narrow=false]{min-height:20rem;}
+.fww-chat-frame [aria-label="Notes panel"] textarea:not(:focus){padding-inline:0;border-color:transparent;background:transparent;box-shadow:none;}
