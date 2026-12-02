@@ -85,6 +85,14 @@ export function SlidesArtifact() {
     if (!next.length || next.some(s => !s.title || s.title.length > 100 || s.notes.length > 3000) || next.length + slides.length > 40) { setMessage('Use up to 40 slides in total, titles under 101 characters and notes under 3,001 characters.'); return }
     setSlides(items => [...items, ...next]); setSelected(slides.length); setOutline(''); setEdit(false); setMessage(`Added ${next.length} slides from the outline.`)
   }
+  function exportMarkdown() {
+    const outline = slides.map(slide => {
+      const heading = '# ' + (slide.title.trim() || 'Untitled')
+      const bullets = slide.notes.split('\n').filter(line => line.trim()).map(line => '- ' + line)
+      return [heading, ...bullets].join('\n')
+    }).join('\n\n')
+    saveFile('fieldwork-slides.md', outline + '\n', 'text/markdown;charset=utf-8')
+  }
   function exportHtml() {
     const { background, foreground, accent } = themes[theme]
     const sections = slides.map(s => `<section><h1>${xml(s.title)}</h1><ul>${s.notes.split('\n').filter(Boolean).map(line => '<li>' + xml(line) + '</li>').join('')}</ul></section>`).join('')
@@ -147,6 +155,7 @@ export function SlidesArtifact() {
       <Button variant="outline" size="sm" disabled={slides.length >= 40} onClick={() => add({ title: 'New slide', notes: '' })}>Add slide</Button>
       <Button variant="outline" size="sm" onClick={() => dialog.current?.showModal()}>Present</Button>
       <label>Deck theme<select value={theme} onChange={e => setTheme(e.target.value as Theme)}>{Object.keys(themes).map(name => <option key={name}>{name}</option>)}</select></label>
+      <Button variant="outline" size="sm" onClick={exportMarkdown}>Download Markdown</Button>
       <Button variant="outline" size="sm" onClick={exportHtml}>Download HTML deck</Button>
       <Button variant="outline" size="sm" disabled={exporting} onClick={exportPptx}>{exporting ? 'Preparing PowerPoint…' : 'Download PowerPoint'}</Button>
     </div>
