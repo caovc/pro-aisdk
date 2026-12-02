@@ -4,6 +4,7 @@ import { once } from 'node:events'
 import { simulateStreamingMiddleware, wrapLanguageModel } from 'ai'
 import { fixtureModel, latestUserText } from '../agent-controls/model.ts'
 import { createChatServer } from '../../server/chat.mjs'
+import { checkAccountNotebooks } from './account-notebooks.browser.mjs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
@@ -271,6 +272,7 @@ try {
       await text('North Dock').waitFor()
     }
   }
+  await checkAccountNotebooks(browser,site)
   assert.equal(routes.length, 6)
   assert.deepEqual(errors, [])
   console.log('All six first Blocks passed browser interaction and 390px layout checks.')

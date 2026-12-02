@@ -1,3 +1,4 @@
+import { AccountNotebook } from './account-notebook'
 import { Input } from '../ui/input'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
@@ -80,6 +81,7 @@ export function RetrievalNotebook() {
           <Button type="submit" className="fwb-primary" aria-label="Retrieve" title="Retrieve sources">↑</Button>
         </div>
       </form>
+      <AccountNotebook kind="retrieval" value={exchanges} load={setExchanges} valid={validHistory}/>
     </div>
   </Card>
 }

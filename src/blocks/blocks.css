@@ -471,3 +471,6 @@
 .fwb-chat-desk .fwb-chat-composer { background: var(--surface); padding: .52rem .65rem; }
 .fwb-chat-desk .fwb-chat-composer textarea { border: none; box-shadow: none; padding: .25rem; }
 .fwb-chat-desk .fwb-send-arrow { width: 2rem; min-height: 2rem; height: 2rem; padding: 0; font-size: 1.1rem; }
+.fwb-account-copy { margin-top: .7rem; }
+.fwb-account-copy .fwb-actions { margin-block: .65rem; }
+.fwb-account-copy [type=file][hidden] { display: none; }

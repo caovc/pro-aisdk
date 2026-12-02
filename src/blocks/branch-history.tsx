@@ -1,3 +1,4 @@
+import { AccountNotebook } from './account-notebook'
 import { isConversation, type Branch, type Turn, type Conversation } from './branch-data'
 import { Input } from '../ui/input'
 import { Card } from '../ui/card'
@@ -127,6 +128,7 @@ export function BranchHistory() {
           value={idea} onChange={event => setIdea(event.target.value)} />
           <Button type="submit" className="fwb-primary" disabled={!idea.trim()}>{followUp ? 'Send follow-up' : 'Create branch'}</Button></div>
       </form>
+      <AccountNotebook kind="branch" value={session} load={save} valid={isConversation}/>
     </div>
   </Card>
 }

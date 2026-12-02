@@ -4,12 +4,12 @@
 
 | 本站路由 | 公开预览与发布基线差异 | 本轮实现及复测操作 | 仍需验收 |
 | --- | --- | --- | --- |
-| `#stream-chat` | 公开预览是大面积空会话区、居中提示和底部独立输入区。发布版把初始说明、建议按钮和输入区挤在同一小卡片中。 | 拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。 | 真实模型、流式传输、外部检索和工具事件。 [公开卡片](https://www.aisdkagents.com/patterns/ai-elements-chat) |
-| `#retrieval-notebook` | 公开预览把来源入口放在回答上方，底部是建议查询和输入框。发布版默认打开全部来源列表，只展示一次查询与选中证据。 | 来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。 | 学习型向量检索、自由生成、跨设备持久化。 [公开卡片](https://www.aisdkagents.com/patterns/ai-elements-sources-chat) |
-| `#approval-queue` | 公开预览把普通请求、高风险、计时和历史记录分为独立场景，展示可展开参数与决定按钮。发布版仅用结果状态页签和可选计时器。 | 加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。 | 服务端鉴权、真实执行、持久审计和幂等重试。 [公开卡片](https://www.aisdkagents.com/ai-components/tool-call-approval) |
-| `#branch-history` | 公开预览在对话旁展示编号和父子版本树。发布版把所有分支平铺在同一排，历史树默认折叠。 | 回复与展开的编号版本树并列。保留前后导航、从当前回复派生子分支，增加回到父回复和为当前层生成并列回复。打开第二条回复，创建子分支，回到父级后重新生成，再从树上检查子分支。 | 实时模型生成、多设备同步和共享编辑。 [公开卡片](https://www.aisdkagents.com/ai-components/message-branches) |
-| `#structured-output` | 无直接公开映射。相邻预览使用记录卡片；发布版只有表单，提交后才在下方显示单条输出。 | 保持原创的三字段解析和校验，桌面分栏展示输入与结果，明确列出字段需求。可查看结果卡、展开 JSON 并复制。分别提交默认记录和无效优先级，再重置样例。 | 可配置或多记录 schema、模型输出和流式校验。 [相邻例子](https://www.aisdkagents.com/patterns/basics-generate-object-openai) |
-| `#workflow-run` | 公开预览有横向主链、分叉修订节点和缩放。发布版显示三个平铺阶段，修订只在运行时插入。 | 增加可横向滚动的工作流图、可见的条件修订分支、缩放和阶段检查。保留开始、取消、重跑和交接总结。勾选缺少细节，运行并查看质量门和修订输出，再重跑并取消。 | 基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。 [公开卡片](https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow) |
+| `#stream-chat` | 公开预览是大面积空会话区、居中提示和底部独立输入区。发布版把初始说明、建议按钮和输入区挤在同一小卡片中。 | 拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。 | 已接入 SDK 流、工具事件和可选 Gateway HTTP 服务。仍需真实提供方凭证及外部检索验收。 [公开卡片](https://www.aisdkagents.com/patterns/ai-elements-chat) |
+| `#retrieval-notebook` | 公开预览把来源入口放在回答上方，底部是建议查询和输入框。发布版默认打开全部来源列表，只展示一次查询与选中证据。 | 来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。 | 学习型向量检索、自由生成及线上托管账户服务。本地 Commonroom 可跨会话恢复。 [公开卡片](https://www.aisdkagents.com/patterns/ai-elements-sources-chat) |
+| `#approval-queue` | 公开预览把普通请求、高风险、计时和历史记录分为独立场景，展示可展开参数与决定按钮。发布版仅用结果状态页签和可选计时器。 | 加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。 | 设备执行、持久审计及幂等写入已实现；服务端鉴权与外部工具仍待接入。 [公开卡片](https://www.aisdkagents.com/ai-components/tool-call-approval) |
+| `#branch-history` | 公开预览在对话旁展示编号和父子版本树。发布版把所有分支平铺在同一排，历史树默认折叠。 | 回复与展开的编号版本树并列。保留前后导航、从当前回复派生子分支，增加回到父回复和为当前层生成并列回复。打开第二条回复，创建子分支，回到父级后重新生成，再从树上检查子分支。 | 实时模型生成、线上托管和实时合并。本地 Commonroom 服务提供版本同步。 [公开卡片](https://www.aisdkagents.com/ai-components/message-branches) |
+| `#structured-output` | 无直接公开映射。相邻预览使用记录卡片；发布版只有表单，提交后才在下方显示单条输出。 | 保持原创的三字段解析和校验，桌面分栏展示输入与结果，明确列出字段需求。可查看结果卡、展开 JSON 并复制。分别提交默认记录和无效优先级，再重置样例。 | 可配置多记录已实现；嵌套 schema 与模型 token 的增量校验仍待接入。 [相邻例子](https://www.aisdkagents.com/patterns/basics-generate-object-openai) |
+| `#workflow-run` | 公开预览有横向主链、分叉修订节点和缩放。发布版显示三个平铺阶段，修订只在运行时插入。 | 增加可横向滚动的工作流图、可见的条件修订分支、缩放和阶段检查。保留开始、取消、重跑和交接总结。勾选缺少细节，运行并查看质量门和修订输出，再重跑并取消。 | 本标签检查点、按输入计算的阶段结果已实现；后台持久执行、外部评估和任意图编辑仍待接入。 [公开卡片](https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow) |
 
 ## 复测命令
 
@@ -25,7 +25,7 @@ CHROMIUM_PATH=/usr/bin/chromium node src/blocks/browser-check.mjs
 - `retrieval-notebook` 以两段带引用的回答和底部输入区呈现。点击编号会展开原文，并高亮该段对应的证据。追问可沿用上一问的资料范围，刷新当前浏览器标签保留问题、上下文与检索历史。可从建议里选择现场走访，再问 “Who handles that?” 检查引用。排序使用本地用词匹配，回答来自原始段落。
 - `branch-history` 把版本树改为提示下方可收起的浮动面板，Escape 可收起并把焦点还给入口。先派生回复，再点 **Ask a follow-up** 新建对话轮次；回到准确的父版本后，仅能看到挂在该版本下的后续问题。刷新当前标签保留消息、版本和当前位置。
 
-同一浏览器用例覆盖以上两条完整操作链和 390px 页面。两项都仅在当前浏览器标签中保存记录。
+同一浏览器用例覆盖以上两条完整操作链和 390px 页面。默认记录保存在当前浏览器标签。账户同步及可携带的记录文件见下文。
 
 ## ReUI 与设备端工作流复核
 
@@ -46,3 +46,11 @@ CHROMIUM_PATH=/usr/bin/chromium node src/blocks/browser-check.mjs
 `stream-chat` 的浏览器模式现在实际执行 AI SDK `streamText`，通过 SDK 的工具注册和事件读取保存本地 notebook 的搜索结果，按传入的文字增量更新回复。点击停止会中止请求，续写按已接收的文字位置接回，重试会重新生成。当选用本地 Gateway 时，页面通过 `DefaultChatTransport` 向已有的 `/api/chat` 发送对话及中断上下文。请在本地 API 配置模型后，于 **Model connection** 切换服务。服务器上的密钥由服务端读取。
 
 生产构建的 Chromium 用例执行了中断、续写、重试、引用展开，然后启动实际 HTTP 服务、注入测试模型，检查服务端收到的历史、成功回复、503 失败反馈和重试恢复。GitHub Pages 仍使用浏览器本地确定性模型、三份示例资料。待验证项为真实提供方凭证下的端到端效果、外部检索和托管 API。
+
+### 对话分支与检索记录的账户同步
+
+`branch-history` 和 `retrieval-notebook` 在原有会话区下方提供 **Save or transfer notebook**。静态 Pages 可导出和导入带类型标识的 JSON，文件包含选中版本、父子关系或问题与来源。导入前验证引用和类型。加载另一份记录后可以 **Undo load** 恢复替换前的本标签内容。
+
+运行已有 Commonroom 账户服务和前端后，在面板点击 **Connect account**，使用现有账户或邀请码登录。两类记录按账户分开保存到 SQLite，写入同时匹配当前修订号。另一浏览器先保存时会返回冲突，保留本地编辑，可先下载本地副本再载入新版。账户服务的启动配置和邀请方式见[模板运行说明](../templates/README.md)。
+
+`node --test server/account-notebooks.test.mjs` 验证单账户修订、账户隔离、无效资料引用和过期保存。`src/blocks/browser-check.mjs` 还启动真实 SQLite/HTTP 服务，通过 1280px 和 390px 的独立 Chromium 上下文检查保存、冲突、导出、载入、撤销、检索来源恢复和错误类型导入。线上 Pages 的账户服务部署、实时协同合并、基于嵌入的检索和真实模型分支生成仍待接入。
