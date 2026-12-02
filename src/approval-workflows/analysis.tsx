@@ -113,7 +113,7 @@ const plannedResearch = [
 
 export function ResearchChain() {
   const flow = usePipeline('research', plannedResearch)
-  const [{query,sourceLimit,notes},save] = usePlanningRecord('research.inputs', {query:suggestedQueries[0],sourceLimit:3,notes:[] as typeof researchNotes})
+  const [{query,sourceLimit,notes},save,inputsReady] = usePlanningRecord('research.inputs', {query:suggestedQueries[0],sourceLimit:3,notes:[] as typeof researchNotes})
   const setQuery=(query:string)=>save(current=>({...current,query}))
   const setSourceLimit=(sourceLimit:number)=>save(current=>({...current,sourceLimit}))
   const [noteTitle,setNoteTitle]=useState('')
@@ -147,6 +147,7 @@ export function ResearchChain() {
     ])
   }
 
+  if(!inputsReady)return <WorkflowPanel title="Notebook research chain" status="Restoring notebook">{null}</WorkflowPanel>
   return <WorkflowPanel title="Notebook research chain" status={flow.phase === 'idle' ? 'Ready for a question' : `Research ${flow.phase}`}>
     <form className="fwa-form" onSubmit={run}>
       <label>Research question<Textarea rows={2} value={query} maxLength={250} disabled={busy} onChange={event => setQuery(event.target.value)} /></label>

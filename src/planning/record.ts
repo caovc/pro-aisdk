@@ -52,17 +52,19 @@ export function usePlanningRecord<S>(key: string, initial: S) {
   const seed = useRef(initial)
   const recoveryKey='fieldwork.pending.'+key
   const [state, setState] = useState(seed.current)
+  const [loadedKey,setLoadedKey]=useState<string|null>(null)
   const stateRef = useRef(seed.current)
   const version = useRef(0)
   const bus = useRef<BroadcastChannel | null>(null)
   const show = useCallback((next: S) => { stateRef.current = next; setState(next) }, [])
   useEffect(() => {
     let mounted = true
+    const ready=()=>{if(mounted)setLoadedKey(key)}
     const load = () => {
       const at = version.current
       void record(key, seed.current).then(next => {
         if (mounted && version.current === at) show(next)
-      }).catch(() => {})
+      }).catch(() => {}).finally(ready)
     }
     const interrupted=pending<S>(recoveryKey)
     if(interrupted.length){
@@ -73,7 +75,7 @@ export function usePlanningRecord<S>(key: string, initial: S) {
         JSON.stringify(state)===JSON.stringify(mutation.before)?mutation.after:state,current)).then(next=>{
           writePending(recoveryKey,pending<S>(recoveryKey).filter(m=>!interrupted.some(saved=>saved.id===m.id)))
           if(mounted && at===version.current)show(next)
-        }).catch(()=>{})
+        }).catch(()=>{}).finally(ready)
     } else load()
     const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('fieldwork.planning.' + key)
     if (channel) channel.onmessage = load
@@ -94,5 +96,5 @@ export function usePlanningRecord<S>(key: string, initial: S) {
       bus.current?.postMessage('changed')
     }).catch(() => { /* The current tab remains usable with its in-memory state. */ })
   }, [key, recoveryKey, show])
-  return [state, update] as const
+  return [state, update, loadedKey===key] as const
 }

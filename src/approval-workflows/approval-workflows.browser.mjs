@@ -77,8 +77,32 @@ try {
   await panel.getByLabel('Research question').fill('marigold registration')
   await button(panel,'Start research').click();await shown(panel,'Research complete')
   await panel.getByRole('region',{name:'Research result'}).getByText(/17 unclaimed envelopes/).waitFor()
-  await page.reload();await shown(panel,'Research complete')
-  assert.equal(await panel.getByLabel('Research question').inputValue(),'marigold registration')
+  // Hold the records store in a real second tab while the synchronously saved
+  // pipeline checkpoint is read. The default question must never be editable.
+  const locker=await context.newPage()
+  const lockUrl=new URL('record-lock.html',site).href
+  await locker.route(lockUrl,route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Record lock</title>'}))
+  await locker.goto(lockUrl)
+  await locker.evaluate(()=>new Promise((resolve,reject)=>{
+    const open=indexedDB.open('fieldwork.planning.v1',1)
+    open.onerror=()=>reject(open.error)
+    open.onsuccess=()=>{
+      const db=open.result,tx=db.transaction('records','readwrite'),store=tx.objectStore('records')
+      let hold=true
+      window.releaseRecordLock=()=>{hold=false}
+      tx.oncomplete=()=>db.close()
+      function next(){store.get('research.inputs').onsuccess=()=>{resolve();if(hold)next()}}
+      next()
+    }
+  }))
+  try{
+    await page.reload();await shown(panel,'Restoring notebook')
+    assert.equal(await panel.getByLabel('Research question').count(),0)
+    assert.equal(await panel.getByText('Research complete',{exact:true}).count(),0)
+    await locker.evaluate(()=>window.releaseRecordLock())
+    await shown(panel,'Research complete')
+    assert.equal(await panel.getByLabel('Research question').inputValue(),'marigold registration')
+  }finally{await locker.close()}
 
   panel = await open(ids[2])
   await shown(panel, 'Waiting for approval')
