@@ -13,6 +13,7 @@ const suites = [
   ...(extended ? [
     ['Licensed component behavior and source packages', 'src/free/licensed.browser.mjs'],
     ['Notification delivery and quiet hours', 'src/observability/notifications.browser.mjs'],
+    ['Metered usage, invoice reconciliation and checkout estimates', 'src/billing-ui/billing.browser.mjs'],
     ['Subscription renewals and resource limits', 'src/subscriptions/subscriptions.browser.mjs'],
     ['Quality history, datasets and alerts', 'src/observability/quality.browser.mjs'],
     ['Evaluation datasets, judges, and paired runs', 'src/evaluation/browser-check.mjs'],
@@ -50,6 +51,7 @@ try {
     SMOKE_SITE_URL: site,
   }
 
+  const failures = []
   for (const [name, script, ...routeIds] of suites) {
     console.log(`Running ${name} against ${site}`)
     await new Promise((resolve, reject) => {
@@ -61,8 +63,12 @@ try {
         if (code === 0) resolve()
         else reject(new Error(`${name} failed (${signal || 'exit ' + code})`))
       })
+    }).catch(error => {
+      console.error(error)
+      failures.push(name)
     })
   }
+  if (failures.length) throw new Error('Failed browser workflows: ' + failures.join(', '))
 } finally {
   await server?.close()
 }

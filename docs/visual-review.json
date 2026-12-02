@@ -7871,10 +7871,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/billing-ui/README.md",
-      "evidence": "摘要依据席位和付款周期列出小计、抵扣、税及应付金额，能切换升级、试用和固定费率三种场景。",
-      "remaining": "接入支付与发票服务以核对真实税额、订阅周期、失败和重试。",
-      "implementationGap": "摘要依据席位和付款周期列出小计、抵扣、税及应付金额，能切换升级、试用和固定费率三种场景。接入支付与发票服务以核对真实税额、订阅周期、失败和重试。"
+      "notesFile": "visual/families/billing.md",
+      "evidence": "浏览器给三个席位应用 STUDIO15，扣除期初余额、促销和示例税后生成 56.12 美元报价。刷新后下载报价 JSON，回读整数 5612 分及促销字段。",
+      "remaining": "税区、第三方优惠券验证、支付授权与正式收款尚需支付服务。",
+      "implementationGap": "税区、第三方优惠券验证、支付授权与正式收款尚需支付服务。",
+      "visualDifference": "按公开图对齐绿色抵扣、虚线合计和右侧蓝色操作，左侧促销可展开。额外保留本地报价历史。"
     },
     {
       "localId": "upgrade-paywall",
@@ -7914,10 +7915,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/billing-ui/README.md",
-      "evidence": "功能拦截弹层内展示价格、权益、用量和行动按钮。本站切换周期和席位后可以预览解锁再撤销。",
-      "remaining": "接通真实套餐购买、服务端授权变更和支付失败处理。",
-      "implementationGap": "功能拦截弹层内展示价格、权益、用量和行动按钮。本站切换周期和席位后可以预览解锁再撤销。接通真实套餐购买、服务端授权变更和支付失败处理。"
+      "notesFile": "visual/families/billing.md",
+      "evidence": "从用量台账读取 11 月 110,001 token，切换月付、增至三席，核验每月 72 美元。打开本地权限并执行研究简报，刷新后恢复草稿、预览权限与执行状态；可重新锁定。",
+      "remaining": "真实账户授权、模型调用与托管支付尚未接入。",
+      "implementationGap": "真实账户授权、模型调用与托管支付尚未接入。",
+      "visualDifference": "对照公开遮罩弹窗调整权益勾选、亮蓝操作和计量条。保留原创研究简报与可编辑席位。"
     },
     {
       "localId": "invoice-history",
@@ -7957,10 +7959,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/billing-ui/README.md",
-      "evidence": "账单按月折叠并在展开处展示明细与占比。本站区分已付、待付、失败并可导出本地账单和模拟重试。",
-      "remaining": "接入账单服务、实际 PDF、支付事件与幂等对账。",
-      "implementationGap": "账单按月折叠并在展开处展示明细与占比。本站区分已付、待付、失败并可导出本地账单和模拟重试。接入账单服务、实际 PDF、支付事件与幂等对账。"
+      "notesFile": "visual/families/billing.md",
+      "evidence": "两个标签同时导入两份真实文件。重复回读未重复入账，冲突批次未写入。按微美元汇总 1.008000 美元后核对 1.01，拒绝 1.00；刷新后回读 PDF 的模型与总计，以及 JSON 的行 ID 和对账状态。样例失败发票结算亦可刷新恢复。",
+      "remaining": "自动订阅供应商账单、跨设备账簿、官方税务发票待接。当前按浏览器、美元、最多 2000 条记录。",
+      "implementationGap": "自动订阅供应商账单、跨设备账簿、官方税务发票待接。当前按浏览器、美元、最多 2000 条记录。",
+      "visualDifference": "公开图的账单折叠行、比例条和模型颜色已对齐。导入后的月度明细额外提供核额、可打印 PDF 与逐条 JSON。"
     },
     {
       "localId": "usage-meter",
@@ -8000,10 +8003,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/billing-ui/README.md",
-      "evidence": "四种场景切换用量条、百分比、余额和升级入口。本站区分套餐内额度与信用余额，耗尽后阻止本地操作。",
-      "remaining": "连接真实消耗事件、计费周期和服务端配额，验证并发计量。",
-      "implementationGap": "四种场景切换用量条、百分比、余额和升级入口。本站区分套餐内额度与信用余额，耗尽后阻止本地操作。连接真实消耗事件、计费周期和服务端配额，验证并发计量。"
+      "notesFile": "visual/families/billing.md",
+      "evidence": "浏览器跨标签同步 83,000 个 4 月 token，使用了 3,000 额外额度；切换 11 月 110,001 token，明确显示超过基础与额外额度 10,001。刷新复测、UTC 月界与未定价记录保留通过。",
+      "remaining": "供应商实时推送、跨设备汇总、真实余额购买与服务端配额强制执行待接。",
+      "implementationGap": "供应商实时推送、跨设备汇总、真实余额购买与服务端配额强制执行待接。",
+      "visualDifference": "按公开图对齐场景切换、橙色预警条和蓝色升级操作。导入记录可切换月份，并显示超过额外额度后的实际差值。"
     },
     {
       "localId": "eve-memory-agent",

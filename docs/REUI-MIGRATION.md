@@ -22,7 +22,7 @@ npm run build -- --base /pro-aisdk/
 SMOKE_BASE_PATH=/pro-aisdk/ node scripts/check-composition.mjs
 ```
 
-GitHub Actions 在推送和拉取请求的生产构建上执行两种视口的逐路由检查，并运行已登记的完整业务浏览器测试。手动触发时可取消全量模式，单独运行代表性业务流程。设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
+GitHub Actions 在推送和拉取请求的生产构建上执行两种视口的逐路由检查，并运行已登记的完整业务浏览器测试。手动触发时可取消全量模式，单独运行代表性业务流程。设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。双视口重新采样时还可传入 `--refresh-captures`，更新可见控件、标题及手机页面宽度；后接路由 ID 可以限定更新范围。对已提交的构建设置 `CAPTURE_REVISION` 可以为实测标明来源版本。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
 
 ### 旧模块的复测记录
 

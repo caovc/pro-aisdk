@@ -4242,7 +4242,7 @@
         "checkout-summary"
       ],
       "section": "Billing",
-      "remaining": "摘要依据席位和付款周期列出小计、抵扣、税及应付金额，能切换升级、试用和固定费率三种场景。接入支付与发票服务以核对真实税额、订阅周期、失败和重试。"
+      "remaining": "税区、第三方优惠券验证、支付授权与正式收款尚需支付服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/upgrade-paywall",
@@ -4254,7 +4254,7 @@
         "upgrade-paywall"
       ],
       "section": "Billing",
-      "remaining": "功能拦截弹层内展示价格、权益、用量和行动按钮。本站切换周期和席位后可以预览解锁再撤销。接通真实套餐购买、服务端授权变更和支付失败处理。"
+      "remaining": "真实账户授权、模型调用与托管支付尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/plan-picker",
@@ -4578,7 +4578,7 @@
         "invoice-history"
       ],
       "section": "Usage & billing",
-      "remaining": "账单按月折叠并在展开处展示明细与占比。本站区分已付、待付、失败并可导出本地账单和模拟重试。接入账单服务、实际 PDF、支付事件与幂等对账。"
+      "remaining": "自动订阅供应商账单、跨设备账簿、官方税务发票待接。当前按浏览器、美元、最多 2000 条记录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/usage-meter",
@@ -4590,7 +4590,7 @@
         "usage-meter"
       ],
       "section": "Usage & billing",
-      "remaining": "四种场景切换用量条、百分比、余额和升级入口。本站区分套餐内额度与信用余额，耗尽后阻止本地操作。连接真实消耗事件、计费周期和服务端配额，验证并发计量。"
+      "remaining": "供应商实时推送、跨设备汇总、真实余额购买与服务端配额强制执行待接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/budget-alerts",
