@@ -30,7 +30,7 @@ export function Prompt({label,value,set,onRun,action='Run',disabled=false}:{labe
    <label>{label}<Input value={value} maxLength={1500} onChange={event=>set(event.target.value)}/></label><Button type="submit" disabled={!value.trim()||disabled}>{action}</Button>
  </form>
 }
-export function download(name:string,data:string,type='text/plain'){
- const url=URL.createObjectURL(new Blob([data],{type}))
+export function download(name:string,data:string | Blob,type='text/plain'){
+ const url=URL.createObjectURL(data instanceof Blob ? data : new Blob([data],{type}))
  const anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }

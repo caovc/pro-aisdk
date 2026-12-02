@@ -24,3 +24,26 @@
 .au-images{display:grid;gap:.45rem;grid-template-columns:repeat(3,minmax(0,1fr))}
 .au-images button{display:grid;gap:.27rem;padding:.25rem;overflow:hidden;font-size:.73rem}
 .au-images img{width:100%;aspect-ratio:1.52;object-fit:cover;border-radius:4px}
+
+.au-panel:has(.au-export-card){width:min(100%,54rem);padding:clamp(.75rem,2vw,1.6rem);border:0;box-shadow:none;border-radius:0}
+.au-export-pair{gap:1rem;align-items:stretch}
+.au-panel .au-export-card{display:flex;min-width:0;align-items:stretch;gap:1rem;padding:clamp(.8rem,2vw,1.35rem);border:1px solid var(--line,#ddd);border-radius:12px;box-shadow:0 3px 9px #17191d08}
+.au-export-card h4{font-size:.92rem}
+.au-export-card label,.au-export-card legend,.au-export-card caption{font-size:.75rem;color:var(--muted,#676870)}
+.au-export-card textarea{resize:vertical;line-height:1.55;min-height:10rem}
+.au-export-card fieldset{border:0;padding:0;min-width:0}
+.au-export-card legend{margin-bottom:.4rem}
+.au-export-card .au-presets button{border-radius:1rem}
+.au-export-table{min-width:0;overflow-x:auto}
+.au-export-table table{border-collapse:collapse;width:100%;font-size:.77rem}
+.au-export-table caption{text-align:left;padding:0 0 .5rem}
+.au-export-table :is(td,th){vertical-align:top;text-align:left;padding:.42rem .5rem;border-bottom:1px solid var(--line,#ddd);white-space:pre-wrap;overflow-wrap:anywhere}
+.au-export-table thead{background:var(--surface-subtle,#f4f5f7)}
+.au-export-table th button{border:0;padding:0;background:transparent}
+.au-workbook-upload,.au-workbook-empty{width:min(100%,32rem);margin-inline:auto}
+.au-drop,.au-workbook-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;text-align:center;font-size:.82rem}
+.au-drop{border:1px dashed var(--line,#d4d6dc);border-radius:8px;padding:1.8rem .8rem}
+.au-drop[data-dragging=true]{background:var(--surface-subtle,#f4f5f7);border-color:var(--ink,#17191d)}
+.au-workbook-empty{padding:.6rem 0}
+.au-workbook-empty p{color:var(--muted,#676870)}
+.au-panel>.au-workbook-sample{justify-self:center}.au-file-status{text-align:center}

@@ -1,14 +1,17 @@
 import { Button } from '../ui/button'
-import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
-import {useEffect,useRef,useState} from 'react'
+import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import type {DemoEntry} from '../catalog-types'
-import {serializeTable} from '../artifacts/data'
-import {Panel,Prompt,download} from './shared'
-type Sheet={name:string;rows:string[][]}
-export function DocumentTool({pdf}:{pdf:boolean}){
- const [sheets,setSheets]=useState<Sheet[]>([])
- const [chosen,setChosen]=useState(0)
+import {Panel,Prompt} from './shared'
+const WorkbookExport = lazy(() => import('./workbook-export'))
+const MarkdownExport = lazy(() => import('./markdown-export'))
+export function Markdown() {
+ return <Suspense fallback={<p role="status">Opening Markdown editor…</p>}><MarkdownExport /></Suspense>
+}
+export function DocumentTool({pdf}:{pdf:boolean}) {
+ return pdf ? <PdfPassages /> : <Suspense fallback={<p role="status">Opening workbook reader…</p>}><WorkbookExport /></Suspense>
+}
+function PdfPassages() {
  const [pages,setPages]=useState<string[]>([])
  const [name,setName]=useState('')
  const [status,setStatus]=useState('')
@@ -19,10 +22,9 @@ export function DocumentTool({pdf}:{pdf:boolean}){
  async function load(file?:File){
   if(!file)return
   const run=++request.current
-  setStatus('Reading local file…');setAnswer('');setPages([]);setSheets([]);setChosen(0);setName(file.name)
+  setStatus('Reading local file…');setAnswer('');setPages([]);setName(file.name)
   try{
    if(file.size>12*1024*1024)throw new Error('Choose a file under 12 MB.')
-   if(pdf){
     const [lib,worker]=await Promise.all([import('pdfjs-dist'),import('pdfjs-dist/build/pdf.worker.min.mjs?url')])
     lib.GlobalWorkerOptions.workerSrc=worker.default
     const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),useSystemFonts:true})
@@ -34,18 +36,12 @@ export function DocumentTool({pdf}:{pdf:boolean}){
       text.push(words.items.flatMap(item=>'str'in item?[item.str+('hasEOL'in item&&item.hasEOL?'\n':' ')]:[]).join(''))
     }}finally{await task.destroy()}
     if(request.current===run){setPages(text);setStatus(text.some(t=>t.trim())?text.length+' pages indexed':'No selectable text found.')}
-   }else{
-    const reader=(await import('read-excel-file/browser')).default
-    const workbook=await reader(file)
-    const parsed=workbook.map(sheet=>({name:sheet.sheet,rows:sheet.data.map(row=>row.map(cell=>cell instanceof Date?cell.toISOString():String(cell??'')))}))
-    if(request.current===run){setSheets(parsed);setStatus(parsed.length+' worksheets loaded')}
-   }
   }catch(error){if(request.current===run)setStatus(error instanceof Error?error.message:'Unable to read the document.')}
  }
  async function sample(){
-   try{const asset=pdf?new URL('./samples/proof.pdf',import.meta.url):new URL('./samples/studio.xlsx',import.meta.url)
+   try{const asset=new URL('./samples/proof.pdf',import.meta.url)
      const response=await fetch(asset);if(!response.ok)throw new Error()
-     await load(new File([await response.blob()],pdf?'proof.pdf':'studio.xlsx'))
+     await load(new File([await response.blob()],'proof.pdf'))
    }catch{setStatus('Unable to load the sample.')}
  }
  function ask(){
@@ -53,28 +49,12 @@ export function DocumentTool({pdf}:{pdf:boolean}){
   const passages=pages.flatMap((body,i)=>body.split(/[.!?\n]+/).map(line=>({line:line.trim(),page:i+1,score:terms.filter(t=>line.toLowerCase().includes(t)).length}))).sort((a,b)=>b.score-a.score)
   setAnswer(passages[0]?.score?'Page '+passages[0].page+' · '+passages[0].line:'No matching passage in the indexed pages.')
  }
- const sheet=sheets[chosen]
- return <Panel title={pdf?'PDF passage analysis':'Workbook to CSV'} subtitle={pdf?'Local text extraction · up to 60 text-layer pages':'Local XLSX parsing · worksheet selection and CSV export'}>
- <label>Choose {pdf?'PDF':'XLSX'} file<input type="file" accept={pdf?'.pdf':'.xlsx'} onChange={e=>void load(e.target.files?.[0])}/></label>
- <Button variant="outline" onClick={()=>void sample()}>Open sample {pdf?'PDF':'workbook'}</Button><small role="status">{name} {status}</small>
- {pdf&&pages.length>0&&<><Prompt label="Question about the PDF" value={query} set={setQuery} action="Find passage" onRun={ask}/>{answer&&<output className="au-result">{answer}</output>}
+ return <Panel title="PDF passage analysis" subtitle="Local text extraction · up to 60 text-layer pages">
+ <label>Choose PDF file<input type="file" accept=".pdf" onChange={e=>void load(e.target.files?.[0])}/></label>
+ <Button variant="outline" onClick={()=>void sample()}>Open sample PDF</Button><small role="status">{name} {status}</small>
+ {pages.length>0&&<><Prompt label="Question about the PDF" value={query} set={setQuery} action="Find passage" onRun={ask}/>{answer&&<output className="au-result">{answer}</output>}
  <details><summary>Extracted text</summary><pre>{pages.join('\n\n')}</pre></details></>}
- {!pdf&&sheet&&<><label>Worksheet<select value={chosen} onChange={e=>setChosen(+e.target.value)}>{sheets.map((item,i)=><option key={item.name} value={i}>{item.name}</option>)}</select></label>
- <pre>{serializeTable(sheet.rows.slice(0,12),'csv')}</pre><Button variant="outline" onClick={()=>download(sheet.name+'.csv',serializeTable(sheet.rows,'csv'),'text/csv')}>Download CSV</Button></>}
  </Panel>
-}
-export function Markdown(){
- const [raw,setRaw]=useState('# Edition notes\nA paper review for the winter edition.\n## Materials\nIvory stock and linen covers.\n## Approval\nSign the first folded proof.')
- const [format,setFormat]=useState('JSON')
- const rows:{title:string;text:string[]}[]=[]
- for(const line of raw.split('\n')){if(/^#{1,6}\s/.test(line))rows.push({title:line.replace(/^#+\s+/,''),text:[]})
- else if(line.trim()){if(!rows.length)rows.push({title:'Notes',text:[]});rows.at(-1)!.text.push(line.trim())}}
- const table=[['Section','Content'],...rows.map(row=>[row.title,row.text.join('\n')])]
- const exported=format==='JSON'?JSON.stringify(rows,null,2):format==='Markdown'?raw:format==='CSV'?serializeTable(table,'csv'):rows.map(row=>row.title+'\n'+row.text.join('\n')).join('\n\n')
- const ext=({JSON:'json',CSV:'csv',Markdown:'md',Text:'txt'} as Record<string,string>)[format]
- return <Panel title="Markdown section exporter"><div className="au-pair"><label>Markdown input<Textarea rows={8} value={raw} onChange={e=>setRaw(e.target.value)}/></label>
- <section className="au-record"><label>Export format<select value={format} onChange={e=>setFormat(e.target.value)}>{['JSON','CSV','Markdown','Text'].map(s=><option key={s}>{s}</option>)}</select></label>
- <strong>{rows.length} parsed sections</strong><pre>{exported}</pre><Button variant="outline" onClick={()=>download('edition.'+ext,exported)} disabled={!raw.trim()}>Download export</Button></section></div></Panel>
 }
 type ImageRecord={id:string;url:string;name:string;tags:string;size:string}
 const images=import.meta.glob('./samples/*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>
@@ -120,8 +100,8 @@ export function ImageIndex({search}:{search:boolean}){
 }
 export const fileEntries:DemoEntry[]=[
  {id:'ai-pdf-ingest',title:'PDF passage analysis',description:'Index local PDF text and find the passage that matches a question.',Demo:()=> <DocumentTool pdf/>,usage:'<DocumentTool pdf />'},
- {id:'xlsx-csv-export',title:'Workbook to CSV',description:'Read an XLSX file locally, preview a worksheet and download CSV.',Demo:()=> <DocumentTool pdf={false}/>,usage:'<DocumentTool pdf={false} />'},
- {id:'markdown-parser-export',title:'Markdown section export',description:'Parse headings and export the resulting sections as Markdown, CSV, text or JSON.',Demo:Markdown,usage:'<Markdown />'},
+ {id:'xlsx-csv-export',title:'Workbook to CSV',description:'Read Excel files locally, preview a worksheet and export one or all sheets.',Demo:()=> <DocumentTool pdf={false}/>,usage:'<DocumentTool pdf={false} />'},
+ {id:'markdown-parser-export',title:'Markdown section export',description:'Split Markdown at first-level headings and export sections in six formats.',Demo:Markdown,usage:'<Markdown />'},
  {id:'local-image-ingest',title:'Local image ingest',description:'Decode an image locally and index a thumbnail, dimensions, color and tags.',Demo:()=> <ImageIndex search={false}/>,usage:'<ImageIndex search={false} />'},
  {id:'local-image-search',title:'Local image search',description:'Search original artwork and user-added thumbnails by captions and tags.',Demo:()=> <ImageIndex search/>,usage:'<ImageIndex search />'},
 ]
