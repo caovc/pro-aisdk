@@ -111,7 +111,7 @@ export function diffProse(before: string, after: string): DiffPart[] {
   return parts
 }
 
-export type Rewrite = 'Tighten' | 'Sentence case' | 'Bullets'
+export type Rewrite = 'Tighten' | 'Sentence case' | 'Bullets' | 'Friendlier' | 'More formal'
 
 export const rewrites: Rewrite[] = ['Tighten', 'Sentence case', 'Bullets']
 
@@ -126,6 +126,15 @@ export function rewriteText(text: string, action: Rewrite) {
         const replacement = alternatives[phrase.toLowerCase()]
         return /^[A-Z]/.test(phrase) ? replacement[0].toUpperCase() + replacement.slice(1) : replacement
       }).replace(/[ \t]+/g, ' ')
+      break
+    case 'Friendlier':
+      revised = content.replace(/\bmust\b/gi, 'can').replace(/\bimmediately\b/gi, 'when possible')
+      if (/^(check|bring|send|confirm|meet|review|choose|wait)\b/i.test(revised)) revised = 'Please ' + revised[0].toLowerCase() + revised.slice(1)
+      break
+    case 'More formal':
+      revised = content.replace(/\bwe'll\b/gi, 'we will').replace(/\bcan't\b/gi, 'cannot').replace(/\bneed to\b/gi, 'must')
+        .replace(/\bcheck out\b/gi, 'review').replace(/\bthanks\b/gi, 'Thank you')
+      if (revised !== content && /^[A-Z]/.test(content)) revised = revised[0].toUpperCase() + revised.slice(1)
       break
     case 'Sentence case':
       revised = content.toLowerCase().replace(/(^|[.!?]\s+|\n+)(\p{L})/gu, (_, boundary: string, letter: string) => boundary + letter.toUpperCase())
@@ -143,7 +152,15 @@ export function interpretInstruction(instruction: string, selection: string) {
     const text = instruction.slice(literal[0].length)
     return text.trim() ? { replacement: text } : { error: 'Enter text after “Insert:”.' }
   }
-  const action = rewrites.find(candidate => candidate.toLowerCase() === instruction.trim().toLowerCase())
+  const literalChange = /^(append|prepend|remove):\s*(.+)$/is.exec(instruction.trim())
+  if (literalChange && selection.trim()) {
+    const [, verb, literal] = literalChange
+    const replacement = verb.toLowerCase() === 'append' ? selection + literal : verb.toLowerCase() === 'prepend' ? literal + selection : selection.replaceAll(literal, '')
+    return { replacement }
+  }
+  const substitute = /^replace\s+["“]([^"”]+)["”]\s+with\s+["“]([^"”]*)["”]$/i.exec(instruction.trim())
+  if (substitute && selection.trim()) return { replacement: selection.replaceAll(substitute[1], () => substitute[2]) }
+  const action = [...rewrites, 'Friendlier' as const, 'More formal' as const].find(candidate => candidate.toLowerCase() === instruction.trim().toLowerCase())
   if (!action) return { error: 'Enter “Tighten”, “Sentence case”, “Bullets” or an “Insert:” instruction.' }
   if (!selection.trim()) return { error: 'Select text to apply this rewrite.' }
   return { replacement: rewriteText(selection, action) }
@@ -166,6 +183,25 @@ export function completionFor(text: string) {
     return text.length + rest.length <= draftLimit ? rest : ''
   }
   return ''
+}
+
+// At a paragraph boundary an accepted continuation is inserted before the next
+// paragraph. Within a word, leave the rest of the text and caret untouched.
+export function completionAt(draft: string, caret: number) {
+  if (caret < 1 || caret > draft.length || (caret < draft.length && !/[\r\n]/.test(draft[caret]))) return ''
+  const prefix = draft.slice(0, caret)
+  const tail = prefix.match(/(?:^|[.!?]\s+|\n)([^.!?\n]+)$/)?.[1]?.trimStart() ?? ''
+  if (tail.length >= 5) {
+    const earlier = prefix.slice(0, prefix.length - tail.length)
+    const matches = earlier.match(/[^.!?\n]+[.!?]?/g) ?? []
+    const sentence = matches.map(s => s.trim()).reverse().find(s => s.length > tail.length && s.toLowerCase().startsWith(tail.toLowerCase()))
+    if (sentence) {
+      const rest = sentence.slice(tail.length)
+      if (draft.length + rest.length <= draftLimit) return rest
+    }
+  }
+  const fallback = completionFor(prefix)
+  return draft.length + fallback.length <= draftLimit ? fallback : ''
 }
 
 export interface WritingPreferences {
@@ -212,4 +248,12 @@ export function sampleReply(preferences: WritingPreferences) {
   }[preferences.tone]
   const nextStep = 'Check the south footbridge before the noon briefing.'
   return preferences.format === 'Checklist' ? `• ${opening}\n• ${nextStep}` : `${opening} ${nextStep}`
+}
+
+export function validPreferences(value: unknown): value is WritingPreferences {
+  if (!value || typeof value !== 'object') return false
+  const row = value as Partial<WritingPreferences>
+  return typeof row.enabled === 'boolean' && ['Neutral', 'Direct', 'Warm'].includes(String(row.tone)) &&
+    ['Paragraph', 'Checklist'].includes(String(row.format)) && typeof row.audience === 'string' && row.audience.length <= 80 &&
+    typeof row.guidance === 'string' && row.guidance.length <= 800
 }
