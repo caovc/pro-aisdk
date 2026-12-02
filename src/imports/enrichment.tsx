@@ -1,35 +1,41 @@
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Textarea } from '../ui/textarea'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Download } from '../artifacts/ui'
 import { normalizeHeader, operations, promptOperation, sampleSheet, transformCell } from './import-data'
 import type { CellResult, Operation, Sheet } from './import-data'
 import { SheetPreview } from './import-workflow'
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
+import { canRunModel, runModelCell } from './model-cell'
 import './imports.css'
 
 export interface ColumnDefinition {
   title: string
   source: string
-  operation: Operation
+  operation: Operation | 'model'
+  instruction?: string
 }
 
 export interface CellTrace {
   result: CellResult
   input: string
+  at?: string
 }
 
 interface GridRow {
   row: number
   input: string
   trace?: CellTrace
+  history?: CellTrace[]
 }
 
-export function CellInspector({ row, source, input, operation, trace, onRegenerate, onEdit }: {
+export function CellInspector({ row, source, input, operation, trace, history = [], onRegenerate, onEdit }: {
   row: number
   source: string
   input: string
-  operation: Operation
+  operation: Operation | 'model'
+  history?: CellTrace[]
   trace?: CellTrace
   onRegenerate: () => void
   onEdit: (value: string) => void
@@ -51,11 +57,15 @@ export function CellInspector({ row, source, input, operation, trace, onRegenera
         <dl className="imp-meta">
           <dt>Source column</dt><dd>{source}</dd>
           <dt>Source value</dt><dd>{input || 'Empty'}</dd>
-          <dt>Operation</dt><dd>{operations[operation].label}</dd>
+          <dt>Operation</dt><dd>{operation === 'model' ? 'Gateway model' : operations[operation].label}</dd>
           {trace && trace.input !== input ? <><dt>Previous input</dt><dd>{trace.input || 'Empty'}</dd></> : null}
         </dl>
       </details>
       {trace && trace.input !== input ? <p className="imp-error" role="status">Source changed. Re-run this cell to refresh its result.</p> : null}
+      {history.length > 0 && <details className="imp-source-editor"><summary>Cell history · {history.length}</summary>
+        <ol className="imp-history">{history.slice().reverse().map((item, index) => <li key={index}>
+          <strong>{item.result.status}</strong> {item.result.value || item.result.evidence}<small>{item.input}{item.at ? ' · ' + new Date(item.at).toLocaleTimeString() : ''}</small>
+        </li>)}</ol></details>}
       {editing ? (
         <form className="imp-stack" onSubmit={(event) => {
           event.preventDefault()
@@ -90,53 +100,98 @@ function buildGridRows(sheet: Sheet, definition: ColumnDefinition, initial: 'all
   const index = sheet.headers.indexOf(definition.source)
   return sheet.rows.map((item, position) => {
     const input = item.cells[index] ?? ''
-    const trace = initial === 'all' || (initial === 'first' && position === 0) ? derive(input, definition.operation) : undefined
+    const trace = definition.operation !== 'model' && (initial === 'all' || (initial === 'first' && position === 0)) ? derive(input, definition.operation) : undefined
     return { row: item.row, input, trace }
   })
 }
 
 export function EnrichmentGrid({
-  sheet, definition, initial = 'none', initialSelectedRow, allowExport = true,
+  sheet, definition, initial = 'none', initialSelectedRow, allowExport = true, storageId,
 }: {
   sheet: Sheet
   definition: ColumnDefinition
   initial?: 'all' | 'first' | 'none'
   initialSelectedRow?: number
   allowExport?: boolean
+  storageId?: string
 }) {
-  const [rows, setRows] = useState(() => buildGridRows(sheet, definition, initial))
+  const store = storageId ? 'fieldwork:enrichment:v1:' + storageId : undefined
+  const [grid, setGrid] = useState<{ rows: GridRow[]; pending: number[] }>(() => {
+    const rows = buildGridRows(sheet, definition, initial)
+    if (store) try {
+      const previous = JSON.parse(sessionStorage.getItem(store) ?? 'null')
+      if (previous && previous.definition === JSON.stringify(definition) && Array.isArray(previous.rows) && previous.rows.length === rows.length &&
+        previous.rows.every((row: GridRow, index: number) => row.row === rows[index].row && typeof row.input === 'string' &&
+          (!row.trace || (typeof row.trace.input === 'string' && typeof row.trace.result?.value === 'string' && typeof row.trace.result.evidence === 'string')) &&
+          (!row.history || Array.isArray(row.history) && row.history.every(trace => typeof trace.result?.value === 'string'))) &&
+        Array.isArray(previous.pending) && previous.pending.every((id: number) => rows.some(row => row.row === id))) return previous
+    } catch { /* A missing or obsolete checkpoint starts a fresh grid. */ }
+    return { rows, pending: [] }
+  })
+  const { rows, pending } = grid
   const [selected, setSelected] = useState(initialSelectedRow)
+  const [running, setRunning] = useState(false)
+  const latest = useRef(grid)
+  latest.current = grid
   const standaloneInspector = initialSelectedRow !== undefined && !allowExport
   const inspected = rows.find((item) => item.row === selected)
   const completeCount = rows.filter((item) => item.trace).length
-
   function updateRow(row: number, update: (item: GridRow) => GridRow) {
-    setRows((previous) => previous.map((item) => item.row === row ? update(item) : item))
+    setGrid(previous => ({ ...previous, rows: previous.rows.map(item => item.row === row ? update(item) : item) }))
   }
-
+  function withTrace(item: GridRow, next: CellTrace): GridRow {
+    return { ...item, trace: { ...next, at: new Date().toISOString() }, history: item.trace ? [...(item.history ?? []), item.trace].slice(-10) : item.history }
+  }
+  useEffect(() => {
+    if (store) try { sessionStorage.setItem(store, JSON.stringify({ ...grid, definition: JSON.stringify(definition) })) } catch { /* Storage is optional. */ }
+  }, [store, grid, definition])
+  const next = pending[0]
+  useEffect(() => {
+    if (!running || next === undefined) return
+    const controller = new AbortController()
+    async function process() {
+      const row = latest.current.rows.find(item => item.row === next)
+      if (!row) return
+      const input = row.input
+      let result: CellResult
+      try {
+        result = definition.operation === 'model' ? await runModelCell(definition.instruction ?? '', input, controller.signal) : transformCell(input, definition.operation)
+      } catch (error) { result = { value: '', status: 'error', evidence: error instanceof Error ? error.message : 'Cell execution failed.' } }
+      if (controller.signal.aborted) return
+      setGrid(previous => previous.pending[0] !== next ? previous : { pending: previous.pending.slice(1),
+        rows: previous.rows.map(item => item.row === next ? withTrace(item, { input, result }) : item) })
+    }
+    const timer = setTimeout(() => { void process() }, 90)
+    return () => { clearTimeout(timer); controller.abort() }
+  }, [running, next, definition.operation, definition.instruction])
+  function enqueue(ids: number[], keepQueue = false) {
+    setGrid(previous => ({ ...previous, pending: [...new Set(keepQueue ? [...previous.pending, ...ids] : ids)] }))
+    setRunning(true)
+  }
   const inspector = inspected ? <CellInspector
         key={inspected.row}
         row={inspected.row}
         source={definition.source}
         input={inspected.input}
         trace={inspected.trace}
+        history={inspected.history}
         operation={definition.operation}
-        onRegenerate={() => updateRow(inspected.row, (item) => ({ ...item, trace: derive(item.input, definition.operation) }))}
-        onEdit={(value) => updateRow(inspected.row, (item) => ({
-          ...item,
-          trace: { input: item.input, result: { value, evidence: 'Edited manually in this grid.', status: 'edited' } },
-        }))}
+        onRegenerate={() => enqueue([inspected.row], true)}
+        onEdit={(value) => { setRunning(false); updateRow(inspected.row, item => withTrace(item, { input: item.input, result: { value, evidence: 'Edited manually in this grid.', status: 'edited' } })); setGrid(previous => ({ ...previous, pending: previous.pending.filter(id => id !== inspected.row) })) }}
       /> : null
 
   return (
     <div className="imp-panel imp-stack">
       {standaloneInspector ? inspector : null}
       <div className="imp-row imp-between">
-        <div><strong>{definition.title}</strong><p className="imp-muted">{operations[definition.operation].label}</p></div>
-        <Button variant="outline" type="button" className="imp-primary" onClick={() => setRows((previous) => previous.map((item) => (
-          item.trace?.result.status === 'edited' ? item : { ...item, trace: derive(item.input, definition.operation) }
-        )))}>Run column</Button>
+        <div><strong>{definition.title}</strong><p className="imp-muted">{definition.operation === 'model' ? definition.instruction : operations[definition.operation].label}</p></div>
+        <div className="imp-row">
+          <Button type="button" size="sm" disabled={running && pending.length > 0 || definition.operation === 'model' && !canRunModel()} onClick={() => enqueue(rows.filter(item => item.trace?.result.status !== 'edited').map(item => item.row))}>Run column</Button>
+          {pending.length > 0 && <Button variant="outline" size="sm" onClick={() => setRunning(!running)}>{running ? 'Pause run' : 'Resume run'}</Button>}
+          {rows.some(item => item.trace?.result.status === 'error') && <Button variant="outline" size="sm" disabled={running && pending.length > 0} onClick={() => enqueue(rows.filter(item => item.trace?.result.status === 'error').map(item => item.row))}>Retry failed cells</Button>}
+        </div>
       </div>
+      {pending.length > 0 && <output>{running ? 'Processing' : 'Paused'} · {pending.length} remaining</output>}
       <div className="imp-grid-progress">
         <progress aria-label="Column progress" value={completeCount} max={Math.max(1, rows.length)} />
         <small role="status">{completeCount} of {rows.length} cells processed · Manual edits are kept when running the column.</small>
@@ -191,6 +246,7 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
   onCreate: (definition: ColumnDefinition) => void
 }) {
   const id = useId()
+  const [mode, setMode] = useState<'rule' | 'model'>('rule')
   const [title, setTitle] = useState('Request topic')
   const [source, setSource] = useState(sheet.headers.at(-1) ?? '')
   const [prompt, setPrompt] = useState<string>(operations.classify.sample)
@@ -201,7 +257,8 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
     if (!normalized) throw new Error('Name the new column.')
     if (sheet.headers.some((header) => normalizeHeader(header) === normalized)) throw new Error('Choose a name that does not already exist.')
     if (!sheet.headers.includes(source)) throw new Error('Choose a source column.')
-    definition = { title: title.trim(), source, operation: promptOperation(prompt) }
+    if (!prompt.trim()) throw new Error('Enter a column instruction.')
+    definition = mode === 'model' ? { title: title.trim(), source, operation: 'model', instruction: prompt.trim() } : { title: title.trim(), source, operation: promptOperation(prompt) }
   } catch (exception) {
     error = exception instanceof Error ? exception.message : 'The column could not be prepared.'
   }
@@ -221,15 +278,17 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
         </div>
         <div className="imp-field">
           <label htmlFor={`${id}-source`}>Source column</label>
-          <select id={`${id}-source`} value={source} onChange={(event) => setSource(event.currentTarget.value)}>
-            {sheet.headers.map((header) => <option key={header}>{header}</option>)}
-          </select>
+          <NativeSelect size="sm" id={`${id}-source`} value={source} onChange={(event) => setSource(event.currentTarget.value)}>
+            {sheet.headers.map((header) => <NativeSelectOption key={header}>{header}</NativeSelectOption>)}
+          </NativeSelect>
         </div>
       </div>
       <div className="imp-stack imp-section">
         <label htmlFor={`${id}-prompt`}>Column instruction</label>
         <Textarea id={`${id}-prompt`} rows={2} value={prompt} onChange={(event) => setPrompt(event.currentTarget.value)} />
-        <small>This preview matches an instruction to one local rule.</small>
+        <label>Column engine <NativeSelect aria-label="Column engine" size="sm" value={mode} onChange={e => setMode(e.currentTarget.value as 'rule' | 'model')}>
+          <NativeSelectOption value="rule">Local rule</NativeSelectOption><NativeSelectOption value="model">Gateway model</NativeSelectOption>
+        </NativeSelect></label><small>{mode === 'model' ? 'The configured local Gateway receives the instruction and source value when a cell runs.' : 'This preview matches an instruction to one local rule.'}</small>
       </div>
       <details>
         <summary>Try a supported instruction</summary>
@@ -243,7 +302,7 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
           headers: [source, definition.title],
           rows: preview.map((item, rowIndex) => ({
             row: item.row,
-            cells: [sheet.rows[rowIndex].cells[index], item.trace?.result.value || item.trace?.result.evidence || ''],
+            cells: [sheet.rows[rowIndex].cells[index], item.trace?.result.value || item.trace?.result.evidence || (mode === 'model' ? 'Awaiting run' : '')],
           })),
         }} />
       ) : null}
@@ -263,27 +322,34 @@ export function EnrichmentGridDemo() {
     <div className="imp-stack">
       <div className="imp-control imp-field">
         <label htmlFor={id}>Column operation</label>
-        <select id={id} value={operation} onChange={(event) => setOperation(event.currentTarget.value as 'classify' | 'domain')}>
-          <option value="classify">Categorize request</option><option value="domain">Extract email domain</option>
-        </select>
+        <NativeSelect size="sm" id={id} value={operation} onChange={(event) => setOperation(event.currentTarget.value as 'classify' | 'domain')}>
+          <NativeSelectOption value="classify">Categorize request</NativeSelectOption><NativeSelectOption value="domain">Extract email domain</NativeSelectOption>
+        </NativeSelect>
       </div>
-      <EnrichmentGrid key={operation} sheet={sampleSheet} definition={definition} initial="first" />
+      <EnrichmentGrid storageId={'grid-' + operation} key={operation} sheet={sampleSheet} definition={definition} initial="first" />
     </div>
   )
 }
 
 export function GeneratedColumnDemo() {
-  const [selection, setSelection] = useState<{ definition: ColumnDefinition; revision: number }>()
+  const [selection, setSelection] = useState<{ definition: ColumnDefinition; revision: number } | undefined>(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('fieldwork:generated-column:v1') ?? 'null')
+      if (saved && typeof saved.definition?.title === 'string' && sampleSheet.headers.includes(saved.definition.source) &&
+        (Object.hasOwn(operations, saved.definition.operation) || saved.definition.operation === 'model' && typeof saved.definition.instruction === 'string') && Number.isInteger(saved.revision)) return saved
+    } catch { /* The builder works without storage. */ }
+  })
+  useEffect(() => { if (selection) try { sessionStorage.setItem('fieldwork:generated-column:v1', JSON.stringify(selection)) } catch { /* Optional checkpoint. */ } }, [selection])
   return (
     <div className="imp-stack">
       <GeneratedColumnBuilder sheet={sampleSheet} onCreate={(definition) => setSelection((previous) => ({
         definition, revision: (previous?.revision ?? 0) + 1,
       }))} />
-      {selection ? <EnrichmentGrid key={selection.revision} sheet={sampleSheet} definition={selection.definition} initial="all" /> : null}
+      {selection ? <EnrichmentGrid storageId="generated-column" key={selection.revision} sheet={sampleSheet} definition={selection.definition} initial="all" /> : null}
     </div>
   )
 }
 
 export function CellInspectorDemo() {
-  return <EnrichmentGrid sheet={sampleSheet} definition={exampleDomainColumn} initial="all" initialSelectedRow={3} allowExport={false} />
+  return <EnrichmentGrid storageId="inspector" sheet={sampleSheet} definition={exampleDomainColumn} initial="all" initialSelectedRow={3} allowExport={false} />
 }

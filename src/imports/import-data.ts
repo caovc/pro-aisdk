@@ -1,4 +1,4 @@
-import { parseTable, type Format } from '../artifacts/data.ts'
+import { detectDelimiter, parseTable, readDelimited, readStructuredTable, type Format } from '../artifacts/data.ts'
 
 export interface Sheet {
   headers: string[]
@@ -23,7 +23,10 @@ export function readSheet(text: string, format: Format): Sheet {
     throw new Error('Keep the input below 1 MB.')
   }
 
-  const [header, ...body] = parseTable(text.replace(/^\uFEFF/, ''), format)
+  const cleaned = text.replace(/^\uFEFF/, '')
+  const table = format === 'json' ? readStructuredTable(cleaned) : format === 'csv' && detectDelimiter(cleaned) === ';' ? readDelimited(cleaned, ';') : parseTable(cleaned, format)
+  if (!table.length || !table[0].length || table.some(row => row.length !== table[0].length)) throw new Error('Use the same number of cells in every row.')
+  const [header, ...body] = table
   const headers = header.map((value) => value.trim())
   const normalized = headers.map(normalizeHeader)
 
@@ -49,7 +52,7 @@ export type Mapping = Record<ContactField, string>
 
 export const emptyMapping: Mapping = { name: '', email: '', team: '', note: '' }
 
-export function suggestMapping(headers: readonly string[]): Mapping {
+export function suggestMapping(headers: readonly string[], rows: readonly SheetRow[] = []): Mapping {
   const mapping = { ...emptyMapping }
 
   for (const field of contactFields) {
@@ -58,6 +61,11 @@ export function suggestMapping(headers: readonly string[]): Mapping {
     if (matches.length === 1) mapping[field.id] = matches[0]
   }
 
+  if (!mapping.email && rows.length) {
+    const unassigned = headers.map((header, i) => ({ header, values: rows.slice(0, 40).map(row => row.cells[i]?.trim()).filter(Boolean) }))
+      .filter(({ header, values }) => !Object.values(mapping).includes(header) && values.length >= 2 && values.filter(value => emailDomain(value)).length / values.length >= .8)
+    if (unassigned.length === 1) mapping.email = unassigned[0].header
+  }
   return mapping
 }
 
@@ -125,6 +133,27 @@ export function acceptContacts(contacts: readonly ContactRow[]) {
     team: contact.team.trim(),
     note: contact.note.trim(),
   }))
+}
+
+export type DuplicatePolicy = 'first' | 'last' | 'merge'
+export function resolveDuplicates(rows: readonly ContactRow[], policy: DuplicatePolicy): ContactRow[] {
+  const output = rows.map(row => ({ ...row }))
+  const byEmail = new Map<string, ContactRow>()
+  for (const row of output) {
+    if (!row.included || !emailDomain(row.email)) continue
+    const key = row.email.trim().toLowerCase()
+    const first = byEmail.get(key)
+    if (!first) { byEmail.set(key, row); continue }
+    if (policy === 'last') { first.included = false; byEmail.set(key, row); continue }
+    if (policy === 'merge') {
+      first.name = first.name.trim() || row.name
+      first.team = first.team.trim() || row.team
+      const notes = new Set([first.note.trim(), row.note.trim()].filter(Boolean))
+      first.note = [...notes].join(' · ')
+    }
+    row.included = false
+  }
+  return output
 }
 
 export const operations = {

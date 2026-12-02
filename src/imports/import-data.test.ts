@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { acceptContacts, checkMapping, emptyMapping, mapContacts, promptOperation, readSheet, reviewContacts, sampleSheet, suggestMapping, transformCell } from './import-data.ts'
+import { acceptContacts, resolveDuplicates, checkMapping, emptyMapping, mapContacts, promptOperation, readSheet, reviewContacts, sampleSheet, suggestMapping, transformCell } from './import-data.ts'
 
 test('sheets parse multiline CSV, tabs, string-array JSON, and BOM', () => {
   const first = readSheet('\uFEFFName,Note\r\n"Jun, A","Hi\r\nthere"', 'csv')
@@ -59,4 +59,24 @@ test('operations show deterministic results and explain blank, ambiguous and mal
   assert.equal(Array.from(transformCell('🎷'.repeat(61), 'excerpt').value).length, 60)
   assert.equal(promptOperation('Extract the email domain'), 'domain')
   assert.throws(() => promptOperation('Classify and summarize the request'), /one operation/)
+})
+
+test('record JSON, semicolon CSV and evidence-based mapping preserve field values', () => {
+  const imported = readSheet('[{"Name":"Jo","Reach":"jo@example.org","Visits":2},{"Name":"Li","Reach":"li@example.net"}]', 'json')
+  assert.deepEqual(imported.rows[1].cells, ['Li', 'li@example.net', ''])
+  assert.equal(suggestMapping(imported.headers, imported.rows).email, 'Reach')
+  assert.deepEqual(readSheet('Name;Note\nJo;"gate; north"', 'csv').rows[0].cells, ['Jo', 'gate; north'])
+  assert.throws(() => readSheet('[42]', 'json'), /array of records/i)
+})
+
+test('duplicate policies preserve source rows and merge only matching addresses', () => {
+  const rows = mapContacts(sampleSheet, suggestMapping(sampleSheet.headers))
+  const merged = resolveDuplicates(rows, 'merge')
+  assert.equal(merged[1].included, true)
+  assert.match(merged[1].note, /Confirm the access window/)
+  assert.equal(merged[3].included, false)
+  assert.equal(rows[3].included, true)
+  const latest = resolveDuplicates(rows, 'last')
+  assert.equal(latest[1].included, false)
+  assert.equal(latest[3].included, true)
 })
