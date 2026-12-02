@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+
+const server=process.env.SMOKE_SITE_URL?null:await createServer({server:{host:'127.0.0.1',port:0}})
+await server?.listen()
+const site=new URL(process.env.SMOKE_SITE_URL||server.resolvedUrls.local[0])
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
+const context=await browser.newContext({viewport:{width:1360,height:900}})
+const page=await context.newPage()
+const errors=[]
+context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)))
+page.on('pageerror',e=>errors.push(e.message))
+page.setDefaultTimeout(7000)
+const demo=page.locator('.preview:visible .fwo-notebook').first()
+const field=name=>demo.getByLabel(name,{exact:true})
+const button=name=>demo.getByRole('button',{name,exact:true})
+const text=name=>demo.getByText(name,{exact:true})
+const open=async id=>{await page.goto(new URL('#'+id,site).href);await demo.waitFor()}
+async function upload(label,name,body) {
+  await field(label).setInputFiles({name,mimeType:'application/octet-stream',buffer:Buffer.from(body)})
+}
+async function download(name) {
+  const wait=page.waitForEvent('download');await button(name).click()
+  const result=await wait;const stream=await result.createReadStream(),chunks=[]
+  for await(const chunk of stream)chunks.push(chunk)
+  return Buffer.concat(chunks).toString()
+}
+const rows=['Desk','Gate'].map((label,index)=>({id:'case-'+index,label,group:'Directions',expected:'Open',actual:' OPEN '}))
+try {
+  await open('eval-dataset')
+  await text('Import and export data').click()
+  await upload('Replace dataset from file','broken.jsonl',JSON.stringify(rows[0])+'\n{')
+  await text('Line 2 is not valid JSON.').waitFor()
+  await text('4 cases').waitFor()
+  await upload('Replace dataset from file','desk.jsonl',rows.map(row=>JSON.stringify(row)).join('\n'))
+  await text('2 cases').waitFor()
+  assert.deepEqual((await download('Export JSONL')).trim().split('\n').map(line=>JSON.parse(line)),rows)
+  await page.reload()
+  await text('2 cases').waitFor()
+  await open('eval-run-history')
+  await text('Evaluate a new run').click()
+  const suite={id:'user-base',name:'Named desk baseline',recordedAt:'2026-11-20T15:30:00+08:00',
+    policy:{minScore:0,maxLatency:1000,judgeWeight:0,rubric:'Exact'},
+    rows:rows.map(row=>({...row,key:row.label,prompt:row.label,tags:row.group,context:'',latency:10}))}
+  await upload('Import a run snapshot','named.json',JSON.stringify(suite))
+  await text('3 saved snapshots').waitFor()
+  await field('Comparison baseline').selectOption('user-base')
+  await demo.locator('time[datetime="2026-11-20T07:30:00.000Z"]').waitFor()
+  const snapshot=JSON.parse(await download('Export snapshot'))
+  await upload('Import a run snapshot','snapshot.json',JSON.stringify(snapshot))
+  await text('Imported 2 cases from snapshot.json.').waitFor()
+  await text('3 saved snapshots').waitFor()
+  await field('Run name').fill('Desk review')
+  await field('Gate').fill('Closed')
+  await button('Record run').click()
+  await text('4 saved snapshots').waitFor()
+  await text('-50 pp vs Named desk baseline').waitFor()
+  await text('1 of 2 cases pass').waitFor()
+
+  const other=await context.newPage()
+  await other.goto(new URL('#failure-clusters',site).href)
+  const ranking=other.locator('.preview:visible .fwo-notebook').first()
+  await ranking.getByText('Directions (1)',{exact:true}).waitFor()
+  assert.equal(await ranking.getByLabel('Comparison baseline',{exact:true}).inputValue(),'user-base')
+  await field('Inspect a run').selectOption('user-base')
+  await ranking.getByText('Every observed answer matches.',{exact:true}).waitFor()
+  await field('Inspect a run').selectOption({label:'Desk review'})
+  await ranking.getByText('Directions (1)',{exact:true}).waitFor()
+  await ranking.getByText('Edit observed answers',{exact:true}).click()
+  await ranking.getByLabel('Gate',{exact:true}).fill('open')
+  await ranking.getByRole('button',{name:'Save revised snapshot'}).click()
+  await text('5 saved snapshots').waitFor()
+  await text('2 of 2 cases pass').waitFor()
+  await field('Inspect a run').selectOption({label:'Desk review'})
+  await text('1 of 2 cases pass').waitFor()
+  await open('quality-trend')
+  await field('Run range').selectOption('2')
+  await text('+50 percentage points across 2 runs').waitFor()
+  assert.equal(await demo.locator('.fwo-timeline li').count(),2)
+  await open('quality-alerts')
+  await field('Watch baseline drops').check()
+  await field('Alert threshold').focus()
+  await field('Alert threshold').press('Home')
+  const alert=demo.locator('.fwo-rows li').filter({hasText:'Desk review'})
+  await alert.getByText('Dropped 50 pp vs Named desk baseline (limit 10 pp)').waitFor()
+  await alert.getByRole('button',{name:'Acknowledge alert'}).click()
+  await page.reload()
+  await alert.getByRole('button',{name:'Reopen alert'}).waitFor()
+  await text('0 unacknowledged alerts').waitFor()
+  await alert.getByRole('button',{name:'Reopen alert'}).click()
+  await text('1 unacknowledged alert').waitFor()
+  await page.setViewportSize({width:390,height:844})
+  for(const id of ['eval-dataset','eval-run-history','failure-clusters','quality-trend','quality-alerts']) {
+    await open(id)
+    assert.ok(await demo.evaluate(el=>el.scrollWidth<=el.clientWidth+1),id+' fits at 390px')
+  }
+  assert.deepEqual(errors,[])
+  console.log('Quality browser passed: JSONL import/export, named runs, UTC, baseline, cross-tab snapshots, trend, alerts, mobile.')
+} finally { await browser.close();await server?.close() }

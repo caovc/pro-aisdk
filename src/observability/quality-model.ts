@@ -12,6 +12,7 @@ export interface EvaluationCase extends CaseDraft {
 export interface Run {
   id: string
   label: string
+  at: string
   cases: EvaluationCase[]
 }
 
@@ -25,8 +26,8 @@ export const caseSeed: EvaluationCase[] = [
 ]
 
 export const runSeed: Run[] = [
-  { id: 'baseline', label: 'Baseline', cases: caseSeed.map(item => ({ ...item, actual: item.expected })) },
-  { id: 'candidate', label: 'First candidate', cases: caseSeed },
+  { id: 'baseline', label: 'Baseline', at: '2026-11-16T09:00:00.000Z', cases: caseSeed.map(item => ({ ...item, actual: item.expected })) },
+  { id: 'candidate', label: 'First candidate', at: '2026-11-18T14:15:00.000Z', cases: caseSeed },
 ]
 
 export function passes(item: EvaluationCase) {
