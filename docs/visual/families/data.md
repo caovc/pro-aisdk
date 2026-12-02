@@ -15,12 +15,12 @@
 
 | 本地 ID | 公开画面观察 | Fieldwork 处理与覆盖缺口 | 参考 |
 | --- | --- | --- | --- |
-| `file-import` | 导入摘要、表格预览和继续操作在同一张卡片中，文件或状态有单独切换。 | 预览优先，增加文件名与格式摘要，原始文本编辑可展开。支持 CSV、TSV、字符串数组 JSON。XLSX、编码改选与大文件待补。 | [公开卡片](https://www.aisdkagents.com/ai-components/file-import) |
-| `column-mapper` | 映射逐行呈现，低置信字段有待检查标识。 | 目标字段与来源下拉逐行配对，标识建议、手动、必需和跳过，保留映射预览。匹配机制是确定性别名，动态 schema 与模型匹配待接入。 | [公开卡片](https://www.aisdkagents.com/ai-components/column-mapper) |
-| `import-review` | 首屏先给行状态总览，再显示可编辑的问题值。 | 添加就绪、问题、重复和排除计数，把复核状态移到可编辑字段之前。已验证错误修复和接受数据导出，后端导入事务待接入。 | [公开卡片](https://www.aisdkagents.com/ai-components/import-review) |
-| `enrichment-grid` | 批量结果在网格中分步出现，操作栏显示已处理行数。 | 显示真实已运行进度、部分完成初态、可编辑源值和可检查的结果；手动修改在批量重跑时保留。异步执行、模型与并发控制待接入。 | [公开卡片](https://www.aisdkagents.com/ai-components/enrichment-grid) |
-| `ai-column-create` | 提示词编辑区与试运行预览分开，底部提供创建动作。 | 将指令独立分组，保留三行预览与规则示例，支持空名、重名和无效指令校验。任意提示词、真实模型与预算估算待实现。 | [公开卡片](https://www.aisdkagents.com/ai-components/ai-column-create) |
-| `cell-inspector` | 检查器在顶层突出结果、依据和再次运行。 | 检查器移到数据表之前，强调输出和依据，源值与运算可展开；支持修复错误、重新执行与结果编辑。服务端轨迹和持久化版本待补。 | [公开卡片](https://www.aisdkagents.com/ai-components/cell-inspector) |
+| `file-import` | 导入摘要、表格预览和继续操作在同一张卡片中，文件或状态有单独切换。 | 已验证 CSV、TSV、JSON、真实多表 XLSX、分隔符和编码选择、坏文件重试。待自动推断表头所在行及列类型，并为猜测编码、乱码和不规则行提供逐项修复建议。本站 XLSX 解析使用工作簿库。 | [公开卡片](https://www.aisdkagents.com/ai-components/file-import) |
+| `column-mapper` | 映射逐行呈现，低置信字段有待检查标识。 | 已验证表头别名、邮件值推断和手动映射预设。待逐列显示模型匹配置信度、样本值与原因，流式返回结构化匹配，并提供可复用的 Output.object schema 和提示。 | [公开卡片](https://www.aisdkagents.com/ai-components/column-mapper) |
+| `import-review` | 首屏先给行状态总览，再显示可编辑的问题值。 | 已验证重复合并、修改、排除、JSON 下载及本机幂等入库。待记录每项自动清理并可单独撤销、Enter 跳下一处、模型建议修复，以及分别导出纳入与跳过的 CSV。 | [公开卡片](https://www.aisdkagents.com/ai-components/import-review) |
+| `enrichment-grid` | 批量结果在网格中分步出现，操作栏显示已处理行数。 | 已验证逐单元异步处理、可暂停/刷新恢复、定向重试和保留人工覆盖。待支持大表虚拟滚动、方向键导航和复制、并排多 AI 列，以及消费 SDK 自定义数据流。 | [公开卡片](https://www.aisdkagents.com/ai-components/enrichment-grid) |
+| `ai-column-create` | 提示词编辑区与试运行预览分开，底部提供创建动作。 | 已接入任意提示与本地 Gateway 的前三行试跑。待补多列 {{Column}} 占位符补全和未知列提示、按列配置模型与文本/数字/布尔/枚举输出类型。 | [公开卡片](https://www.aisdkagents.com/ai-components/ai-column-create) |
+| `cell-inspector` | 检查器在顶层突出结果、依据和再次运行。 | 已验证来源、状态、十条本标签历史、手动覆盖和重新运行。待从 SDK 结果展示真实引用、推理与 token/费用，显示提示中的行值并支持 J/K 切行及枚举编辑。 | [公开卡片](https://www.aisdkagents.com/ai-components/cell-inspector) |
 
 ## 决策流程
 

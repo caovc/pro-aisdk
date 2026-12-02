@@ -17,3 +17,11 @@ Run `node --test src/observability/notification-data.test.ts` for weekday owners
 | `notification-center` | Generated quality completion and alert held in the second tab. Bypass and clock advancement delivered the respective events. Archive persisted through reload and undo restored the item. Bulk acknowledgment and undo preserved the unread count. | Server inbox, multi-account remote synchronization and delivery receipts. |
 | `notification-preferences` | Enabled audit in-app delivery and completion email. Preferences survived reload. A real saved audit event appeared in the other tab, and the email handoff remained visible in the outbox. Muted test events produced no inbox entry. | Address resolution, Slack installation, push registration and email transport. |
 | `quiet-hours` | Monday-only New York 21:00–07:00 captured events at Tuesday 03:30 UTC, with release at Tuesday 12:00 UTC. The priority option released the quality alert immediately. | Unattended background processing when the browser is closed. |
+
+## Public delivery workflow checks
+
+The public detail pages describe these remaining interactions alongside the verified behavior.
+
+- The inbox groups real quality and audit events by date, retains read/archive state and supports undo. Public features still open include approvals and mentions, a needs-action filter, infinite pagination and an AI SDK chat activity adapter. [Public notification-center description](https://www.aisdkagents.com/ai-components/notification-center)
+- The four-channel matrix persists and routes events. The public matrix additionally offers setup for unavailable channels, explains mandatory cells, toggles a whole column and routes on the server. [Public notification-preferences description](https://www.aisdkagents.com/ai-components/notification-preferences)
+- Hourly pause, weekly IANA scheduling, DST, queue release and a quality-alert override are tested. The public control also pauses until tomorrow or Monday, permits approval events through and applies scheduling in the background on the server. [Public quiet-hours description](https://www.aisdkagents.com/ai-components/quiet-hours)

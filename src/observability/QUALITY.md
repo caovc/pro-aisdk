@@ -34,3 +34,13 @@ On December 2, 2026, Chromium opened each of the five light previews listed in t
 | `quality-alerts` | Open count precedes editable threshold and baseline-drop rules, reasons and acknowledgments. | Recipient management, outbound notifications and background evaluation. |
 
 Run `node --test src/observability/quality-data.test.ts` for parser and scoring coverage. Run `CHROMIUM_PATH=/path/to/chromium node src/observability/quality.browser.mjs` for the five real hash routes. Set `SMOKE_SITE_URL` to use a built site. The browser test uploads a malformed JSONL and a valid one, downloads JSONL, imports a named suite with a timezone offset, verifies snapshot deduplication, edits a revision in a second tab, checks original results, filters a timeline, persists an acknowledgment and reopens it. It also checks the card width on mobile.
+
+## Public quality workflow checks
+
+The public detail pages describe these remaining interactions alongside the verified behavior.
+
+- JSONL import and export, editing and durable drafts work. The public grid also describes paste/drop/CSV input, a pinned new-case row, accepting a run answer, filtered execution and helpers for AI SDK evaluation and review-queue data. [Public eval-dataset description](https://www.aisdkagents.com/ai-components/eval-dataset)
+- Selectable dated runs, baselines, regressions and changed targets already work. The public chart also supports pointer scrubbing and a run-specific scorecard drilldown. [Public eval-run-history description](https://www.aisdkagents.com/ai-components/eval-run-history)
+- The current ranking shows the share of all mismatches and the count difference from baseline. The public view orders topics by historical change in failure share, exposes judge explanations and converts a topic into an evaluation set. [Public failure-clusters description](https://www.aisdkagents.com/ai-components/failure-clusters)
+- The current chart shows timestamped exact-match results. The public trend also consumes sampled judge scores, buckets by day, shows retries and negative feedback, and relates score movements to deployment or prompt markers. [Public quality-trend description](https://www.aisdkagents.com/ai-components/quality-trend)
+- The floor, paired drop and inbox acknowledgement flow are covered. Metric/window/recipient rules, replay over past days and the same rule check on a server remain open. [Public quality-alerts description](https://www.aisdkagents.com/ai-components/quality-alerts)

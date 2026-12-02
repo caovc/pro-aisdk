@@ -20,3 +20,7 @@ Chromium rendered the public light thumbnail for every route and exercised the p
 | `free-basics-generate-object-google` | The Google profile receives the prompt and schema, then returns the provider-specific fixture on retry. |
 
 Run `node --test server/basics.test.mjs` for actual AI SDK atomic and partial generation, malformed and truncated final objects, safe failure classification and UTF-8 frame boundaries. With a built site running, use `SMOKE_SITE_URL=http://127.0.0.1:4173/ CHROMIUM_PATH=/path/to/chromium node src/free-blocks/previews/basics.browser.mjs`. The browser suite sends real same-origin HTTP requests to the shared loopback handler backed by injected SDK models. Vendor credentials, paid inference, production quotas and latency were not exercised.
+
+## Registry package compatibility
+
+The downloadable MIT packages are separate Next.js applications. All six passed installation planning and TypeScript source parsing. The independent Fieldwork demos and their loopback route were exercised in Chromium. Full Next.js startup and live provider calls for those six downloadable packages remain unverified. In particular, the two upstream streaming routes import `toUIMessageStream` or `toTextStream` as named exports from `ai`. Neither name exists in the AI SDK 6 build installed in this repository. Recheck the target SDK version or adapt those two route imports before marking package runtime compatibility complete.

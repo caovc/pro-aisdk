@@ -26,5 +26,5 @@ Pages 默认使用浏览器模型。本地运行 `npm run dev` 和 `npm run dev:
 
 | 本地路由 | 公开画面 | 本地演示和剩余范围 |
 | --- | --- | --- |
-| `free-basics-generate-text` | A single input panel sits below a centered heading with an input counter. | The input enforces the 4,000-character limit. AI SDK `generateText` shows a complete reply after the fixture resolves. Stop aborts the fixture before the result is displayed. Install the downloaded Next.js example and configure its server-side `AI_GATEWAY_API_KEY` for provider-backed generation. [Public block](https://www.aisdkagents.com/patterns/basics-generate-text) |
-| `free-basics-stream-text` | A centered single input with a character count starts a streaming reply. | AI SDK `ToolLoopAgent` and `DirectChatTransport` deliver text deltas over an in-process stream. The browser renders partial output and final state. Stop leaves the received output visible. Install the downloaded Next.js example and configure its server-side `AI_GATEWAY_API_KEY` for provider-backed streaming. [Public block](https://www.aisdkagents.com/patterns/basics-stream-text) |
+| `free-basics-generate-text` | A single input panel sits below a centered heading with an input counter. | 已在同源 HTTP 下验证服务端 SDK 完整响应、凭据拒绝后重试；本地可显式选择 Gateway 及模型配置。[运行记录](../../src/free-blocks/previews/BASICS.md) |
+| `free-basics-stream-text` | A centered single input with a character count starts a streaming reply. | 已验证服务端 SDK 文本增量、取消信号、部分文本保留、重试与缺失结束帧。下载包的 Next.js 运行时兼容性另行跟踪。[运行记录](../../src/free-blocks/previews/BASICS.md) |
