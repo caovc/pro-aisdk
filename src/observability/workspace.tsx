@@ -4,15 +4,8 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { downloadJson, Notebook } from './surface'
 
-const eventActions = ['Viewed notebook', 'Exported dataset', 'Updated case'] as const
-type AuditAction = typeof eventActions[number]
-interface AuditEvent {
-  id: string
-  time: string
-  actor: string
-  action: AuditAction
-  target: string
-}
+import { useQuality } from './quality-store'
+import { deliverySeed, eventActions, routeEvent, type AuditAction, type AuditEvent } from './notification-data'
 
 const initialEvents: AuditEvent[] = [
   { id: 'log-1', time: '2026-01-12T09:10:00.000Z', actor: 'Nora', action: 'Viewed notebook', target: 'Pickup notebook' },
@@ -21,7 +14,8 @@ const initialEvents: AuditEvent[] = [
 const auditTime = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
 
 export function AuditLog() {
-  const [events, setEvents] = useState(initialEvents)
+  const [state, change] = useQuality()
+  const events=state.audit??initialEvents
   const [actor, setActor] = useState('')
   const [action, setAction] = useState<AuditAction>(eventActions[0])
   const [target, setTarget] = useState('')
@@ -32,12 +26,15 @@ export function AuditLog() {
   function record(event: FormEvent) {
     event.preventDefault()
     if (!actor.trim() || !target.trim()) return
-    setEvents([...events, { id: crypto.randomUUID(), time: new Date().toISOString(), actor: actor.trim(), action, target: target.trim() }])
+    const entry={ id: crypto.randomUUID(), time:new Date().toISOString(), actor:actor.trim(), action, target:target.trim() }
+    change(current=>({...current,audit:[...(current.audit??initialEvents),entry],delivery:routeEvent(current.delivery??deliverySeed,{
+      id:'activity-'+entry.id,topic:'Workspace changes',title:action+' · '+entry.target,description:entry.actor+' recorded a workspace event.',
+    },entry.time)}))
     setTarget('')
     setMessage(`Recorded “${action}” in the local log.`)
   }
 
-  return <Notebook title="Workspace event log" context="UTC · Browser session">
+  return <Notebook title="Workspace event log" context="UTC · This device">
     <details className="fwo-details"><summary>Record a workspace event</summary><form className="fwo-stack" onSubmit={record}>
       <div className="fwo-columns">
         <label>Actor<Input required maxLength={60} value={actor} onChange={event => setActor(event.target.value)} /></label>

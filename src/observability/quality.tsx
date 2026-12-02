@@ -2,13 +2,13 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { NativeSelect } from '../ui/native-select'
-import { usePlanningRecord } from '../planning/record'
+import { useQuality } from './quality-store'
+import { deliverySeed, routeEvent } from './notification-data'
 import { emptyCase, failureGroups, passes, rate, type CaseDraft, type EvaluationCase, type Run } from './quality-model'
-import { compareQuality, orderedRuns, qualitySeed, readQualityFile, type QualityState } from './quality-data'
+import { compareQuality, orderedRuns, qualityReasons, readQualityFile, type QualityState } from './quality-data'
 import { downloadJson, Notebook } from './surface'
 import './quality.css'
 
-const useQuality = () => usePlanningRecord('observability-quality-v1', qualitySeed)
 type Change = (fn: (current: QualityState) => QualityState) => void
 type RecordProps = { state: QualityState; change: Change }
 const selectedRun = (state: QualityState) => state.runs.find(run => run.id === state.selected)!
@@ -18,14 +18,23 @@ const utcDate = (iso: string) => iso.slice(0, 10)
 const dateAndTime = (run: Run) => <time dateTime={run.at}>{utcDate(run.at)} · {run.at.slice(11,16)} UTC</time>
 
 function saveRun(change: Change, run: Run) {
-  const alternateId = crypto.randomUUID()
+  const alternateId = crypto.randomUUID(), now = new Date().toISOString()
   change(state => {
     const existing = state.runs.find(item => item.id === run.id)
     if (existing?.at === run.at && existing.label === run.label && JSON.stringify(existing.cases) === JSON.stringify(run.cases)) {
       return {...state, selected: existing.id}
     }
     const snapshot = existing ? {...run, id: alternateId} : run
-    return {...state, selected: snapshot.id, runs: [...state.runs, snapshot]}
+    const updated = {...state, selected:snapshot.id, runs:[...state.runs,snapshot]}
+    let delivery = routeEvent(state.delivery??deliverySeed,{
+      id:'complete-'+snapshot.id,topic:'Evaluation finished',title:snapshot.label+' finished',
+      description:snapshot.cases.filter(passes).length+' of '+snapshot.cases.length+' cases passed.',
+    },now)
+    const reasons=qualityReasons(updated,snapshot)
+    if(reasons.length)delivery=routeEvent(delivery,{
+      id:'alert-'+snapshot.id,topic:'Pass rate dropped',title:snapshot.label+' triggered a quality alert',description:reasons.join(' · '),
+    },now)
+    return {...updated,delivery}
   })
 }
 
@@ -196,11 +205,7 @@ export function QualityTrend() {
 export function QualityAlerts() {
   const [state,change]=useQuality(), base=baselineRun(state)
   const alerts=orderedRuns(state.runs).reverse().flatMap(run=>{
-    const reasons:string[]=[]
-    if(rate(run)<state.floor)reasons.push('Below the '+state.floor+'% threshold')
-    const delta=compareQuality(base,run).delta
-    if(state.maxDrop!==null && run.id!==base.id && Date.parse(run.at)>=Date.parse(base.at) && delta!==null && delta < -state.maxDrop)
-      reasons.push('Dropped '+Number((-delta).toFixed(1))+' pp vs '+base.label+' (limit '+state.maxDrop+' pp)')
+    const reasons=qualityReasons(state,run)
     const key=JSON.stringify([run.id,reasons,reasons.length && reasons.at(-1)!.startsWith('Dropped')?base.id:null])
     return reasons.length?[{run,reasons,key}]:[]
   })

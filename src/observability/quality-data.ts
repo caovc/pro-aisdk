@@ -1,7 +1,10 @@
 import { parseDataset } from '../evaluation/suite.ts'
-import { caseSeed, passes, runSeed, type EvaluationCase, type Run } from './quality-model.ts'
+import type { AuditEvent, Delivery } from './notification-data.ts'
+import { caseSeed, passes, rate, runSeed, type EvaluationCase, type Run } from './quality-model.ts'
 
 export interface QualityState {
+  delivery?: Delivery
+  audit?: AuditEvent[]
   cases: EvaluationCase[]
   runs: Run[]
   selected: string
@@ -88,4 +91,14 @@ export function compareQuality(base: Run, next: Run) {
     if (!before && after) fixed++
   }
   return { paired, fixed, regressed, changed, added, removed: previous.size, delta: paired ? 100 * (afterPass - beforePass) / paired : null }
+}
+
+export function qualityReasons(state:QualityState,run:Run) {
+  const base=state.runs.find(item=>item.id===state.baseline)!
+  const reasons:string[]=[]
+  if(rate(run)<state.floor)reasons.push('Below the '+state.floor+'% threshold')
+  const delta=compareQuality(base,run).delta
+  if(state.maxDrop!==null && run.id!==base.id && Date.parse(run.at)>=Date.parse(base.at) && delta!==null && delta < -state.maxDrop)
+    reasons.push('Dropped '+Number((-delta).toFixed(1))+' pp vs '+base.label+' (limit '+state.maxDrop+' pp)')
+  return reasons
 }

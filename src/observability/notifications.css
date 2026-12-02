@@ -1,0 +1,25 @@
+.fwo-notice-trigger{display:flex;justify-content:end}
+.fwo-notice-trigger b{background:var(--accent-soft);border-radius:1rem;padding:0 .4rem}
+.fwo-inbox{display:grid;gap:.5rem}
+.fwo-folders,.fwo-week{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem}
+.fwo-folders button,.fwo-week button{padding:.25rem .45rem;min-height:1.8rem;font-size:.77rem}
+.fwo-folders button:last-child{margin-left:auto}
+.fwo-notices{margin:0;padding:0;list-style:none}
+.fwo-notices li{border-top:1px solid var(--line)}
+.fwo-notices h4{font-size:.72rem;color:var(--muted);margin:.55rem 0 .25rem}
+.fwo-content .fwo-notice-row{display:grid;grid-template-columns:1.7rem minmax(0,1fr) auto;gap:.45rem;align-items:center;width:100%;border:0;text-align:left;justify-content:start;padding:.48rem .18rem}
+.fwo-event-icon{display:grid;place-items:center;width:1.55rem;height:1.55rem;background:#e9e4fa;color:#4c3683;border-radius:50%;font-weight:700}
+.fwo-event-1{background:#ffebdf;color:#9a4316}.fwo-event-2{background:#dbefe8;color:#206c54}
+.fwo-notice-name small,.fwo-notice-detail small,.fwo-channels th small{display:block;color:var(--muted);font-size:.74rem;font-weight:400}
+.fwo-notice-name{min-width:0}
+.fwo-notice-name :is(small,strong){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fwo-notice-state{font-size:.7rem;color:var(--muted)}
+.fwo-notice-detail{display:grid;gap:.4rem;padding:.35rem .2rem .8rem 2.35rem;font-size:.86rem}
+.fwo-week button{border-radius:1rem;min-width:2.25rem}
+.fwo-channels th:not(:first-child){font-size:.75rem}
+.fwo-channels td input{width:1rem;height:1rem}
+.fwo-content .fwo-notice-row{height:auto;min-height:3.1rem}
+.fwo-channels{table-layout:auto}
+.fwo-channels thead th:not(:first-child){white-space:nowrap}
+@media(max-width:600px){.fwo-channels :is(th,td){padding-inline:.15rem}.fwo-channels thead th:not(:first-child){font-size:.7rem}.fwo-channels tbody :is(th,td):not(:first-child){min-width:1.85rem}.fwo-folders button:last-child{margin-left:0}}
+.fwo-inbox{border:1px solid var(--line);box-shadow:0 6px 20px #201a3610;border-radius:.7rem;padding:.65rem;max-height:29rem;overflow:auto}
