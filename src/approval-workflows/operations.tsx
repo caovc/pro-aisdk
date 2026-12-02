@@ -1,8 +1,10 @@
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { Textarea } from '../ui/textarea'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { usePlanningRecord } from '../planning/record'
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { WorkflowPanel } from './pipeline'
 
 const titles = {
@@ -13,9 +15,9 @@ const titles = {
 type Kind = keyof typeof titles
 const workspace = 'Library'
 const key = 'fieldwork.operation-review.v1'
-type Action = { kind: Kind; target: string; amount: number; note: string }
-type Decision = { id: number; action: Action; decision: 'approved' | 'denied' | 'automatic' }
-type ReviewState = { pending: Action | null; records: Decision[]; organizerApproved: boolean }
+type Action = { requestedBy?:string; requestId?: string; kind: Kind; target: string; amount: number; note: string }
+type Decision = { at?: string; id: number; action: Action; decision: 'approved' | 'denied' | 'automatic' }
+type ReviewState = { pending: Action | null; records: Decision[]; organizerApproved: boolean; sessions?: string[] }
 
 const initial: ReviewState = { pending: { kind: 'deposit', target: workspace, amount: 250, note: 'The workshop room booking was cancelled.' }, records: [], organizerApproved: false }
 const depositFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
@@ -43,10 +45,13 @@ function restore(): ReviewState {
   }
 }
 
-function saveDecision(state: ReviewState, action: Action, decision: Decision['decision']) {
+function saveDecision(state: ReviewState, action: Action, decision: Decision['decision'], session:string, at:string) {
   const id = (state.records.at(-1)?.id ?? 0) + 1
-  const record = { id, action, decision }
-  return { pending: null, records: [...state.records, record].slice(-20), organizerApproved: state.organizerApproved || (action.kind === 'organizer' && decision === 'approved') }
+  const record = { id, action, decision, at }
+  const sessions=state.sessions || []
+  const requester=action.requestedBy || session
+  const grant=action.kind==='organizer' && decision==='approved' && !sessions.includes(requester)
+  return { pending:null, records:[...state.records,record], organizerApproved:false, sessions:grant?[...sessions,requester]:sessions }
 }
 
 function requiresReview(action: Action, organizerApproved: boolean) {
@@ -56,21 +61,24 @@ function requiresReview(action: Action, organizerApproved: boolean) {
 }
 
 export function OperationsReview() {
-  const [state, setState] = useState(restore)
+  const [session] = useState(()=>{
+    try {
+      const previous=sessionStorage.getItem(key+'.session')
+      if(previous)return previous
+      const next=crypto.randomUUID();sessionStorage.setItem(key+'.session',next);return next
+    } catch {return crypto.randomUUID()}
+  })
+  const [seed] = useState(()=>{
+    const old=restore()
+    return {...old,sessions:old.organizerApproved?[session]:[]}
+  })
+  const [state,setState]=usePlanningRecord<ReviewState>('approval.audit',seed)
   const [kind, setKind] = useState<Kind>('deposit')
   const [target, setTarget] = useState(workspace)
   const [amount, setAmount] = useState('250')
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const recent = state.records.at(-1)
-
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(key, JSON.stringify(state))
-    } catch {
-      // The local record still works in this page when browser storage is disabled.
-    }
-  }, [state])
 
   function request(event: FormEvent) {
     event.preventDefault()
@@ -85,13 +93,16 @@ export function OperationsReview() {
       return
     }
     setError('')
-    const action = { kind, target, amount: kind === 'deposit' ? numeric : 0, note: note.trim() }
-    setState(current => current.pending ? current : requiresReview(action, current.organizerApproved)
-      ? { ...current, pending: action } : saveDecision(current, action, 'automatic'))
+    const at=new Date().toISOString()
+    const action = { requestId:crypto.randomUUID(),requestedBy:session,kind, target, amount: kind === 'deposit' ? numeric : 0, note: note.trim() }
+    setState(current => current.pending ? current : requiresReview(action, (current.sessions||[]).includes(session))
+      ? { ...current, pending: action } : saveDecision(current, action, 'automatic',session,at))
   }
 
   function decide(value: 'approved' | 'denied') {
-    setState(current => current.pending && current.pending.target === workspace ? saveDecision(current, current.pending, value) : current)
+    const id=state.pending?.requestId
+    const at=new Date().toISOString()
+    setState(current => current.pending && current.pending.requestId===id && current.pending.target === workspace ? saveDecision(current,current.pending,value,session,at) : current)
   }
 
   const status = state.pending ? 'Waiting for approval' : recent?.decision === 'approved' ? 'Approved and recorded'
@@ -119,12 +130,12 @@ export function OperationsReview() {
           <Button variant="outline" type="button" onClick={() => decide('denied')}>Decline operation</Button>
         </div>
       </section> : <form className="fwa-form fwa-form-panel" onSubmit={request}>
-        <label>Operation<select value={kind} onChange={event => { setKind(event.target.value as Kind); setError('') }}>
-          {Object.entries(titles).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
-        </select></label>
-        <label>Target workspace<select value={target} onChange={event => { setTarget(event.target.value); setError('') }}>
-          <option>Library</option><option>Garden</option>
-        </select></label>
+        <label>Operation<NativeSelect size="sm" value={kind} onChange={event => { setKind(event.target.value as Kind); setError('') }}>
+          {Object.entries(titles).map(([value, title]) => <NativeSelectOption key={value} value={value}>{title}</NativeSelectOption>)}
+        </NativeSelect></label>
+        <label>Target workspace<NativeSelect size="sm" value={target} onChange={event => { setTarget(event.target.value); setError('') }}>
+          <NativeSelectOption>Library</NativeSelectOption><NativeSelectOption>Garden</NativeSelectOption>
+        </NativeSelect></label>
         {kind === 'deposit' ? <label>Deposit amount<Input type="number" value={amount} min="0" step="0.01" onChange={event => setAmount(event.target.value)} /></label> : null}
         <label>Request note<Textarea rows={2} value={note} maxLength={140} onChange={event => { setNote(event.target.value); setError('') }} /></label>
         {error ? <p role="alert" className="fwa-error">{error}</p> : null}
@@ -133,10 +144,16 @@ export function OperationsReview() {
     </div>
     {state.records.length ? <section className="fwa-result" aria-label="Operation decisions">
       <h4>Decision log</h4>
-      <ol className="fwa-decision-log">{state.records.map(record => <li key={record.id}>
+      <ol className="fwa-decision-log">{state.records.slice(-20).map(record => <li key={record.id}>
         <strong>{titles[record.action.kind]}</strong> · {record.decision === 'automatic' ? 'Recorded under policy' : record.decision}
         <p>{record.action.note}</p>
+        {record.at && <time dateTime={record.at}>{new Date(record.at).toLocaleString()}</time>}
       </li>)}</ol>
+      <Button variant="outline" type="button" onClick={()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(state.records,null,2)],{type:'application/json'}))
+        const a=document.createElement('a');a.href=url;a.download='operation-audit.json';a.click()
+        window.setTimeout(()=>URL.revokeObjectURL(url),1000)
+      }}>Download audit log</Button>
     </section> : null}
   </WorkflowPanel>
 }

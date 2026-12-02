@@ -4,6 +4,8 @@ import { Input } from '../ui/input'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { locateSite, siteSamples } from './analysis'
+import { usePlanningRecord } from '../planning/record'
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { WorkflowPanel } from './pipeline'
 
 const suggestions = [
@@ -14,14 +16,16 @@ const suggestions = [
 type Brief = { request: string; company: string; audience: string; channel: string; objective: string }
 
 export function ContextBuilder() {
-  const [prompt, setPrompt] = useState(suggestions[0])
-  const [request, setRequest] = useState('')
-  const [company, setCompany] = useState('')
-  const [audience, setAudience] = useState('')
-  const [channel, setChannel] = useState('Event notice')
-  const [objective, setObjective] = useState('')
-  const [brief, setBrief] = useState<Brief | null>(null)
-  const [phase, setPhase] = useState<'start' | 'waiting' | 'complete' | 'cancelled'>('start')
+  const [{prompt,request,company,audience,channel,objective,brief,phase},save] = usePlanningRecord('outreach.context',{
+    prompt:suggestions[0],request:'',company:'',audience:'',channel:'Event notice',objective:'',brief:null as Brief|null,
+    phase:'start' as 'start'|'waiting'|'complete'|'cancelled',
+  })
+  const setPrompt=(prompt:string)=>save(current=>({...current,prompt}))
+  const setCompany=(company:string)=>save(current=>({...current,company}))
+  const setAudience=(audience:string)=>save(current=>({...current,audience}))
+  const setChannel=(channel:string)=>save(current=>({...current,channel}))
+  const setObjective=(objective:string)=>save(current=>({...current,objective}))
+  const setPhase=(phase:'start'|'waiting'|'complete'|'cancelled')=>save(current=>({...current,phase}))
   const [error, setError] = useState('')
   const sourceUrl = request.match(/https?:\/\/[^\s]+/)?.[0]
   const source = sourceUrl ? locateSite(sourceUrl) : undefined
@@ -35,13 +39,8 @@ export function ContextBuilder() {
     const nextRequest = prompt.trim()
     const url = nextRequest.match(/https?:\/\/[^\s]+/)?.[0]
     const sample = url ? locateSite(url) : undefined
-    setRequest(nextRequest)
-    setCompany(sample?.title || '')
-    setAudience(sample?.audience || '')
-    setObjective(sample?.action || '')
-    setBrief(null)
+    save(current=>({...current,request:nextRequest,company:sample?.title||'',audience:sample?.audience||'',objective:sample?.action||'',brief:null,phase:'waiting'}))
     setError('')
-    setPhase('waiting')
   }
 
   function generate(event: FormEvent) {
@@ -50,8 +49,7 @@ export function ContextBuilder() {
       setError('Complete the organization, audience and primary action to continue.')
       return
     }
-    setBrief({ request, company: company.trim(), audience: audience.trim(), channel, objective: objective.trim() })
-    setPhase('complete')
+    save(current=>({...current,brief:{request,company:company.trim(),audience:audience.trim(),channel,objective:objective.trim()},phase:'complete'}))
     setError('')
   }
 
@@ -72,7 +70,7 @@ export function ContextBuilder() {
     </form> : <>
       <div className="fwa-request"><strong>Project request</strong><p>{request}</p></div>
       <details className="fwa-details" open>
-        <summary>{source ? 'Sample website reviewed' : 'Project context gathered'}</summary>
+        <summary>{source ? (siteSamples.some(item=>item.url===source.url) ? 'Sample website reviewed' : 'Saved website brief reviewed') : 'Project context gathered'}</summary>
         <p>{source ? `${source.heading}. Suggested action: ${source.action}.`
           : sourceUrl ? 'This URL has no bundled sample. Supply the organization details below.' : 'Complete the profile with details from the organizer.'}</p>
       </details>
@@ -81,9 +79,9 @@ export function ContextBuilder() {
           <label>Organization<Input maxLength={100} value={company} onChange={event => setCompany(event.target.value)} /></label>
           <label>Target audience<Input maxLength={100} value={audience} onChange={event => setAudience(event.target.value)} /></label>
           <label>Primary action<Input maxLength={100} value={objective} onChange={event => setObjective(event.target.value)} /></label>
-          <label>Outreach channel<select value={channel} onChange={event => setChannel(event.target.value)}>
-            <option>Event notice</option><option>Newsletter</option><option>Welcome email</option>
-          </select></label>
+          <label>Outreach channel<NativeSelect size="sm" value={channel} onChange={event => setChannel(event.target.value)}>
+            <NativeSelectOption>Event notice</NativeSelectOption><NativeSelectOption>Newsletter</NativeSelectOption><NativeSelectOption>Welcome email</NativeSelectOption>
+          </NativeSelect></label>
         </div>
         {error ? <p role="alert" className="fwa-error">{error}</p> : null}
         <div className="fwa-actions">

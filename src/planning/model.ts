@@ -20,6 +20,7 @@ export interface Task {
   id: string
   title: string
   phase: TaskPhase
+  owner?: string
   prerequisite?: string
 }
 
@@ -76,6 +77,12 @@ export function updateQueue(jobs: QueueJob[], action: QueueAction): QueueJob[] {
   const next = jobs.find(item => item.phase === 'Queued')
   if (!next) return jobs
   return jobs.map(item => item.id === next.id ? { ...item, phase: 'Running', attempt: item.attempt + 1 } : item)
+}
+
+export function advanceQueueClock(current:{jobs:QueueJob[];enabled:boolean;nextTick:number}, now:number) {
+  if(!current.enabled || now<current.nextTick) return current
+  const jobs=updateQueue(current.jobs,{type:'tick'})
+  return jobs===current.jobs ? current : {...current,jobs,nextTick:now+270}
 }
 
 export type Inquiry = { phase: 'waiting' | 'skipped' } | { phase: 'answered'; response: string }

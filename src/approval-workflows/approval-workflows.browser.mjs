@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { createServer as createHttpServer } from 'node:http'
+import { once } from 'node:events'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
@@ -9,7 +12,8 @@ const ids = ['ai-workflow-basic', 'agent-agent-workflow', 'eve-approval-operatio
 let browser
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  const page = await context.newPage()
   page.setDefaultTimeout(8000)
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -37,6 +41,25 @@ try {
   await shown(panel, 'Analysis complete')
   await panel.getByRole('region', { name: 'Website analysis result' }).getByText(/Read the orientation notes/).waitFor()
 
+  const webpage=createHttpServer((_req,res)=>{
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Access-Control-Allow-Origin':'*'})
+    res.end('<!doctype html><title>Copper fern studio</title><meta name="description" content="Training notes for volunteer binders."><main><h1>Bind a sample folio</h1><h2>Registration</h2><button>Reserve a binder seat</button></main>')
+  })
+  webpage.listen(0,'127.0.0.1');await once(webpage,'listening')
+  const liveUrl='http://127.0.0.1:'+webpage.address().port+'/studio'
+  try {
+    await panel.getByLabel('Website URL').fill(liveUrl);await button(panel,'Start analysis').click()
+    await shown(panel,'Analysis running');await button(panel,'Pause').click();await page.reload()
+    await shown(panel,'Analysis paused');await button(panel,'Resume').click();await shown(panel,'Analysis complete')
+    await panel.getByRole('region',{name:'Website analysis result'}).getByText(/Reserve a binder seat/).waitFor()
+    await panel.getByText('Import page HTML',{exact:true}).click()
+    await panel.getByLabel('Website URL').fill('https://samples.example/exhibit')
+    await panel.getByLabel('Page HTML',{exact:true}).fill('<title>Folio archive</title><h1>Folio records</h1><button>Visit the archive</button><script>window.untrustedPreview=true</script>')
+    await button(panel,'Analyze pasted HTML').click();await shown(panel,'Analysis complete')
+    await panel.getByRole('region',{name:'Website analysis result'}).getByText(/Visit the archive/).waitFor()
+    assert.equal(await page.evaluate(()=>window.untrustedPreview),undefined)
+  } finally {await new Promise(resolve=>webpage.close(resolve))}
+
   panel = await open(ids[1])
   await panel.getByText('Research settings', { exact: true }).click()
   await panel.getByLabel('Maximum sources').selectOption('1')
@@ -46,6 +69,16 @@ try {
   await panel.locator('li').filter({ hasText: 'Collect references' }).getByText('Stage output', { exact: true }).click()
   await shown(panel, '1 matching notebook entry for “Equipment readiness”.')
   await panel.getByRole('region', { name: 'Research result' }).getByText(/checked hand tools/).waitFor()
+
+  await panel.getByText(/Notebook sources/).click()
+  await panel.getByLabel('Source title').fill('Marigold evening inventory')
+  await panel.getByLabel('Source text').fill('The marigold registration ledger contains 17 unclaimed envelopes.')
+  await button(panel,'Save source').click()
+  await panel.getByLabel('Research question').fill('marigold registration')
+  await button(panel,'Start research').click();await shown(panel,'Research complete')
+  await panel.getByRole('region',{name:'Research result'}).getByText(/17 unclaimed envelopes/).waitFor()
+  await page.reload();await shown(panel,'Research complete')
+  assert.equal(await panel.getByLabel('Research question').inputValue(),'marigold registration')
 
   panel = await open(ids[2])
   await shown(panel, 'Waiting for approval')
@@ -72,6 +105,20 @@ try {
   await button(panel, 'Submit operation').click()
   await panel.getByRole('status').getByText('Recorded under policy', { exact: true }).waitFor()
 
+  await panel.getByRole('combobox',{name:/^Operation/}).selectOption('notice')
+  await panel.getByLabel('Request note').fill('Publish the Sunday desk update.')
+  await button(panel,'Submit operation').click()
+  const peer=await context.newPage()
+  try {
+    await open(ids[2],peer);await peer.getByText('Publish the Sunday desk update.',{exact:true}).waitFor()
+    await Promise.all([peer,page].map(tab=>tab.evaluate(()=>Array.from(document.querySelectorAll('.fwa-panel button')).find(b=>b.textContent==='Approve operation')?.click())))
+    await shown(panel,'Approved and recorded')
+    const download=page.waitForEvent('download');await button(panel,'Download audit log').click()
+    const audit=JSON.parse(await readFile(await (await download).path(),'utf8'))
+    const both=audit.filter(row=>row.action.note==='Publish the Sunday desk update.')
+    assert.equal(both.length,1);assert.ok(both[0].action.requestId);assert.ok(both[0].at)
+  } finally {await peer.close()}
+
   panel = await open(ids[3])
   await button(panel, 'Start context draft').click()
   await shown(panel, 'Sample website reviewed')
@@ -87,6 +134,16 @@ try {
   await panel.getByLabel('Primary action').fill('   ')
   await button(panel, 'Continue with this context').click()
   await panel.getByRole('alert').waitFor()
+
+  await button(panel,'Pause questions').click();await button(panel,'Change project').click()
+  await panel.getByLabel('Project request').fill('Prepare a context profile for '+liveUrl)
+  await button(panel,'Start context draft').click()
+  await shown(panel,'Saved website brief reviewed')
+  assert.equal(await panel.getByLabel('Organization').inputValue(),'Copper fern studio')
+  assert.equal(await panel.getByLabel('Primary action').inputValue(),'Reserve a binder seat')
+  await panel.getByLabel('Target audience').fill('Volunteer bookbinders')
+  await button(panel,'Continue with this context').click();await page.reload()
+  await panel.getByRole('region',{name:'Outreach profile result'}).getByText('Volunteer bookbinders',{exact:true}).waitFor()
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
   mobile.on('pageerror', error => errors.push(error.message))

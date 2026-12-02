@@ -25,14 +25,14 @@ export const planningEntries: DemoEntry[] = [
     title: 'Local job queue',
     description: 'Queue jobs, pause processing, cancel a job, or retry a deterministic failure.',
     Demo: JobQueue,
-    usage: 'import { JobQueue } from "./planning"\n\n<JobQueue />\n\n// The serial worker is simulated in the browser. Adapt its actions to your own worker transport.',
+    usage: 'import { JobQueue } from "./planning"\n\n<JobQueue />\n\n// Open tabs advance the persisted queue on a shared clock. External jobs require a worker transport.',
   },
   {
     id: 'ai-human-in-the-loop-inquire-multiple-choice',
     title: 'Location choice inquiry',
     description: 'Pause a plan to select one or more locations, then continue with instructions for each.',
     Demo: ChoiceInquiry,
-    usage: 'import { ChoiceInquiry } from "./planning"\n\n<ChoiceInquiry />\n\n// The local inquiry requires at least one valid option and resolves once.',
+    usage: 'import { ChoiceInquiry } from "./planning"\n\n<ChoiceInquiry />\n\n// Each persisted request requires a valid selection and accepts one decision across tabs.',
   },
   {
     id: 'ai-human-in-the-loop-inquire-text',

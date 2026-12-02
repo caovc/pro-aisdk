@@ -64,3 +64,22 @@
 .fwa-decision-log li { margin-top: .35rem; }
 .fwa-request { padding-inline-start: .65rem; border-inline-start: 2px solid var(--accent); }
 .fwa-request strong { color: var(--muted); font-size: .77rem; }
+
+.fwa-panel { width: min(100%, 42rem); margin-inline:auto; }
+.fwa-head { background:var(--surface); padding:.75rem 1rem; }
+.fwa-head h3 { font-size:1rem; }
+.fwa-panel [data-slot='native-select-wrapper'] { width:100%; max-width:100%; }
+.fwa-timeline[aria-label='Research chain'] {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem;
+  padding:2rem .65rem; border:1px solid var(--line); border-radius:.65rem;
+  background:radial-gradient(var(--line) .75px,transparent .8px) 0 0 / 10px 10px, var(--surface-subtle);
+}
+.fwa-timeline[aria-label='Research chain'] > li { position:relative; background:var(--surface); }
+.fwa-timeline[aria-label='Research chain'] > li:not(:last-child)::after {
+  content:''; position:absolute; top:50%; left:100%; width:1rem; height:1px; background:var(--muted);
+}
+.fwa-panel:has(.fwa-website-form) { width:min(100%,34rem); }
+@media(max-width:540px) {
+  .fwa-timeline[aria-label='Research chain'] { grid-template-columns:1fr; padding:1rem .7rem; }
+  .fwa-timeline[aria-label='Research chain'] > li:not(:last-child)::after { top:100%; left:50%; width:1px; height:1rem; }
+}

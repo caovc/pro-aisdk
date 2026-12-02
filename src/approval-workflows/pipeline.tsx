@@ -9,10 +9,28 @@ export interface StageResult {
   evidence?: readonly string[]
 }
 
-export function usePipeline(planned: StageResult[] = []) {
-  const [stages, setStages] = useState<StageResult[]>(planned)
-  const [completed, setCompleted] = useState(0)
-  const [phase, setPhase] = useState<'idle' | 'running' | 'paused' | 'complete' | 'cancelled'>('idle')
+type Phase = 'idle' | 'running' | 'paused' | 'complete' | 'cancelled'
+function checkpoint(key:string, planned:StageResult[]) {
+  try {
+    const saved=JSON.parse(localStorage.getItem(key)||'null')
+    if (saved && ['idle','running','paused','complete','cancelled'].includes(saved.phase) && Array.isArray(saved.stages) &&
+        saved.stages.every((stage:StageResult)=>stage && typeof stage.title==='string' && typeof stage.summary==='string' && (!stage.evidence||Array.isArray(stage.evidence) && stage.evidence.every(v=>typeof v==='string'))) &&
+        Number.isInteger(saved.completed) && saved.completed>=0 && saved.completed<=saved.stages.length)
+      return { stages:saved.stages as StageResult[], completed:saved.completed as number, phase:(saved.phase==='running'?'paused':saved.phase) as Phase }
+  } catch { /* Restore the preview defaults. */ }
+  return {stages:planned,completed:0,phase:'idle' as Phase}
+}
+export function usePipeline(id?:string, planned: StageResult[] = []) {
+  const key='fieldwork.workflow.pipeline.v1.'+id
+  const [saved]=useState(()=>id?checkpoint(key,planned):{stages:planned,completed:0,phase:'idle' as Phase})
+  const [stages, setStages] = useState<StageResult[]>(saved.stages)
+  const [completed, setCompleted] = useState(saved.completed)
+  const [phase, setPhase] = useState<Phase>(saved.phase)
+
+  useEffect(()=>{
+    if(!id)return
+    try { localStorage.setItem(key,JSON.stringify({stages,completed,phase})) } catch { /* Local playback still works. */ }
+  },[id,key,stages,completed,phase])
 
   useEffect(() => {
     if (phase !== 'running') return

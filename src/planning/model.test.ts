@@ -1,3 +1,4 @@
+import { advanceQueueClock } from './model.ts'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { moveStep, resolveInquiry, transitionTask, updateQueue, updateRun } from './model.ts'
@@ -81,4 +82,16 @@ test('plan run needs approval, retains progress on cancellation, and resumes at 
   const complete = updateRun(resumed, 'tick', steps)
   assert.deepEqual(complete, { phase: 'complete', finished: 2 })
   assert.strictEqual(updateRun(complete, 'tick', steps), complete)
+})
+
+test('concurrent worker clocks advance only once inside a scheduled interval', () => {
+  const queued={id:'maps',title:'Print maps',phase:'Queued' as const,failFirst:false,attempt:0,remaining:4}
+  const first=advanceQueueClock({jobs:[queued],enabled:true,nextTick:0},1000)
+  assert.equal(first.jobs[0].attempt,1)
+  assert.equal(advanceQueueClock(first,1000),first)
+  assert.equal(advanceQueueClock(first,1150),first)
+  const second=advanceQueueClock(first,1320)
+  assert.equal(second.jobs[0].remaining,3)
+  const paused={...second,enabled:false}
+  assert.equal(advanceQueueClock(paused,2000),paused)
 })

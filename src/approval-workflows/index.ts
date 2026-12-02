@@ -7,12 +7,12 @@ import './workflows.css'
 export { ContextBuilder, OperationsReview, ResearchChain, UrlAnalysis }
 
 export const approvalWorkflowEntries: DemoEntry[] = [
-  { id: 'ai-workflow-basic', title: 'Website analysis workflow', description: 'Validate a sample URL, inspect its page structure, and follow the local summary through three stages.',
-    Demo: UrlAnalysis, usage: 'import { UrlAnalysis } from "./approval-workflows"\n\n<UrlAnalysis />\n\n// Samples are bundled and run locally.' },
+  { id: 'ai-workflow-basic', title: 'Website analysis workflow', description: 'Analyze a readable website, pasted HTML or a local file, and resume its three-stage page brief.',
+    Demo: UrlAnalysis, usage: 'import { UrlAnalysis } from "./approval-workflows"\n\n<UrlAnalysis />\n\n// Bundled samples are offline. Other websites need browser-readable HTML or a local import.' },
   { id: 'agent-agent-workflow', title: 'Notebook research chain', description: 'Run a question through collection, expansion and synthesis, and inspect the output of each stage.',
-    Demo: ResearchChain, usage: 'import { ResearchChain } from "./approval-workflows"\n\n<ResearchChain />\n\n// This demo searches a small notebook and passes excerpts and follow-ups between local stages.' },
-  { id: 'eve-approval-operations-agent', title: 'Policy-based operation review', description: 'Apply approval rules, park a pending request, and resume the exact operation in the same browser session.',
-    Demo: OperationsReview, usage: 'import { OperationsReview } from "./approval-workflows"\n\n<OperationsReview />\n\n// Workspace, approval rules and receipts are demonstration data stored in the browser session.' },
+    Demo: ResearchChain, usage: 'import { ResearchChain } from "./approval-workflows"\n\n<ResearchChain />\n\n// Search bundled or imported notes, pass passages between stages, and restore saved results.' },
+  { id: 'eve-approval-operations-agent', title: 'Policy-based operation review', description: 'Apply approval rules, resolve a request once across tabs and download the persisted audit trail.',
+    Demo: OperationsReview, usage: 'import { OperationsReview } from "./approval-workflows"\n\n<OperationsReview />\n\n// Operation decisions live in IndexedDB. First-use permission is scoped to a browser session.' },
   { id: 'ai-human-in-the-loop-agentic-context-builder', title: 'Outreach context builder', description: 'Start with a project or sample website, answer the missing questions, and assemble an outreach profile.',
-    Demo: ContextBuilder, usage: 'import { ContextBuilder } from "./approval-workflows"\n\n<ContextBuilder />\n\n// The sample can prefill fields from bundled page data. Review and revise the resulting profile locally.' },
+    Demo: ContextBuilder, usage: 'import { ContextBuilder } from "./approval-workflows"\n\n<ContextBuilder />\n\n// Start with a bundled or previously analyzed site. The brief and edits survive a reload.' },
 ]
