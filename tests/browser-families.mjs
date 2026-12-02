@@ -18,6 +18,7 @@ const suites = [
     ['Early decision engines', 'src/decisions/decisions.browser.mjs'],
     ['Workflow diagram playback', 'src/free-blocks/previews/workflows.browser.mjs'],
     ['Early data artifacts', 'src/artifacts/browser-check.mjs'],
+    ['Model media HTTP operations', 'src/free-blocks/previews/media-service.browser.mjs'],
     ['Waveform playback and transcription', 'src/free-blocks/previews/audio.browser.mjs'],
     ['Application templates', 'src/templates/browser-check.mjs'],
     ['Workspace administration', 'src/admin-patterns/browser-check.mjs'],
