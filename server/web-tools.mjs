@@ -1,3 +1,5 @@
+import { Agent, request as httpsRequest } from 'node:https'
+import { Readable } from 'node:stream'
 import { readFile } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import { load } from 'cheerio'
@@ -5,7 +7,7 @@ import { webSources } from '../src/free-blocks/previews/web-sources.ts'
 
 const studio=webSources.slice(0,3)
 const documents=new Map(webSources.map(source=>[source.url,source]))
-const operations={exa:['searchWeb'],firecrawl:['searchWeb','scrapeUrl','crawlWebsite','mapWebsite','trackChanges'],cheerio:['scrapeUrl','crawlWebsite'],jina:['scrapeUrl','crawlWebsite'],'markdown-new':['scrapeUrl']}
+const operations={exa:['searchUrls','searchForUrlsContent','searchWikipedia','searchReddit','searchNews','searchWeb'],firecrawl:['searchWeb','scrapeUrl','crawlWebsite','mapWebsite','trackChanges'],cheerio:['scrapeUrl','crawlWebsite'],jina:['scrapeUrl','crawlWebsite'],'markdown-new':['scrapeUrl']}
 const fail=(status,message)=>Object.assign(new Error(message),{status})
 function link(value,base) {
   if (!value || value.startsWith('#')) return
@@ -88,7 +90,32 @@ function searchHit(row) {
     content:String(row.markdown||row.text||'').slice(0,5000),publishedDate:row.publishedDate??'',metadata:row.metadata}
 }
 
-export function createWebTools({request=fetch,keys=process.env,readSource}={}) {
+const proxyAgent = new Agent({keepAlive:true,proxyEnv:process.env})
+function publicRequest(url,options) {
+  if (!process.env.HTTPS_PROXY && !process.env.https_proxy && !process.env.HTTP_PROXY && !process.env.http_proxy) return fetch(url,options)
+  // Node 24's per-agent proxy settings let the tool honor managed HTTPS
+  // egress without changing the global dispatcher used by the AI providers.
+  return new Promise((resolve,reject)=>{
+    const req=httpsRequest(url,{agent:proxyAgent,method:options.method,headers:{...options.headers,'accept-encoding':'identity'},signal:options.signal},res=>{
+      const status=res.statusCode??502
+      resolve(new Response([204,205,304].includes(status)?null:Readable.toWeb(res),{status}))
+    })
+    req.once('error',reject)
+    req.end(options.body)
+  })
+}
+
+function selection(values,source) {
+  const ids=values.sourceIds??[source.id]
+  if(!Array.isArray(ids)||!ids.length||ids.length>webSources.length)throw fail(400,'Choose at least one listed document.')
+  return [...new Set(ids)].map(id=>{
+    const selected=webSources.find(item=>item.id===id)
+    if(!selected)throw fail(400,'Choose a listed public document.')
+    return selected
+  })
+}
+
+export function createWebTools({request=publicRequest,keys=process.env,readSource}={}) {
   async function get(url,signal,options={}) {
     let response
     try{response=await request(url,{...options,redirect:'error',signal})}
@@ -146,10 +173,24 @@ export function createWebTools({request=fetch,keys=process.env,readSource}={}) {
     const key=service==='exa'?keys.EXA_API_KEY:keys.FIRECRAWL_API_KEY
     if(!key)throw fail(503,'Set '+(service==='exa'?'EXA_API_KEY':'FIRECRAWL_API_KEY')+' on the local API and restart it.')
     if(service==='exa'){
-      const data=await json('https://api.exa.ai/search',signal,{'x-api-key':key,'content-type':'application/json'},
-        {query:v.query,numResults:3,contents:{text:{maxCharacters:5000}}})
+      const headers={'x-api-key':key,'content-type':'application/json'}
+      const query=v.query
+      let path='search',params
+      switch(op) {
+        case 'searchForUrlsContent':
+          path='contents';params={urls:selection(v,source).map(item=>item.url),text:true};break
+        case 'searchWikipedia':
+          params={query:query+' wikipedia page:',includeDomains:['wikipedia.org'],includeText:[query],numResults:1,type:'keyword',contents:{text:true,livecrawl:'always'}};break
+        case 'searchReddit':
+          params={query,includeDomains:['reddit.com'],includeText:[query],type:'keyword'};break
+        case 'searchNews':
+          params={query:'['+query+'] latest news:',category:'news',includeText:[query],numResults:10,type:'keyword',contents:{text:true,livecrawl:'always'}};break
+        default:
+          params={query,numResults:3,useAutoprompt:true}
+      }
+      const data=await json('https://api.exa.ai/'+path,signal,headers,params)
       if(!Array.isArray(data.results))throw fail(502,'Exa returned an invalid result list.')
-      return data.results.slice(0,3).map(searchHit)
+      return data.results.slice(0,params.numResults??20)
     }
     const headers={'authorization':'Bearer '+key,'content-type':'application/json'}
     const base='https://api.firecrawl.dev/v2/'
@@ -189,9 +230,19 @@ export function createWebTools({request=fetch,keys=process.env,readSource}={}) {
     if(!source)throw fail(400,'Choose a listed public document.')
     const mode=pick(v.mode,['collection','provider'])
     const limit=number(v.limit??3,1,op==='searchWeb'?20:10),depth=number(v.depth??2,1,3)
-    if(typeof v.query!=='string'||v.query.length>240||(op==='searchWeb'&&!v.query.trim()))throw fail(400,'Enter a search query up to 240 characters.')
+    const searching=op.startsWith('search')&&op!=='searchForUrlsContent'
+    if(typeof v.query!=='string'||v.query.length>240||(searching&&!v.query.trim()))throw fail(400,'Enter a search query up to 240 characters.')
     if(mode==='provider' && ['exa','firecrawl'].includes(v.service))return provider(v.service,op,v,source,limit,depth,signal)
-    if(op==='searchWeb'){
+    if(op==='searchForUrlsContent'){
+      return Promise.all(selection(v,source).map(async row=>{
+        const page=await sourcePage(row.url,signal)
+        return {id:row.url,url:row.url,title:page.title,publishedDate:page.date,text:page.content}
+      }))
+    }
+    if(searching){
+      // The studio collection has no external news or community articles.
+      // Domain-specific queries return matches only through their provider.
+      if(['searchWikipedia','searchReddit','searchNews'].includes(op))return []
       const pages=await Promise.all(studio.map(async row=>({...await sourcePage(row.url,signal),url:row.url})))
       const terms=[...new Set(v.query.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[])]
       return pages.map(row=>({row,score:terms.reduce((n,term)=>n+Number(row.title.toLowerCase().includes(term))*3+Number(row.content.toLowerCase().includes(term)),0)}))

@@ -29,7 +29,7 @@ test('controlled HTTP corpus and provider responses exercise the five tool packa
     if(rejectEncoded && path.pathname.startsWith('/markdown/') && path.pathname.includes('%2F')){res.writeHead(400);return res.end('Invalid URL')}
     if(path.pathname.startsWith('/reader/')||path.pathname.startsWith('/markdown/'))
       return res.end('Title: Paper archive\nURL Source: '+base+'\nMarkdown Content:\n# New edition\n[Guide](binding.html) [Guide](binding.html) ![Cover](cover.webp)')
-    if(path.pathname==='/exa/search')return json({results:[{title:'Paper',url:'https://example.com/',publishedDate:'2026-10-01',text:'Public source'}]})
+    if(['/exa/search','/exa/contents'].includes(path.pathname))return json({results:[{title:'Paper',url:'https://example.com/',publishedDate:'2026-10-01',text:'Public source'}]})
     if(path.pathname==='/fire/v2/search')return json({success:true,data:{web:[{metadata:{title:'Field research',sourceURL:base},markdown:'# Paper'}]}})
     if(path.pathname==='/fire/v2/map')return json({success:true,links:[{title:'Paper',url:base}]})
     if(path.pathname==='/fire/v2/crawl')return json({success:true,id:'example-run'})
@@ -70,6 +70,14 @@ test('controlled HTTP corpus and provider responses exercise the five tool packa
   const exa=await run('exa','searchWeb',{mode:'provider'})
   assert.equal(exa[0].publishedDate,'2026-10-01');assert.equal(log.at(-1).body.numResults,3)
   assert.equal(log.at(-1).headers['x-api-key'],'fixture-exa')
+  const collected=await run('exa','searchForUrlsContent',{sourceIds:['edition','binding']})
+  assert.equal(collected.length,2);assert.ok(collected.every(page=>page.text.includes('paper')))
+  for(const [op,query] of [['searchWikipedia','paper wikipedia page:'],['searchReddit','paper'],['searchNews','[paper] latest news:']]){
+    await run('exa',op,{mode:'provider'})
+    assert.equal(log.at(-1).body.query,query);assert.deepEqual(log.at(-1).body.includeText,['paper'])
+  }
+  await run('exa','searchForUrlsContent',{mode:'provider',sourceIds:['binding','delivery']})
+  assert.equal(log.at(-1).path,'/exa/contents');assert.deepEqual(log.at(-1).body.urls,[webSources[1].url,webSources[2].url])
   assert.equal((await run('firecrawl','searchWeb',{mode:'provider'}))[0].title,'Field research')
   assert.equal(log.at(-1).headers.authorization,'Bearer fixture-fire')
   const first=await run('firecrawl','trackChanges'),again=await run('firecrawl','trackChanges',{previous:first})

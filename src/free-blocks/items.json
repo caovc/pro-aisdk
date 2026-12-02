@@ -303,7 +303,8 @@
       "EXA_API_KEY"
     ],
     "files": [
-      "app/api/tool-search-exa/route.ts"
+      "app/api/tool-search-exa/route.ts",
+      "lib/tools/exa.ts"
     ]
   },
   {
