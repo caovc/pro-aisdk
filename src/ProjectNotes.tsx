@@ -98,10 +98,12 @@ export default function ProjectNotes() {
         })}
         {item.localIds.map(id => {
           const review = reviewsById.get(id)
-          if (!review?.publicReferences.some(ref => ref.detail === item.url && ref.relation === 'primary')) return null
-          return <section className="ledger-review" key={id}><strong>Visual check · {review.title}</strong>
+          const mapping = review?.publicReferences.find(ref => ref.detail === item.url)
+          if (!review || !mapping) return null
+          const primary = mapping.relation === 'primary'
+          return <section className="ledger-review" key={id}><strong>{primary ? 'Visual check' : 'Shared workflow'} · {review.title}</strong>
             <p>{review.evidence}</p>
-            {'visualDifference' in review && typeof review.visualDifference === 'string' && <p><b>Visual difference</b> · <span lang="zh-CN">{review.visualDifference}</span></p>}
+            {primary && 'visualDifference' in review && typeof review.visualDifference === 'string' && <p><b>Visual difference</b> · <span lang="zh-CN">{review.visualDifference}</span></p>}
             <p><b>Remaining</b> · {review.remaining}</p>
             <a href={docs + review.notesFile}>Comparison notes ↗</a></section>
         })}
