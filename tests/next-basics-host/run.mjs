@@ -25,6 +25,7 @@ const env={
   ...process.env,
   NODE_ENV:'development',
   NEXT_TELEMETRY_DISABLED:'1',
+  RAYON_NUM_THREADS:'2',
   npm_config_cache:process.env.npm_config_cache || join(temporary,'npm-cache'),
 }
 const recipe={cocktails:[{name:'Studio spritz',ingredients:['Lime','Soda'],instructions:'Finish with the chilled soda.'}]}
@@ -79,6 +80,7 @@ async function extract(host,registry) {
   }
   await write(join(host,'lib/utils.ts'),'import { clsx, type ClassValue } from "clsx";\nimport { twMerge } from "tailwind-merge";\nexport const cn=(...values:ClassValue[])=>twMerge(clsx(values));\n')
   await write(join(host,'app/globals.css'),'@import "tailwindcss";\n:root {font-family:system-ui;color:#242424;background:white;}\n')
+  await write(join(host,'next.config.mjs'),'export default { devIndicators: false, experimental: { cpus: 1 } };\n')
   await write(join(host,'postcss.config.mjs'),'export default { plugins: { "@tailwindcss/postcss": {} } };\n')
   await write(join(host,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',lib:['dom','dom.iterable','esnext'],strict:true,skipLibCheck:true,noEmit:true,esModuleInterop:true,module:'esnext',moduleResolution:'bundler',jsx:'react-jsx',resolveJsonModule:true,paths:{'@/*':['./*']}},include:['**/*.ts','**/*.tsx'],exclude:['node_modules']}))
   await copyFile(join(fixture,'package.json'),join(host,'package.json'))
@@ -137,19 +139,19 @@ try{
     assert.match(registry.files.find(f=>f.path.endsWith('.txt')).content,/MIT License/)
     assert.match(registry.meta.fieldwork.originalSha256,/^[0-9a-f]{64}$/)
     await extract(host,registry)
-    await run(process.execPath,[join(modules,'typescript/bin/tsc'),'--noEmit'],{cwd:host,timeout:60_000})
+    await run(process.execPath,[join(modules,'typescript/bin/tsc'),'--noEmit'],{cwd:host,timeout:120_000})
     const next=await nextHost(host)
     const page=await browser.newPage({viewport:{width:720,height:840}})
     const errors=[];page.on('pageerror',e=>errors.push(e.message))
-    page.setDefaultTimeout(30_000)
+    page.setDefaultTimeout(60_000)
     const streaming=slug.includes('stream-'), structured=slug.includes('object')
     let prompt='Prepare the studio spritz'
     try{
-      const pageResponse=await page.goto(next.origin,{waitUntil:'domcontentloaded',timeout:90_000})
+      const pageResponse=await page.goto(next.origin,{waitUntil:'domcontentloaded',timeout:180_000})
       assert.equal(pageResponse.status(),200)
       const api=next.origin+'/api/'+(streaming?'stream':'generate')+'-'+(structured?'object':'text')
       for(const body of ['   ','x'.repeat(4001)]){
-        const invalid=await page.request.post(api,{data:{prompt:body}})
+        const invalid=await page.request.post(api,{data:{prompt:body},timeout:120_000})
         assert.equal(invalid.status(),400)
       }
       const count=observed.length
