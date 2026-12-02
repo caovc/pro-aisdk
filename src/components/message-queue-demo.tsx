@@ -14,6 +14,7 @@ export function QueueDemo() {
   const mounted = useRef(true)
   const locked = useRef(false)
   const fail = useRef(false)
+  const [editing,setEditing] = useState<string | null>(null)
   const [advance,setAdvance] = useState(false)
   const save = useCallback((patch:Partial<QueueState>)=>{
     if (!mounted.current) return
@@ -43,10 +44,10 @@ export function QueueDemo() {
     void sendMessage({id:first.id,role:'user',parts:[{type:'text',text:first.content}]})
   },[save,sendMessage])
   useEffect(()=>{
-    if (!advance || busy) return
+    if (!advance || busy || (editing && editing===current.current.pending[0]?.id)) return
     setAdvance(false)
     if (current.current.automatic) runNext()
-  },[advance,busy,runNext])
+  },[advance,busy,runNext,editing])
   const interrupted = Boolean(queue.active && !busy && ['stopped','failed','restored'].includes(queue.phase))
   const lastUser=[...messages].reverse().find(message=>message.role==='user')
   const last=messages.at(-1)
@@ -68,7 +69,7 @@ export function QueueDemo() {
       <Button variant="outline" onClick={()=>{if(locked.current)return;locked.current=true;save({phase:'running'});void regenerate()}}>Retry reply</Button>
       <Button variant="outline" onClick={()=>{clearError();save({active:null,phase:'ready',recording:[]})}}>Skip interrupted reply</Button></div>}
     <label className="queue-auto"><input type="checkbox" checked={queue.automatic} onChange={e=>save({automatic:e.target.checked})}/>Continue queue after a successful reply</label>
-    <MessageQueue items={queue.pending} busy={busy || !!queue.active} onDispatch={runNext} onMove={(id,offset)=>save({pending:movePrompt(current.current.pending,id,offset)})}
+    <MessageQueue onEditingChange={setEditing} items={queue.pending} busy={busy || !!queue.active} onDispatch={runNext} onMove={(id,offset)=>save({pending:movePrompt(current.current.pending,id,offset)})}
       onDropBefore={(id,before)=>save({pending:movePrompt(current.current.pending,id,before)})}
       onEdit={(id,content)=>save({pending:current.current.pending.map(item=>item.id===id?{...item,content}:item)})}
       onRemove={id=>save({pending:current.current.pending.filter(item=>item.id!==id)})}/>

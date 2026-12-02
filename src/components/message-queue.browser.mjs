@@ -55,7 +55,12 @@ try {
   await view.getByRole('button',{name:'Stop reply'}).click()
   await view.getByText('Stopped',{exact:true}).waitFor()
   assert.equal(await rows.count(),1)
+  await view.getByRole('button',{name:'Edit Explain how retries work.',exact:true}).click()
   await view.getByRole('button',{name:'Retry reply'}).click()
+  await view.getByText('Ready',{exact:true}).waitFor()
+  assert.equal(await rows.count(),1)
+  assert.ok(await view.getByRole('button',{name:'Run next prompt'}).isDisabled())
+  await view.getByRole('button',{name:'Save edit'}).click()
   await view.getByText('The queue is empty.').waitFor()
   await view.getByText('Ready',{exact:true}).waitFor()
 
