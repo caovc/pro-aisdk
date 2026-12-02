@@ -217,8 +217,40 @@ try {
   if (hasSpeech) {
     await button('Read text').click()
     await desk.locator('[role=status]').filter({ hasText: /Voice unavailable|Reading complete/ }).or(button('Pause reading')).first().waitFor()
-    if (await button('Stop reading').isEnabled()) await button('Stop reading').click()
+    // A real system voice can finish or report an unavailable voice between frames.
+    try { await button('Stop reading').click({timeout: 750}) }
+    catch (error) {
+      if (error.name !== 'TimeoutError') throw error
+    }
+    await desk.locator('[role=status]').filter({hasText:/Voice unavailable|Reading complete|Reading stopped/}).first().waitFor()
   }
+
+  // Exercise pause/resume/stop with an utterance that stays active until stopped.
+  const speechPage = await browser.newPage()
+  try {
+    await speechPage.addInitScript(() => {
+      window.speechActions = []
+      class TestSpeech extends EventTarget {
+        getVoices() { return [] }
+        speak(utterance) { window.speechActions.push(utterance.text) }
+        pause() { window.speechActions.push('pause') }
+        resume() { window.speechActions.push('resume') }
+        cancel() { window.speechActions.push('cancel') }
+      }
+      Object.defineProperty(window, 'speechSynthesis', {configurable:true,value:new TestSpeech()})
+      if (!window.SpeechSynthesisUtterance) Object.defineProperty(window,'SpeechSynthesisUtterance',{
+        value: class { constructor(text) { this.text = text } },
+      })
+    })
+    await speechPage.goto(new URL('#read-aloud',site).href)
+    await speechPage.getByText('Read your own text',{exact:true}).click()
+    await speechPage.getByLabel('Text to read',{exact:true}).fill('Move the lantern before dusk.')
+    for (const name of ['Read text','Pause reading','Resume reading','Stop reading']) {
+      await speechPage.getByRole('button',{name,exact:true}).click()
+    }
+    await speechPage.getByText('Reading stopped.',{exact:true}).waitFor()
+    assert.deepEqual(await speechPage.evaluate(()=>window.speechActions),['Move the lantern before dusk.','pause','resume','cancel'])
+  } finally { await speechPage.close() }
 
   await open('knowledge-graph')
   const graph = desk.getByRole('group', { name: 'Graph nodes' })
