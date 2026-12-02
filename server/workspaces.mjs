@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { initWritingCopies, readWritingCopy, writeWritingCopy } from './writing-copies.mjs'
+import { initLibraryRequests, accessRequests, changeAccessRequest } from './library-requests.mjs'
 import { initThreadLibrary, listThreads, publishThread, sharedThread } from './thread-library.mjs'
 import { initNotebooks, readNotebook, writeNotebook } from './account-notebooks.mjs'
 import { initMembers, directory, inviteMember, joinLibrary, manageMember, memberRole } from './workspace-members.mjs'
@@ -35,6 +36,7 @@ export function openWorkspaces(path) {
   initSupplies(db)
   initNotebooks(db)
   initThreadLibrary(db)
+  initLibraryRequests(db)
   initWritingCopies(db)
   return db
 }
@@ -141,6 +143,8 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
       } else if (['notebooks/branch','notebooks/retrieval'].includes(route) && ['GET','PUT'].includes(req.method)) {
         const kind = route.slice('notebooks/'.length)
         result = req.method === 'GET' ? readNotebook(db,session?.name,kind) : writeNotebook(db,session?.name,kind,await readBody(req))
+      } else if (route === 'access-requests' && ['GET','POST'].includes(req.method)) {
+        result = req.method==='GET' ? accessRequests(db,session?.name) : changeAccessRequest(db,session?.name,await readBody(req))
       } else if (route === 'thread-library' && req.method === 'GET') {
         result = listThreads(db,session?.name)
       } else if (route === 'thread-library' && req.method === 'POST') {
