@@ -240,6 +240,8 @@ async function verifyStream(page, url) {
   const stop = stream.getByRole('button', { name: 'Stop', exact: true })
   const status = stream.getByRole('status')
 
+  await message.fill('Proof')
+  await stream.getByText('5/4000', { exact: true }).waitFor()
   await stream.getByRole('button', { name: 'Explain streaming' }).click()
   await stop.waitFor()
   await regenerate.waitFor()
@@ -258,6 +260,17 @@ async function verifyStream(page, url) {
   await regenerate.waitFor()
   assert.equal(await status.innerText(), 'Local transport')
   assert.equal(await stream.getByRole('alert').count(), 0, 'Stopping the stream is a normal action')
+}
+
+async function verifyGatewaySample(page, url) {
+  await openEntry(page, url, { href: '#gateway-chat', name: 'Gateway chat' })
+  const gateway = page.getByRole('region', { name: 'Gateway chat', exact: true })
+  await gateway.getByLabel('Prompt', {exact: true}).fill('Which release checks remain open?')
+  await gateway.getByRole('button', { name: 'Generate', exact: true }).click()
+  await gateway.getByText('Generation complete', { exact: true }).waitFor()
+  assert.ok((await gateway.getByLabel('Result', { exact: true }).innerText()).trim())
+  await gateway.locator('summary').click()
+  await gateway.getByText('AI_GATEWAY_API_KEY', { exact: true }).waitFor()
 }
 
 async function verifyDesk(page, url) {
@@ -336,6 +349,7 @@ try {
   await verifyIndex(desktop, url, links)
   await verifyCoverage(desktop)
   await verifyStream(desktop, url)
+  await verifyGatewaySample(desktop, url)
   await verifyDesk(desktop, url)
   await verifyRecordings(desktop, url)
   await verifyLicensed(desktop, url)

@@ -16,7 +16,9 @@ Fieldwork 的付费功能对应项使用原创排版、文案、示例数据与�
 
 本次另外用 Chromium 在同一视口渲染了组件目录中公开展示的 Prompt input、Tool call approval 和 Context window 卡片，检查了缩略图本身的内容。可以直接观察到输入框内部的附加操作、批准请求与上一条对话的关系，以及上下文预算按来源展开的交互入口。单张截图只能证实某一状态。此轮还抽查了六个公开详情，包括运行回执、文件导入、文字修订、成员列表、SDK 停止条件和人工审批计划。详情预览的载入占位没有用于判定相似度。本站画面与取样方法见[视觉比对记录](qa/README.md)。[组件目录](https://www.aisdkagents.com/ai-components) · [运行回执](https://www.aisdkagents.com/ai-components/run-receipt) · [文件导入](https://www.aisdkagents.com/ai-components/file-import) · [文字修订](https://www.aisdkagents.com/ai-components/prose-diff)
 
-对所有已登记的 157 个本地 block 和 233 个本地组件都做了浏览器画面复核。逐路由清单区分原创示例、带 MIT 包下载的独立演示、直接运行的授权组件和本地服务配置，并说明公开缩略图及实际详情预览能验证的范围。[全量视觉复核](VISUAL-REVIEW.md) · [机器可读的 390 项记录](visual-review.json) · [七个模板的独立复核](visual/families/templates.md)
+对所有已登记的 157 个本地 block 和 233 个本地组件都做了浏览器画面复核。逐路由清单区分原创示例、带 MIT 包下载的独立演示、直接运行的授权组件和可选的服务端模型连接，并说明公开缩略图及实际详情预览能验证的范围。[全量视觉复核](VISUAL-REVIEW.md) · [机器可读的 390 项记录](visual-review.json) · [七个模板的独立复核](visual/families/templates.md)
+
+早期的 51 个 Block 有独立的逐项交接。可按历史提交查找首发演示、后续决策引擎和从源码指南升级的免费预览。[早期 Block 清单](EARLY-BLOCKS.md) · [每项一页的本站历史与当前画面](https://caovc.github.io/pro-aisdk/qa/early-blocks.pdf)
 
 ## 当前映射
 

@@ -309,7 +309,7 @@ function LocalConversation({ slug }: { slug: ChatSlug }) {
 
 const atomicModel = previewModel()
 
-function BasicText({ stream }: { stream: boolean }) {
+export function BasicText({ stream, examplePrompts }: { stream: boolean; examplePrompts?: readonly string[] }) {
   const [draft, setDraft] = useState('')
   const [output, setOutput] = useState('')
   const [working, setWorking] = useState(false)
@@ -362,7 +362,14 @@ function BasicText({ stream }: { stream: boolean }) {
   }
 
   return <section className="fw-free-basic" aria-label={stream ? 'Text streaming example' : 'Text generation example'}>
-    <header><h3>{stream ? 'Stream a reply' : 'Generate a reply'}</h3>
+    <header>
+      {examplePrompts && <div className="sdk-prompt-tools" aria-label="Example prompts">
+        {examplePrompts.map((prompt, i) => <button key={prompt} type="button" title={prompt}
+          aria-label={'Use prompt: ' + prompt} disabled={busy} onClick={() => setDraft(prompt)}>
+          <span aria-hidden="true">{['✦', '◌', '⌁'][i]}</span>
+        </button>)}
+      </div>}
+      <h3>{stream ? 'Stream a reply' : 'Generate a reply'}</h3>
       <p>{stream ? 'Read each piece of the response as it arrives.' : 'Receive the complete response after generation finishes.'}</p>
     </header>
     <Composer draft={draft} setDraft={setDraft} submit={() => { void submit() }} busy={busy} onStop={stop}

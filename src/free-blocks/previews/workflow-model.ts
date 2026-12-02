@@ -6,7 +6,7 @@ export interface StageEvent {
 }
 export interface WorkflowNode { id: string; title: string; description: string }
 interface Lane { title: string; nodes: WorkflowNode[] }
-type RunOptions = { input: string; language: 'es' | 'fr'; firstDraftAction: boolean }
+type RunOptions = { input: string; language: 'es' | 'fr'; firstDraftAction: boolean; completeGlossary: boolean }
 type Advance = (node: string, detail: string, delay?: number) => Promise<void>
 type Skip = (node: string) => void
 
@@ -27,11 +27,13 @@ const lane = (step: WorkflowNode): Lane => ({ title: step.title, nodes: [step] }
 
 export const translationExamples = [
   {
+    label: 'Labeled envelopes',
     source: 'Place labeled envelopes on the table by noon.',
     es: { draft: 'Coloca los sobres en la mesa.', revision: 'Coloca los sobres etiquetados en la mesa antes del mediodía.', terms: ['sobres', 'etiquetados', 'mediodía'] },
     fr: { draft: 'Posez les enveloppes sur la table.', revision: 'Posez les enveloppes étiquetées sur la table avant midi.', terms: ['enveloppes', 'étiquetées', 'midi'] },
   },
   {
+    label: 'Seed packets',
     source: 'Leave two seed packets beside the garden gate.',
     es: { draft: 'Deja los paquetes junto a la puerta.', revision: 'Deja dos paquetes de semillas junto a la puerta del jardín.', terms: ['dos', 'semillas', 'jardín'] },
     fr: { draft: 'Laissez les sachets près du portail.', revision: 'Laissez deux sachets de graines près du portail du jardin.', terms: ['deux', 'graines', 'jardin'] },
@@ -49,9 +51,10 @@ const evaluation: Pattern = {
     lane(node('decide', 'Quality gate', 'Check whether every glossary term is present.')), lane(finish),
   ],
   loop: { title: 'Retry the quality gate after revision', node: node('revise', 'Improve translation', 'Fill the terms missing from the draft.') },
-  async run({ input, language }, advance, skip) {
+  async run({ input, language, completeGlossary }, advance, skip) {
     const example = translationExamples.find(item => item.source === input) ?? translationExamples[0]
-    const { draft, revision, terms } = example[language]
+    const { draft: partialDraft, revision, terms } = example[language]
+    const draft = completeGlossary ? revision : partialDraft
     await advance('start', `${input} · ${language === 'es' ? 'Spanish' : 'French'}`)
     await advance('draft', draft)
     const missing = terms.filter(term => !draft.includes(term))

@@ -10,18 +10,7 @@ const gallery = [...catalog].sort((a, b) => {
   const rankB = rank.get(b.id) ?? (b.directory.startsWith('free') ? featured.length + 1 : featured.length)
   return rankA - rankB
 })
-function isGuide(entry: GalleryEntry) {
-  return entry.directory === 'live'
-}
-const guideCount = gallery.filter(isGuide).length
-
 function Thumbnail({ entry, priority }: { entry: GalleryEntry; priority: boolean }) {
-  if (isGuide(entry)) {
-    return <div className="code-print" aria-hidden="true">
-      <div className="print-title"><span className="file-icon">{'{ }'}</span>Local development server</div>
-      <code><b>$ npm</b> run dev:api</code><code><b>POST</b> /api/chat</code>
-    </div>
-  }
   return <img className="thumbnail" alt="" loading={priority ? 'eager' : 'lazy'} decoding="async"
     src={import.meta.env.BASE_URL + 'previews/' + entry.id + '.webp'} />
 }
@@ -39,7 +28,7 @@ export default function Gallery({ category, query, topic, setTopic, setCategory,
   return <main className="catalog-home">
     <header className="gallery-hero">
       <h1>Pattern library <span>for AI SDK</span></h1>
-      <p>Explore AI blocks, components and templates.<br/>{catalog.length - guideCount} live previews and {guideCount} setup {guideCount === 1 ? 'guide' : 'guides'}.</p>
+      <p>Explore AI blocks, components and templates.<br/>{catalog.length} interactive previews.</p>
     </header>
     <div className="gallery-controls">
       <div className="category-tabs" role="group" aria-label="Pattern category">
@@ -57,9 +46,9 @@ export default function Gallery({ category, query, topic, setTopic, setCategory,
       <a className="gallery-card" key={entry.id} href={'#' + entry.id} aria-label={entry.title}>
         <div className="gallery-art"><Thumbnail entry={entry} priority={index < 3}/></div>
         <div className="card-info">
-          <div className="card-caption"><div className="card-title"><h2>{entry.title}</h2><span className="card-kind">{isGuide(entry) ? 'Guide' : entry.kind}</span></div>
+          <div className="card-caption"><div className="card-title"><h2>{entry.title}</h2><span className="card-kind">{entry.kind}</span></div>
             <p>{entry.description}</p></div>
-          <span className="card-open" aria-hidden="true">{isGuide(entry) ? 'Read' : 'Open'} <i className="external-icon"/></span>
+          <span className="card-open" aria-hidden="true">Open <i className="external-icon"/></span>
         </div>
       </a>
     )}</div>

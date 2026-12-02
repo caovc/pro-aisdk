@@ -1,6 +1,6 @@
 # 免费 Block 和 Gateway 的画面与运行状态
 
-30 个免费 block 已在本站运行独立编写的浏览器演示，原始 MIT 注册包的下载和安装说明保留在每项示例下方。初次复核时，这 30 页仅提供源码面板。本轮再次逐张打开公开目录图，与最新生产构建在 1360 × 920 桌面和 390 × 844 手机上渲染的界面对照。每项的本地操作与真实服务接入的剩余范围如下。Gateway 的静态入口单独列在表末。[全量视觉复核](../../VISUAL-REVIEW.md) · [原始包及运行依赖](../../../src/free-blocks/items.json)
+30 个免费 block 已在本站运行独立编写的浏览器演示，原始 MIT 注册包的下载和安装说明保留在每项示例下方。初次复核时，这 30 页仅提供源码面板。本轮再次逐张打开公开目录图，与最新生产构建在 1360 × 920 桌面和 390 × 844 手机上渲染的界面对照。每项的本地操作与真实服务接入的剩余范围如下。Gateway 在公开站点也可直接运行本地 SDK 生成，真实模型配置折叠在演示下方。[全量视觉复核](../../VISUAL-REVIEW.md) · [原始包及运行依赖](../../../src/free-blocks/items.json)
 
 | 本地入口与公开参考 | 公开画面中可见的结构 | 本站实现 | 下一项验收 |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | [`free-chat-claude`](https://www.aisdkagents.com/patterns/chat-claude) | 偏暖的单列消息区中出现提问、分节回答和底部输入栏。 | 暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。 | 接通真实 Claude 服务、文件上传和跨设备历史后验收。 [验收记录](../free-chat.md) |
 | [`free-chat-grok`](https://www.aisdkagents.com/patterns/chat-grok) | 浅色单栏中可见右对齐提问、标题分级的回答和贴底工具栏。 | 窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。 | 本地查找和步骤样例尚需接入真实网络、工具与代理推理。 [验收记录](../free-chat.md) |
 | [`free-basics-generate-speech-openai`](https://www.aisdkagents.com/patterns/basics-generate-speech-openai) | 朗读文本占据上方输入区域，下方并列音色选择与生成按钮。 | 文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。 | 接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。 [验收记录](../free-audio.md) |
-| [`free-basics-transcribe-openai`](https://www.aisdkagents.com/patterns/basics-transcribe-openai) | 音频输入与浅色操作条上下排列，输出区域初始留白。 | 选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。 | 增加任意录音或文件的上传和真实语音识别，验证失败与重试。 [验收记录](../free-audio.md) |
+| [`free-basics-transcribe-openai`](https://www.aisdkagents.com/patterns/basics-transcribe-openai) | 音频输入与浅色操作条上下排列，输出区域初始留白。 | 选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。 | 目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。 |
 | [`free-basics-generate-text`](https://www.aisdkagents.com/patterns/basics-generate-text) | 图标和用途居中，底部输入框显示空提示、字数和发送。 | 居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。 | 配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。 [验收记录](../free-chat.md) |
 | [`free-basics-stream-text`](https://www.aisdkagents.com/patterns/basics-stream-text) | 初始视图为居中标题和带计数、发送圆钮的空输入框。 | 同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。 | 连接实际模型服务后验证断流、重接及跨请求历史。 [验收记录](../free-chat.md) |
 | [`free-basics-stream-object`](https://www.aisdkagents.com/patterns/basics-stream-object) | 居中标题下有已填写提示词和实时字数区域。 | 本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。 | 补齐真实提供商分块、截断或不合法对象的端到端验收。 [验收记录](../free-structured.md) |
@@ -20,7 +20,7 @@
 | [`free-basics-generate-image-grok`](https://www.aisdkagents.com/patterns/basics-generate-image-grok) | 左对齐标题、小标签和嵌在白色面板内的提示词编辑框。 | 标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。 | 验证实际 Grok Imagine 生成、服务端限制与错误流程。 [验收记录](../free-images.md) |
 | [`free-basics-generate-image-google`](https://www.aisdkagents.com/patterns/basics-generate-image-google) | 浅色面板的标题在左上，预填提示词框内有字数与蓝色箭头。 | 薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。 | 用真实 Google 模型验证图像、排队状态和异常响应。 [验收记录](../free-images.md) |
 | [`free-basics-generate-speech-elevenlabs`](https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs) | 上方为多行文本，下方并列音色选择和蓝色生成按钮。 | 文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。 | 验证 ElevenLabs 语音授权、自然发音与服务端限额。 [验收记录](../free-audio.md) |
-| [`free-basics-transcribe-elevenlabs`](https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs) | 短音频播放器带进度轴，提交按钮在播放器下方。 | 样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。 | 接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。 [验收记录](../free-audio.md) |
+| [`free-basics-transcribe-elevenlabs`](https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs) | 短音频播放器带进度轴，提交按钮在播放器下方。 | 选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。 | 预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。 |
 | [`free-basics-tool-search-exa`](https://www.aisdkagents.com/patterns/basics-tool-search-exa) | 公开画面主要是纵向搜索命中列表，标题后带蓝色来源链接。 | 结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。 | 对接 Exa 实时召回、排序和网络错误。 [验收记录](../free-web.md) |
 | [`free-basics-tool-search-firecrawl`](https://www.aisdkagents.com/patterns/basics-tool-search-firecrawl) | 分节的搜索摘要包含项目列表和内嵌来源链接。 | 可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。 | 接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。 [验收记录](../free-web.md) |
 | [`free-basics-tool-scrape-cheerio`](https://www.aisdkagents.com/patterns/basics-tool-scrape-cheerio) | 抓取结果按组展示长链接列表。 | 结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。 | 在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。 [验收记录](../free-web.md) |
@@ -34,4 +34,4 @@
 | [`free-wdk-workflows-parallel-worfklow`](https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow) | 流程从起点分成多个平行节点，再汇聚为一次输出。 | 多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。 | 验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。 [验收记录](../free-workflows.md) |
 | [`free-wdk-workflows-routing-worfklow`](https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow) | 分类节点引出多条备选路径，再回到收敛节点。 | 分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。 | 接入模型分类和真实处理器，覆盖误分、无匹配以及重试。 [验收记录](../free-workflows.md) |
 | [`free-wdk-workflows-sequential-worfklow`](https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow) | 主链由多张横向连接的步骤卡组成，上方还有附属节点。 | 横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。 | 接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。 [验收记录](../free-workflows.md) |
-| [`gateway-chat`](https://www.aisdkagents.com/patterns/basics-generate-text) | 居中用途说明、字数与直接发送入口。 | Pages 显示本地启动命令、配置项和可用的流式演示链接。 | 在开发环境配置网关凭证，验证发送、停止和失败恢复。 |
+| [`gateway-chat`](https://www.aisdkagents.com/patterns/basics-generate-text) | 居中用途说明、字数与直接发送入口。 | 在 Pages 的提示框输入文字，浏览器运行真实 AI SDK generateText 和本地 fixture；确定结果一次显示。展开连接设置可以查看服务端变量和启动入口。 | 使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。 |

@@ -53,6 +53,7 @@ export default function ProjectNotes() {
     <header className="ledger-heading"><div><h1>Coverage ledger</h1>
       <p>Track implementation progress across the public catalog. Open a status to see the remaining work.</p></div>
       <div className="ledger-docs"><a className="ledger-handoff" href={docs + 'VISUAL-REVIEW.md'}>Visual review · {visualReview.entries.length} entries ↗</a>
+        <a className="ledger-handoff" href={docs + 'EARLY-BLOCKS.md'}>First 51 Blocks ↗</a>
         <a className="ledger-handoff" href={handoff}>Implementation handoff ↗</a></div>
     </header>
     <section className="ledger-stats" aria-label="Inventory totals">

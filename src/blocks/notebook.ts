@@ -4,11 +4,15 @@ export const sources = [
   { id: 'handoff', title: 'Review and handoff', section: 'Planning · Note 19', excerpt: 'Reviewers check intake notes each Friday and mark unresolved questions. The project lead carries those questions into the Monday planning session.' },
 ]
 
+const commonWords = new Set(['and', 'are', 'for', 'from', 'how', 'should', 'the', 'what', 'when', 'where', 'who', 'why', 'will', 'with'])
+
 export function findSources(query: string) {
-  const terms = query.toLowerCase().split(/\W+/).filter(term => term.length > 2)
+  const terms = [...new Set(query.toLowerCase().split(/\W+/).filter(term => term.length > 2 && !commonWords.has(term)))]
   if (!query.trim()) return sources
-  return sources.filter(source => {
-    const text = `${source.title} ${source.excerpt}`.toLowerCase()
-    return terms.some(term => text.includes(term))
-  })
+  return sources.map(source => {
+    const title = source.title.toLowerCase()
+    const excerpt = source.excerpt.toLowerCase()
+    const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 3 : 0) + (excerpt.includes(term) ? 1 : 0), 0)
+    return { source, score }
+  }).filter(found => found.score > 0).sort((left, right) => right.score - left.score).map(found => found.source)
 }

@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { routeRequest, scorecard, judgeCandidates, verifyOutput, detectLoop, tagEmail, matchEntities, queryTable } from './rules'
+import { routeRequest, scorecard, assessReleaseNote, judgeCandidates, verifyOutput, detectLoop, tagEmail, matchEntities, queryTable } from './rules'
 import './decision.css'
 
 function Sheet({ children }: { children: ReactNode }) {
@@ -21,21 +21,31 @@ function Scale({ label, value, set, min = 0, max = 100 }: {
 const routeSamples = [
   ['Parcel update', 'Please check the parcel tracking and delivery date.'],
   ['Billing question', 'The invoice has a duplicate charge. Please check the payment.'],
+  ['Access issue', 'The login screen rejected my password after the invite.'],
   ['Ambiguous', 'Can you help with a parcel payment?'],
 ] as const
+const routeDesks = ['Logistics', 'Accounts', 'Access', 'Manual review']
 
 export function ConfidenceRouter() {
   const [request, setRequest] = useState<string>(routeSamples[0][1])
   const [threshold, setThreshold] = useState(60)
+  const [submitted, setSubmitted] = useState<Array<{id: number; message: string; desk: string; score: number}>>([])
   const result = routeRequest(request, threshold)
 
   return <Sheet>
     <Panel title="Request">
-      <label>Incoming request<textarea value={request} onChange={(event) => setRequest(event.currentTarget.value)} /></label>
-      <div className="decision-actions" role="group" aria-label="Example requests">
-        {routeSamples.map(([title, sample]) => <button key={title} type="button" aria-pressed={request === sample} onClick={() => setRequest(sample)}>{title}</button>)}
-      </div>
-      <Scale label="Minimum routing score" value={threshold} set={setThreshold} />
+      <form onSubmit={(event) => {
+        event.preventDefault()
+        if (!request.trim()) return
+        setSubmitted((items) => [...items, { id: items.length, message: request.trim(), desk: result.desk, score: result.score }])
+      }}>
+        <label>Incoming request<textarea value={request} onChange={(event) => setRequest(event.currentTarget.value)} /></label>
+        <div className="decision-actions" role="group" aria-label="Example requests">
+          {routeSamples.map(([title, sample]) => <button key={title} type="button" aria-pressed={request === sample} onClick={() => setRequest(sample)}>{title}</button>)}
+        </div>
+        <Scale label="Minimum routing score" value={threshold} set={setThreshold} />
+        <button className="decision-primary" disabled={!request.trim()}>Route request</button>
+      </form>
     </Panel>
     <Panel title="Routing decision" tone={result.desk === 'Manual review' ? 'caution' : 'success'}>
       <output><b>{result.desk}</b> · evidence score {result.score}/100</output>
@@ -45,12 +55,31 @@ export function ConfidenceRouter() {
         </li>)}
       </ul>
     </Panel>
+    <Panel title="Destination inboxes">
+      <div className="decision-lanes">
+        {routeDesks.map((desk) => {
+          const items = submitted.filter((item) => item.desk === desk)
+          return <section key={desk} aria-label={desk + ' inbox'}>
+            <div><h3>{desk}</h3><span aria-label={items.length + ' messages'}>{items.length}</span></div>
+            {items.length ? <ol>
+              {items.map((item) => <li key={item.id}><p>{item.message}</p><small>Evidence score {item.score}/100</small></li>)}
+            </ol> : <small>{desk === 'Manual review' ? 'Tied or weak signals arrive here.' : 'No requests yet.'}</small>}
+          </section>
+        })}
+      </div>
+    </Panel>
   </Sheet>
 }
 
 const dimensions = ['Grounding', 'Clarity', 'Coverage']
+const noteSamples = [
+  ['Release plan', 'Adds an index to the export table so operators can track request latency. Rollout behind a flag after the load test. Rollback restores the previous route.'],
+  ['One line', 'Updates export settings.'],
+  ['Partial plan', 'Fixes the export endpoint to help operators on the legacy route. No rollout date yet.'],
+] as const
 export function CompositeScorecard() {
-  const [scores, setScores] = useState([76, 88, 64])
+  const [note, setNote] = useState<string>(noteSamples[0][1])
+  const [scores, setScores] = useState(() => assessReleaseNote(noteSamples[0][1]))
   const [weights, setWeights] = useState([3, 1, 2])
   const change = (list: number[], index: number, value: number) => list.map((item, position) => position === index ? value : item)
   const value = scorecard(scores.map((score, index) => ({ value: score, weight: weights[index] })))
@@ -58,41 +87,78 @@ export function CompositeScorecard() {
 
   return <Sheet>
     <div className="decision-split">
-      <Panel title="Adjust criteria">
-        {dimensions.map((dimension, index) => <fieldset key={dimension}><legend>{dimension}</legend>
-          <Scale label={dimension + ' score'} value={scores[index]} set={(next) => setScores(change(scores, index, next))} />
-          <Scale label={dimension + ' weight'} value={weights[index]} max={5} set={(next) => setWeights(change(weights, index, next))} />
-        </fieldset>)}
+      <Panel title="Release note">
+        <form onSubmit={(event) => {
+          event.preventDefault()
+          setScores(assessReleaseNote(note))
+        }}>
+          <label>Draft release note<textarea rows={4} value={note} onChange={(event) => setNote(event.currentTarget.value)} /></label>
+          <div className="decision-actions" role="group" aria-label="Example release notes">
+            {noteSamples.map(([title, sample]) => <button key={title} type="button" aria-pressed={note === sample} onClick={() => setNote(sample)}>{title}</button>)}
+          </div>
+          <button className="decision-primary" disabled={!note.trim()}>Assess note</button>
+        </form>
+        <details className="decision-details">
+          <summary>Adjust criteria</summary>
+          <div>
+            {dimensions.map((dimension, index) => <fieldset key={dimension}><legend>{dimension}</legend>
+              <Scale label={dimension + ' score'} value={scores[index]} set={(next) => setScores(change(scores, index, next))} />
+              <Scale label={dimension + ' weight'} value={weights[index]} max={5} set={(next) => setWeights(change(weights, index, next))} />
+            </fieldset>)}
+          </div>
+        </details>
       </Panel>
-      <Panel title="Weighted scorecard">
-        <output>{value === null ? 'Choose at least one positive weight.' : 'Weighted assessment · ' + value + ' / 100'}</output>
+      <Panel title="Weighted scorecard" tone={value === null || value < 70 ? 'caution' : 'success'}>
         <ul className="decision-meters">
           {dimensions.map((dimension, index) => <li key={dimension}>
             <div><strong>{dimension}</strong><small>{scores[index]} / 100 · {totalWeight ? Math.round(weights[index] * 100 / totalWeight) : 0}% weight</small></div>
             <meter min={0} max={100} value={scores[index]} aria-label={dimension + ' score'} />
           </li>)}
         </ul>
+        <output>{value === null ? 'Choose at least one positive weight.' : `${value >= 70 ? 'Pass' : 'Needs review'} · ${value} / 100`}</output>
+        <small>Passes at 70. The draft assessment checks vocabulary for technical details, impact, and release safeguards.</small>
       </Panel>
     </div>
   </Sheet>
 }
 
+const judgeSamples = [
+  { name: 'Paper model', question: 'How do I begin folding the paper model?', terms: 'fold paper corners', drafts: 'Fold the paper corners.\nCut the paper into squares.\nFold corners.' },
+  { name: 'Archive scan', question: 'What settings should I use for an archive scan?', terms: 'scan grayscale resolution', drafts: 'Scan in grayscale at a resolution of 600 dpi.\nUse grayscale for the scan.\nSave a copy in the archive.' },
+  { name: 'Tie', question: 'What comes in the field kit?', terms: 'paper pencil', drafts: 'Paper and pencil.\nPencil and paper.\nA heavy case.' },
+] as const
+
 export function CandidateJudge() {
-  const [brief, setBrief] = useState('fold paper corners')
-  const [drafts, setDrafts] = useState('Fold the paper corners.\nCut the paper into squares.\nFold corners.')
+  const [question, setQuestion] = useState<string>(judgeSamples[0].question)
+  const [brief, setBrief] = useState<string>(judgeSamples[0].terms)
+  const [drafts, setDrafts] = useState<string>(judgeSamples[0].drafts)
   const ranked = judgeCandidates(brief, drafts.split('\n'))
 
   return <Sheet>
     <Panel title="Evaluation inputs">
-      <label>Required terms<input value={brief} onChange={(event) => setBrief(event.currentTarget.value)} /></label>
-      <label>Candidate responses · one per line<textarea rows={3} value={drafts} onChange={(event) => setDrafts(event.currentTarget.value)} /></label>
+      <label>User question<input value={question} onChange={(event) => setQuestion(event.currentTarget.value)} /></label>
+      <div className="decision-actions" role="group" aria-label="Example questions">
+        {judgeSamples.map((sample) => <button key={sample.name} type="button" aria-pressed={question === sample.question} onClick={() => {
+          setQuestion(sample.question)
+          setBrief(sample.terms)
+          setDrafts(sample.drafts)
+        }}>{sample.name}</button>)}
+      </div>
+      <details className="decision-details">
+        <summary>Edit rubric and candidate responses</summary>
+        <div>
+          <label>Required terms<input value={brief} onChange={(event) => setBrief(event.currentTarget.value)} /></label>
+          <label>Candidate responses · one per line<textarea rows={3} value={drafts} onChange={(event) => setDrafts(event.currentTarget.value)} /></label>
+        </div>
+      </details>
     </Panel>
     <Panel title="Ranked answers">
-      {ranked.length ? <ol className="decision-cards">
+      {question.trim() ? <p className="decision-context">{question}</p> : null}
+      {ranked.length ? <ol className="decision-cards" aria-label="Candidate rankings">
         {ranked.map((candidate, index) => <li key={candidate.index} data-active={index === 0}>
-          <span className="decision-label">Rank {index + 1} · {candidate.score}/100</span>
+          <span className="decision-label">{index === 0 ? 'Winner' : `Rank ${index + 1}`} · {candidate.score}/100</span>
           <strong>{candidate.text}</strong>
-          <small>{candidate.matched} of {candidate.total} required terms</small>
+          <small>Draft {candidate.index + 1} · {candidate.matched} of {candidate.total} required terms</small>
         </li>)}
       </ol> : <p>Add a candidate response to evaluate it.</p>}
       <small>The local judge weighs coverage more heavily than brevity. Equal scores retain input order.</small>
@@ -100,74 +166,185 @@ export function CandidateJudge() {
   </Sheet>
 }
 
+const verifierSamples = [
+  { name: 'Opening hours', question: 'When does the studio open?', answer: 'The studio opens at noon.', source: 'R1' },
+  { name: 'Booking cutoff', question: 'When do reservations close?', answer: 'Reservations close at 4:30 PM.', source: 'R2' },
+] as const
+
+function answerJSON(answer: string, confidence: number, source: string) {
+  return JSON.stringify({ answer, confidence, sources: [source] }, null, 2)
+}
+
 export function OutputVerifier() {
-  const [json, setJson] = useState('{\n  "answer": "The studio opens at noon.",\n  "confidence": 0.9,\n  "sources": ["R3"]\n}')
+  const [question, setQuestion] = useState<string>(verifierSamples[0].question)
+  const [json, setJson] = useState(answerJSON(verifierSamples[0].answer, 0.9, 'R3'))
   const [allowed, setAllowed] = useState('R1, R2')
-  const issues = verifyOutput(json, allowed.split(',').map((source) => source.trim()).filter(Boolean))
+  const [retried, setRetried] = useState(false)
+  const catalog = allowed.split(',').map((source) => source.trim()).filter(Boolean)
+  const issues = verifyOutput(json, catalog)
+  const checked = issues.length ? undefined : JSON.parse(json) as { answer: string; confidence: number; sources: string[] }
+  const sample = verifierSamples.find((item) => item.question === question.trim())
+  const confidence = checked?.confidence
+  const display = confidence !== undefined && confidence >= 0.9
+  const canRetry = !!sample && catalog.includes(sample.source) && !display && !retried
+  const selectSample = (preset: typeof verifierSamples[number], valid: boolean) => {
+    setQuestion(preset.question)
+    setJson(answerJSON(preset.answer, valid ? 0.96 : 0.9, valid ? preset.source : 'R3'))
+    setRetried(false)
+  }
 
   return <Sheet>
     <Panel title="Response to check">
-      <label>Available source IDs<input value={allowed} onChange={(event) => setAllowed(event.currentTarget.value)} /></label>
-      <label>Assistant response JSON<textarea className="decision-json" rows={6} value={json} onChange={(event) => setJson(event.currentTarget.value)} /></label>
+      <label>User question<input value={question} onChange={(event) => { setQuestion(event.currentTarget.value); setRetried(false) }} /></label>
+      <div className="decision-actions" role="group" aria-label="Example responses">
+        <button type="button" onClick={() => selectSample(verifierSamples[0], false)}>Missing source</button>
+        <button type="button" onClick={() => selectSample(verifierSamples[1], true)}>Booking cutoff</button>
+        <button type="button" onClick={() => { setJson(answerJSON(verifierSamples[0].answer, 0.62, 'R1')); setQuestion(verifierSamples[0].question); setRetried(false) }}>Low confidence</button>
+      </div>
+      <details className="decision-details">
+        <summary>Edit response JSON and source IDs</summary>
+        <div>
+          <label>Available source IDs<input value={allowed} onChange={(event) => { setAllowed(event.currentTarget.value); setRetried(false) }} /></label>
+          <label>Assistant response JSON<textarea className="decision-json" rows={6} value={json} onChange={(event) => { setJson(event.currentTarget.value); setRetried(false) }} /></label>
+        </div>
+      </details>
     </Panel>
-    <Panel title="Verification" tone={issues.length ? 'caution' : 'success'}>
-      <output>{issues.length ? 'Response needs repair' : 'Schema and references passed'}</output>
+    <Panel title="Verification" tone={display ? 'success' : 'caution'}>
+      <output>{display ? 'Ready to show' : issues.length ? 'Response needs repair' : 'Response withheld'}{retried ? ' · revised draft' : ''}</output>
+      {display && checked ? <p className="decision-context">{checked.answer} <small>{checked.sources.join(', ')}</small></p> : null}
+      {confidence !== undefined ? <div className="decision-meter">
+        <div><strong>Declared confidence</strong><small>{Math.round(confidence * 100)}% · need 90%</small></div>
+        <meter min={0} max={1} low={0.9} high={1} optimum={1} value={confidence} aria-label="Declared confidence" />
+      </div> : null}
       {issues.length ? <ul className="decision-issues">{issues.map((issue) => <li key={issue}>{issue}</li>)}</ul> : null}
+      {canRetry && sample ? <button type="button" className="decision-primary" onClick={() => {
+        setJson(answerJSON(sample.answer, 0.96, sample.source))
+        setRetried(true)
+      }}>Try source-backed draft</button> : null}
+      <small>Checks output structure, source IDs and the confidence declared in the response.</small>
     </Panel>
   </Sheet>
 }
 
+const traceSamples = [
+  { name: 'Working trace', task: 'Find afternoon access hours', calls: ['catalog.search hours', 'document.read visitor-hours', 'record.answer Afternoon access runs from 1 to 5.'] },
+  { name: 'Repeating lookup', task: 'Find directions to the records desk', calls: ['catalog.search directions', 'document.read directions', 'catalog.search directions', 'document.read directions'] },
+  { name: 'Exhausted budget', task: 'Find the off-site archive schedule', calls: ['catalog.search archive', 'document.read desk-hours', 'document.read volunteer-guide', 'document.read loan-rules', 'document.read visitor-hours', 'record.answer Call the archive manager for its schedule.'] },
+] as const
+
 export function LoopBreaker() {
-  const [log, setLog] = useState('search atlas\nread atlas')
-  const [next, setNext] = useState('search atlas')
+  const [sample, setSample] = useState(0)
+  const [log, setLog] = useState('catalog.search hours\ndocument.read visitor-hours')
+  const [next, setNext] = useState('catalog.search hours')
   const [budget, setBudget] = useState(6)
-  const calls = log.split('\n')
+  const calls = log.split('\n').map((call) => call.trim()).filter(Boolean)
   const result = detectLoop(calls, budget)
+  const completed = calls.at(-1)?.match(/^record\.answer (.+)$/)?.[1]
+  const stopped = !!completed || result.action === 'Pause'
+  const selectTrace = (index: number) => {
+    setSample(index)
+    setLog('')
+    setNext(traceSamples[index].calls[0])
+  }
+  const runTrace = () => {
+    const trace: string[] = []
+    const fixture = traceSamples[sample].calls
+    for (const call of fixture) {
+      trace.push(call)
+      if (call.startsWith('record.answer ') || detectLoop(trace, budget).action === 'Pause') break
+    }
+    setLog(trace.join('\n'))
+    setNext(fixture[trace.length] ?? fixture[0])
+  }
 
   return <Sheet>
     <Panel title="Run trace">
-      <label>Tool call trace · one invocation per line<textarea rows={3} value={log} onChange={(event) => setLog(event.currentTarget.value)} /></label>
+      <p className="decision-context">{traceSamples[sample].task}</p>
+      <div className="decision-actions" role="group" aria-label="Trace examples">
+        {traceSamples.map((item, index) => <button key={item.name} type="button" aria-pressed={sample === index} onClick={() => selectTrace(index)}>{item.name}</button>)}
+      </div>
       <Scale label="Step budget" min={1} max={20} value={budget} set={setBudget} />
-      <form onSubmit={(event) => {
-        event.preventDefault()
-        if (result.action === 'Continue' && next.trim()) setLog((previous) => [previous.trim(), next.trim()].filter(Boolean).join('\n'))
-      }}>
-        <label>Next tool and arguments<input value={next} onChange={(event) => setNext(event.currentTarget.value)} /></label>
-        <button disabled={result.action === 'Pause' || !next.trim()}>Append call</button>
-      </form>
+      <div className="decision-actions">
+        <button type="button" className="decision-primary" onClick={runTrace}>Run example trace</button>
+        <button type="button" disabled={!log} onClick={() => selectTrace(sample)}>Clear trace</button>
+      </div>
+      <details className="decision-details">
+        <summary>Edit or append tool calls</summary>
+        <div>
+          <label>Tool call trace · one invocation per line<textarea rows={3} value={log} onChange={(event) => setLog(event.currentTarget.value)} /></label>
+          <form onSubmit={(event) => {
+            event.preventDefault()
+            if (!stopped && next.trim()) setLog((previous) => [previous.trim(), next.trim()].filter(Boolean).join('\n'))
+          }}>
+            <label>Next tool and arguments<input value={next} onChange={(event) => setNext(event.currentTarget.value)} /></label>
+            <button disabled={stopped || !next.trim()}>Append call</button>
+          </form>
+        </div>
+      </details>
     </Panel>
-    <Panel title="Run decision" tone={result.action === 'Pause' ? 'caution' : 'success'}>
-      <output><b>{result.action}</b> · {result.reason}</output>
-      <progress value={Math.min(budget, calls.filter((call) => call.trim()).length)} max={budget} aria-label="Consumed step budget" />
+    <Panel title="Run decision" tone={!completed && result.action === 'Pause' ? 'caution' : 'success'}>
+      <output>{completed ? 'Stopped · task complete' : <><b>{result.action}</b> · {result.reason}</>}</output>
+      {completed ? <p className="decision-context">{completed}</p> : null}
+      <div className="decision-meter">
+        <div><strong>Steps used</strong><small>{calls.length} / {budget}</small></div>
+        <progress value={Math.min(budget, calls.length)} max={budget} aria-label="Consumed step budget" />
+      </div>
       {result.cycle.length ? <p>Repeated sequence · {result.cycle.join(' → ')}</p> : null}
+      {calls.length ? <ol className="decision-trace" aria-label="Executed calls">{calls.map((call, index) => <li key={index}>{call}</li>)}</ol> : null}
     </Panel>
   </Sheet>
 }
 
 const inbox = [
-  { subject: 'Invoice correction', body: 'Please review the duplicate charge today.' },
-  { subject: 'Change workshop appointment', body: 'Could we reschedule the meeting for next week?' },
-  { subject: 'Print queue error', body: 'The latest job failed and the queue is stuck.' },
-] as const
+  { sender: 'Mira Park', time: '09:40', subject: 'Invoice correction', body: 'Please review the duplicate charge today.' },
+  { sender: 'Sana Brown', time: '09:12', subject: 'Change workshop appointment', body: 'Could we reschedule the meeting for next week?' },
+  { sender: 'Ira Singh', time: '08:51', subject: 'Print queue error', body: 'The latest job failed and the queue is stuck.' },
+  { sender: 'Nico Diaz', time: 'Yesterday', subject: 'Receipt for the bindery', body: 'The payment landed this morning.' },
+  { sender: 'Dock Studio', time: 'Yesterday', subject: 'Fall reading list', body: 'Here are the essays from our last open studio.' },
+]
+const tagFilters = ['Billing', 'Scheduling', 'Support', 'Urgent', 'Unclassified']
 
 export function EmailTags() {
-  const [subject, setSubject] = useState<string>(inbox[0].subject)
-  const [body, setBody] = useState<string>(inbox[0].body)
-  const tags = tagEmail(subject, body)
+  const [messages, setMessages] = useState(inbox)
+  const [selected, setSelected] = useState(0)
+  const [tagged, setTagged] = useState(false)
+  const [filter, setFilter] = useState('All')
+  const current = messages[selected]
+  const tags = tagEmail(current.subject, current.body)
+  const taggedMessages = messages.map((message, index) => ({...message, index, tags: tagged ? tagEmail(message.subject, message.body) : []}))
+  const matches = taggedMessages.filter((message) => {
+    if (filter === 'All') return true
+    if (filter === 'Unclassified') return !message.tags.length
+    return message.tags.some((tag) => tag.tag === filter)
+  })
+  const setMessage = (field: 'subject' | 'body', value: string) => {
+    setMessages((items) => items.map((item, index) => index === selected ? { ...item, [field]: value } : item))
+  }
 
   return <Sheet>
     <div className="decision-split">
       <Panel title="Sample inbox">
+        <div className="decision-actions" role="group" aria-label="Inbox tag filters">
+          {['All', ...tagFilters].map((tag) => <button key={tag} type="button" disabled={!tagged && tag !== 'All'} aria-pressed={filter === tag} onClick={() => setFilter(tag)}>{tag}</button>)}
+        </div>
+        <button type="button" className="decision-primary" disabled={tagged} onClick={() => setTagged(true)}>Tag inbox</button>
+        {tagged ? <small role="status">{matches.length} of {messages.length} messages</small> : null}
         <div className="decision-inbox">
-          {inbox.map((message) => <button type="button" key={message.subject} aria-pressed={subject === message.subject && body === message.body} onClick={() => {
-            setSubject(message.subject)
-            setBody(message.body)
-          }}><strong>{message.subject}</strong><small>{message.body}</small></button>)}
+          {matches.map((message) => <button type="button" className="decision-mail" key={message.index} aria-pressed={selected === message.index} onClick={() => setSelected(message.index)}>
+            <span aria-hidden className="decision-avatar">{message.sender.split(' ').map((part) => part[0]).join('')}</span>
+            <span className="decision-mail-content">
+              <span className="decision-mail-meta"><b>{message.sender}</b><small>{message.time}</small></span>
+              <strong>{message.subject || '(No subject)'}</strong><small>{message.body}</small>
+              {tagged ? <span className="decision-chips">{message.tags.length ? message.tags.map((tag) => <span key={tag.tag}>{tag.tag}</span>) : <span>Unclassified</span>}</span> : null}
+            </span>
+          </button>)}
+          {!matches.length ? <p className="decision-empty">No messages carry this tag.</p> : null}
         </div>
       </Panel>
       <Panel title="Message and tags">
-        <label>Subject<input value={subject} onChange={(event) => setSubject(event.currentTarget.value)} /></label>
-        <label>Email body<textarea rows={3} value={body} onChange={(event) => setBody(event.currentTarget.value)} /></label>
+        <p className="decision-context">From {current.sender} <small>{current.time}</small></p>
+        <label>Subject<input value={current.subject} onChange={(event) => setMessage('subject', event.currentTarget.value)} /></label>
+        <label>Email body<textarea rows={3} value={current.body} onChange={(event) => setMessage('body', event.currentTarget.value)} /></label>
         <output>{tags.length ? tags.map((item) => item.tag).join(' · ') : 'Unclassified'}</output>
         <ul className="decision-rows">{tags.map((item) => <li key={item.tag}><b>{item.tag}</b><small>Matched {item.evidence.join(', ')} · weight {item.weight}</small></li>)}</ul>
       </Panel>
@@ -177,35 +354,88 @@ export function EmailTags() {
 
 export function EntityResolution() {
   const [records, setRecords] = useState('East Café\nCafe East\nEastern Cafe\nWest Bindery')
+  const [directory, setDirectory] = useState('East Cafe\nWest Bindery\nRiverside Press')
   const [threshold, setThreshold] = useState(65)
-  const pairs = matchEntities(records.split('\n'), threshold)
+  const [sourceOnly, setSourceOnly] = useState(false)
+  const [pairs, setPairs] = useState<ReturnType<typeof matchEntities>>([])
+  const [reviewed, setReviewed] = useState<Record<string, 'Linked' | 'Skipped'>>({})
+  const [compared, setCompared] = useState(false)
+  const rows = [...new Set(records.split('\n').map((row) => row.trim()).filter(Boolean))]
+  const reference = [...new Set(directory.split('\n').map((row) => row.trim()).filter(Boolean))]
+  const matches = Object.values(reviewed).filter((status) => status === 'Linked').length
+  const reset = () => {
+    setPairs([])
+    setReviewed({})
+    setCompared(false)
+  }
+  const compare = () => {
+    setPairs(matchEntities(rows, threshold, sourceOnly ? undefined : reference))
+    setReviewed({})
+    setCompared(true)
+  }
 
   return <Sheet>
     <div className="decision-split">
       <Panel title="Source records">
-        <label>Organization names · one per line<textarea rows={5} value={records} onChange={(event) => setRecords(event.currentTarget.value)} /></label>
-        <Scale label="Minimum similarity" min={1} value={threshold} set={setThreshold} />
+        <ol className="decision-rows decision-records">{rows.map((row) => <li key={row}>{row}</li>)}</ol>
+        <details className="decision-details">
+          <summary>Edit source records</summary>
+          <div><label>Organization names · one per line<textarea rows={5} value={records} onChange={(event) => { setRecords(event.currentTarget.value); reset() }} /></label></div>
+        </details>
+        <Scale label="Minimum similarity" min={1} value={threshold} set={(value) => { setThreshold(value); reset() }} />
+        <div className="decision-actions">
+          <button type="button" aria-pressed={sourceOnly} onClick={() => { setSourceOnly((value) => !value); reset() }}>Compare source duplicates</button>
+          <button type="button" className="decision-primary" disabled={sourceOnly ? rows.length < 2 : !rows.length || !reference.length} onClick={compare}>Find matches</button>
+        </div>
       </Panel>
-      <Panel title="Matching candidates">
-        <output>{pairs.length} candidate {pairs.length === 1 ? 'pair' : 'pairs'} for review</output>
-        <ul className="decision-rows">{pairs.map((pair, index) => <li key={index}>
-          <strong>{pair.left} ↔ {pair.right}</strong><span className="decision-label">{pair.similarity}%</span>
-        </li>)}</ul>
-        <small>Scores measure overlap between normalized character trigrams.</small>
+      <Panel title="Organization directory">
+        <ul className="decision-rows decision-records">{reference.map((row) => <li key={row}>{row}</li>)}</ul>
+        <details className="decision-details">
+          <summary>Edit organization directory</summary>
+          <div><label>Directory names · one per line<textarea rows={4} value={directory} onChange={(event) => { setDirectory(event.currentTarget.value); reset() }} /></label></div>
+        </details>
+        <small>Compare incoming spellings with the directory before linking a record.</small>
       </Panel>
     </div>
+    <Panel title="Matching candidates">
+      {compared ? <output>{pairs.length} candidate {pairs.length === 1 ? 'pair' : 'pairs'} · {matches} linked</output> : <p className="decision-empty">Run the comparison to review proposed links.</p>}
+      {pairs.length ? <ul className="decision-rows decision-pairs">{pairs.map((pair) => {
+        const key = JSON.stringify([pair.left, pair.right])
+        const state = reviewed[key]
+        const existingLink = pairs.some((candidate) => candidate.left === pair.left && reviewed[JSON.stringify([candidate.left, candidate.right])] === 'Linked')
+        return <li key={key}>
+          <div><strong>{pair.left} ↔ {pair.right}</strong><small className="decision-label">{pair.similarity}% similarity{state ? ` · ${state}` : ''}</small></div>
+          <div className="decision-actions">
+            {state ? <button type="button" onClick={() => setReviewed(({ [key]: _, ...remaining }) => remaining)}>Undo</button> : <>
+              <button type="button" disabled={existingLink} onClick={() => setReviewed((items) => ({...items, [key]: 'Linked'}))}>Link</button>
+              <button type="button" onClick={() => setReviewed((items) => ({...items, [key]: 'Skipped'}))}>Skip</button>
+            </>}
+          </div>
+        </li>
+      })}</ul> : null}
+      {compared && !pairs.length ? <p className="decision-empty">No records reach this similarity threshold.</p> : null}
+      <small>Scores measure overlap between normalized character trigrams.</small>
+    </Panel>
   </Sheet>
 }
 
 export function TableQuery() {
   const [site, setSite] = useState('All')
   const [minimum, setMinimum] = useState(0)
+  const [phrase, setPhrase] = useState('')
+  const [showOtherRows, setShowOtherRows] = useState(false)
   const [order, setOrder] = useState<'quantity' | 'value'>('value')
-  const result = queryTable(site, minimum, order)
+  const result = queryTable(site, minimum, order, phrase)
+  const shown = showOtherRows ? queryTable('All', 0, order).rows : result.rows
+  const matched = new Set(result.rows.map((row) => row.item))
   const id = useId()
 
   return <Sheet>
     <Panel title="Stock query">
+      <label>Item or site phrase<input value={phrase} onChange={(event) => setPhrase(event.currentTarget.value)} placeholder="Try paper or north" /></label>
+      <div className="decision-actions" role="group" aria-label="Example phrases">
+        {['Paper', 'South', 'West notebook'].map((sample) => <button key={sample} type="button" aria-pressed={phrase === sample} onClick={() => setPhrase(sample)}>{sample}</button>)}
+      </div>
       <div className="decision-split">
         <div className="decision-field"><label htmlFor={`${id}-site`}>Site</label>
           <select id={`${id}-site`} value={site} onChange={(event) => setSite(event.currentTarget.value)}>
@@ -219,15 +449,19 @@ export function TableQuery() {
         </div>
       </div>
       <Scale label="Minimum units" max={40} value={minimum} set={setMinimum} />
+      <div className="decision-actions">
+        <button type="button" aria-pressed={showOtherRows} onClick={() => setShowOtherRows((show) => !show)}>Show nonmatches</button>
+        <button type="button" disabled={!phrase && site === 'All' && minimum === 0 && order === 'value' && !showOtherRows} onClick={() => { setPhrase(''); setSite('All'); setMinimum(0); setOrder('value'); setShowOtherRows(false) }}>Reset query</button>
+      </div>
     </Panel>
     <Panel title="Inventory results">
-      <output>{result.rows.length} rows · total stock value ${result.total}</output>
+      <output>{result.rows.length} {result.rows.length === 1 ? 'row' : 'rows'} · total stock value ${result.total}</output>
       <div className="decision-scroll" tabIndex={0} role="region" aria-label="Stock rows">
         <table><thead><tr>{['Item', 'Site', 'Units', 'Value'].map((item) => <th scope="col" key={item}>{item}</th>)}</tr></thead>
-          <tbody>{result.rows.map((row) => <tr key={row.item}><td>{row.item}</td><td>{row.site}</td><td>{row.quantity}</td><td>${row.value}</td></tr>)}</tbody>
+          <tbody>{shown.map((row) => <tr key={row.item} data-matches={matched.has(row.item)}><td>{row.item}{!matched.has(row.item) ? <small className="decision-nonmatch">Outside filter</small> : null}</td><td>{row.site}</td><td>{row.quantity}</td><td>${row.value}</td></tr>)}</tbody>
         </table>
       </div>
-      {result.rows.length ? null : <p>No stock matches these filters.</p>}
+      {result.rows.length ? null : <p className="decision-empty">No stock matches these filters.</p>}
     </Panel>
   </Sheet>
 }

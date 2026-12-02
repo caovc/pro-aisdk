@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { chunkText, parseTable, serializeTable } from './data.ts'
+import { chunkText, detectDelimiter, markdownTable, parseTable, rankChunks, readStructuredTable, serializeTable } from './data.ts'
 
 test('quoted tables round trip with newlines, quotes, empty cells and tabs', () => {
   const rows = [['A','B'],['one, two','line\nnext'],['"quoted"',''],['','tab\there']]
@@ -23,4 +23,22 @@ test('chunkers retain every character without splitting surrogate pairs', () => 
     assert.equal(chunks.join(''), text)
     assert.ok(chunks.every(chunk => Array.from(chunk).length <= 11))
   }
+})
+
+
+test('delimiter detection ignores separators in quoted headings',()=>{
+  assert.equal(detectDelimiter('"Paper, color";Sheets\nLinen;20'),';')
+  assert.equal(detectDelimiter('Edition\tPaper\nA\tLinen'),'\t')
+})
+test('records and Markdown output preserve field order and escape table syntax',()=>{
+  const table=readStructuredTable('[{"Edition":"A|B","Cost":3},{"Edition":"C"}]')
+  assert.deepEqual(table,[['Edition','Cost'],['A|B','3'],['C','']])
+  assert.match(markdownTable(table,true),/A\\\|B/)
+  assert.throws(()=>readStructuredTable('[{"field":{"nested":true}}]'))
+})
+test('cosine ranks an exact phrase above an unrelated passage',()=>{
+  const ranks=rankChunks(['Spring fair notes','Water level','Water level and rain'], 'Water level')
+  assert.equal(ranks[0].index,1)
+  assert.ok(Math.abs(ranks[0].score-1)<.000001)
+  assert.equal(ranks.at(-1)?.score,0)
 })

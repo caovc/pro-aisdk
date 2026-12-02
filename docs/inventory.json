@@ -64,7 +64,13 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。增加任意录音或文件的上传和真实语音识别，验证失败与重试。"
+      "remaining": "选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。 目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。",
+      "earlyBlockChecks": {
+        "free-basics-transcribe-openai": {
+          "observed": "选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。",
+          "remaining": "目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-text",
@@ -78,7 +84,13 @@
       ],
       "remaining": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
       "section": "Basics",
-      "license": "MIT"
+      "license": "MIT",
+      "earlyBlockChecks": {
+        "gateway-chat": {
+          "observed": "在 Pages 的提示框输入文字，浏览器运行真实 AI SDK generateText 和本地 fixture；确定结果一次显示。展开连接设置可以查看服务端变量和启动入口。",
+          "remaining": "使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-stream-text",
@@ -93,7 +105,17 @@
       ],
       "remaining": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。",
       "section": "Basics",
-      "license": "MIT"
+      "license": "MIT",
+      "earlyBlockChecks": {
+        "sdk-stream": {
+          "observed": "居中标题下有三个紧凑建议按钮，输入框右下显示字数并可发送或停止；已验证 useChat 逐段显示、停止和重新生成。",
+          "remaining": "用实际远端流测试中断、重连和跨请求历史。"
+        },
+        "gateway-chat": {
+          "observed": "在 Pages 的提示框输入文字，浏览器运行真实 AI SDK generateText 和本地 fixture；确定结果一次显示。展开连接设置可以查看服务端变量和启动入口。",
+          "remaining": "使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-stream-object",
@@ -223,7 +245,13 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。"
+      "remaining": "选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。 预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。",
+      "earlyBlockChecks": {
+        "free-basics-transcribe-elevenlabs": {
+          "observed": "选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。",
+          "remaining": "预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-exa",
@@ -315,7 +343,13 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。"
+      "remaining": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。",
+      "earlyBlockChecks": {
+        "confidence-router": {
+          "observed": "物流请求进入对应泳道，含糊请求转人工。调高阈值后账务请求可暂缓分派，空白输入不能提交。",
+          "remaining": "路由分数来自本地词汇规则；接入经标定的模型评分及实际团队收件箱。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-search-filter",
@@ -340,7 +374,7 @@
         "eve-memory-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "没有 Eve 的持久化服务、会话压缩或服务端身份校验。"
+      "remaining": "工作区选择器使用本地逻辑，服务端认证、动态上下文注入及审批删除待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent",
@@ -352,7 +386,7 @@
         "eve-triage-orchestrator-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "本地规则和专员不会在真实客服队列创建工单。"
+      "remaining": "专员由本地词表匹配，真实客服队列、人工升级和并行子模型待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent",
@@ -364,7 +398,7 @@
         "eve-scheduled-digest-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "时钟由操作推进，未接入后台定时器或消息推送。"
+      "remaining": "时钟由按钮推进，后台调度、租约和通知渠道待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-simple-agent",
@@ -376,7 +410,7 @@
         "eve-simple-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "测站读数是固定示例，不包含在线天气与 Eve 服务端文件。"
+      "remaining": "测站数据为固定样本，在线天气、服务端文件和供应商 eval 尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-approval-operations-agent",
@@ -424,7 +458,13 @@
         "approval-queue"
       ],
       "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
-      "section": "Human-in-the-Loop"
+      "section": "Human-in-the-Loop",
+      "earlyBlockChecks": {
+        "approval-queue": {
+          "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
+          "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-chat",
@@ -435,8 +475,14 @@
       "localIds": [
         "stream-chat"
       ],
-      "remaining": "可在输入区选本地回复预设并切换样例笔记检索，支持发送、停止、重试及查看匹配笔记。实际模型切换、网络检索和工具事件尚待联接。",
-      "section": "Chat UIs"
+      "remaining": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。 真实模型、流式传输、外部检索和工具事件。",
+      "section": "Chat UIs",
+      "earlyBlockChecks": {
+        "stream-chat": {
+          "observed": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。",
+          "remaining": "真实模型、流式传输、外部检索和工具事件。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-plan",
@@ -460,7 +506,13 @@
         "approval-queue"
       ],
       "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
-      "section": "Human-in-the-Loop"
+      "section": "Human-in-the-Loop",
+      "earlyBlockChecks": {
+        "approval-queue": {
+          "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
+          "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-sources-chat",
@@ -471,8 +523,14 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "输入框、建议查询、可展开来源列表与选中证据已联动；语义检索、合成回答、内嵌引用定位和多轮历史待接入。",
-      "section": "Chat UIs"
+      "remaining": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。 向量检索、基于证据的合成回答、跨对话上下文与持久存储。",
+      "section": "Chat UIs",
+      "earlyBlockChecks": {
+        "retrieval-notebook": {
+          "observed": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
+          "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-task-demo",
@@ -543,8 +601,14 @@
       "localIds": [
         "data-bars"
       ],
-      "remaining": "已提供可编辑的本地柱状图；尚缺模型驱动的图表工具及跨图形更新。",
-      "section": "Artifacts"
+      "remaining": "编辑六个月的收入和支出，核对净额、月度及平均现金消耗和资金跑道；切换折线/柱图，添加月份并导出实际 CSV。 接入真实财务账户、模型分析及远端产物更新。",
+      "section": "Artifacts",
+      "earlyBlockChecks": {
+        "data-bars": {
+          "observed": "编辑六个月的收入和支出，核对净额、月度及平均现金消耗和资金跑道；切换折线/柱图，添加月份并导出实际 CSV。",
+          "remaining": "接入真实财务账户、模型分析及远端产物更新。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-tool",
@@ -844,7 +908,13 @@
         "approval-queue"
       ],
       "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
-      "section": "Human-in-the-Loop"
+      "section": "Human-in-the-Loop",
+      "earlyBlockChecks": {
+        "approval-queue": {
+          "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
+          "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-multiple-choice",
@@ -1335,8 +1405,14 @@
       "localIds": [
         "markdown-brief"
       ],
-      "remaining": "可编写和导出摘要；尚缺模型生成与增量文档更新。",
-      "section": "Artifacts"
+      "remaining": "进入时显示原创文档；编辑标题、摘要与任务，保存修订，下载对应 Markdown，再恢复、关闭和重新打开。 接入模型起草、通用 Markdown 编辑及持久版本库。",
+      "section": "Artifacts",
+      "earlyBlockChecks": {
+        "markdown-brief": {
+          "observed": "进入时显示原创文档；编辑标题、摘要与任务，保存修订，下载对应 Markdown，再恢复、关闭和重新打开。",
+          "remaining": "接入模型起草、通用 Markdown 编辑及持久版本库。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-document-editor",
@@ -1491,8 +1567,14 @@
       "localIds": [
         "format-workbench"
       ],
-      "remaining": "支持 CSV、TSV、JSON 互转、可切换表头的预览和导出。补充 Markdown 导出、分隔符自动探测及异常输入验收。",
-      "section": "Tools & Utilities"
+      "remaining": "在双栏转换器读取带引号的 CSV/TSV、分号表与 JSON 记录，自动识别分隔符及表头，导出转义的 Markdown，拒绝行长不齐的输入。 分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。",
+      "section": "Tools & Utilities",
+      "earlyBlockChecks": {
+        "format-workbench": {
+          "observed": "在双栏转换器读取带引号的 CSV/TSV、分号表与 JSON 记录，自动识别分隔符及表头，导出转义的 Markdown，拒绝行长不齐的输入。",
+          "remaining": "分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/xlsx-csv-export",
@@ -1565,7 +1647,13 @@
         "knowledge-workbench"
       ],
       "remaining": "支持本地关键词检索及引文；缺少持久化向量检索与模型基于上下文回答。",
-      "section": "Tools & Utilities"
+      "section": "Tools & Utilities",
+      "earlyBlockChecks": {
+        "retrieval-notebook": {
+          "observed": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
+          "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-image-ingest",
@@ -1600,8 +1688,14 @@
       "localIds": [
         "chunk-inspector"
       ],
-      "remaining": "已比较定宽、词边界和段落三种切分策略，并按匹配词为查询排名。真实嵌入、余弦相似度及检索质量评估仍待接入。",
-      "section": "Tools & Utilities"
+      "remaining": "输入查询或选择预设，以本地 TF–IDF 稀疏向量及余弦相似度比较三类分块的最佳段落与匹配词；替换原文后可重新查询。 接入学习型语义嵌入，并建立带标注的相关性基准。",
+      "section": "Tools & Utilities",
+      "earlyBlockChecks": {
+        "chunk-inspector": {
+          "observed": "输入查询或选择预设，以本地 TF–IDF 稀疏向量及余弦相似度比较三类分块的最佳段落与匹配词；替换原文后可重新查询。",
+          "remaining": "接入学习型语义嵌入，并建立带标注的相关性基准。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-composite-scorecard",
@@ -1613,7 +1707,13 @@
         "composite-scorecard"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可调权重观察整体评分；真实评估数据与版本持久化待实现。"
+      "remaining": "完整备注可评至 100 分，稀疏备注转入待核。支持按维度调权；权重全为零时要求修正。 评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。",
+      "earlyBlockChecks": {
+        "composite-scorecard": {
+          "observed": "完整备注可评至 100 分，稀疏备注转入待核。支持按维度调权；权重全为零时要求修正。",
+          "remaining": "评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-output-verifier",
@@ -1625,7 +1725,13 @@
         "output-verifier"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可编辑并验证 JSON 答案；真实模型输出、纠正重试和流式校验待验证。"
+      "remaining": "未知来源触发修订，有证据的记录通过；62% 置信声明被拦截，无效 JSON 显示错误，预设重试可得到新记录。 置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。",
+      "earlyBlockChecks": {
+        "output-verifier": {
+          "observed": "未知来源触发修订，有证据的记录通过；62% 置信声明被拦截，无效 JSON 显示错误，预设重试可得到新记录。",
+          "remaining": "置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-loop-breaker",
@@ -1637,7 +1743,13 @@
         "loop-breaker"
       ],
       "section": "Tools & Utilities",
-      "remaining": "支持重复循环与预算判断；真实工具调用中断及可恢复执行待集成。"
+      "remaining": "正常轨迹执行到答复，重复工具调用四步后停止并禁用追加；一步的预算会阻止后续操作。 完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。",
+      "earlyBlockChecks": {
+        "loop-breaker": {
+          "observed": "正常轨迹执行到答复，重复工具调用四步后停止并禁用追加；一步的预算会阻止后续操作。",
+          "remaining": "完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-sub-agent-delegation",
@@ -1661,7 +1773,13 @@
         "best-of-n-judge"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可用本地规则排序候选答案；多模型评委及质量校准待实现。"
+      "remaining": "编辑并排候选，检查平分时保持草稿顺序和首项高亮，清除候选后显示空状态。 候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。",
+      "earlyBlockChecks": {
+        "best-of-n-judge": {
+          "observed": "编辑并排候选，检查平分时保持草稿顺序和首项高亮，清除候选后显示空状态。",
+          "remaining": "候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-infinite-faq",
@@ -1733,7 +1851,13 @@
         "email-tags"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可按主题和正文提取分类；真实邮箱连接、复杂语义与标签同步待实现。"
+      "remaining": "为五封原创邮件打标签，按账务筛选得到两封；将未分类的邮件编辑成排程请求，标签和计数同步变更。 接入真实邮箱及学习型分类器，并校准多标签与歧义输入。",
+      "earlyBlockChecks": {
+        "email-tags": {
+          "observed": "为五封原创邮件打标签，按账务筛选得到两封；将未分类的邮件编辑成排程请求，标签和计数同步变更。",
+          "remaining": "接入真实邮箱及学习型分类器，并校准多标签与歧义输入。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-table-query",
@@ -1745,7 +1869,13 @@
         "table-query"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可筛选库存、排序和汇总；模型生成查询和真实数据源适配待实现。"
+      "remaining": "筛选西区笔记本得一行、共 84 美元；显示不匹配项可检查五行标记，空结果和重置排序均可复验。 本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。",
+      "earlyBlockChecks": {
+        "table-query": {
+          "observed": "筛选西区笔记本得一行、共 84 美元；显示不匹配项可检查五行标记，空结果和重置排序均可复验。",
+          "remaining": "本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-memory",
@@ -1805,7 +1935,13 @@
         "entity-resolution"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可比较组织名称辅助合并判断；跨字段消歧和持久化合并待实现。"
+      "remaining": "比较组织记录，链接、撤销或跳过候选；提高阈值会移除弱匹配，也可在单一来源内找重复记录。 使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。",
+      "earlyBlockChecks": {
+        "entity-resolution": {
+          "observed": "比较组织记录，链接、撤销或跳过候选；提高阈值会移除弱匹配，也可在单一来源内找重复记录。",
+          "remaining": "使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/spreadsheet-agent",
@@ -1884,7 +2020,13 @@
       ],
       "remaining": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
       "section": "Workflows",
-      "license": "MIT"
+      "license": "MIT",
+      "earlyBlockChecks": {
+        "workflow-run": {
+          "observed": "增加可横向滚动的工作流图、可见的条件修订分支、缩放和阶段检查。保留开始、取消、重跑和交接总结。勾选缺少细节，运行并查看质量门和修订输出，再重跑并取消。",
+          "remaining": "基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-input",
@@ -2211,7 +2353,13 @@
         "interrupted-reply"
       ],
       "section": "Answers",
-      "remaining": "可保留并继续本地样例回复；真实网络断线重连与服务端续传待验证。"
+      "remaining": "可保留并继续本地样例回复；真实网络断线重连与服务端续传待验证。",
+      "earlyBlockChecks": {
+        "stream-chat": {
+          "observed": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。",
+          "remaining": "真实模型、流式传输、外部检索和工具事件。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-unavailable",
@@ -2247,7 +2395,13 @@
         "retrieval-notebook"
       ],
       "section": "Answers",
-      "remaining": "可展开样本来源；待补真实文档的段落定位、格式和不存在来源时的处理。"
+      "remaining": "可展开样本来源；待补真实文档的段落定位、格式和不存在来源时的处理。",
+      "earlyBlockChecks": {
+        "retrieval-notebook": {
+          "observed": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
+          "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-actions",
@@ -2284,7 +2438,13 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "可查看父子分支、位置及前后导航并从选中回复创建新分支。流式分支生成、与真实会话绑定和持久化待实现。"
+      "remaining": "可查看父子分支、位置及前后导航并从选中回复创建新分支。流式分支生成、与真实会话绑定和持久化待实现。",
+      "earlyBlockChecks": {
+        "branch-history": {
+          "observed": "回复与展开的编号版本树并列。保留前后导航、从当前回复派生子分支，增加回到父回复和为当前层生成并列回复。打开第二条回复，创建子分支，回到父级后重新生成，再从树上检查子分支。",
+          "remaining": "多条用户消息的分支绑定、真实流式生成及持久化。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thinking-state",
@@ -3309,7 +3469,13 @@
         "approval-queue"
       ],
       "section": "Approvals",
-      "remaining": "已演示对话背景、可编辑参数、倒计时、拒绝理由、快捷键和决定回执；独立高风险操作状态、服务端授权、幂等执行与持久化审计待验收。"
+      "remaining": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。 服务端鉴权、真实执行、持久审计和幂等重试。",
+      "earlyBlockChecks": {
+        "approval-queue": {
+          "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
+          "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/generative-form",
@@ -3334,7 +3500,13 @@
         "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "结构化输入支持校验并记录本地批准或拒绝。服务端授权、真实工具执行及持久化审计待接入。"
+      "remaining": "结构化输入支持校验并记录本地批准或拒绝。服务端授权、真实工具执行及持久化审计待接入。",
+      "earlyBlockChecks": {
+        "approval-queue": {
+          "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
+          "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/guardrail-notice",

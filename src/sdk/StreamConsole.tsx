@@ -20,25 +20,30 @@ export function StreamConsole() {
     void sendMessage({ text: text.trim() })
   }
 
-  return <section className="sdk-stream" aria-label="SDK stream console">
-    <header><strong>Stream console</strong><span role="status">{busy ? 'Streaming' : 'Local transport'}</span></header>
-    {messages.length === 0 && <div className="sdk-stream-empty">
-      <p>Stream a local reply</p>
-      <div>{suggestions.map(text => <button key={text} type="button" onClick={() => submit(text)}>{text}</button>)}</div>
-    </div>}
+  return <section className="sdk-stream sdk-prompt-stage" aria-label="SDK stream console">
+    <header className="sdk-prompt-heading">
+      <div className="sdk-prompt-tools" aria-label="Sample questions">{suggestions.map((text, index) =>
+        <button key={text} aria-label={text} title={text} type="button" disabled={busy} onClick={() => submit(text)}>
+          <span aria-hidden="true">{['✦', '◌', '⌁'][index]}</span>
+        </button>
+      )}</div>
+      <h3>Stream a reply</h3>
+      <p>Watch a local SDK response arrive a few words at a time.</p>
+      <span className="sdk-visually-hidden" role="status">{busy ? 'Streaming' : 'Local transport'}</span>
+    </header>
     {messages.length > 0 && <ol aria-label="Conversation">{messages.map(message =>
       <li key={message.id}><b>{message.role === 'user' ? 'You' : 'Local assistant'}</b>
         {message.parts.map((part, index) => part.type === 'text' && <span key={index}>{part.text}</span>)}
       </li>)}</ol>}
     {error && <p role="alert">{error.message}</p>}
     <form onSubmit={event => { event.preventDefault(); submit(draft) }}>
-      <label htmlFor={inputId}>Message</label>
+      <label className="sdk-visually-hidden" htmlFor={inputId}>Message</label>
       <textarea id={inputId} rows={3} value={draft} maxLength={maxPrompt} onChange={event => setDraft(event.target.value)}
-        onKeyDown={event=>{if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {event.preventDefault();submit(draft)}}}
+        onKeyDown={event=>{if (!event.nativeEvent.isComposing && (event.metaKey || event.ctrlKey) && event.key === 'Enter') {event.preventDefault();submit(draft)}}}
         placeholder="Ask about streaming or retries…" />
-      <div><small>{draft.length}/{maxPrompt}</small>
-        {busy ? <button key="stop" type="button" onClick={() => void stop()}>Stop</button>
-          : <button key="send" type="submit" disabled={!draft.trim()}>Send</button>}</div>
+      <div className="sdk-submit-row"><small>{draft.length}/{maxPrompt}</small>
+        {busy ? <button key="stop" aria-label="Stop" title="Stop" type="button" onClick={() => void stop()}>■</button>
+          : <button key="send" aria-label="Send" title="Send" type="submit" disabled={!draft.trim()}>↑</button>}</div>
     </form>
     {!busy && messages.length > 0 && <button className="sdk-stream-retry" type="button" onClick={() => void regenerate()}>Regenerate reply</button>}
   </section>

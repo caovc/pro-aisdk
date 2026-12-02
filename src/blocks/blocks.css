@@ -121,7 +121,7 @@
   color: var(--ink);
 }
 
-.fwb-transcript, .fwb-steps, .fwb-sources { margin: 0; padding: 0; list-style: none; }
+.fwb-transcript, .fwb-sources { margin: 0; padding: 0; list-style: none; }
 .fwb-transcript { display: grid; gap: .9rem; max-height: 25rem; overflow-y: auto; }
 .fwb-transcript li { display: grid; gap: .45rem; }
 
@@ -290,34 +290,6 @@
 .fwb-branch-index { padding-inline-start: 1.4rem; }
 .fwb-branch-index button[aria-current="true"] { color: var(--accent); border-color: var(--accent); }
 
-.fwb-steps { margin: -.5rem 0 1rem; }
-.fwb-steps li { display: flex; justify-content: space-between; gap: .6rem; border-bottom: 1px solid var(--line); padding: .65rem 0; }
-.fwb-steps li p { margin: .2rem 0 0; color: var(--muted); font-size: .88rem; }
-.fwb-steps [data-step] { flex-shrink: 0; }
-.fwb-steps [data-step="Done"], .fwb-steps [data-step="Running"] { color: var(--accent); }
-
-.fwb-flow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: .65rem;
-  margin-top: 0;
-  padding: .7rem;
-  border-radius: 10px;
-  background: var(--accent-soft);
-}
-.fwb-flow li {
-  display: grid;
-  align-content: start;
-  justify-content: start;
-  gap: .38rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: .65rem .68rem;
-  background: var(--paper, var(--surface));
-}
-.fwb-flow li [data-step] { order: -1; }
-.fwb-flow li > p.fwb-quality { font-size: .76rem; color: var(--accent); }
-
 .fwb-code {
   margin: 0 0 .65rem;
   padding: .9rem;
@@ -330,3 +302,93 @@
   overflow-wrap: anywhere;
 }
 .fwb-error { color: #a52b16; font-weight: 700; }
+
+.fwb-chat-body,.fwb-inquiry { display: grid; grid-template-rows: minmax(0,1fr) auto; gap: .7rem; }
+.fwb-chat-stage { min-height: 19.5rem; display: grid; }
+.fwb-chat-stage .fwb-empty {
+  max-width: 35rem;
+  justify-self: center;
+  align-self: start;
+  margin-top: clamp(1rem,4vw,3.6rem);
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+.fwb-desk-mark {
+  display: inline-block;
+  width: 31px;
+  height: 31px;
+  margin-bottom: .45rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent) 0 35%, transparent 36% 64%, var(--accent) 65%), var(--accent-soft);
+}
+.fwb-chat-stage .fwb-empty .fwb-actions { justify-content: center; }
+.fwb-chat-composer { margin: 0; padding: .72rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-subtle); }
+.fwb-chat-composer .fwb-primary { margin-inline-start: auto; }
+.fwb-chat-body > .fwb-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fwb-chat-body > .fwb-status:not(:empty) { margin: 0; }
+.fwb-chat-stage .fwb-transcript { align-content: start; max-height: 24rem; padding: .3rem .2rem; }
+.fwb-chat-stage .fwb-transcript .fwb-message { max-width: 92%; justify-self: start; }
+.fwb-chat-stage .fwb-transcript .fwb-user,.fwb-notebook-exchange .fwb-user,.fwb-branch-desk .fwb-user {
+  justify-self: end;
+  width: fit-content;
+  max-width: 92%;
+  border: 0;
+  border-radius: 10px 10px 3px 10px;
+  background: var(--accent-soft);
+}
+.fwb-notebook-stage { display: grid; align-content: start; min-height: 17rem; }
+.fwb-notebook-exchange { display: grid; gap: .4rem; margin-block-end: .5rem; }
+.fwb-notebook-reply { padding: 0 .35rem; max-width: 42rem; }
+.fwb-notebook-reply .fwb-evidence { margin: .25rem 0 .5rem; }
+.fwb-source-panel[open] { padding: .5rem; border: 1px solid var(--line); border-radius: 8px; }
+.fwb-source-detail { padding-top: .4rem; }
+.fwb-source-detail p { margin: .15rem 0 0; }
+.fwb-cited-excerpt { margin: 0 0 .55rem; }
+.fw-block .fwb-citation { min-height: 1.5rem; padding: .04rem .35rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: .75rem; }
+.fwb-inquiry-prompts button { min-height: 2rem; border-radius: 99px; font-size: .78rem; }
+.fwb-past-queries[open] { padding: .5rem; border: 1px dashed var(--line); border-radius: 8px; }
+.fwb-review-scenarios { padding: .2rem 0 .55rem; justify-content: center; }
+.fwb-review-scenarios button { min-height: 2.15rem; border-radius: 99px; }
+.fwb-approval .fwb-request { margin-inline-start: auto; width: fit-content; max-width: 92%; padding: .46rem .75rem; border: 0; border-radius: 9px 9px 3px 9px; background: var(--surface-subtle); }
+.fwb-argument-preview { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .8rem; font-size: .83rem; }
+.fwb-argument-preview span { color: var(--muted); }
+.fwb-approval-card[data-impact=true] { border-color: #a75341; }
+.fw-block .fwb-impact-confirm { padding: .55rem; border-radius: 7px; background: #fff1eb; color: #7b3428; }
+.fwb-branch-layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: start; gap: .8rem; margin-block-start: .75rem; }
+.fwb-branch-layout .fwb-tab-row { margin: 0 0 .65rem; }
+.fwb-branch-layout .fwb-tab-row + .fwb-message { margin-bottom: .55rem; }
+.fwb-branch-reply { min-width: 0; }
+.fwb-branch-tree { margin: 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-subtle); }
+.fwb-branch-tree .fwb-branch-index { list-style: none; margin: .35rem 0 0; padding-inline-start: 0; display: grid; gap: .25rem; }
+.fwb-branch-tree .fwb-branch-index .fwb-branch-index { border-inline-start: 1px solid var(--line); margin-inline-start: .6rem; padding-inline-start: .45rem; }
+.fwb-branch-tree button { display: flex; gap: .42rem; min-height: 1.8rem; text-align: start; width: 100%; padding: .22rem .38rem; }
+.fwb-branch-tree button small { color: var(--muted); }
+.fwb-branch-tree button[aria-current=true] { background: var(--accent-soft); }
+.fwb-record-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: start; gap: .88rem; }
+.fwb-record-result { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 9px; min-height: 9rem; padding: .85rem; }
+.fwb-record-result .fwb-log { margin: 0; }
+.fwb-record-result .fwb-message { background: var(--surface); }
+.fwb-schema-button { justify-self: start; }
+.fwb-schema { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .2rem .45rem; margin: 0; font-size: .8rem; }
+.fwb-schema dt { font-family: var(--mono,monospace); }
+.fwb-schema dd { margin: 0; color: var(--muted); }
+.fwb-flow-viewport { overflow: auto; border: 1px solid var(--line); border-radius: 9px; padding: .7rem; background: radial-gradient(#d7d5e2 1px,transparent 1px) 0 0 / 13px 13px, var(--surface-subtle); }
+.fwb-graph { list-style: none; padding: 0; min-width: 35rem; margin: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1.8rem .9rem; align-items: stretch; }
+.fwb-graph li { min-width: 0; position: relative; grid-row: 2; display: grid; }
+.fwb-graph li[data-node=revision] { grid-row: 1; grid-column: 3 / span 2; width: 80%; justify-self: end; }
+.fwb-graph li[data-node=revision]::after { position: absolute; content: ''; width: 40%; height: 1.75rem; border-bottom: 1px dashed #81759e; border-inline-end: 1px dashed #81759e; right: 12%; top: 100%; pointer-events: none; }
+.fwb-graph li:not([data-node=finish],[data-node=revision])::after { position: absolute; width: .9rem; height: 1px; background: #81759e; content: ''; inset-inline-start: 100%; top: 50%; pointer-events: none; }
+.fwb-graph li button { display: grid; text-align: start; align-content: start; gap: .2rem; min-height: 3.7rem; padding: .42rem .48rem; }
+.fwb-graph li[data-conditional=true] button { border-style: dashed; }
+.fwb-graph [data-step="Running"],.fwb-graph [data-step="Passed"],.fwb-graph [data-step="Done"] { color: var(--accent); }
+.fwb-graph [data-step="Revision needed"] { color: #913c23; }
+.fwb-workflow .fwb-graph-controls { margin-block: .65rem; }
+.fwb-workflow .fwb-graph-controls button { min-height: 1.9rem; }
+.fwb-node-detail { margin-block: .55rem .7rem; }
+@media (max-width: 640px) {
+  .fwb-chat-stage { min-height: 13rem; }
+  .fwb-notebook-stage { min-height: 12rem; }
+  .fwb-branch-layout,.fwb-record-layout { grid-template-columns: minmax(0,1fr); }
+  .fwb-chat-composer .fwb-primary { margin-inline-start: 0; }
+}

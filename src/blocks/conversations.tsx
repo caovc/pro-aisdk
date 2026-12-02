@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { findSources } from './notebook'
 
@@ -34,12 +34,20 @@ function startExchange(prompt: string, preset: Exchange['preset'], searched: boo
 
 export function StreamingChat() {
   const promptId = useId()
+  const composer = useRef<HTMLFormElement>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const transcript = useRef<HTMLOListElement>(null)
+  const follow = useRef(true)
   const [prompt, setPrompt] = useState('')
   const [preset, setPreset] = useState<Exchange['preset']>('Field desk')
   const [search, setSearch] = useState(false)
   const [exchanges, setExchanges] = useState<Exchange[]>([])
   const active = exchanges.at(-1)
   const running = active?.state === 'streaming'
+
+  useLayoutEffect(() => {
+    if (follow.current && transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight
+  }, [exchanges])
 
   useEffect(() => {
     if (!running) return
@@ -58,6 +66,7 @@ export function StreamingChat() {
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!prompt.trim() || running) return
+    follow.current = true
     setExchanges(items => [...items, startExchange(prompt.trim(), preset, search)])
     setPrompt('')
   }
@@ -70,22 +79,42 @@ export function StreamingChat() {
   }
 
   function retry() {
+    follow.current = true
     setExchanges(items => {
       const latest = items.at(-1)
       return latest && latest.state !== 'streaming' ? [...items.slice(0, -1), startExchange(latest.prompt, latest.preset, latest.searched)] : items
     })
   }
 
-  return <section className="fw-block" aria-label="Streaming chat demo">
+  function resume() {
+    follow.current = true
+    setExchanges(items => {
+      const latest = items.at(-1)
+      return latest?.state === 'stopped' ? [...items.slice(0, -1), { ...latest, state: 'streaming' }] : items
+    })
+  }
+
+  return <section className="fw-block fwb-chat-desk" aria-label="Streaming chat demo">
     <header className="fwb-head"><h3>Field desk</h3><span>Local simulation</span></header>
-    <div className="fwb-body">
+    <div className="fwb-body fwb-chat-body">
+      <div className="fwb-chat-stage">
       {exchanges.length === 0 ? <div className="fwb-empty">
-        <p>Try a fieldwork prompt to watch the response arrive in parts.</p>
-        <div className="fwb-actions">{examplePrompts.map(label => <button type="button" key={label} onClick={() => setPrompt(label)}>{label}</button>)}</div>
-      </div> : <ol className="fwb-transcript" aria-label="Conversation">
+        <span className="fwb-desk-mark" aria-hidden="true" />
+        <h4>What are you working on?</h4>
+        <p>Draft a note or ask the local notebook for references.</p>
+        <div className="fwb-actions" aria-label="Example fieldwork prompts">{examplePrompts.map(label => <button type="button" key={label} onClick={() => {
+          setPrompt(label)
+          input.current?.focus()
+        }}>{label}</button>)}</div>
+      </div> : <ol className="fwb-transcript" aria-label="Conversation" ref={transcript} onScroll={event => {
+        const panel = event.currentTarget
+        follow.current = panel.scrollHeight - panel.scrollTop - panel.clientHeight < 40
+      }}>
         {exchanges.map((exchange, index) => <li key={index}>
           <div className="fwb-message fwb-user"><strong>You</strong><p>{exchange.prompt}</p></div>
-          <div className="fwb-message"><strong>{exchange.preset}</strong><p>{exchange.visible ? exchange.text.slice(0, exchange.visible) : exchange.state === 'stopped' ? 'Stopped before the response arrived.' : 'Preparing response…'}</p>
+          <div className="fwb-message"><strong>{exchange.preset}</strong>
+            {exchange.searched && exchange.state === 'streaming' ? <p className="fwb-meta">Consulting the local notebook…</p> : null}
+            <p>{exchange.visible ? exchange.text.slice(0, exchange.visible) : exchange.state === 'stopped' ? 'Stopped before the response arrived.' : 'Preparing response…'}</p>
             {exchange.state === 'done' && exchange.searched ? exchange.references.length ? <details className="fwb-evidence">
               <summary>Notebook sources · {exchange.references.length}</summary>
               <ul>{exchange.references.map(source => <li key={source.id}><strong>{source.title}</strong><p>{source.excerpt}</p></li>)}</ul>
@@ -93,10 +122,15 @@ export function StreamingChat() {
           </div>
         </li>)}
       </ol>}
-      <p className="fwb-status" role="status">{running ? 'Response streaming' : active?.state === 'stopped' ? 'Response stopped' : active ? 'Response complete' : ''}</p>
-      <form className="fwb-form" onSubmit={submit}>
+      </div>
+      <form className="fwb-form fwb-chat-composer" onSubmit={submit} ref={composer}>
         <label htmlFor={promptId}>Message</label>
-        <textarea id={promptId} rows={2} maxLength={500} placeholder="What are you working on?" value={prompt} onChange={event => setPrompt(event.target.value)} />
+        <textarea ref={input} id={promptId} rows={2} maxLength={500} placeholder="Enter a prompt" value={prompt} onChange={event => setPrompt(event.target.value)}
+          onKeyDown={event => {
+            if (event.nativeEvent.isComposing || event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return
+            event.preventDefault()
+            composer.current?.requestSubmit()
+          }} />
         <div className="fwb-actions">
           <label className="fwb-control"><input type="checkbox" checked={search} onChange={event => setSearch(event.target.checked)} /> Search notebook</label>
           <label className="fwb-control">Reply preset
@@ -106,9 +140,11 @@ export function StreamingChat() {
           </label>
           <button className="fwb-primary" disabled={!prompt.trim() || running}>Send message</button>
           {running ? <button type="button" onClick={stop}>Stop response</button> : active ? <button type="button" onClick={retry}>Retry response</button> : null}
+          {active?.state === 'stopped' ? <button type="button" onClick={resume}>Resume response</button> : null}
           {active && !running ? <button type="button" onClick={() => setExchanges([])}>Clear chat</button> : null}
         </div>
       </form>
+      <p className="fwb-status" role="status">{running ? 'Response streaming' : active?.state === 'stopped' ? 'Response stopped' : active ? 'Response complete' : ''}</p>
     </div>
   </section>
 }
@@ -132,8 +168,9 @@ function BranchIndex({ items, parentId, selected, onSelect }: {
   onSelect: (id: number) => void
 }) {
   const siblings = items.filter(item => item.parentId === parentId)
-  return siblings.length ? <ol className="fwb-branch-index">{siblings.map(item => <li key={item.id}>
-    <button type="button" aria-current={selected === item.id ? 'true' : undefined} onClick={() => onSelect(item.id)}>Open branch: {item.label}</button>
+  return siblings.length ? <ol className="fwb-branch-index">{siblings.map((item, index) => <li key={item.id}>
+    <button type="button" aria-label={`Open branch: ${item.label}`} aria-current={selected === item.id ? 'true' : undefined}
+      onClick={() => onSelect(item.id)}><small>{index + 1}</small><span>{item.label}</span></button>
     <BranchIndex items={items} parentId={item.id} selected={selected} onSelect={onSelect} />
   </li>)}</ol> : null
 }
@@ -145,35 +182,48 @@ export function BranchHistory() {
   const [idea, setIdea] = useState('')
   const branch = branches.find(item => item.id === selected)!
   const parent = branches.find(item => item.id === branch.parentId)
+  const siblings = branches.filter(item => item.parentId === branch.parentId)
+  const childCount = branches.filter(item => item.parentId === selected).length
   const position = branches.indexOf(branch)
+
+  function add(label: string, body: string, parentId?: number) {
+    const id = branches.length + 1
+    setBranches([...branches, { id, parentId, label, body }])
+    setSelected(id)
+  }
 
   function addBranch(event: FormEvent) {
     event.preventDefault()
     const label = idea.trim()
     if (!label) return
-    const id = branches.length + 1
-    setBranches([...branches, { id, parentId: selected, label, body: `For “${label}”, write a brief proposal and bring it to the next field review. Ask one teammate to identify the first assumption to test.` }])
-    setSelected(id)
+    add(label, `For “${label}”, write a brief proposal and bring it to the next field review. Ask one teammate to identify the first assumption to test.`, selected)
     setIdea('')
   }
 
-  return <section className="fw-block" aria-label="Conversation branches demo">
+  return <section className="fw-block fwb-branch-desk" aria-label="Conversation branches demo">
     <header className="fwb-head"><h3>Alternative replies</h3><span>{branches.length} versions</span></header>
     <div className="fwb-body">
       <div className="fwb-message fwb-user"><strong>Shared prompt</strong><p>How should we run the first field pilot?</p></div>
+      <div className="fwb-branch-layout">
+      <div className="fwb-branch-reply">
       <div className="fwb-actions fwb-tab-row" aria-label="Reply versions">
-        {branches.map(item => <button type="button" key={item.id} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}>{item.label}</button>)}
+        {siblings.map(item => <button type="button" key={item.id} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}>{item.label}</button>)}
       </div>
       <div className="fwb-message" aria-live="polite"><strong>{branch.label}</strong><p>{branch.body}</p></div>
       <div className="fwb-actions fwb-tab-row" aria-label="Branch navigation">
         <button type="button" disabled={position === 0} onClick={() => setSelected(branches[position - 1].id)}>Previous</button>
         <span className="fwb-meta">{position + 1} / {branches.length}</span>
         <button type="button" disabled={position + 1 === branches.length} onClick={() => setSelected(branches[position + 1].id)}>Next</button>
-        {parent ? <span className="fwb-meta">Forked from {parent.label}</span> : null}
+        {parent ? <button type="button" onClick={() => setSelected(parent.id)}>Back to {parent.label}</button> : null}
+        <button type="button" onClick={() => add(`Another reply ${branches.length + 1}`,
+          `An alternative to “${branch.label}”: choose one observation from the first visit and review it with a teammate before expanding.`, branch.parentId)}>Regenerate reply</button>
       </div>
-      <details className="fwb-evidence"><summary>Branch history</summary>
+      <p className="fwb-meta">{parent ? `Forked from ${parent.label} · ` : ''}{childCount} {childCount === 1 ? 'child branch' : 'child branches'}</p>
+      </div>
+      <details className="fwb-evidence fwb-branch-tree" open><summary>Branch history</summary>
         <BranchIndex items={branches} selected={selected} onSelect={setSelected} />
       </details>
+      </div>
       <form className="fwb-form" onSubmit={addBranch}>
         <label htmlFor={ideaId}>New direction</label>
         <input id={ideaId} placeholder="e.g. Remote walkthrough" maxLength={60} value={idea} onChange={event => setIdea(event.target.value)} />

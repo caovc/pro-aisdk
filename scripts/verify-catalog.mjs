@@ -16,6 +16,12 @@ try {
 }
 const ids = new Set(catalog.map(item => item.id))
 assert.equal(ids.size, catalog.length, 'Every published example needs a unique route.')
+// The first gallery contained 51 Blocks. Keep every historical URL reachable as the catalog grows.
+const earlyLog = await readFile(resolve(root, 'docs/EARLY-BLOCKS.md'), 'utf8')
+const earlyIds = [...earlyLog.matchAll(/^\| \[[^\]]+\]\(https:\/\/caovc\.github\.io\/pro-aisdk\/#([a-z0-9-]+)\)/gm)].map(match => match[1])
+assert.equal(new Set(earlyIds).size, 51, 'Every baseline Block needs an entry in the historical review.')
+for (const id of earlyIds) assert.ok(catalog.some(entry => entry.id === id && entry.group === 'Blocks'), 'Lost historical Block #' + id)
+await access(resolve(root, 'public/qa/early-blocks.pdf'))
 const upstream = new Set(inventory.entries.map(row => row.url))
 assert.equal(upstream.size, inventory.entries.length, 'Every reference must appear once in the development ledger.')
 for (const row of inventory.entries) {
@@ -25,7 +31,7 @@ const expected = catalog.filter(item => item.group !== 'Templates').map(item => 
 const recorded = visual.entries.map(item => item.localId).sort()
 assert.deepEqual(recorded, expected, 'The visual ledger must cover exactly the published Block and Component routes.')
 assert.equal(visual.summary.routes, expected.length)
-const previews = catalog.filter(item => item.directory !== 'live')
+const previews = catalog
 await Promise.all(previews.map(item => access(resolve(root,'public/previews/' + item.id + '.webp'))))
 for (const row of visual.entries) {
   assert.ok(row.evidence?.trim() && row.remaining?.trim(), row.localId + ' is missing visual observations or the remaining scope.')

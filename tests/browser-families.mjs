@@ -10,6 +10,11 @@ const suites = [
   ['SDK tools, citations and prompt editing', 'src/chat-patterns/browser-check.mjs'],
   ['Agent and utility workflows', 'src/agent-utilities/browser-check.mjs', ...(extended ? [] : ['ai-pdf-ingest', 'xlsx-csv-export', 'local-image-ingest', 'local-image-search'])],
   ...(extended ? [
+    ['First-release conversational Blocks', 'src/blocks/browser-check.mjs'],
+    ['Early decision engines', 'src/decisions/decisions.browser.mjs'],
+    ['Workflow diagram playback', 'src/free-blocks/previews/workflows.browser.mjs'],
+    ['Early data artifacts', 'src/artifacts/browser-check.mjs'],
+    ['Waveform playback and transcription', 'src/free-blocks/previews/audio.browser.mjs'],
     ['Application templates', 'src/templates/browser-check.mjs'],
     ['Workspace administration', 'src/admin-patterns/browser-check.mjs'],
     ['Workspace screens and settings', 'src/workspace-patterns/browser-check.mjs'],
@@ -21,9 +26,9 @@ const suites = [
 ]
 
 const base = process.env.SMOKE_BASE_PATH ?? '/'
-const server = await preview({ base, preview: { host: '127.0.0.1', port: 0 } })
+const server = process.env.SMOKE_SITE_URL ? null : await preview({ base, preview: { host: '127.0.0.1', port: 0 } })
 try {
-  const site = server.resolvedUrls.local[0]
+  const site = process.env.SMOKE_SITE_URL || server.resolvedUrls.local[0]
   const env = {
     ...process.env,
     CHROMIUM_PATH: process.env.CHROMIUM_PATH || chromium.executablePath(),
@@ -44,5 +49,5 @@ try {
     })
   }
 } finally {
-  await server.close()
+  await server?.close()
 }

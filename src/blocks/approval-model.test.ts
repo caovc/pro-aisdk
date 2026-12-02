@@ -44,3 +44,24 @@ test('viewing receipts preserves the draft and removing a timer keeps the draft 
   assert.equal(untimed.draft?.deadline, null)
   assert.equal(updateApproval(untimed, { type: 'tick', now: 20000 }).records.length, 0)
 })
+
+test('high-impact decisions require acknowledgement and retain the scenario in the receipt', () => {
+  const result = updateApproval(initialApproval, { type: 'scenario', scenario: 'high-impact', now: 100 })
+  assert.equal(updateApproval(result, { type: 'decide', outcome: 'approved', now: 100 }), result)
+  const confirmed = updateApproval(result, { type: 'acknowledge', value: true })
+  const approved = updateApproval(confirmed, { type: 'decide', outcome: 'approved', now: 100 })
+  assert.equal(approved.records[0].scenario, 'high-impact')
+  assert.equal(approved.records[0].outcome, 'approved')
+  assert.equal(updateApproval(approved, { type: 'restart' }).draft?.acknowledged, undefined)
+})
+
+test('the timed scenario starts once and expires while a receipt is open', () => {
+  const timed = updateApproval(initialApproval, { type: 'scenario', scenario: 'timed', now: 100 })
+  const again = updateApproval(timed, { type: 'scenario', scenario: 'timed', now: 250 })
+  assert.equal(again.draft?.deadline, 100 + reviewSeconds * 1000)
+  const showingReceipts = updateApproval(again, { type: 'view', view: 'approved' })
+  const expired = updateApproval(showingReceipts, { type: 'tick', now: 100 + reviewSeconds * 1000 })
+  assert.equal(expired.view, 'approved')
+  assert.equal(expired.records[0].scenario, 'timed')
+  assert.equal(expired.records[0].outcome, 'expired')
+})

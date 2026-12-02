@@ -27,9 +27,6 @@
 
 .sdk-stream header strong { font-weight: 670; }
 .sdk-stream header span, .sdk-stream small, .sdk-stream li b { color: var(--muted, #5f6269); font-size: .82rem; }
-.sdk-stream-empty { flex: 1; }
-.sdk-stream-empty p { font-weight: 650; margin: 24px 0 4px; }
-.sdk-stream-empty div { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 22px; }
 .sdk-stream ol { padding: 0; list-style: none; max-height: 18rem; overflow: auto; margin: 16px 0; }
 .sdk-stream li { padding: 10px 12px; display: grid; gap: 4px; border-radius: 8px; }
 .sdk-stream li:nth-child(odd) { background: var(--surface-subtle, #f7f7f9); }
@@ -58,3 +55,35 @@
 
 .sdk-stream form button:enabled:hover { filter: brightness(.92); }
 .sdk-stream .sdk-stream-retry { margin-top: 10px; align-self: flex-start; }
+
+.sdk-stream.sdk-prompt-stage, .sdk-gateway {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  border: 0;
+  padding: clamp(12px, 4vw, 30px) 0;
+  background: transparent;
+}
+.preview > .sdk-stream.sdk-prompt-stage { background: transparent; }
+.sdk-prompt-stage .sdk-prompt-heading { display: grid; justify-items: center; justify-content: center; gap: 6px; border: 0; padding: 0; text-align: center; }
+.sdk-prompt-heading h3 { margin: 3px 0 0; font-size: 1.12rem; font-weight: 650; letter-spacing: -.025em; }
+.sdk-prompt-heading p { margin: 0; font-size: .85rem; color: #6b6b72; }
+.sdk-prompt-tools { display: flex; gap: 5px; }
+.sdk-prompt-tools button { display: grid; place-items: center; width: 27px; height: 27px; min-height: 0; padding: 0; border-radius: 7px; }
+.sdk-prompt-stage header .sdk-prompt-tools span { color: #34363d; font-size: 1rem; line-height: 1; }
+.sdk-prompt-stage form { gap: 0; margin-top: 1.8rem; padding: 8px; border: 1px solid #dcdce1; border-radius: 10px; background: white; box-shadow: 0 1px 3px #17171b08; }
+.sdk-prompt-stage form:focus-within { border-color: #9398c2; }
+.sdk-prompt-stage textarea { min-height: 58px; padding: 5px; border: 0; color: #242429; background: transparent; resize: vertical; outline: none; font-size: .9rem; }
+.sdk-prompt-stage form .sdk-submit-row { justify-content: flex-end; gap: 8px; }
+.sdk-submit-row small { font-size: .73rem; font-variant-numeric: tabular-nums; }
+.sdk-prompt-stage .sdk-submit-row button { display: grid; place-items: center; width: 28px; height: 28px; min-height: 0; border: 0; border-radius: 7px; padding: 0; background: #5169ce; color: #fff; font-size: 16px; }
+.sdk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sdk-gateway .fw-free-basic { min-height: auto; padding: 0; gap: 1.3rem; background: transparent; }
+.gateway-setup { margin-top: 22px; color: #64666c; font-size: .8rem; }
+.gateway-setup summary { cursor: pointer; }
+.gateway-setup pre { padding: 10px 13px; border: 1px solid #e2e3e7; border-radius: 8px; background: #fff; }
+.gateway-mode { display: flex; gap: 4px; margin-bottom: 15px; }
+.gateway-mode button { border: 1px solid #dcdce2; border-radius: 7px; background: white; padding: 5px 9px; }
+.gateway-mode button[aria-pressed="true"] { background: #eeeef4; }
+
+.sdk-gateway .sdk-prompt-tools { justify-content: center; margin-bottom: 8px; }
+.sdk-gateway .sdk-prompt-tools button { padding: 0; }

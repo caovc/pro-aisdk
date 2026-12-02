@@ -24,6 +24,18 @@ export function scorecard(rows: {value:number;weight:number}[]) {
   if (!total) return null
   return Math.round(rows.reduce((s,r) => s+r.value*r.weight,0)/total)
 }
+export function assessReleaseNote(note: string) {
+  const terms = new Set(words(note))
+  const checks = [
+    [['migration', 'schema', 'api', 'endpoint', 'index'], ['version', 'route', 'table', 'database'], ['metric', 'latency', 'request', 'records']],
+    [['adds', 'fixes', 'updates', 'removes', 'limits'], ['because', 'to', 'so'], ['users', 'teams', 'clients', 'operators']],
+    [['rollout', 'rotate', 'flag', 'gradual'], ['test', 'tested', 'verified', 'check'], ['rollback', 'revert', 'restore']],
+  ]
+  return checks.map((groups) => {
+    const count = groups.filter((group) => group.some((term) => terms.has(term))).length
+    return Math.round(100 * count / groups.length)
+  })
+}
 export function judgeCandidates(brief:string, candidates:string[]) {
   const required = new Set(words(brief))
   return candidates.map((text,index) => {
@@ -77,11 +89,15 @@ function trigrams(name:string) {
   const padded='  '+clean+'  '
   return new Set(Array.from({length:padded.length-2},(_,i)=>padded.slice(i,i+3)))
 }
-export function matchEntities(names:string[], threshold:number) {
-  const rows = names.map(s=>s.trim()).filter(Boolean).map(name=>({name,parts:trigrams(name)}))
-  return rows.flatMap((left,i)=>rows.slice(i+1).map(right=>({
-    left:left.name, right:right.name,
-    similarity:Math.round(200*intersects(left.parts,right.parts)/(left.parts.size+right.parts.size||1))
+function entitySimilarity(left: Set<string>, right: Set<string>) {
+  return Math.round(200 * intersects(left, right) / (left.size + right.size || 1))
+}
+export function matchEntities(names:string[], threshold:number, directory?:string[]) {
+  const prepare = (records: string[]) => records.map(s=>s.trim()).filter(Boolean).map(name=>({name,parts:trigrams(name)}))
+  const rows = prepare(names)
+  const reference = directory ? prepare(directory) : undefined
+  return rows.flatMap((left,i)=>(reference ?? rows.slice(i+1)).map(right=>({
+    left:left.name, right:right.name, similarity:entitySimilarity(left.parts, right.parts)
   }))).filter(r=>r.similarity>=threshold).sort((a,b)=>b.similarity-a.similarity)
 }
 export const table = [
@@ -89,8 +105,12 @@ export const table = [
   {item:'Paper',site:'North',quantity:25,price:4},{item:'Binder',site:'West',quantity:10,price:9},
   {item:'Pencil',site:'South',quantity:32,price:2},{item:'Notebook',site:'West',quantity:6,price:14},
 ]
-export function queryTable(site:string,minQuantity:number,order:'quantity'|'value') {
-  const rows = table.filter(r=>(site==='All' || r.site===site) && r.quantity>=minQuantity).map(r=>({...r,value:r.quantity*r.price}))
+export function queryTable(site:string,minQuantity:number,order:'quantity'|'value',phrase='') {
+  const terms = words(phrase)
+  const rows = table.filter(r => {
+    const text = words(r.item + ' ' + r.site).join(' ')
+    return (site === 'All' || r.site === site) && r.quantity >= minQuantity && terms.every((term) => text.includes(term))
+  }).map(r=>({...r,value:r.quantity*r.price}))
     .sort((a,b)=>b[order]-a[order] || a.item.localeCompare(b.item))
   return {rows, total:rows.reduce((n,r)=>n+r.value,0)}
 }

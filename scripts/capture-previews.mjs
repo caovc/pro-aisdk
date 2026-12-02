@@ -15,20 +15,20 @@ const vite = await createServer({ root, server: { middlewareMode: true, hmr: fal
 let entries
 try {
   const { groups } = await vite.ssrLoadModule('/src/library.ts')
-  entries = groups.flatMap(group => group.entries).filter(entry =>
-    entry.directory !== 'live')
+  entries = groups.flatMap(group => group.entries)
 } finally {
   await vite.close()
 }
 if (requested.size) {
   entries = entries.filter(entry => requested.has(entry.id))
-  if (entries.length !== requested.size) throw new Error('Unknown or source-only entry requested.')
+  if (entries.length !== requested.size) throw new Error('Unknown entry requested.')
 }
 
 async function setDemoState(id, view) {
-  if (id === 'sdk-stream') {
-    await view.getByRole('button', { name: 'How do I stop?' }).click()
-    await view.getByRole('button', { name: 'Regenerate reply' }).waitFor()
+  if (['free-basics-transcribe-openai', 'free-basics-transcribe-elevenlabs'].includes(id)) {
+    await view.locator('.fwa-seek input:enabled').waitFor()
+  } else if (['ai-agents-routing', 'ai-chat-agent-multi-step-tool-pattern', 'ai-chat-agent-evaluator-optimizer-pattern', 'sub-agent-orchestrator'].includes(id)) {
+    await view.locator('.au-pattern-output').waitFor()
   } else if (id === 'stream-chat') {
     await view.getByRole('textbox').fill('Plan a studio review')
     await view.getByRole('button', { name: 'Send message' }).click()

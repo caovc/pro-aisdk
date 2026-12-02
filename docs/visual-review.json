@@ -18,15 +18,13 @@
       "component": 233
     },
     "localSurface": {
-      "interactive-original": 355,
-      "local-server-setup": 1,
+      "interactive-original": 356,
       "interactive-original-with-licensed-package": 30,
       "interactive-licensed-component": 4
     },
     "inspection": {
-      "inspected-pair": 387,
-      "local-inspected-no-reference": 2,
-      "inspected-setup-guide": 1
+      "inspected-pair": 388,
+      "local-inspected-no-reference": 2
     },
     "referenceVisual": {
       "public-detail-preview-and-thumbnail": 17,
@@ -58,14 +56,15 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Explain streaming",
-          "How do I stop?",
-          "Connect a server",
+          "✦",
+          "◌",
+          "⌁",
           "Message",
-          "Send"
+          "Ask about streaming or retries…",
+          "↑"
         ],
         "visibleHeadings": [
-          "Stream console Local transport"
+          "Stream a reply"
         ],
         "mobileViewport": {
           "width": 390,
@@ -74,10 +73,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考有三个图标、居中标题和底部输入；本站的三个图标可以直接运行示例，右下箭头和计数与原预览接近，异步状态与重新生成采用本站实现。",
       "notesFile": "visual/families/sdk.md",
-      "evidence": "Compact multiline prompt, character counter and send action. A 4,000-character textarea, live count and send action drive a real useChat stream with stop and regenerate. Three sample questions exercise the local transport.",
-      "remaining": "Scripted replies run in the browser. The optional gateway is a separate demo.",
-      "implementationGap": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。"
+      "evidence": "居中标题下有三个紧凑建议按钮，输入框右下显示字数并可发送或停止；已验证 useChat 逐段显示、停止和重新生成。",
+      "remaining": "用实际远端流测试中断、重连和跨请求历史。",
+      "implementationGap": "用实际远端流测试中断、重连和跨请求历史。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "d00e3f4",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "stream-chat",
@@ -112,12 +119,12 @@
           "Outline a kickoff",
           "Suggest review questions",
           "Message",
-          "Search notebook",
-          "Reply preset Field desk Quick draft"
+          "Enter a prompt",
+          "Search notebook"
         ],
         "visibleHeadings": [
-          "Field desk Local simulation",
-          "Field desk"
+          "Field desk",
+          "What are you working on?"
         ],
         "mobileViewport": {
           "width": 390,
@@ -127,10 +134,18 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
+      "visualDifference": "参考以宽大的空会话区和底部输入栏开场；本站有对应的会话区和居中建议，底部多出本地资料检索及回复预设。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "Empty chat workspace, suggested prompts, composer footer with search and model selector. Added an in-composer notebook search toggle and working reply presets; completed search replies can reveal matching notes. The original send, stop, retry and clear path remains available.",
-      "remaining": "Local fixture replies, keyword search and reply presets need real provider selection, web retrieval, tool calls and reasoning events.",
-      "implementationGap": "可在输入区选本地回复预设并切换样例笔记检索，支持发送、停止、重试及查看匹配笔记。实际模型切换、网络检索和工具事件尚待联接。"
+      "evidence": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。",
+      "remaining": "真实模型、流式传输、外部检索和工具事件。",
+      "implementationGap": "真实模型、流式传输、外部检索和工具事件。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "e61ff34",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "retrieval-notebook",
@@ -170,14 +185,13 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Sources used · 1",
-          "1 Volunteer orientation",
+          "1",
           "When is orientation?",
           "What should I bring to a field visit?",
           "How are notes handed off?",
           "Search notebook"
         ],
         "visibleHeadings": [
-          "Intake notebook 3 local documents",
           "Intake notebook"
         ],
         "mobileViewport": {
@@ -188,10 +202,18 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
+      "visualDifference": "参考在完整答复上方显示来源入口，本站采用短摘录、编号引用与折叠来源，正文长度及查询栏密度不同。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "A submitted message, response with expandable sources and suggested queries above the composer. Moved the composer below the inquiry and its excerpt. Added suggested queries, a collapsible sources list and source selection.",
-      "remaining": "Reply content is a selectable local excerpt. Semantic retrieval, synthesized answers, inline citation anchors and multi-turn context need integration.",
-      "implementationGap": "输入框、建议查询、可展开来源列表与选中证据已联动；语义检索、合成回答、内嵌引用定位和多轮历史待接入。"
+      "evidence": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
+      "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。",
+      "implementationGap": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "e61ff34",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "approval-queue",
@@ -246,15 +268,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Request",
+          "High impact",
+          "Timed",
+          "Records",
           "Pending 1",
-          "Approved 0",
-          "Declined 0",
-          "Expired 0",
-          "Draft subject",
-          "Tool arguments"
+          "Approved 0"
         ],
         "visibleHeadings": [
-          "Save review draft Stores a draft for this demo session. Awaiting review",
           "Save review draft"
         ],
         "mobileViewport": {
@@ -265,10 +286,18 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
+      "visualDifference": "两边都能看到普通、高风险、计时和记录四类场景；本站增加分立的结果状态栏，并使用原创校样归档请求。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "Gallery thumbnail shows request, destructive, timed and record variants, tool arguments, decline then approve, and keyboard hints. Public detail describes an optional timer and decline reason. Added visible request context, grouped argument disclosure and a compact decision record. State tabs expose pending, approved, declined and expired. A 15-second timer can be removed, decline accepts a reason and typed inputs are excluded from shortcuts.",
-      "remaining": "Dedicated destructive-action variant, server-side request ownership, authorized execution, recovery and persisted audit records.",
-      "implementationGap": "已演示对话背景、可编辑参数、倒计时、拒绝理由、快捷键和决定回执；独立高风险操作状态、服务端授权、幂等执行与持久化审计待验收。"
+      "evidence": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
+      "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。",
+      "implementationGap": "服务端鉴权、真实执行、持久审计和幂等重试。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "e61ff34",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "branch-history",
@@ -295,11 +324,10 @@
           "Parallel review",
           "Previous",
           "Next",
-          "Branch history",
-          "New direction"
+          "Regenerate reply",
+          "Branch history"
         ],
         "visibleHeadings": [
-          "Alternative replies 2 versions",
           "Alternative replies"
         ],
         "mobileViewport": {
@@ -309,10 +337,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用浮层表示多级消息分支，本站将分支历史放在较窄的侧栏，另有变体按钮与创建分支的表单。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "Messages have previous/next controls and position counts; opening the branch menu shows nested alternatives. Added previous/next navigation, position count, parent label and an expandable nested history. New forks attach to the selected reply.",
-      "remaining": "Persist branch trees and messages, attach branches to individual chat turns and stream regenerated replies.",
-      "implementationGap": "可查看父子分支、位置及前后导航并从选中回复创建新分支。流式分支生成、与真实会话绑定和持久化待实现。"
+      "evidence": "回复与展开的编号版本树并列。保留前后导航、从当前回复派生子分支，增加回到父回复和为当前层生成并列回复。打开第二条回复，创建子分支，回到父级后重新生成，再从树上检查子分支。",
+      "remaining": "多条用户消息的分支绑定、真实流式生成及持久化。",
+      "implementationGap": "多条用户消息的分支绑定、真实流式生成及持久化。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "e61ff34",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "structured-output",
@@ -327,12 +363,14 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Intake notes",
+          "location: North Dock priority: medium summary: Review recorder setup before the ",
           "Extract record",
-          "Reset sample"
+          "Reset sample",
+          "Show expected fields"
         ],
         "visibleHeadings": [
-          "Intake record Local parser",
-          "Intake record"
+          "Intake record",
+          "Record preview"
         ],
         "mobileViewport": {
           "width": 390,
@@ -342,9 +380,18 @@
       },
       "inspection": "local-inspected-no-reference",
       "adjacentExample": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
+      "visualDifference": "原创本地记录解析器采用输入与结果双栏。无直接对应的公开目录项，因此不评判同一产品画面的相似程度。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "This route has no direct reference mapping. The adjacent public structured-output example displays readable generated records as cards. Added a readable validated intake card and retained expandable JSON with copy.",
-      "remaining": "Supports one label-based local record. Streaming or provider-generated records, schema configuration and multi-record output need separate coverage."
+      "evidence": "保持原创的三字段解析和校验，桌面分栏展示输入与结果，明确列出字段需求。可查看结果卡、展开 JSON 并复制。分别提交默认记录和无效优先级，再重置样例。",
+      "remaining": "可配置或多记录 schema、模型输出和流式校验。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "e61ff34",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      },
+      "implementationGap": "可配置或多记录 schema、模型输出和流式校验。"
     },
     {
       "localId": "workflow-run",
@@ -367,11 +414,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Simulate a missing detail",
-          "Start workflow"
+          "Start Ready",
+          "Collect notes Waiting",
+          "Group observations Waiting",
+          "Quality gate Waiting",
+          "Draft handoff Waiting",
+          "Resolve a missing detail Conditional"
         ],
         "visibleHeadings": [
-          "Pilot handoff workflow Ready to run",
           "Pilot handoff workflow"
         ],
         "mobileViewport": {
@@ -382,10 +432,18 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
+      "visualDifference": "参考为较宽的节点画布，本站默认同时显示条件修订分支、缩放工具和当前阶段检查区。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "The public preview diagram shows sequential stages and a conditional regeneration path through a quality check. Changed stage rows to an ordered grid and added a visible quality gate. Enabling the missing-detail fixture runs a corrective step before the handoff.",
-      "remaining": "Interactive graph navigation, genuine evaluation, persisted execution and dynamic workflow branches.",
-      "implementationGap": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。"
+      "evidence": "增加可横向滚动的工作流图、可见的条件修订分支、缩放和阶段检查。保留开始、取消、重跑和交接总结。勾选缺少细节，运行并查看质量门和修订输出，再重跑并取消。",
+      "remaining": "基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。",
+      "implementationGap": "基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "e61ff34",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "format-workbench",
@@ -408,14 +466,15 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Read as",
-          "CSV TSV JSON",
-          "Source table",
+          "Tabular",
+          "JSON",
+          "Read as Auto detect CSV TSV Semicolon JSON",
+          "Auto detect CSV TSV Semicolon JSON",
           "First row is a header in preview",
-          "Write as",
-          "CSV TSV JSON"
+          "on"
         ],
         "visibleHeadings": [
+          "Table converter",
           "Input",
           "Output"
         ],
@@ -426,10 +485,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "双方都有输入/输出双栏和表格，本站在显示转换结果的同一栏内设置格式切换、下载及折叠的数据源说明。",
       "notesFile": "visual/families/data.md",
-      "evidence": "输入与输出并排，表格预览与导出格式同行。 输入输出独立工作区，添加表格预览、预览表头切换与可展开的源输出。",
-      "remaining": "保留 CSV、TSV、JSON 导出；Markdown 导出与分隔符自动探测待补。",
-      "implementationGap": "支持 CSV、TSV、JSON 互转、可切换表头的预览和导出。补充 Markdown 导出、分隔符自动探测及异常输入验收。"
+      "evidence": "在双栏转换器读取带引号的 CSV/TSV、分号表与 JSON 记录，自动识别分隔符及表头，导出转义的 Markdown，拒绝行长不齐的输入。",
+      "remaining": "分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。",
+      "implementationGap": "分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "d00e3f4",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "markdown-brief",
@@ -452,16 +519,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Document title",
-          "Summary",
-          "Next steps, one per line",
+          "Open brief",
+          "×",
+          "Edit brief",
           "Download Markdown",
           "Markdown source"
         ],
         "visibleHeadings": [
-          "Edit brief",
-          "Field notes",
-          "Next steps"
+          "Field brief: a quieter studio handoff"
         ],
         "mobileViewport": {
           "width": 390,
@@ -470,10 +535,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考将文档覆盖到完整聊天工作区上，本站以较窄的原创会话栏衬托文档，保留了本地版本、导出与编辑操作。",
       "notesFile": "visual/families/data.md",
-      "evidence": "可阅读文档是视觉焦点，编辑或导出动作在周边。 添加可读文档面板与标题、摘要、下一步的同步预览，保留 Markdown 下载和源码展开。",
-      "remaining": "模型生成、通用 Markdown 渲染和版本流待接入。",
-      "implementationGap": "可编写和导出摘要；尚缺模型生成与增量文档更新。"
+      "evidence": "进入时显示原创文档；编辑标题、摘要与任务，保存修订，下载对应 Markdown，再恢复、关闭和重新打开。",
+      "remaining": "接入模型起草、通用 Markdown 编辑及持久版本库。",
+      "implementationGap": "接入模型起草、通用 Markdown 编辑及持久版本库。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "d00e3f4",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "data-bars",
@@ -496,15 +569,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Remove",
-          "Remove",
-          "Remove",
-          "Add row",
-          "Export CSV"
+          "Open chart artifact",
+          "×",
+          "Trend",
+          "Bars",
+          "Jan",
+          "Feb"
         ],
         "visibleHeadings": [
-          "Chart preview",
-          "Chart data"
+          "Studio cost analysis",
+          "Monthly burn"
         ],
         "mobileViewport": {
           "width": 390,
@@ -513,10 +587,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开预览采用聊天和较宽的财务报告侧栏，本站在紧凑图表中加入可切换的月份、趋势与现金指标，自有数据点及比例不同。",
       "notesFile": "visual/families/data.md",
-      "evidence": "面板包含摘要指标、图表及数据明细。 将柱状图和合计放在独立结果区，下面保留原始行编辑与 CSV 导出。",
-      "remaining": "模型驱动的财务分析、时间序列与多图联动待补。",
-      "implementationGap": "已提供可编辑的本地柱状图；尚缺模型驱动的图表工具及跨图形更新。"
+      "evidence": "编辑六个月的收入和支出，核对净额、月度及平均现金消耗和资金跑道；切换折线/柱图，添加月份并导出实际 CSV。",
+      "remaining": "接入真实财务账户、模型分析及远端产物更新。",
+      "implementationGap": "接入真实财务账户、模型分析及远端产物更新。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "d00e3f4",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "chunk-inspector",
@@ -539,17 +621,15 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Source text",
-          "Maximum characters per chunk · 72",
           "Search terms",
+          "Where is the water level recorded?",
+          "Compare chunks",
           "Workshop opening",
           "Water level",
           "Narrow bridge"
         ],
         "visibleHeadings": [
-          "Document and query",
-          "Fixed width",
-          "Word boundaries"
+          "Chunk strategy comparison"
         ],
         "mobileViewport": {
           "width": 390,
@@ -558,10 +638,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边都先展示查询与建议；本站用材料名称、字符数与 TF–IDF 说明标记本地源数据，并可直接展开分块参数。",
       "notesFile": "visual/families/data.md",
-      "evidence": "一份文档用若干策略切分，从查询进入排名。 增加查询框和实例，比较定宽、词边界、段落三种切分，按同词数量做本地排名。",
-      "remaining": "向量嵌入与余弦相似度待接入。",
-      "implementationGap": "已比较定宽、词边界和段落三种切分策略，并按匹配词为查询排名。真实嵌入、余弦相似度及检索质量评估仍待接入。"
+      "evidence": "输入查询或选择预设，以本地 TF–IDF 稀疏向量及余弦相似度比较三类分块的最佳段落与匹配词；替换原文后可重新查询。",
+      "remaining": "接入学习型语义嵌入，并建立带标注的相关性基准。",
+      "implementationGap": "接入学习型语义嵌入，并建立带标注的相关性基准。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "d00e3f4",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "document-extract",
@@ -577,9 +665,10 @@
         "visibleControls": [
           "Open a text or Markdown file",
           "Document",
+          "Workspace A1 The studio opens at 08:30. Contact studio@example.com for access. A",
           "Extract",
           "24-hour times Email addresses",
-          "Download matches"
+          "08:30"
         ],
         "visibleHeadings": [
           "Source document",
@@ -592,9 +681,18 @@
         }
       },
       "inspection": "local-inspected-no-reference",
+      "visualDifference": "原创工具直接并排呈现原文与识别结果。没有直接对应的公开参考，保留本地功能与高亮位置的验收。",
       "notesFile": "visual/families/data.md",
-      "evidence": "本地原创条目。 编辑源文档与查看去重匹配分区，支持文件打开和结果下载。",
-      "remaining": "选择需要支持的其他文档格式与提取规则并增加边界样例；仍需单独判断是否存在一一对应的公开参考。"
+      "evidence": "上传文本、定位同一时间或邮箱的全部原文行，并导出去重结果；已测试重复位置的高亮和下载值。",
+      "remaining": "补充 OCR 与通用实体抽取。该原创工具没有直接对应的公开目录项。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "d00e3f4",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      },
+      "implementationGap": "补充 OCR 与通用实体抽取。该原创工具没有直接对应的公开目录项。"
     },
     {
       "localId": "gateway-chat",
@@ -602,7 +700,7 @@
       "kind": "block",
       "localRoute": "#gateway-chat",
       "implementationDirectory": "src/live",
-      "localSurface": "local-server-setup",
+      "localSurface": "interactive-original",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-text",
@@ -625,10 +723,15 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Try the in-browser stream console →"
+          "✦",
+          "◌",
+          "⌁",
+          "Prompt",
+          "Ask about local generation or a release check…",
+          "Generate"
         ],
         "visibleHeadings": [
-          "Run model chat locally"
+          "Generate a reply"
         ],
         "mobileViewport": {
           "width": 390,
@@ -636,11 +739,19 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-setup-guide",
+      "inspection": "inspected-pair",
+      "visualDifference": "参考在标题上方有一组模型图标；本站将可执行的本地生成置于同一张卡内，提示框下方另有真实 Gateway 的折叠配置。",
       "notesFile": "visual/families/source-guides.md",
-      "evidence": "参考图把用途说明放在输入框上方，右下角直接显示字符数和发送按钮。本站的静态版本呈现本机启动命令、环境变量名称和可用的流式演示链接。",
-      "remaining": "运行本地 API，填写网关凭证，验证发送、停止、无效凭证和网络失败。",
-      "implementationGap": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。"
+      "evidence": "在 Pages 的提示框输入文字，浏览器运行真实 AI SDK generateText 和本地 fixture；确定结果一次显示。展开连接设置可以查看服务端变量和启动入口。",
+      "remaining": "使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。",
+      "implementationGap": "使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "789784e",
+        "firstGalleryCommit": "e61ff34",
+        "surfaceAtBaseline": "gateway-setup-and-development-api",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "confidence-router",
@@ -664,14 +775,16 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Incoming request",
+          "Please check the parcel tracking and delivery date.",
           "Parcel update",
           "Billing question",
-          "Ambiguous",
-          "Minimum routing score · 60"
+          "Access issue",
+          "Ambiguous"
         ],
         "visibleHeadings": [
           "Request",
-          "Routing decision"
+          "Routing decision",
+          "Destination inboxes"
         ],
         "mobileViewport": {
           "width": 390,
@@ -680,10 +793,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考的去向区占较大画布，本站让阈值、路由决策、四条去向泳道与历史在较紧凑的面板内排列。",
       "notesFile": "visual/families/data.md",
-      "evidence": "请求编辑器、预设和人工复核状态与路由区域分开。 请求、可切换例子与决策面板分清，显示各部门证据和当前去向，弱证据可转人工复核。",
-      "remaining": "模型评分和工单提交待接入。",
-      "implementationGap": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。"
+      "evidence": "物流请求进入对应泳道，含糊请求转人工。调高阈值后账务请求可暂缓分派，空白输入不能提交。",
+      "remaining": "路由分数来自本地词汇规则；接入经标定的模型评分及实际团队收件箱。",
+      "implementationGap": "路由分数来自本地词汇规则；接入经标定的模型评分及实际团队收件箱。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "composite-scorecard",
@@ -706,17 +827,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Grounding score · 76",
-          "Grounding weight · 3",
-          "Clarity score · 88",
-          "Clarity weight · 1",
-          "Coverage score · 64",
-          "Coverage weight · 2"
+          "Draft release note",
+          "Adds an index to the export table so operators can track request latency. Rollou",
+          "Release plan",
+          "One line",
+          "Partial plan",
+          "Assess note"
         ],
         "visibleHeadings": [
-          "Adjust criteria",
-          "Grounding",
-          "Clarity"
+          "Release note",
+          "Weighted scorecard"
         ],
         "mobileViewport": {
           "width": 390,
@@ -725,10 +845,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考使用纵向的提交与评分卡，本站将可编辑笔记与三条加权评分并排。",
       "notesFile": "visual/families/data.md",
-      "evidence": "加权结果在评分板中用独立刻度呈现。 权重调整与评分板并列，指标有分数、权重占比和可访问读数。",
-      "remaining": "评审评分取自本地输入，模型评审和版本存储待补。",
-      "implementationGap": "可调权重观察整体评分；真实评估数据与版本持久化待实现。"
+      "evidence": "完整备注可评至 100 分，稀疏备注转入待核。支持按维度调权；权重全为零时要求修正。",
+      "remaining": "评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。",
+      "implementationGap": "评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "best-of-n-judge",
@@ -751,8 +879,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Required terms",
-          "Candidate responses · one per line"
+          "User question",
+          "How do I begin folding the paper model?",
+          "Paper model",
+          "Archive scan",
+          "Tie",
+          "Edit rubric and candidate responses"
         ],
         "visibleHeadings": [
           "Evaluation inputs",
@@ -765,10 +897,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考中输入到候选结果间留有较大空白，本站在同一紧凑画布中直接显示并排候选和当前优先答案。",
       "notesFile": "visual/families/data.md",
-      "evidence": "同一问题的多个候选各占一张紧凑的结果卡片。 将候选、排名和所需关键词覆盖率排在独立卡片中。",
-      "remaining": "保留确定性顺序，多模型出稿与评审待接入。",
-      "implementationGap": "可用本地规则排序候选答案；多模型评委及质量校准待实现。"
+      "evidence": "编辑并排候选，检查平分时保持草稿顺序和首项高亮，清除候选后显示空状态。",
+      "remaining": "候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。",
+      "implementationGap": "候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "output-verifier",
@@ -791,8 +931,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Available source IDs",
-          "Assistant response JSON"
+          "User question",
+          "When does the studio open?",
+          "Missing source",
+          "Booking cutoff",
+          "Low confidence",
+          "Edit response JSON and source IDs"
         ],
         "visibleHeadings": [
           "Response to check",
@@ -805,10 +949,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图默认展示已有置信分与判断，本站默认显示需要修订的缺失来源场景，并提供修复操作。",
       "notesFile": "visual/families/data.md",
-      "evidence": "问题输入和验证决策分开，结果强调是否可呈现。 JSON 与来源编辑同验证结果分开，错误或通过使用明确文本和状态色。",
-      "remaining": "生成、自动修复和语义验证待接入。",
-      "implementationGap": "可编辑并验证 JSON 答案；真实模型输出、纠正重试和流式校验待验证。"
+      "evidence": "未知来源触发修订，有证据的记录通过；62% 置信声明被拦截，无效 JSON 显示错误，预设重试可得到新记录。",
+      "remaining": "置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。",
+      "implementationGap": "置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "loop-breaker",
@@ -831,10 +983,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Tool call trace · one invocation per line",
+          "Working trace",
+          "Repeating lookup",
+          "Exhausted budget",
           "Step budget · 6",
-          "Next tool and arguments",
-          "Append call"
+          "Step budget",
+          "Run example trace"
         ],
         "visibleHeadings": [
           "Run trace",
@@ -847,10 +1001,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考在完成度条中表达代理判定，本站将执行预算和步骤进度分开，并保留完整的本地轨迹。",
       "notesFile": "visual/families/data.md",
-      "evidence": "任务与终止决定分离，决定包含停止原因。 跟踪调用和步数额度，决定面板显示已用额度、继续或暂停，以及重复序列。",
-      "remaining": "真实工具执行和恢复待接入。",
-      "implementationGap": "支持重复循环与预算判断；真实工具调用中断及可恢复执行待集成。"
+      "evidence": "正常轨迹执行到答复，重复工具调用四步后停止并禁用追加；一步的预算会阻止后续操作。",
+      "remaining": "完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。",
+      "implementationGap": "完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "email-tags",
@@ -873,11 +1035,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Invoice correction Please review the duplicate charge today.",
-          "Change workshop appointment Could we reschedule the meeting for next week?",
-          "Print queue error The latest job failed and the queue is stuck.",
-          "Subject",
-          "Email body"
+          "All",
+          "Billing",
+          "Scheduling",
+          "Support",
+          "Urgent",
+          "Unclassified"
         ],
         "visibleHeadings": [
           "Sample inbox",
@@ -890,10 +1053,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用纵向邮件列表和标签展示分拣；本站将收件箱与当前邮件的文字和标签解释并排。",
       "notesFile": "visual/families/data.md",
-      "evidence": "标签控制与竖直收件列表放在同一页。 加入可选演示收件箱，选择邮件可编辑正文并查看标签证据。",
-      "remaining": "真实邮箱和标签同步待接入。",
-      "implementationGap": "可按主题和正文提取分类；真实邮箱连接、复杂语义与标签同步待实现。"
+      "evidence": "为五封原创邮件打标签，按账务筛选得到两封；将未分类的邮件编辑成排程请求，标签和计数同步变更。",
+      "remaining": "接入真实邮箱及学习型分类器，并校准多标签与歧义输入。",
+      "implementationGap": "接入真实邮箱及学习型分类器，并校准多标签与歧义输入。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "entity-resolution",
@@ -916,11 +1087,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Organization names · one per line",
-          "Minimum similarity · 65"
+          "Edit source records",
+          "East Café Cafe East Eastern Cafe West Bindery",
+          "Minimum similarity · 65",
+          "Minimum similarity",
+          "Compare source duplicates",
+          "Find matches"
         ],
         "visibleHeadings": [
           "Source records",
+          "Organization directory",
           "Matching candidates"
         ],
         "mobileViewport": {
@@ -930,10 +1106,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考以金融交易和商家收成为主题，本站使用两组原创组织名称、阈值滑块及匹配候选。",
       "notesFile": "visual/families/data.md",
-      "evidence": "原始记录和归并对象并列。 保留源记录面板，右侧显示候选配对和相似度。",
-      "remaining": "商户归并、多字段判定与财务明细待补。",
-      "implementationGap": "可比较组织名称辅助合并判断；跨字段消歧和持久化合并待实现。"
+      "evidence": "比较组织记录，链接、撤销或跳过候选；提高阈值会移除弱匹配，也可在单一来源内找重复记录。",
+      "remaining": "使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。",
+      "implementationGap": "使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "table-query",
@@ -956,11 +1140,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Site",
-          "All North South West",
-          "Sort by",
-          "Stock value Unit count",
-          "Minimum units · 0"
+          "Item or site phrase",
+          "Try paper or north",
+          "Paper",
+          "South",
+          "West notebook",
+          "Site"
         ],
         "visibleHeadings": [
           "Stock query",
@@ -973,10 +1158,18 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考默认是可筛选的业务查询表，本站采用原创库存资料，查询结果下保留更多字段、数量与金额列。",
       "notesFile": "visual/families/data.md",
-      "evidence": "查询控件在结果行之前，显示筛选和排序。 筛选和排序并列，结果独立列出行数、汇总及无结果状态。",
-      "remaining": "查询对象用库存样例，自然语言查询和真实数据源待接入。",
-      "implementationGap": "可筛选库存、排序和汇总；模型生成查询和真实数据源适配待实现。"
+      "evidence": "筛选西区笔记本得一行、共 84 美元；显示不匹配项可检查五行标记，空结果和重置排序均可复验。",
+      "remaining": "本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。",
+      "implementationGap": "本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。",
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "interactive-local-preview",
+        "handoff": "EARLY-BLOCKS.md"
+      }
     },
     {
       "localId": "free-chat-gpt",
@@ -1016,11 +1209,20 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边均以对话和底部输入为主，本站默认问题及分段答复较短，正文下有单独的本地来源与注册包区域。",
       "notesFile": "visual/free-chat.md",
       "evidence": "可见多段回答、项目列表、代码块和底部输入工具。 预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。",
       "remaining": "待接入真实在线检索、语音、模型及持久对话。",
       "implementationGap": "预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。待接入真实在线检索、语音、模型及持久对话。",
-      "hostRequirements": []
+      "hostRequirements": [],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-chat-claude",
@@ -1060,11 +1262,20 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考是长文式回答和底部编辑器，本站保留暖色对话外观，初始回复较短，附本地笔记和下载入口。",
       "notesFile": "visual/free-chat.md",
       "evidence": "偏暖的单列消息区中出现提问、分节回答和底部输入栏。 暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。",
       "remaining": "接通真实 Claude 服务、文件上传和跨设备历史后验收。",
       "implementationGap": "暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。接通真实 Claude 服务、文件上传和跨设备历史后验收。",
-      "hostRequirements": []
+      "hostRequirements": [],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-chat-grok",
@@ -1104,11 +1315,20 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考对话区域留白较多，本站在紧凑画布中常驻示例来源、复核操作和本地软件包入口。",
       "notesFile": "visual/free-chat.md",
       "evidence": "浅色单栏中可见右对齐提问、标题分级的回答和贴底工具栏。 窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。",
       "remaining": "本地查找和步骤样例尚需接入真实网络、工具与代理推理。",
       "implementationGap": "窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。本地查找和步骤样例尚需接入真实网络、工具与代理推理。",
-      "hostRequirements": []
+      "hostRequirements": [],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-speech-openai",
@@ -1148,6 +1368,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边都提供脚本、声音选择和生成，本站还可在三个自有文本样本间切换。",
       "notesFile": "visual/free-audio.md",
       "evidence": "朗读文本占据上方输入区域，下方并列音色选择与生成按钮。 文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。",
       "remaining": "接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。",
@@ -1156,7 +1377,15 @@
         "OPENAI_API_KEY",
         "UPSTASH_REDIS_REST_URL",
         "UPSTASH_REDIS_REST_TOKEN"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-transcribe-openai",
@@ -1179,12 +1408,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Sample audio Print studio River walk Map workshop",
-          "Print studio River walk Map workshop",
-          "Download MP3",
-          "Transcribe sample",
-          "Download registry JSON",
-          "Installation and server requirements"
+          "▷",
+          "⚙",
+          "0",
+          "1",
+          "Seek recording",
+          "Transcribe sample"
         ],
         "visibleHeadings": [
           "Audio transcript"
@@ -1196,15 +1425,24 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图的播放器和转写操作在一栏中。本站以自有样例录音、可定位的幅值波形及预备文本完成本地流程。",
       "notesFile": "visual/free-audio.md",
-      "evidence": "音频输入与浅色操作条上下排列，输出区域初始留白。 选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。",
-      "remaining": "增加任意录音或文件的上传和真实语音识别，验证失败与重试。",
-      "implementationGap": "选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。增加任意录音或文件的上传和真实语音识别，验证失败与重试。",
+      "evidence": "选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。",
+      "remaining": "目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。",
+      "implementationGap": "目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。",
       "hostRequirements": [
         "OPENAI_API_KEY",
         "UPSTASH_REDIS_REST_URL",
         "UPSTASH_REDIS_REST_TOKEN"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-text",
@@ -1243,13 +1481,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考标题上方包含图标并用圆形发送钮，本站用简单居中标题、文字生成按钮和下方 MIT 资料区。",
       "notesFile": "visual/free-chat.md",
       "evidence": "图标和用途居中，底部输入框显示空提示、字数和发送。 居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。",
       "remaining": "配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
       "implementationGap": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-stream-text",
@@ -1288,13 +1535,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "双方均有字数和输入，本站用文字按钮发送/停止，结果在卡片内流式更新。",
       "notesFile": "visual/free-chat.md",
       "evidence": "初始视图为居中标题和带计数、发送圆钮的空输入框。 同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。",
       "remaining": "连接实际模型服务后验证断流、重接及跨请求历史。",
       "implementationGap": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-stream-object",
@@ -1333,13 +1589,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考的标题居中、输入框较宽；本站以左对齐的菜单编辑器和单行生成操作开场。",
       "notesFile": "visual/free-structured.md",
       "evidence": "居中标题下有已填写提示词和实时字数区域。 本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。",
       "remaining": "补齐真实提供商分块、截断或不合法对象的端到端验收。",
       "implementationGap": "本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。补齐真实提供商分块、截断或不合法对象的端到端验收。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-object-openai",
@@ -1380,13 +1645,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏有较长配方清单，本站将三条原创菜单结果、提示词和生成控件放在同一面板。",
       "notesFile": "visual/free-structured.md",
       "evidence": "结果按名称与材料说明排列成多张纵向卡片。 输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。",
       "remaining": "用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。",
       "implementationGap": "输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-object-claude",
@@ -1427,13 +1701,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考以多项饮品清单为主，本站用三张偏暖色的配方卡和显式生成栏。",
       "notesFile": "visual/free-structured.md",
       "evidence": "各结果由单独带小图标的行组成，包含标题和多行说明。 纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。",
       "remaining": "接入 Claude 对象生成，验证真实推理错误和非预置提示。",
       "implementationGap": "纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。接入 Claude 对象生成，验证真实推理错误和非预置提示。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-object-google",
@@ -1474,13 +1757,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考清单较长且行间构图密，本站使用三条浅青结果及常驻的输入区。",
       "notesFile": "visual/free-structured.md",
       "evidence": "列表逐行显示对象名称与材料、步骤两个字段。 各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。",
       "remaining": "验证 Gemini 请求、真实结构化输出和返回失败处理。",
       "implementationGap": "各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。验证 Gemini 请求、真实结构化输出和返回失败处理。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-image-openai",
@@ -1520,13 +1812,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考为居中标题和提示框，本站另有原创场景类别、比例选项及程序化渲染说明。",
       "notesFile": "visual/free-images.md",
       "evidence": "居中模型标题、描述与预填图像提示词输入框，右下显示字数与提交。 浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。",
       "remaining": "使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。",
       "implementationGap": "浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-image-fal",
@@ -1566,13 +1867,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考使用白色中心标题区，本站使用独立的淡紫标题栏和可调画幅的表单。",
       "notesFile": "visual/free-images.md",
       "evidence": "居中用途说明下面是预填文本提示词和圆形提交按钮。 紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。",
       "remaining": "接入实际 Fal 模型，测试异步作业、取消和无图返回。",
       "implementationGap": "紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。接入实际 Fal 模型，测试异步作业、取消和无图返回。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-image-grok",
@@ -1612,13 +1922,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开首图默认在一张带图标的白色提示卡中，本站采用夜景预设、蓝灰标题栏及比例选择器。",
       "notesFile": "visual/free-images.md",
       "evidence": "左对齐标题、小标签和嵌在白色面板内的提示词编辑框。 标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。",
       "remaining": "验证实际 Grok Imagine 生成、服务端限制与错误流程。",
       "implementationGap": "标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。验证实际 Grok Imagine 生成、服务端限制与错误流程。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-image-google",
@@ -1658,13 +1977,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏主要是提示词和发送，本站将本地色彩场景、画幅选择及预置提示分行呈现。",
       "notesFile": "visual/free-images.md",
       "evidence": "浅色面板的标题在左上，预填提示词框内有字数与蓝色箭头。 薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。",
       "remaining": "用真实 Google 模型验证图像、排队状态和异常响应。",
       "implementationGap": "薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。用真实 Google 模型验证图像、排队状态和异常响应。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-generate-speech-elevenlabs",
@@ -1704,13 +2032,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图以脚本和提供商声音设置开场，本站用原创文本、示例声音和较宽的生成按钮。",
       "notesFile": "visual/free-audio.md",
       "evidence": "上方为多行文本，下方并列音色选择和蓝色生成按钮。 文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。",
       "remaining": "验证 ElevenLabs 语音授权、自然发音与服务端限额。",
       "implementationGap": "文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。验证 ElevenLabs 语音授权、自然发音与服务端限额。",
       "hostRequirements": [
         "ELEVENLABS_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-transcribe-elevenlabs",
@@ -1733,12 +2070,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Sample audio Print studio River walk Map workshop",
-          "Print studio River walk Map workshop",
-          "Download MP3",
-          "Transcribe sample",
-          "Download registry JSON",
-          "Installation and server requirements"
+          "▷",
+          "⚙",
+          "1",
+          "1",
+          "Seek recording",
+          "Transcribe sample"
         ],
         "visibleHeadings": [
           "Audio transcript"
@@ -1750,13 +2087,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考在短波形下方有转写操作，本站的独立播放器可在原创样本间切换、变速和下载。",
       "notesFile": "visual/free-audio.md",
-      "evidence": "短音频播放器带进度轴，提交按钮在播放器下方。 样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。",
-      "remaining": "接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。",
-      "implementationGap": "样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。",
+      "evidence": "选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。",
+      "remaining": "预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。",
+      "implementationGap": "预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。",
       "hostRequirements": [
         "ELEVENLABS_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-tool-search-exa",
@@ -1796,6 +2142,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏显示较长外网来源列表；本站以三个本地文档及可展开证据实现较短的结果列表。",
       "notesFile": "visual/free-web.md",
       "evidence": "公开画面主要是纵向搜索命中列表，标题后带蓝色来源链接。 结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。",
       "remaining": "对接 Exa 实时召回、排序和网络错误。",
@@ -1803,7 +2150,15 @@
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "EXA_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-tool-search-firecrawl",
@@ -1845,6 +2200,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考展示较密的网页摘要，本站把可解释的本地来源、发现与网址列表分区呈现。",
       "notesFile": "visual/free-web.md",
       "evidence": "分节的搜索摘要包含项目列表和内嵌来源链接。 可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。",
       "remaining": "接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。",
@@ -1852,7 +2208,15 @@
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "FIRECRAWL_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-tool-scrape-cheerio",
@@ -1879,8 +2243,8 @@
           "Edition handoff Binding workshop Studio dispatch report",
           "View source page ↗",
           "Extract from your own HTML",
-          "Fieldwork Studio Notes ↗",
-          "Paper and binding guide ↗"
+          "http://127.0.0.1:4290/studio-notes/edition.html ↗",
+          "http://127.0.0.1:4290/studio-notes/binding.html#paper ↗"
         ],
         "visibleHeadings": [
           "Edition handoff",
@@ -1894,13 +2258,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考默认有较多外站链接，本站只解析内置或用户提供的原文，结果附本地链接和图片清单。",
       "notesFile": "visual/free-web.md",
       "evidence": "抓取结果按组展示长链接列表。 结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。",
       "remaining": "在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。",
       "implementationGap": "结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-tool-scrape-jina",
@@ -1941,13 +2314,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考呈现较长网页提取正文，本站将本地文档、段落、链接和图片分组为较短的审阅区域。",
       "notesFile": "visual/free-web.md",
       "evidence": "正文由多个段落和项目符号组成，抓取结果以阅读视图排列。 按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。",
       "remaining": "接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。",
       "implementationGap": "按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-basics-tool-scrape-markdown-new",
@@ -1989,13 +2371,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考显示一篇较长的 Markdown 页面，本站把所选本地页面转为简要正文，并保留可展开来源。",
       "notesFile": "visual/free-web.md",
       "evidence": "公开结果混合分节标题、列表与链接。 标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。",
       "remaining": "接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。",
       "implementationGap": "标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-jev-action-gate",
@@ -2035,6 +2426,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图将示例操作及门控提示置于居中面板，本站把操作预设、待审文本和评分刻度放进更紧凑的一张卡。",
       "notesFile": "visual/free-structured.md",
       "evidence": "顶部可选操作按钮成组排列，下方留出判断结果和说明区域。 建议动作与门控状态分开，显示本地 90% 阈值。风险动作进入人工批准或拒绝路径。",
       "remaining": "接入实际模型评分和授权执行，覆盖误判、重复批准与审计。",
@@ -2043,7 +2435,15 @@
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
         "UPSTASH_REDIS_REST_TOKEN (optional)"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-jev-confidence-router",
@@ -2085,6 +2485,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图留有较大的路由输出空间，本站默认在请求输入下方直接可见四个本地路由区域。",
       "notesFile": "visual/free-structured.md",
       "evidence": "紧凑的分类输入区与下方多区域路由结果画布分开。 示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。",
       "remaining": "验证真实模型置信度与持久化分派，处理不确定输入和重复请求。",
@@ -2093,7 +2494,15 @@
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
         "UPSTASH_REDIS_REST_TOKEN (optional)"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-jev-search-filter",
@@ -2133,6 +2542,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开把物件散落在货架演示底部，本站将自有符号按规则整齐排成网格并保留文本筛选。",
       "notesFile": "visual/free-structured.md",
       "evidence": "过滤输入、示例选项置顶，底部铺开一组可筛选物件。 输入和类别置顶，按标签匹配筛选 16 个有文本标签的物件；本地采用整齐网格，参考图为散落的物件。",
       "remaining": "接入语义模型匹配，验证复杂查询以及物件排列和动态反馈。",
@@ -2141,7 +2551,15 @@
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
         "UPSTASH_REDIS_REST_TOKEN (optional)"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-wdk-workflows-evaluator-workflow",
@@ -2182,13 +2600,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边都显示从主链分出的修订步骤，本站在图上方常驻工作流输入和运行按钮，默认图较紧凑。",
       "notesFile": "visual/free-workflows.md",
       "evidence": "节点在宽画布上横向连接，另有一层评估分支。 横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。",
       "remaining": "接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。",
       "implementationGap": "横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。",
       "hostRequirements": [
         "OPENAI_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-wdk-workflows-orchestrator-worfklow",
@@ -2230,13 +2657,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考画布较宽，本站将任务输入放在并行分派图上方，节点标签及任务数量使用本站示例。",
       "notesFile": "visual/free-workflows.md",
       "evidence": "横向流程中有多个并列子节点，再合并到右侧节点。 宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。",
       "remaining": "部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。",
       "implementationGap": "宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。",
       "hostRequirements": [
         "OPENAI_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-wdk-workflows-parallel-worfklow",
@@ -2278,13 +2714,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考默认以大画布突出多个分支，本站将三条并行审核支路和工作请求放在同一卡内。",
       "notesFile": "visual/free-workflows.md",
       "evidence": "流程从起点分成多个平行节点，再汇聚为一次输出。 多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。",
       "remaining": "验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。",
       "implementationGap": "多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。",
       "hostRequirements": [
         "OPENAI_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-wdk-workflows-routing-worfklow",
@@ -2326,13 +2771,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考把路由链放在宽画布内，本站显示分类条件、可运行请求及各分支的本地状态。",
       "notesFile": "visual/free-workflows.md",
       "evidence": "分类节点引出多条备选路径，再回到收敛节点。 分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。",
       "remaining": "接入模型分类和真实处理器，覆盖误分、无匹配以及重试。",
       "implementationGap": "分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。接入模型分类和真实处理器，覆盖误分、无匹配以及重试。",
       "hostRequirements": [
         "OPENAI_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "free-wdk-workflows-sequential-worfklow",
@@ -2373,13 +2827,22 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "双方都有线性主链和可选修订，本站另有输入及操作区；初始选中和节点命名依原创工作流设置。",
       "notesFile": "visual/free-workflows.md",
       "evidence": "主链由多张横向连接的步骤卡组成，上方还有附属节点。 横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。",
       "remaining": "接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
       "implementationGap": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
       "hostRequirements": [
         "OPENAI_API_KEY"
-      ]
+      ],
+      "earlyBaseline": {
+        "commit": "3179609",
+        "firstImplementationCommit": "684cec2",
+        "firstGalleryCommit": "684cec2",
+        "surfaceAtBaseline": "licensed-source-guide",
+        "handoff": "EARLY-BLOCKS.md",
+        "interactivePreviewCommit": "30abcf8"
+      }
     },
     {
       "localId": "ai-elements-plan",
@@ -7482,16 +7945,17 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Run sample",
           "Workspace Studio A Studio B",
           "Studio A Studio B",
           "Fact to remember",
           "The next proof uses recycled paper.",
-          "Remember",
-          "Recall query"
+          "Remember"
         ],
         "visibleHeadings": [
           "Tenant memory notebook",
-          "Workspace facts"
+          "Memory capabilities",
+          "Verification"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7500,10 +7964,11 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站现将能力清单与深色验证台并排；参考默认展示通过的核验，本站下方另有可操作的租户记忆表单。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "租户记忆卡、事实与验证记录。 在两个工作区各自写入、检索、删除事实。localStorage 按租户隔离，在页面刷新后保留。",
-      "remaining": "没有 Eve 的持久化服务、会话压缩或服务端身份校验。",
-      "implementationGap": "没有 Eve 的持久化服务、会话压缩或服务端身份校验。"
+      "evidence": "持久事实、动态上下文及租户范围卡，与深色验证终端并排。 能力列表和终端默认展示。运行样本会使用独立存储键写入并重读事实，检查另一工作区是否可见，随后删除测试事实。在手动区可保存、查询和删除自己的浏览器样本。",
+      "remaining": "工作区选择器使用本地逻辑，服务端认证、动态上下文注入及审批删除待接入。",
+      "implementationGap": "工作区选择器使用本地逻辑，服务端认证、动态上下文注入及审批删除待接入。"
     },
     {
       "localId": "eve-triage-orchestrator-agent",
@@ -7526,12 +7991,15 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Run sample",
           "New ticket",
           "Invoice charged twice",
           "Triage ticket"
         ],
         "visibleHeadings": [
-          "Triage orchestrator"
+          "Triage orchestrator",
+          "Specialist desks",
+          "Verification"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7540,10 +8008,11 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站现有专员列表与深色验证台，公开默认展示另一套队列；本站保留直接提交新工单的输入。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "工单分诊、专员列表及验证列。 输入账单或配送工单，经 SDK 分类和派发工具得到专员名称、任务及原始执行记录。",
-      "remaining": "本地规则和专员不会在真实客服队列创建工单。",
-      "implementationGap": "本地规则和专员不会在真实客服队列创建工单。"
+      "evidence": "三条专员卡、左侧能力列与右侧验证终端。 样本将重复扣款请求送入实际 SDK 分类与派发步骤，验证账务专员和账单调整草稿建议。手动区还可提交配送、技术等请求并检查工具记录。",
+      "remaining": "专员由本地词表匹配，真实客服队列、人工升级和并行子模型待接入。",
+      "implementationGap": "专员由本地词表匹配，真实客服队列、人工升级和并行子模型待接入。"
     },
     {
       "localId": "eve-scheduled-digest-agent",
@@ -7566,13 +8035,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Run sample",
           "Delivery hour 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 ",
           "00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13",
           "Add studio event",
           "Advance one hour"
         ],
         "visibleHeadings": [
-          "Scheduled studio digest"
+          "Scheduled studio digest",
+          "Schedule capabilities",
+          "Verification"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7581,10 +8053,11 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "双方均有排程能力和深色验证区，本站加上可推进的模拟时钟和投递操作。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "定时摘要、主动投递与运行证据。 添加事件、选择投递小时并推进时钟；到点生成摘要并清空已投递项。",
-      "remaining": "时钟由操作推进，未接入后台定时器或消息推送。",
-      "implementationGap": "时钟由操作推进，未接入后台定时器或消息推送。"
+      "evidence": "每日摘要、主动投递、动态提醒卡，与深色验证终端并排。 样本使用手动区同一套时钟逻辑，检查 09:00 前等待、到点投递、投递后清除未读。可手动添加事件、换投递小时和查看历史。",
+      "remaining": "时钟由按钮推进，后台调度、租约和通知渠道待接入。",
+      "implementationGap": "时钟由按钮推进，后台调度、租约和通知渠道待接入。"
     },
     {
       "localId": "eve-simple-agent",
@@ -7607,12 +8080,17 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Station",
-          "Harbor",
-          "Get reading"
+          "agents.tsx",
+          "agent-controls/model.ts",
+          "eve-workbench.tsx",
+          "browser-check.mjs",
+          "Run sample",
+          "Station"
         ],
         "visibleHeadings": [
-          "Single-tool weather agent"
+          "Single-tool weather agent",
+          "Source files",
+          "Verification"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7621,10 +8099,11 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站现显示可展开的源文件清单及深色验证台，公开页面默认还带分类页签。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "天气 agent、工具文件列表和验证输出。 输入 Harbor、Hilltop 或未知测站；真实 ToolLoopAgent 调用本地天气工具并展示返回值。",
-      "remaining": "测站读数是固定示例，不包含在线天气与 Eve 服务端文件。",
-      "implementationGap": "测站读数是固定示例，不包含在线天气与 Eve 服务端文件。"
+      "evidence": "四个构成文件的清单与单工具 eval 终端。 展开本地文件清单可读职责与调用片段。运行 Harbor 样本，终端检查实际 SDK 工具调用数和返回值。手动区接受 Hilltop 或未知测站。",
+      "remaining": "测站数据为固定样本，在线天气、服务端文件和供应商 eval 尚未接入。",
+      "implementationGap": "测站数据为固定样本，在线天气、服务端文件和供应商 eval 尚未接入。"
     },
     {
       "localId": "ai-agents-routing",
@@ -7647,12 +8126,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Customer request",
+          "Classify request Completed",
+          "Dispatch to specialist Completed",
           "Track my delivery",
-          "Route request"
+          "Review an invoice",
+          "Help with a cover design",
+          "Customer request"
         ],
         "visibleHeadings": [
-          "Request routing"
+          "Request routing",
+          "Routing decision"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7661,8 +8144,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站初始已有真实 SDK 本地路由结果和可展开步骤；公开图的对话内容较长，本站以短工单、决策及去向为主。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "输入建议、路由卡、专业回答和底部输入框。 根据请求分到设计、账务、配送等队列，依次返回路由决策和对应处理建议。",
+      "evidence": "输入建议、路由卡、专业回答和底部输入框。 首屏用本地 SDK 回放一个配送请求，显示输入、分诊轨迹和专员回复。可选建议或输入新请求后重新分类、派发并查看每次工具返回。",
       "remaining": "路由规则和回答生成由本地工具负责。",
       "implementationGap": "路由规则和回答生成由本地工具负责。"
     },
@@ -7687,12 +8171,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Offer next-day delivery",
+          "Test recycled paper",
+          "Build a proof tracker",
           "Feature proposal",
           "Offer next-day proof delivery with live tracking",
           "Run parallel review"
         ],
         "visibleHeadings": [
-          "Parallel review"
+          "Parallel review",
+          "Three independent reviews"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7701,8 +8189,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边默认均有居中说明和问题建议，本站另标列三个本地审核角色和单行操作。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "产品构想的示例问题和并行分析聊天输入。 输入一个构想，同时运行市场、产品、运营三个 SDK 工具并汇总独立结果。",
+      "evidence": "产品构想的示例问题和并行分析聊天输入。 首屏介绍市场、产品和运营三个工作台，并提供提问建议。输入构想后并发运行三个 SDK 工具，展开各自记录，查看合并结论。",
       "remaining": "没有多模型并发推理或外部市场资料。",
       "implementationGap": "没有多模型并发推理或外部市场资料。"
     },
@@ -7727,12 +8216,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Research term",
+          "Search the index Completed",
+          "Read source document Completed",
+          "Extract finding Completed",
           "proof",
-          "Research notes"
+          "binding",
+          "delivery"
         ],
         "visibleHeadings": [
-          "Multi-step source research"
+          "Multi-step source research",
+          "Research steps"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7741,8 +8234,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站默认已列出可展开的检索步骤和结果；公开预览将工具调用更深地嵌入连续会话。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "搜索过程时间线、已完成工具及最终回答。 以关键词检索三个来源、读取命中文档，再取出发现；每一步可展开检查，执行中可停止。",
+      "evidence": "搜索过程时间线、已完成工具及最终回答。 首屏用随站文档回放示例研究并显示来源、工具轨迹和研究结论。可改关键词重新搜索、读取文档并摘取发现，逐步展开或中止。",
       "remaining": "检索范围仅限随站发布的文档。",
       "implementationGap": "检索范围仅限随站发布的文档。"
     },
@@ -7767,12 +8261,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Design the cover; ship the parcel",
+          "Check the invoice; review the layout",
+          "Track a delivery; fix a print error",
           "Work brief",
           "Design the cover; print the proof; ship the parcel",
           "Delegate work"
         ],
         "visibleHeadings": [
-          "Orchestrator and workers"
+          "Orchestrator and workers",
+          "One brief, a team of workers"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7781,8 +8279,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边都有居中编排说明及底部输入，本站用原创的拆分、委派和合成术语，并提供预填简报。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "用户简报、可展开的工作节点和编排结果。 以分号或换行划分任务，动态建立最多八个 worker，并将执行建议合成清单。",
+      "evidence": "用户简报、可展开的工作节点和编排结果。 首屏显示规划、专员、统筹三个角色与建议简报。提交后按分号或换行划分最多八项工作，并行分派，逐项展开结果再查看汇总。",
       "remaining": "任务拆分采用分隔符，不会自动生成软件或部署任务。",
       "implementationGap": "任务拆分采用分隔符，不会自动生成软件或部署任务。"
     },
@@ -7807,12 +8306,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Draft proposal",
+          "Evaluate proposal Completed",
+          "Revise proposal Completed",
+          "Verify the revision Completed",
           "Produce a proof of the new edition",
-          "Review and improve"
+          "Owner: Fern. Review by Friday.",
+          "Approve a new cover stock"
         ],
         "visibleHeadings": [
-          "Draft evaluator and optimizer"
+          "Draft evaluator and optimizer",
+          "Evaluation and revision"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7821,8 +8324,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站打开时已运行本地评估并展示改进轨迹；公开图用较长的会话历史衔接工具结果。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "原始任务、评审和改进的分阶段工具记录。 检查草稿负责人、截止日期和验收标准，补全缺失项后重新评分并输出修订稿。",
+      "evidence": "原始任务、评审和改进的分阶段工具记录。 示例首屏回放评审、修订、复核三个真实 SDK 工具并给出修订稿。可改稿重跑，检查各阶段原始输出。",
       "remaining": "仅演示三个固定指标和一轮修订。",
       "implementationGap": "仅演示三个固定指标和一轮修订。"
     },
@@ -7861,6 +8365,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考在账户选择器下有请求框与建议问题，本站通过两个工作区按钮和一个读取日程动作展示上下文。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "工作区身份选择、工具上下文和输入动作。 切换印刷间或装订间；真正的 SDK experimental_context 在相同空参数调用中返回不同排班。",
       "remaining": "选择器模拟租户，尚无认证或权限服务。",
@@ -7887,12 +8392,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Research term",
+          "Select sources Completed",
+          "Researcher 1 Completed",
+          "Researcher 2 Completed",
           "binding",
-          "Delegate research"
+          "delivery",
+          "edition"
         ],
         "visibleHeadings": [
-          "Research sub-agents"
+          "Research sub-agents",
+          "Delegated source work"
         ],
         "mobileViewport": {
           "width": 390,
@@ -7901,8 +8410,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站初始包含真实 SDK 本地代理及报告；公开图的结果采用独立的长文本板块，本站优先呈现可折叠简报。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "可展开的委派输入和子 agent 研究结果。 根据问题检索本地来源，最多两个子工具并行提取摘要，合并后显示独立执行记录。",
+      "evidence": "可展开的委派输入和子 agent 研究结果。 首屏回放已委派的工作并展开首位研究员结果。可自选主题，从最多两个并行子工具取得来源提要、再查看研究简报。",
       "remaining": "研究范围、并发度和模型回复均有本地边界。",
       "implementationGap": "研究范围、并发度和模型回复均有本地边界。"
     },
@@ -7927,12 +8437,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Notebook · list",
           "list",
           "read binding.html",
           "count edition.html",
           "Notebook action",
-          "list",
-          "Run"
+          "list"
         ],
         "visibleHeadings": [
           "Studio skill notebook"
@@ -7944,8 +8454,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站默认显示最近一次只读目录操作的文件清单及三个快捷命令；公开图保留更多会话留白。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "命令式输入、技能目录和文本回复。 列出文档、读取正文、统计字数，逐条保留操作及结果。",
+      "evidence": "命令式输入、技能目录和文本回复。 首屏列出真实本地文件作为示例，保留命令气泡、文本结果与底部输入；可列出、读取或计数，自行执行后查看操作历史。",
       "remaining": "仅有三个文档操作，未提供 shell 解释器或宿主文件系统。",
       "implementationGap": "仅有三个文档操作，未提供 shell 解释器或宿主文件系统。"
     },
@@ -7987,8 +8498,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站现有请求对和缓存样例指标，输入系统文字与问题仍常驻在可操作区域。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "两次请求步骤、重置、输入与命中指标。 修改问题并重用相同前缀会命中；修改前缀会冷启动。每轮记录读取、写入和输入估算。",
+      "evidence": "两次请求步骤、重置、输入与命中指标。 首屏有两步说明、一个明确标记的示例快照与读写指标。预热、重复、改前缀或重置，检查实际会话的命中、最新回答和历史。",
       "remaining": "缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。",
       "implementationGap": "缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。"
     },
@@ -8030,8 +8542,9 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站首屏已有样例请求及缓存指标；本地显式断点复选框与系统提示仍在可编辑表单内。",
       "notesFile": "../src/agent-utilities/README.md",
-      "evidence": "显式缓存控制、回合读写量和最新请求。 开关缓存断点、预热、重复请求和重置，可比较每一轮的读写计数。",
+      "evidence": "显式缓存控制、回合读写量和最新请求。 首屏有预热及命中两步、示例读写快照和最近回答。设置缓存断点后运行与重复请求；可展开每轮记录并重置。",
       "remaining": "未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。",
       "implementationGap": "未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。"
     },
@@ -8073,6 +8586,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考强调真实网页 URL 与常见网站建议，本站默认输入本地文件名并提供三个本地文档按钮。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "URL 输入、示例和提取动作。 从真实静态 HTML 中提取正文、链接和图像地址，三个结果页可切换。",
       "remaining": "使用浏览器惰性 DOM 解析，只接受三个本地来源。",
@@ -8116,6 +8630,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考是 URL 输入和外网网站示例，本站从本地文件起步，并将文件选择按钮放在输入框下。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "阅读器 URL 输入、示例域名及抓取按钮。 选取本地 HTML 后查看提要、日期、字数，再展开分节正文。",
       "remaining": "未接入 Jina Reader、远程页面解析或网络清洗。",
@@ -8159,6 +8674,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考使用站点图标及外网地址建议，本站将本地文档来源与转换入口放在单卡。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "页面转 Markdown 的地址表单及示例。 读取本地 HTML 的标题、段落和列表，预览并下载 Markdown 文件。",
       "remaining": "未接入 Cloudflare 的远程转换服务。",
@@ -8202,6 +8718,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开预览为带底部输入的会话框，本站以关键词建议与查询表单开始。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "简洁的查询栏和搜索结果区域。 排序真实本地页面，返回摘要、匹配数量和可打开的源页面。",
       "remaining": "没有在线索引或最新新闻。",
@@ -8241,6 +8758,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考图为较大上传区域及独立的提取流程，本站默认使用标准文件选择器和打开示例按钮。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "PDF 上传区、问题输入和分析按钮。 PDF.js 解码用户文件或自带 PDF，检索文字层并返回页码和可核对的原文。",
       "remaining": "处理至多 60 页；扫描图片 OCR 和模型问答尚未实现。",
@@ -8284,6 +8802,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏显示带引文的长回答和会话输入，本站从简洁的搜索表单开始。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "搜索回答包含引文和来源。 生成带编号的本地资料汇总，点选编号能打开该条来源的摘要和原页面。",
       "remaining": "引文来自固定语料的摘要，没有 Claude 搜索。",
@@ -8327,6 +8846,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考已展示多段排序结果及底部建议，本站默认只有词条建议和查询栏。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "搜索问题和按来源归纳的回答。 用标题与正文匹配为本地材料排序，显式显示名次和日期，可核查原页。",
       "remaining": "未连接 Exa 或外部语义索引。",
@@ -8370,6 +8890,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考包含已展开的摘要和高亮结果，本站在用户查询后才显示结果。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "带重点项目的搜索回答及后续输入。 显示来源列表，在命中的原文片段中标出匹配词。",
       "remaining": "只有本地关键词检索，未调用 Exa 的高亮 API。",
@@ -8413,6 +8934,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏含聊天答复和引用；本站以预设词、单行输入和搜索按钮开场。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "问题、使用的来源和抓取内容汇总。 搜索后点选结果，展开该来源的完整 Markdown 提取及原文链接。",
       "remaining": "没有在线爬取、跨页面队列或 Firecrawl 凭证。",
@@ -8455,6 +8977,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考把输入输出排为两栏；本站显式列出解析段数，使用原生导出格式选择器与下载按钮。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "左侧 Markdown 原文，右侧解析预览和导出格式。 即时分解标题和正文，可导出 JSON、CSV、纯文本或 Markdown。",
       "remaining": "尚未覆盖 PDF、HTML、DOCX 或完整 CommonMark AST。",
@@ -8494,6 +9017,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用居中的拖放上传区，本站采用标准文件选择器和打开示例工作簿操作。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "上传工作簿、工作表选择、行预览和下载。 读取真实 XLSX（含双表样本），切换表、预览前十二行并下载整表 CSV。",
       "remaining": "不重算公式，不保留工作簿样式或处理旧 XLS。",
@@ -8538,6 +9062,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考图在顶部切换记忆和召回模式，本站将写入框和查询结果卡同时放在面板内。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "记住及召回操作、事实展示和发送输入。 新增事实，按关键字召回或删除，在本地刷新后仍能读取。",
       "remaining": "未连接 Supermemory，也没有跨设备同步或嵌入检索。",
@@ -8581,6 +9106,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考使用多种几何构图的稠密方图网格，本站默认使用原创山景图和文件导入控件。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "图像缩略图网格和导入、选择操作。 浏览原创图片、解码上传文件，生成缩略图、像素尺寸、色彩及自定义标签，再写入会话索引。",
       "remaining": "未生成视觉模型描述或向量嵌入。",
@@ -8624,6 +9150,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考为多行主题图像网格，本站以较大的原创风景缩略图、查询框和筛选开始。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "搜索输入、示例查询和图像结果网格。 按文件名及标签对内置图像和当前浏览器上传项排序，可检查每项尺寸、标签。",
       "remaining": "没有 CLIP 类相似度，不支持以图搜图。",
@@ -8664,6 +9191,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考已展示本次运行的状态和置信条，本站先呈现一行任务，结果在委派后展开。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "专员委派请求、候选能力和贡献指标。 匹配三个本地专员的能力词，比较分数并显示委派建议；零匹配进入人工分诊。",
       "remaining": "分数来自词表，不是 JEV 的概率或真实的子模型调用。",
@@ -8708,6 +9236,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考输入位于问题长列表下方，本站先显示较短的问题集合，并以显式按钮提交新问题。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "问题列表、可展开回答、自定义提问。 输入新问题后匹配工作室手册，追加可展开回答；未命中的问题明确提示无条目。",
       "remaining": "只有四项原创知识，没有持续生成或远程知识库。",
@@ -8751,6 +9280,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏有较密的候选工具清单，本站保留精简的一组工具按钮及单独的审核操作。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "任务输入、建议权限和工具标签集合。 由输入生成允许列表，可逐项添加或撤回，并立即查看允许的工具 JSON。",
       "remaining": "此页面不对真实后端执行授权，也未采用 JEV 概率。",
@@ -8791,6 +9321,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图首屏有令牌、大小和失败信息，本站初始只显示操作选择和比较按钮。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "两种执行方案、实际值和比较动作。 对同一账本分别逐条和聚合计算，比较相等的总额、调用次数和实际序列化字节数。",
       "remaining": "不运行任意代码，不测量供应商延迟、费用或计费令牌数。",
@@ -8833,6 +9364,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏包含来源列表和已产生的评分，本站从问题与待分析文本开始。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "问题、样例段落以及按项列出的答案评分。 编辑问题和段落，查看答案覆盖、量化信息、归因及首句覆盖四项的通过情况。",
       "remaining": "以可检查规则评分，没有 JEV 的模型判断或品牌对比面板。",
@@ -8878,6 +9410,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考从多组已产生的事实列表开场，本站先显示待审核与已保存的两个空区域。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "左侧陈述提交、右侧保存的记忆集合。 候选陈述经过批准后进入保存区，可检索和删除；未批准项不出现在召回结果。",
       "remaining": "人工审核和浏览器存储替代模型筛选及托管记忆服务。",
@@ -8921,6 +9454,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考为带几个建议的单个提问框，本站独立放置检索开关、主题建议和比较按钮。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "问题输入和选用上下文的比较操作。 对同一查询切换检索开关，观察有来源的摘要与无证据状态，并可查阅来源。",
       "remaining": "无外部搜索和模型重写，仅展示三页静态材料。",
@@ -8963,6 +9497,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考给现有候选回复逐行展示评级入口，本站默认同时呈现草拟 rubric 和三条文本回复。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "左栏目标和评分标准，右栏候选回复。 从目标拆出规则，逐条评估三个候选回复并显示各自达成的标准数。",
       "remaining": "规则比较不等价于 JEV 的灵活判分；候选回复为样本。",
@@ -9003,6 +9538,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考显示较长的反馈清单和聚类设置，本站以多行简短样例及查找主题按钮开始。",
       "notesFile": "../src/agent-utilities/README.md",
       "evidence": "一栏问题或反馈、另一栏主题和成员。 修改每行反馈，自动分组后展开查看组内原文和数量；未知内容归入其他。",
       "remaining": "采用原创词典，没有模型嵌入或开放主题发现。",
@@ -9047,6 +9583,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考把多级阈值与接收人组织成表，本站显示一组可调阈值、接收渠道和模拟运行操作。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A spend total and a threshold track sit above alert recipients and cap actions. Adjust the percentage, notification target and cap response. A sample run crosses the default 75% threshold and names the finance desk.",
       "remaining": "接入独立的告警排程、实际消息投递及服务端预算限制。",
@@ -9088,6 +9625,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考同时显示更多负责人并用彩条强调异常，本站默认显示两个分组和展开余项操作。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Capped owners appear as rows with amounts, progress and a folded lower-usage group. Change Archive assistant from $160 to $220 and verify the over-limit count falls to zero.",
       "remaining": "接入按负责人实时归集的用量与原子上限检查。",
@@ -9129,6 +9667,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考以大额节省摘要和方案标识开场，本站首屏多了可调的令牌数量，并用自有方案名比较。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Two plan estimates sit side by side beneath a savings headline and above a break-even estimate. At 30k tokens Studio is $36 cheaper. Switch the current plan and check its marker. The sample uses fixed prices and token counts.",
       "remaining": "使用历史用量核验报价，并与计费商的按比例结算结果交叉检查。",
@@ -9173,6 +9712,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考突出红色扣款提醒和银行卡品牌，本站以文字警告、示例账户及更换操作呈现。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A state switch precedes a plain-language charge warning, method row, billing email and update action. Replace a declined sample account, then retry its invoice. The state becomes ready for renewal. Email edits use browser validation.",
       "remaining": "接入真实收款方式、卡片失效和支付商重试事件。",
@@ -9217,6 +9757,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开用有价格和使用天数说明的面额卡，本站使用简化额度选项、复选框与模拟消耗。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Remaining balance, days of usage, refill amounts and an automatic reload switch share one card. Enable automatic reload and simulate one $6 day. A $12 balance falls to $6, then rises to $31.",
       "remaining": "接入实际购买、退款与余额对账。",
@@ -9259,6 +9800,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开以密集排行及头像展示多个成员，本站优先显示两项费用贡献，余项默认收起。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A dimension switch leads into a concentration headline and ranked rows with amounts and shares. Switch to keys and expand the remainder. The indexer accounts for $84 of $156 and has the largest increase.",
       "remaining": "接入实时成本归属与自定义报表时段。",
@@ -9303,6 +9845,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考显示较多成员、空闲时长和图标，本站以紧凑色块及默认勾选的三名空闲成员呈现。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Seat marks, idle-member selection and a removal action explain potential savings. Review three dormant assignments and two unassigned seats, then confirm. Five paid active seats remain.",
       "remaining": "接入成员停用与恢复，并核验席位账单的实际变动。",
@@ -9345,6 +9888,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开显示细粒度历史每日费用并用橙色强调突增，本站以少量样例柱和当前集中贡献摘要开场。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A daily bar chart highlights a spike and names the contributing feature, key or user. Switch to Indexing, inspect its peak against the median and mark it expected. The seven-day fixtures support reopening.",
       "remaining": "增加历史基线、异常通知和多维度原因分析。",
@@ -9389,6 +9933,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考突出下次处理的对象数量与分类明细，本站直接列出一组保留策略选择器和导出操作。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A next-cleanup total precedes data classes, retention periods and an export. Shorten file retention, inspect the changed deletion forecast, then apply or discard. Export lists individual due sample records.",
       "remaining": "实现计划删除、诉讼保全与备份保留规则。",
@@ -9432,6 +9977,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开列表有提供商品牌与开关，本站使用自有模型名、复选框和默认模型选择器。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "The selected default appears above a priced list of model toggles. Disable the current default and verify another permitted model becomes the default. The final enabled model cannot be removed.",
       "remaining": "接入实时模型目录，在请求端执行访问规则。",
@@ -9474,6 +10020,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考列表含截断的原因、举报数及时间，本站初始行只显示简化的问题类别与次数。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Open and resolved report groups show a reason, excerpt and report count. Open a private-field report, hide the sample response and reopen the decision from the resolved view.",
       "remaining": "接入内容下架、审核员权限和审计记录。",
@@ -9517,6 +10064,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用独立的策略开关和修改记录，本站用角色页签、复选框与统一的应用按钮。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Owner/member views show the training and retention rules with workspace reach. Apply zero retention, verify the model-availability consequence and switch to a read-only member view.",
       "remaining": "核验服务端授权、策略传播和提供商的数据处理保证。",
@@ -9559,6 +10107,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开将安全保证、文件和协议分组列出，本站以地区选择、政策摘要及文件操作开场。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Data-handling claims lead into rows of documents with download, request and agreement actions. Request controlled access, acknowledge the sample agreement and verify the displayed name. Public text download reflects the selected region.",
       "remaining": "接入可验证的认证文件、保密协议访问控制和法律签署服务。",
@@ -9604,6 +10153,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考以可识别提供商和变更标签组织章节，本站以原创示例供应者、地区筛选及 CSV 导出呈现。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Provider categories, expandable processor rows and change notifications appear together. Filter to the United States, open the planned relay and save a sample notification preference. CSV uses the filtered records.",
       "remaining": "接入实际供应商清单和变更通知。",
@@ -9645,6 +10195,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考列表以旗帜、城市和搬迁提示区分区域，本站用文字选项与选中高亮展示可选地区。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Region choices expose the current choice and unavailable models before a migration action. Choose Australia, review impact, type the workspace name and finish a sample move. The displayed region changes.",
       "remaining": "实现服务端迁移，验证可用性与数据驻留约束。",
@@ -9689,6 +10240,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考包含多条域名记录及验证状态，本站从单个 TXT 记录和本地 DNS 模拟动作开始。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A pending domain displays its TXT record and a check action. Verified domains expose a member-join toggle. Check before and after adding the record in the sample zone, then enable joining.",
       "remaining": "接入 DNS 轮询、公共后缀校验和实际账户登记。",
@@ -9730,6 +10282,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏展示供应商图标及完整步骤概要，本站用三种文字选项和单个下一步按钮。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A provider picker begins a sequence for connection metadata, test sign-in and enforcement. Reject an HTTP metadata URL, accept an HTTPS sample, test the local identity and enable the member rule.",
       "remaining": "核验身份提供商元数据、密码学签名和真实登录。",
@@ -9775,6 +10328,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考含同步状态、活动及组映射的紧凑摘要，本站直接展示待处理成员和可编辑组选择器。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Failed additions lead the panel, followed by group-to-role mappings, an endpoint and token controls. Retry a blocked addition, allocate a sample seat, then retry successfully. Confirm token rotation and hide the demonstration value.",
       "remaining": "接入目录同步、凭证存储与角色对账。",
@@ -9817,6 +10371,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图先展示多条密钥和一组签发信息，本站默认呈现单个示例密钥及常驻创建表单。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A key list shows scopes and usage, with a newly issued value shown once. Create a named fixture with scope, hide its value and confirm revocation in two presses. Values are inert examples.",
       "remaining": "接入用户自带密钥、服务端密钥存储及授权。",
@@ -9860,6 +10415,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考可见一段多行代码和成功回执，本站以短示例命令、独立复制按钮及手动发起本地请求开场。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Language tabs switch a first-request snippet, followed by the response state. Switch to Python, enable sample access and send an in-page request. The result shows a local 200 response.",
       "remaining": "使用真实凭证验证 SDK 响应，并检测终端发出的请求。",
@@ -9903,6 +10459,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考默认展示了一个端点的示例 JSON 响应，本站先显示运行 ID 和发请求按钮，再按操作呈现响应。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Verb and path rows expand into parameter fields with a response beneath. POST a new local run, then cancel it through the DELETE row. GET reads the same record. Unknown and duplicate identifiers return 404 and 409.",
       "remaining": "接入实际 HTTP 传输与流式响应。",
@@ -9944,6 +10501,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图用紧凑字段清单呈现 schema，本站将“仅必填”筛选和嵌套字段折叠控件放进同一个列表。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "An ordered field list shows name, type and required state with nested groups. Expand delivery alternatives, select Artifact and filter to required fields. Nested source identifiers remain available.",
       "remaining": "扩展为可解析通用及任意递归 JSON Schema。",
@@ -9987,6 +10545,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图保留 JSON 排版和语法颜色，本站以较短的字段摘要开始并可复制完整响应。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Status-code tabs expose success and error JSON with copy and nested values. Expand the usage object, then switch to the 429 response and verify its retry instruction. Copy uses the complete sample JSON.",
       "remaining": "接入 SDK 错误标准化及基于 schema 的样例生成。",
@@ -10031,6 +10590,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考主要展示端点侧栏，本站同时显示筛选输入、端点清单与独立的当前路径说明。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A filter precedes grouped resource/verb rows with an active highlight. Filter to files, select a GET route and use the down arrow to reach the POST route. The adjacent panel names the resource.",
       "remaining": "接入实时 OpenAPI 或工具 schema，并据此生成目录。",
@@ -10073,6 +10633,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开通过右上角浮层展示目标，本站将展开后的操作排列在卡片正文中。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A page-action menu offers alternative formats and assistant context. Prepare a local assistant context, return to the article and read the Markdown version. Copy and text download use the original article.",
       "remaining": "接入外部助手交接和全站参考索引。",
@@ -10117,6 +10678,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开卡将回答逐行编号，本站先展示更多分支标签，再用文字选项及独立的跳过入口。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Gate-type tabs lead to a question, choices and continuation controls. Record a Studio editor handoff and skip the separate schedule gate. Eight local gate types have distinct prompts and retain their own decisions.",
       "remaining": "接入真实代理工具批准、模型提供商与调度器。",
@@ -10160,6 +10722,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考将会话消息放在独立卡片上方，本站直接以场景选择开头，并将消息及表单嵌入同一画布。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A source message sits above prefilled editable fields and a confirmation action. Switch to proof replacement, watch the fixture fill in, edit the contact and quantity and verify the submitted record.",
       "remaining": "接入通用 schema 表单渲染和提供商流式输出。",
@@ -10203,6 +10766,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考在一张阻止通知内用明显图标和警示操作，本站使用类型标签、摘要及折叠的审查依据。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Category tabs, a held-action explanation and expandable evidence accompany review actions. Inspect the privacy finding, cancel an exception, then request local review. The fixture records the choice.",
       "remaining": "接入实际策略执行、审核队列及安全策略结果数据。",
@@ -10246,6 +10810,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考已列出带时间估算的待执行步骤，本站默认显示可编辑的步骤文本和状态，并预留添加行。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "An editable step list becomes a run log with progress and retry states. Edit the first step, approve, trigger the second-step interruption, resume it and complete all four.",
       "remaining": "接入真实工具事件、后台执行及持久化恢复。",
@@ -10290,6 +10855,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开初始页有四个编号选项，本站样例有三个选项，并在底部提供直接的前后翻页。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A page counter, numbered answers and footer navigation frame one question at a time. Use the 2 key for a single choice, select two checks and enter a handoff note. The summary preserves all three answer types.",
       "remaining": "接入实际工具调用序列化与持久会话。",
@@ -10333,6 +10899,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图以头像、状态点和短时间标识区分会话，本站使用复选框、两个文字摘要行和独立筛选框。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Compact rows show agent, subject, latest line and status with requests for attention first. Select a thread, snooze it, filter to snoozed and resume the thread. Local counts and folders update together.",
       "remaining": "接入服务端线程、计划唤醒和外部代理事件。",
@@ -10376,6 +10943,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考回复配有代理身份和内联工具状态，本站预览压缩为文字消息、可展开来源及批准操作。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "The thread places a status line above messages, expandable tool data, inline approval and a composer. Inspect the source lookup, approve, add a reply and reopen the review.",
       "remaining": "接入服务端工具结果、实时消息及持久化历史。",
@@ -10419,6 +10987,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图的筛选轨带图标，本站用带计数文字按钮并排放置消息选项。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A view rail combines status and per-agent counts next to a thread list. Choose Archive agent, archive one thread and open the Archived view. Its count and contents agree.",
       "remaining": "接入真实收件箱同步与服务端筛选条件存储。",
@@ -10462,6 +11031,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏以醒目数字提示阻塞数量，本站使用较短的问题卡、可选回答和推进样本时钟的按钮。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A blocked-agent count leads into an open urgent question with suggested responses and a text input. Submit a suggested label decision, undo it and advance the sample clock beyond the deadline.",
       "remaining": "接入代理恢复、任务分配和持久的答复截止时间。",
@@ -10504,6 +11074,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图将各种等待情境放在顶部标签，本站以文本计时、答复框和手动到期操作展示过程。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "A recipient and running clock sit above the pending question and reminder/cancel actions. Deliver a local answer, ask a second question and advance it to expiry.",
       "remaining": "接入真实投递、延迟回复、工具唤醒及持久化。",
@@ -10547,6 +11118,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开预览以较高的三窗格窗口展示信箱，本站在紧凑画布中并排折叠筛选、会话和摘要。",
       "notesFile": "../src/admin-patterns/README.md",
       "evidence": "Inbox rail, conversations and an activity/detail pane form a full screen. Open a thread from the initial activity summary, approve its note, switch conversations and return to the saved reply. Counts update immediately.",
       "remaining": "接入多用户同步及 AI SDK 流式消息。",
@@ -10573,12 +11145,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Email JSON",
-          "{ \"subject\": \"The courtyard seed exchange is open\", \"greeting\": \"Hello neighbors",
-          "Render email",
           "Preview",
           "HTML",
-          "Text"
+          "Text",
+          "Download HTML",
+          "Edit email JSON",
+          "{ \"subject\": \"The courtyard seed exchange is open\", \"greeting\": \"Hello neighbors"
         ],
         "visibleHeadings": [
           "Email renderer",
@@ -10591,9 +11163,9 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开默认预览以摄影横幅和正文为主体，本站默认同时展示 JSON 表单及纯文字邮件预览。",
+      "visualDifference": "两边首屏都展示摄影横幅与排版后的邮件。本站使用原创静物摄影和自有文案；可展开 JSON 编辑器后导出。本地尚未覆盖真实邮件客户端的显示差异。",
       "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Layout preview and tabs for HTML and text. Edit the subject in JSON, render and download text containing the change.",
+      "evidence": "Photo banner, complete email content and tabs for HTML and text. The default email includes Fieldwork's original workshop photo, message and signoff. Expand the JSON editor, change the subject, render and download text with the change.",
       "remaining": "接入模型起草，并在实际邮件客户端核验呈现。",
       "implementationGap": "接入模型起草，并在实际邮件客户端核验呈现。"
     },
@@ -11115,9 +11687,9 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图有二维节点与连线，本站将相邻步骤拆成独立的横排节点对。",
+      "visualDifference": "本站现在将复用的节点连为有方向的 SVG 图。参考默认展示纵向、多层分支，本站默认展示横排的四节点流程；复杂 Mermaid 布局仍待核验。",
       "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Diagram and source views. Edit a flowchart edge, see its labels rendered and download Mermaid source.",
+      "evidence": "Diagram and source views with linked nodes. Edit a flowchart edge, verify its directional connector and shared node, and download Mermaid source.",
       "remaining": "补充完整 Mermaid 语法、图形布局和 SVG 导出。",
       "implementationGap": "补充完整 Mermaid 语法、图形布局和 SVG 导出。"
     },
@@ -11893,9 +12465,9 @@
           "Approved",
           "Escalated",
           "Failed",
-          "Input Receive request Waiting",
-          "Condition Inspect edition Waiting",
-          "Action Reserve paper Waiting"
+          "Order form Receive request Order FW-118 Waiting",
+          "Condition Inspect edition 120 of 480 sheets Waiting",
+          "Action Reserve paper Paper ledger Waiting"
         ],
         "visibleHeadings": [
           "Workflow step"
@@ -11907,7 +12479,7 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开预览有曲线分叉和各节点的时间与费率，本站在直线节点序列下面单列当前步骤信息。",
+      "visualDifference": "本站现将可选择的决定与行动分支绘成连线图。公开默认展示费用、时长和退款结果，本站展示原创的印刷检查情境。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Connected decision and action nodes with selectable outcomes. Inspect a branch and replay its decision and resulting action.",
       "remaining": "补充嵌套条件，并由运行时投递执行事件。",
@@ -11937,9 +12509,9 @@
           "Approved",
           "Escalated",
           "Failed",
-          "Input Receive request Waiting",
-          "Condition Inspect edition Waiting",
-          "Action Reserve paper Waiting"
+          "Order form Receive request Order FW-118 Waiting",
+          "Condition Inspect edition 120 of 480 sheets Waiting",
+          "Action Reserve paper Paper ledger Waiting"
         ],
         "visibleHeadings": [
           "Edition workflow"
@@ -11951,7 +12523,7 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图以可分支的二维画布表现工作流，本站将流程横排成单一节点序列。",
+      "visualDifference": "本站现有分叉的节点和可缩放画布。公开展示更宽的连续阶段，本站默认选择具体步骤并在图下提供详情。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A horizontal connected sequence and compact execution controls. Add workflow steps, inspect nodes and run a local trace.",
       "remaining": "支持自由连线、平移及可持久化的图执行。",
@@ -12523,7 +13095,7 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图有一排主题色圆点，本站将颜色输入与位置控制放在左侧，右侧保留独立的消息预览。",
+      "visualDifference": "双方均有颜色样本、配置区和右侧消息预览；本站用较短的原创开场语和独立 JSON 区展示配置。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Appearance and greeting settings sit beside a widget preview. Edit widget identity, greeting, placement and color beside a live preview.",
       "remaining": "发布可托管的小部件，验证跨域安装和配置。",
@@ -12555,7 +13127,7 @@
           "Check a shipment",
           "Widget message",
           "Send",
-          "−"
+          "Minimize chat"
         ],
         "visibleHeadings": [
           "Studio help"
@@ -12567,7 +13139,7 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图的浮动聊天区更高且有圆形启动器，本站用较短的独立聊天框、小型按钮和原创快速问题。",
+      "visualDifference": "本站预览已有圆形启动器、悬浮面板与底部建议。公开图使用较高的聊天区域和不同默认消息。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A compact conversation floats next to a launcher. Open a compact help widget and send questions about an edition.",
       "remaining": "接入实际响应及服务端会话持久化。",
@@ -13090,6 +13662,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开预览在运行表旁还有时间线，本站右侧以有序步骤和紫色时长条呈现，左侧用简化的角色按钮导航。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Agent rail, run table and trace detail. Select an agent and run, inspect ordered steps, then replay a failed sample.",
       "remaining": "接入提供商的实际运行、耗时与实时成本采集。",
@@ -13133,6 +13706,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图为高密度团队工具窗格，本站缩减为三条频道、短对话和一个审核队列。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Channel rail, central discussion and work queue. Switch channels and post a persistent local note. Choose a pending work decision and find it in the Decisions view.",
       "remaining": "接入远程讨论串、代理在线状态与实际任务分派。",
@@ -13177,6 +13751,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图以标签嵌入一张窄卡片，本站提供可关闭的多个标签、显式面板选择器和可勾选内容。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Document tabs with an active content panel and close controls. Close and reopen sample panels; check an item in the release document.",
       "remaining": "接入文件摄取和外部资源链接。",
@@ -13220,6 +13795,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考初始展示搜索浮层和分组建议，本站默认展开同一搜索区，另提供打开对话框操作。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Search, resource filters, results and keyboard help. Filter by resource type and open a real local route with Enter or click and start a thread from the matching action. Open the same search in a dialog.",
       "remaining": "接入外部检索与动态命令建议。",
@@ -13263,6 +13839,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开组织层级带文件夹和频道图标，本站以缩进文本行、未读标记和筛选呈现层级。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Collapsible groups with channel counts and a selected row. Search channels, collapse groups, and clear one channel’s unread count.",
       "remaining": "接入跨工作区计数与团队在线状态。",
@@ -13306,6 +13883,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考图侧栏包含图标与会话分组，本站用自有导航名称、文字链接和可折叠菜单。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Navigation, recent work and a message quota indicator. Follow navigation, create a local chat and collapse recent work. The quota is illustrative.",
       "remaining": "接入服务端权限与实际用量统计。",
@@ -13349,6 +13927,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考呈现完整的对话布局与侧边信息，本站把可编辑笔记放进右栏并常驻用于调宽的滑块。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Navigation, central thread and a resizable notes pane. Resize notes with a range control, hide or restore the panel and persist note text.",
       "remaining": "补充任意拆分停靠，并接入云端协同编辑。",
@@ -13392,6 +13971,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图以渠道图标、验证状态和动作分行，本站用自有渠道名称，并显示当前浏览器和示例设备。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Delivery methods, verification actions and a device section. Toggle local relay and device settings, verify a sample address and display a test status.",
       "remaining": "接入电子邮件验证、外部中继 OAuth 和设备推送。",
@@ -13435,6 +14015,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用居中的状态卡和单个主操作，本站常驻链接有效性切换、频率、撤销和全退订选项。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Confirmation card with fresh or expired link variants and frequency choices. Restore the expired fixture, undo or switch to monthly, and stop all sample mail.",
       "remaining": "验证签名退订链接，并实际更新邮件订阅名单。",
@@ -13478,6 +14059,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图以一组带身份标记的活动开场，本站以可选活动列表和下方的选中摘要呈现。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Compact list of decisions, failures and completed activity. Select activity, open its related route, reveal completed runs and dismiss or restore the list.",
       "remaining": "接入离开时段追踪、任务聚合与收件箱投递。",
@@ -13518,6 +14100,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考在大块留白中展示后台执行，本站将进度与手动推进本地示例按钮放在紧凑卡片内。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Run progress alongside an opt-in notification control. Complete a five-second local run and update the browser tab title when the user opts in.",
       "remaining": "接入操作系统推送、可见性限流和后台 worker。",
@@ -13559,6 +14142,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图已在右下显示完成通知，本站初始为空，通过顶部按钮生成完成、失败或审核通知。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A stack with completed, failed and review-request outcomes. Trigger individual or batched notices, open result details and dismiss items.",
       "remaining": "连接真实运行事件，并验证移动端滑动关闭。",
@@ -13600,6 +14184,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考图模拟邮件正文和外部收件箱的边框，本站以紧凑的通知正文、运行指标及单独的打开按钮呈现。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Inbox preview, message content, metrics and a result action. Open or collapse a local email, inspect its sample result and follow settings or unsubscribe links.",
       "remaining": "接入邮件投递服务及自有品牌模板。",
@@ -13643,6 +14228,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开列表按已知服务商图标区分连接器，本站以原创数据源、状态文字及请求权限按钮排列。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Source rows with connect states, a question prompt and continuation. Add or remove sample sources, query an enabled note and continue.",
       "remaining": "接入 OAuth、权限审批队列和真实资料检索。",
@@ -13685,6 +14271,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开为带供应商图标的注册弹层，本站以保存草稿说明和三种文字身份选择开始。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Pending draft, provider buttons and an email code path. Choose a sample identity or validate a local email code.",
       "remaining": "接入真实登录、令牌交换及草稿迁移。",
@@ -13729,6 +14316,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用图标和单选标记呈现较多角色，本站固定展示四个原创角色的文字卡。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A two-step list of roles and next goals. Select, go back, skip or save a role and first goal.",
       "remaining": "让角色与目标选择实际影响服务端的新用户引导。",
@@ -13771,6 +14359,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "两边都有可继续的任务列表，本站使用顶端进度、当前任务说明和一枚全宽的完成按钮。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A progress card with one expanded task and a failure variant. Choose a scenario, retry a sample failure and advance remaining steps.",
       "remaining": "将完成状态与真实工作区设置任务绑定。",
@@ -13814,6 +14403,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开普通知识提示带图标，本站把训练偏好、年龄条件及展开条款分成三个可操作区域。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Policy alternatives, training control, acknowledgement and acceptance. Acknowledge the age requirement, change the sample training option, and record consent.",
       "remaining": "接入带版本的法律条文、签署记录及组织政策。",
@@ -13855,6 +14445,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开引导使用摄影主图，本站用原创的草稿/审核/就绪阶段图作为产品演示。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A visual release tour with paging and dismissal. Open the original sample tour as a dialog, page between cards and dismiss it.",
       "remaining": "接入真实版本更新的受众筛选及自有媒体素材。",
@@ -13898,6 +14489,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考以窄面板呈现账号与工作区信息，本站将标志上传、名称、地址和地区都展示为常驻表单。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Workspace name, address, region and optional logo. Validate the address, select a region and preview an uploaded logo before local creation.",
       "remaining": "接入 DNS、租户创建及目标数据区域的资源配置。",
@@ -13940,6 +14532,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图把更新列表置于弹层，本站默认展平为更新列表，并在所选条目下展开动作。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Compact release card with individually expandable notes and a CTA. Expand a release note, dismiss or restore the updates and open scheduled tasks.",
       "remaining": "接入按受众过滤的发布动态与阅读回执。",
@@ -13983,6 +14576,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开以图标和数据控制行呈现操作，本站在下方另有可读的 JSON 摘要和删除审核。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Training and history switches, export and delete actions, example configuration. Update displayed configuration, export a JSON sample and confirm fixture deletion.",
       "remaining": "将训练偏好和数据删除接入提供商与服务端。",
@@ -14028,6 +14622,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开默认展示彩色类别与较长记忆清单，本站在较短的清单后常驻新增记忆表单。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A grouped memory list with add and forget controls. Add, edit or forget a categorized local memory, or confirm clearing the list.",
       "remaining": "接入外部记忆检索和后端保留策略。",
@@ -14071,6 +14666,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考首屏同时可见多个开关与状态，本站以列表、筛选和各任务的文字动作展示排程。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Active or paused task rows with cadence controls and failure retry. Add a recurring example, filter it, pause it and retry a failed task.",
       "remaining": "接入定时执行 worker，验证时区和任务实际运行。",
@@ -14114,6 +14710,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考多行带图标的技能和开关，本站使用搜索、紧凑的技能行及显式的详情跳转。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Searchable library and discovery views with enabled toggles. Add a discovery item, enable it and open its detail.",
       "remaining": "接入安装机制与权限检查。",
@@ -14157,6 +14754,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考按说明、工具和文件组织较密信息，本站以三个标签和可编辑字段展现自有技能。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A skill profile with a version, tools, files and a state control. View a sample file, toggle the skill and update the local version.",
       "remaining": "接入技能运行、软件包来源校验及版本迁移。",
@@ -14200,6 +14798,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开目录以图标和多栏服务卡为主，本站使用自有纯文字连接器卡片和安装动作。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Search and category controls above connector cards. Filter and add or remove connectors from local state.",
       "remaining": "接入 OAuth 和实际扩展运行环境。",
@@ -14243,6 +14842,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考用完整对话和来源设置表现分享流程，本站缩短为选段列表及公开人群、状态勾选项。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "A message cut-off preview with audience and inclusion switches. Choose a transcript boundary and export a local share snapshot.",
       "remaining": "建立真实分享网址，验证访问身份和跨设备撤销。",
@@ -14286,6 +14886,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开图通过头像与角色展示多用户并发，本站以文字署名、排队消息和手动发布模拟协作。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Attributed conversation and a next-message queue. Queue and post a message as a named sample participant or remove it from pending.",
       "remaining": "接入实时协作事件与跨用户冲突处理。",
@@ -14327,6 +14928,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考包括用户身份和多段状态，本站将完成、待办及阻塞内容浓缩为交接清单和接手按钮。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Sending and receiving views with completed and blocked work. Take over a sample handoff, defer it or assign it with a note.",
       "remaining": "接入远端所有权变更及实际任务派发。",
@@ -14370,6 +14972,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考把身份标识紧贴会话与工具结果，本站使用统一的贡献者列表、角色说明与筛选。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Stacked attributions showing people, agents, projects and integrations. Switch presentation size and inspect an actor’s attribution.",
       "remaining": "根据真实账户上下文解析参与者与集成身份。",
@@ -14403,9 +15006,7 @@
           "Remove",
           "Remove"
         ],
-        "visibleHeadings": [
-          "Thread mirrors"
-        ],
+        "visibleHeadings": [],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -14413,6 +15014,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "本站展示每个目的地的成员数、同步时间和可恢复状态，公开首屏另有连接标志与已镜像的消息细节。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Mirror destinations, audience counts and public or failed states. Add or remove local destinations, inspect reported member counts and last sync states, and recover a sample failure.",
       "remaining": "接入目标平台授权、真实镜像传输和重复事件消除。",
@@ -14455,6 +15057,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "公开在引用段落附近直接显示评论人与回复，本站用高亮选段和下方简化的评论/解决列表。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Highlighted answer with open comments and an action to combine revisions. Add, resolve or reopen comments and collect the remaining notes into a revision brief.",
       "remaining": "实现随编辑移动的批注锚点，并接入模型修订与多用户评论。",
@@ -14498,6 +15101,7 @@
         }
       },
       "inspection": "inspected-pair",
+      "visualDifference": "参考目录与预览并排，本站将搜索结果和当前模板的可测试草稿放在同一列。",
       "notesFile": "../src/workspace-patterns/README.md",
       "evidence": "Template list, tokenized variables and a filled prompt pane. Find a template, fill required variables and copy the editable result.",
       "remaining": "接入发布、权限和组织范围的提示词检索。",
@@ -15714,7 +16318,7 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图展示已有对话的通话页，本站进入时显示待播放摘要，播放后再显示对话。",
+      "visualDifference": "本站默认已展示完整样例记录，并可重放计时和音频。公开首帧则显示通话已进行的状态，列表密度和通话控制位置不同。",
       "notesFile": "../src/display-patterns/README.md",
       "evidence": "Call controls and dialogue with a tool result. Fieldwork replays an audio clip with transcript, pause/resume, mute and end.",
       "remaining": "接入远端通话、麦克风流和实际工具执行。",
@@ -16864,7 +17468,7 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图有窄版纵向输入向导，本站把年度/月度结果、三个输入和底部统计安排成较宽的计算卡。",
+      "visualDifference": "双方均呈现年度节省、控制项和月度比较，本站将月度工时与成本显示成下方横条，整体排列更宽。",
       "notesFile": "../src/display-patterns/README.md",
       "evidence": "Annual savings, usage inputs and a percentage slider. Fieldwork recalculates monthly and annual changes live, including the 0% and 100% endpoints.",
       "remaining": "结合真实账单和合同条件核验实际节省金额。",

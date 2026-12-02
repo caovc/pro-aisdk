@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { DefaultChatTransport } from 'ai'
 import { useChat } from '@ai-sdk/react'
+import { BasicText } from '../free-blocks/previews/chat'
 import '../sdk/stream.css'
 
 const transport = new DefaultChatTransport({
@@ -32,10 +33,19 @@ function DevelopmentChat() {
 }
 
 export function GatewayChat() {
-  if (import.meta.env.DEV) return <DevelopmentChat/>
-  return <section className="sdk-stream"><header><strong>Run model chat locally</strong></header>
-    <p>This example connects a local API to Vercel AI Gateway. Set AI_GATEWAY_API_KEY in your server environment, then run each command in its own terminal.</p>
-    <pre>npm run dev:api{'\n'}npm run dev</pre><p>Open the local development site and choose Gateway chat.</p>
-    <a href="#sdk-stream">Try the in-browser stream console →</a>
+  const [mode, setMode] = useState<'sample' | 'server'>(import.meta.env.DEV ? 'server' : 'sample')
+  return <section className="sdk-gateway" aria-label="Gateway chat">
+    {import.meta.env.DEV && <div className="gateway-mode" role="group" aria-label="Chat transport">
+      <button aria-pressed={mode === 'sample'} onClick={() => setMode('sample')}>Browser sample</button>
+      <button aria-pressed={mode === 'server'} onClick={() => setMode('server')}>Local Gateway API</button>
+    </div>}
+    {mode === 'server' ? <DevelopmentChat /> : <BasicText stream={false} examplePrompts={['Summarize the release plan', 'Find open checks', 'Draft a handoff note']} />}
+    <details className="gateway-setup">
+      <summary>Connect a Gateway model locally</summary>
+      <p>The browser sample uses a local fixture. To call a model, set <code>AI_GATEWAY_API_KEY</code> on your server, then start the API and frontend in separate terminals.</p>
+      <pre>npm run dev:api{'\n'}npm run dev</pre>
+      <p>Open Gateway chat on the local development site and select <strong>Local Gateway API</strong>.</p>
+      <a href="#sdk-stream">Try the streaming transport →</a>
+    </details>
   </section>
 }

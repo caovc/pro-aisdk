@@ -70,3 +70,63 @@ export function chunkText(text: string, width: number, aligned: boolean) {
   }
   return chunks
 }
+
+export type Delimiter = ',' | '\t' | ';'
+export function detectDelimiter(input: string): Delimiter {
+  const choices: Delimiter[] = [',', '\t', ';']
+  const counts = new Map(choices.map(delimiter => [delimiter, 0]))
+  let quoted = false
+  for (let i = 0; i < input.length; i++) {
+    const c = input[i]
+    if (c === '"') {
+      if (quoted && input[i + 1] === '"') i++
+      else quoted = !quoted
+    } else if (!quoted) {
+      if (c === '\n' || c === '\r') break
+      if (counts.has(c as Delimiter)) counts.set(c as Delimiter, counts.get(c as Delimiter)! + 1)
+    }
+  }
+  return choices.sort((a,b) => counts.get(b)! - counts.get(a)!)[0]
+}
+
+export function readStructuredTable(input: string): Table {
+  const parsed: unknown = JSON.parse(input)
+  if (!Array.isArray(parsed) || !parsed.length || Array.isArray(parsed[0])) return parseTable(input, 'json')
+  if (!parsed.every(row => row !== null && typeof row === 'object' && !Array.isArray(row))) throw new Error('Use an array of records or row arrays.')
+  const headers = [...new Set(parsed.flatMap(row => Object.keys(row)))]
+  if (!headers.length) throw new Error('At least one record needs a field.')
+  return [headers, ...parsed.map(row => headers.map(header => {
+    const value = Object.hasOwn(row,header) ? row[header] : null
+    if (value !== null && typeof value === 'object') throw new Error('Nested objects are not table cells.')
+    return value == null ? '' : String(value)
+  }))]
+}
+
+export function markdownTable(table:Table, header:boolean) {
+  if (!table.length) return ''
+  const columns = table[0].map((value,i) => header ? value : 'Column '+(i+1))
+  const escape = (cell:string) => cell.replaceAll('\\','\\\\').replaceAll('|','\\|').replace(/\r?\n/g,'<br>')
+  return [columns,columns.map(()=>'---'),...(header?table.slice(1):table)].map(row=>'| '+row.map(escape).join(' | ')+' |').join('\n')
+}
+
+export function rankChunks(chunks:string[], query:string) {
+  const tokens=(input:string)=>input.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)??[]
+  function frequency(terms:string[]) {
+    const map=new Map<string,number>()
+    for(const term of terms)map.set(term,(map.get(term)??0)+1)
+    return map
+  }
+  const corpus=chunks.map(c=>frequency(tokens(c)))
+  const df=new Map<string,number>()
+  for(const counts of corpus)for(const term of counts.keys())df.set(term,(df.get(term)??0)+1)
+  const idf=(t:string)=>1+Math.log((corpus.length+1)/(1+(df.get(t)??0)))
+  const question=frequency(tokens(query))
+  const magnitude=(counts:Map<string,number>)=>Math.hypot(...Array.from(counts,([t,c])=>c*idf(t)))
+  const queryNorm=magnitude(question)
+  return corpus.map((counts,index)=>{
+    const matched=[...question.keys()].filter(t=>counts.has(t))
+    const dot=matched.reduce((sum,t)=>sum+question.get(t)!*counts.get(t)!*idf(t)**2,0)
+    const norm=queryNorm*magnitude(counts)
+    return {index,chunk:chunks[index],matched,score:norm?Math.min(1,dot/norm):0}
+  }).sort((a,b)=>b.score-a.score||a.index-b.index)
+}
