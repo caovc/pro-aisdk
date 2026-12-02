@@ -55,6 +55,8 @@ jobs:
         run: npm run build -- --base "${PAGES_BASE_PATH}/"
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - if: github.event_name == 'workflow_dispatch'
+        run: node scripts/stamp-site.mjs
       - name: Upload the static site
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:

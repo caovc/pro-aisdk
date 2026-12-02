@@ -108,3 +108,5 @@ Fieldwork 的付费功能对应项使用原创排版、文案、示例数据与�
 截至本次核验，服务条款中的“Free and open source items”一节明确将标有 Free 的 patterns 和 AI Components 的免费核心按 MIT 许可发布。公开目录中已识别 30 个免费 block 和 4 个免费组件。复制或改编实质性部分时，应随代码保留上游的 `Copyright (c) aisdkagents.com` 和完整 MIT 许可文本，并在项目内记录来源 URL、获取版本或日期以及对应文件。成品截图、其他商标和整个站点的展示素材需要分别核实权利。[服务条款](https://www.aisdkagents.com/terms)
 
 付费条目有独立许可，条款限制其源码或衍生组件库再分发。文档同时说明免费方案不包含模板。已引入的免费组件源码包含具体注册表 URL、获取日期、SHA-256 和原始许可，可据此复核来源。后续 agent 应为新增的免费代码补记同样的信息。[服务条款](https://www.aisdkagents.com/terms) · [免费与付费功能说明](https://www.aisdkagents.com/docs/free-vs-pro) · [免费 block 来源](../src/free-blocks/items.json) · [组件来源](../public/free/sources.json) · [随附 MIT 许可](../public/free/LICENSE.txt)
+
+Pages 的构建产物包含提交号和生成该产物的 Actions 运行。部署后可与台账提交核对。[线上构建版本](https://caovc.github.io/pro-aisdk/site-revision.json)
