@@ -4,12 +4,12 @@ The public template directory displayed four products on 2026-12-02. Five mapped
 
 | Public product | Demo route | Exercised locally | Remaining work |
 | --- | --- | --- | --- |
-| [Ecommerce Multi-Agent](https://www.aisdkagents.com/templates/ecommerce-sub-agent-template) | `#supply-shop` | Filter a catalog, add and remove quantities, prepare and export a supply estimate | Connect a product service, run agent tools and stream order artifacts |
-| [Sub Agent Starter](https://www.aisdkagents.com/templates/sub-agent-starter) | `#dispatch-room` | Send a brief through three stages, review the draft and export the handoff | Provider-backed delegation, streamed tool events and error recovery |
-| [AI SDK Agent Platform](https://www.aisdkagents.com/templates/ai-agent-platform) | `#knowledge-workbench` | Import text, index named documents and retrieve sentence-level matches with source attribution | Account and agent management, durable ingestion, embeddings, vector retrieval and deployment |
-| [Multi Tenant Better Auth Chat](https://www.aisdkagents.com/templates/better-auth-postgres) | `#team-chat` | Create conversations, switch local workspaces, restore browser history and export a transcript | Authenticated tenancy, role enforcement, server persistence, resumable generation and managed artifacts |
+| [Ecommerce Multi-Agent](https://www.aisdkagents.com/templates/ecommerce-sub-agent-template) | `#supply-shop` | Ask about products by activity and budget, inspect original product imagery and details, change quantities and export an estimate | Connect a product service, run agent tools and stream order artifacts |
+| [Sub Agent Starter](https://www.aisdkagents.com/templates/sub-agent-starter) | `#dispatch-room` | Run an optional parallel source check, pause, retry a sample interruption, review and export all artifacts | Provider-backed delegation, streamed tool events and error recovery |
+| [AI SDK Agent Platform](https://www.aisdkagents.com/templates/ai-agent-platform) | `#knowledge-workbench` | Import text, index documents, retrieve sentence matches and jump to the highlighted passage | Account and agent management, durable ingestion, embeddings, vector retrieval and deployment |
+| [Multi Tenant Better Auth Chat](https://www.aisdkagents.com/templates/better-auth-postgres) | `#team-chat` | Create local display profiles and conversations, switch workspaces, restore separate histories and export transcripts | Authenticated tenancy, role enforcement, server persistence, resumable generation and managed artifacts |
 
-Support desk is a second, adjacent example for Sub Agent Starter, with handbook-based replies and case resolution. Two additional original demos provide an editable research brief and an editorial Markdown workflow. [Public visual evidence and gaps](../../docs/visual/families/templates.md) Suggestions come from local fixtures and browser logic. Team chat persists to a versioned localStorage key. Other templates retain state for the lifetime of the mounted demo.
+Support desk is a second, adjacent example for Sub Agent Starter, with handbook-based replies and case resolution. Two additional original demos provide an editable research brief and an editorial Markdown workflow. [Public visual evidence and gaps](../../docs/visual/families/templates.md) Suggestions come from local fixtures and browser logic. Team chat retains the original guest storage key and adds separate localStorage keys for newly created profiles. Other templates retain state for the lifetime of the mounted demo.
 
 ## Acceptance checks for the next change
 
@@ -23,4 +23,4 @@ Support desk is a second, adjacent example for Sub Agent Starter, with handbook-
 | `#support-desk` | Draft a reply, switch cases and return. Check the draft persists, resolve the case and reopen it. |
 | `#editorial-studio` | Select Field report, edit a section title and create a manuscript. Verify the downloaded Markdown contains the edited heading. |
 
-Playwright with Chromium exercised all seven workflows in an isolated React harness on 2026-12-02. The check read the contents of two downloaded Markdown files and verified a 360 px viewport with no horizontal overflow. Hosted Pages and complete production backend behavior require separate checks.
+Run `node src/templates/browser-check.mjs http://localhost:4197` against the gallery to reproduce the seven browser workflows. The production-build checks inspect downloaded estimates, branching handoffs and manuscript files, verify original passages and isolated local profile histories, and check the 390 px viewport. Supply artwork is original synthetic product photography generated for this project. The four independent crops share a 30 KB WebP image.

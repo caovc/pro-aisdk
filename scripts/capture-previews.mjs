@@ -34,15 +34,57 @@ async function setDemoState(id, view) {
     await view.getByRole('button', { name: 'Send message' }).click()
     await view.getByRole('button', { name: 'Retry response' }).waitFor()
   } else if (id === 'team-chat') {
+    await view.getByRole('button', { name: 'Switch profile', exact: true }).click()
+    await view.getByRole('button', { name: 'New profile', exact: true }).click()
+    await view.getByLabel('Display name').fill('Field editor')
+    await view.getByRole('button', { name: 'Enter workspace', exact: true }).click()
     await view.getByRole('textbox', { name: 'Message' }).fill('Prepare the first proof')
     await view.getByRole('button', { name: 'Send message' }).click()
+    await view.getByRole('log').getByText('Prepare the first proof', {exact: true}).waitFor()
   } else if (id === 'prompt-input') {
     await view.getByRole('textbox').fill('Summarize the three changes in the handoff notes.')
   } else if (id === 'report-output') {
     await view.getByRole('button', { name: 'Report this response' }).click()
     await view.getByLabel('Reason').selectOption({ index: 1 })
   } else if (id === 'supply-shop') {
-    await view.getByRole('button', { name: 'Add Pocket folio' }).click()
+    await view.getByLabel('Ask about supplies').fill('Writing supplies up to $16')
+    await view.getByRole('button', { name: 'Ask assistant', exact: true }).click()
+    await view.getByRole('button', { name: 'Details for Pocket folio', exact: true }).waitFor()
+    await view.getByRole('button', { name: 'Add Pocket folio', exact: true }).click()
+    await view.getByText('Total $12', {exact: true}).waitFor()
+    await view.getByRole('button', { name: 'Remove one Pocket folio', exact: true }).waitFor()
+    await view.locator('.lab-photo').first().evaluate(async element => {
+      const source = getComputedStyle(element).backgroundImage.match(/^url\("(.*)"\)$/)?.[1]
+      if (!source) throw new Error('Supply shelf artwork is missing.')
+      const image = new Image()
+      image.src = source
+      await image.decode()
+    })
+  } else if (id === 'dispatch-room') {
+    await view.getByLabel('Run a parallel source check').check()
+    await view.getByLabel('Interrupt the first source check').check()
+    await view.getByRole('button', { name: 'Run planner step' }).click()
+    await view.getByRole('button', { name: 'Run writer step' }).click()
+    await view.getByRole('button', { name: 'Run source check' }).click()
+    await view.getByRole('button', { name: 'Retry source check' }).waitFor()
+  } else if (id === 'knowledge-workbench') {
+    await view.getByRole('button', { name: 'Retrieve passages' }).click()
+    await view.getByRole('button', { name: 'Inspect citation Studio handbook, passage 1', exact: true }).click()
+    await view.getByRole('region', {name: 'Source reader'}).locator('mark').waitFor()
+  } else if (id === 'support-desk') {
+    await view.getByText('Desk handbook', {exact: true}).click()
+    await view.getByRole('button', { name: 'Draft from handbook' }).click()
+  } else if (id === 'research-notebook') {
+    await view.getByRole('button', { name: /Sign trial/ }).click()
+    await view.getByRole('button', { name: 'Suggest finding' }).click()
+    await view.getByRole('button', { name: 'Add to brief' }).click()
+    await view.getByRole('button', { name: 'Download brief' }).waitFor()
+  } else if (id === 'editorial-studio') {
+    await view.getByRole('combobox', { name: 'Format' }).selectOption('Field report')
+    await view.getByRole('button', {name: 'Build outline'}).click()
+    await view.getByLabel('Section 1').fill('At the drawing table')
+    await view.getByRole('button', {name: 'Create manuscript'}).click()
+    await view.getByLabel('Manuscript').waitFor()
   } else if (id === 'attachments-tray') {
     await view.locator('input[type=file]').setInputFiles({
       name: 'field-notes.md', mimeType: 'text/markdown', buffer: Buffer.from('# Field notes\nIntake complete.'),
@@ -78,20 +120,23 @@ try {
       await view.locator('[data-preview-loading]').waitFor({state: 'hidden'})
     }
     await setDemoState(entry.id, view)
-    await view.evaluate(async node => {
-      // Keep all demo styling, constrain the surrounding documentation canvas.
-      Object.assign(node.style, { width: '528px', maxWidth: 'none', padding: '0', margin: '0', minHeight: '0', border: '0', background: '#fff', display: 'block' })
+    const previewWidth = entry.directory === 'templates' ? 760 : 528
+    await view.evaluate(async (node, width) => {
+      // Keep template workspaces wide enough to show their neighboring panes.
+      const mast = document.querySelector('.mast')
+      if (mast) mast.style.visibility = width > 528 ? 'hidden' : ''
+      Object.assign(node.style, { width: width + 'px', maxWidth: 'none', padding: '0', margin: '0', minHeight: '0', border: '0', background: '#fff', display: 'block' })
       await document.fonts.ready
       node.scrollIntoView({ block: 'center', behavior: 'instant' })
-    })
-    const clip = await view.evaluate((node, heightLimit) => {
+    }, previewWidth)
+    const clip = await view.evaluate((node, width) => {
       const target = node.querySelector('.registry-stage, .free-block-canvas') ?? (node.children.length === 1 ? node.firstElementChild : node)
       const box = target.getBoundingClientRect()
       return {
         x: Math.max(0, Math.floor(box.left + scrollX)), y: Math.max(0, Math.floor(box.top + scrollY)),
-        width: Math.min(528, Math.ceil(box.width)), height: Math.min(heightLimit, Math.ceil(box.height)), scale: 1.08,
+        width: Math.min(width, Math.ceil(box.width)), height: Math.min(760, Math.ceil(box.height)), scale: width > 528 ? 0.85 : 1.08,
       }
-    }, 760)
+    }, previewWidth)
     if (clip.height < 35 || clip.width < 100) throw new Error('Unexpected preview dimensions for ' + entry.id)
     const { data } = await cdp.send('Page.captureScreenshot', {
       format: 'webp', quality: 78, clip, fromSurface: true, captureBeyondViewport: true,
