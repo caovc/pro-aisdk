@@ -1,5 +1,6 @@
 import './knowledge-import.css'
 import { importKnowledge } from './knowledge-import'
+import { ExportPassages } from './portable-controls'
 import { AccountNotebook } from '../blocks/account-notebook'
 import { GatewayDraft } from './GatewayDraft'
 import { Textarea } from '../ui/textarea'
@@ -323,6 +324,7 @@ export function KnowledgeWorkbench() {
             >
               Index document
             </Button>
+            <ExportPassages name={current.name} sources={allowed} index={ready ? search?.index : undefined}/>
             <AccountNotebook kind="source-index" label="Save or transfer index" value={workspace} valid={validKnowledge}
               load={next=>{
                 cancelRead();persist(next,'Index restored.');setDraft(next.agents.find(a=>a.id===next.selected)!)

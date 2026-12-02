@@ -1,0 +1,21 @@
+.fwb-index-samples {
+  display: grid;
+  margin: .65rem 0;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  overflow: hidden;
+}
+.fwb-index-samples button {
+  width: 100%;
+  height: auto;
+  padding: .6rem .75rem;
+  border-radius: 0;
+  justify-content: space-between;
+  text-align: start;
+  white-space: normal;
+}
+.fwb-index-samples button + button { border-top: 1px solid var(--line); }
+.fwb-index-samples strong, .fwb-index-samples small { display: block; }
+.fwb-index-samples small { font-weight: normal; color: var(--muted); }
+.fwb-portable label { min-width: 0; }
+.fwb-portable input { max-width: 100%; }

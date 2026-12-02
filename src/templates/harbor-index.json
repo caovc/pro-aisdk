@@ -1,0 +1,132 @@
+{
+  "format": "fieldwork-rag-index/1",
+  "encoder": "fieldwork/tfidf-nfkc-sublinear-v1",
+  "metric": "cosine",
+  "chunking": "source-lines-and-sentences/1",
+  "dimensions": 12,
+  "name": "Harbor field guide",
+  "sources": [
+    {
+      "name": "Harbor desk",
+      "body": "Collect the tide book from the blue cabinet.\nReturn the brass compass to the chart room.",
+      "locations": [
+        "Desk guide · §1",
+        "Desk guide · §2"
+      ]
+    }
+  ],
+  "vocabulary": [
+    [
+      "collect",
+      1.4054651081081644
+    ],
+    [
+      "tide",
+      1.4054651081081644
+    ],
+    [
+      "book",
+      1.4054651081081644
+    ],
+    [
+      "from",
+      1.4054651081081644
+    ],
+    [
+      "blue",
+      1.4054651081081644
+    ],
+    [
+      "cabinet",
+      1.4054651081081644
+    ],
+    [
+      "return",
+      1.4054651081081644
+    ],
+    [
+      "brass",
+      1.4054651081081644
+    ],
+    [
+      "compass",
+      1.4054651081081644
+    ],
+    [
+      "to",
+      1.4054651081081644
+    ],
+    [
+      "chart",
+      1.4054651081081644
+    ],
+    [
+      "room",
+      1.4054651081081644
+    ]
+  ],
+  "chunks": [
+    {
+      "source": 0,
+      "passage": 0,
+      "location": "Desk guide · §1",
+      "coordinates": [
+        [
+          0,
+          1.4054651081081644
+        ],
+        [
+          1,
+          1.4054651081081644
+        ],
+        [
+          2,
+          1.4054651081081644
+        ],
+        [
+          3,
+          1.4054651081081644
+        ],
+        [
+          4,
+          1.4054651081081644
+        ],
+        [
+          5,
+          1.4054651081081644
+        ]
+      ]
+    },
+    {
+      "source": 0,
+      "passage": 1,
+      "location": "Desk guide · §2",
+      "coordinates": [
+        [
+          6,
+          1.4054651081081644
+        ],
+        [
+          7,
+          1.4054651081081644
+        ],
+        [
+          8,
+          1.4054651081081644
+        ],
+        [
+          9,
+          1.4054651081081644
+        ],
+        [
+          10,
+          1.4054651081081644
+        ],
+        [
+          11,
+          1.4054651081081644
+        ]
+      ]
+    }
+  ]
+}
