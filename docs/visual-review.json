@@ -2350,11 +2350,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考首屏显示较长外网来源列表；本站以三个本地文档及可展开证据实现较短的结果列表。",
+      "visualDifference": "保留可点击的纵向命中、日期和节选；原创语料、导入控件和 HTTP 工具面板与公开结果不同。",
       "notesFile": "visual/free-web.md",
-      "evidence": "公开画面主要是纵向搜索命中列表，标题后带蓝色来源链接。 结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。",
-      "remaining": "对接 Exa 实时召回、排序和网络错误。",
-      "implementationGap": "结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。对接 Exa 实时召回、排序和网络错误。",
+      "evidence": "公开来源可按排名查看，已补发包中缺少的 MIT Exa 工具。受控 HTTP 验证五个工具，支持通用检索和按 URL 批量取内容。",
+      "remaining": "真实 Exa 检索、召回质量和费用需要账户。",
+      "implementationGap": "真实 Exa 检索、召回质量和费用需要账户。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "EXA_API_KEY"
@@ -2366,6 +2366,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "536f4f5",
+        "script": "src/free-blocks/previews/web-service.browser.mjs"
       }
     },
     {
@@ -2410,11 +2414,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考展示较密的网页摘要，本站把可解释的本地来源、发现与网址列表分区呈现。",
+      "visualDifference": "保留摘要下方的嵌套来源列表；原创报告较短，增加操作选择、映射与变更明细。",
       "notesFile": "visual/free-web.md",
-      "evidence": "分节的搜索摘要包含项目列表和内嵌来源链接。 可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。",
-      "remaining": "接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。",
-      "implementationGap": "可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。",
+      "evidence": "本机服务支持五种检索、读取、爬取、映射和变更操作；独立 HTTP 服务验收真实请求与规范化输出。",
+      "remaining": "托管服务、截图和自定义变更格式需进一步验证。",
+      "implementationGap": "托管服务、截图和自定义变更格式需进一步验证。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "FIRECRAWL_API_KEY"
@@ -2426,6 +2430,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "536f4f5",
+        "script": "src/free-blocks/previews/web-service.browser.mjs"
       }
     },
     {
@@ -2470,11 +2478,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考默认有较多外站链接，本站只解析内置或用户提供的原文，结果附本地链接和图片清单。",
+      "visualDifference": "链接和图像分成两组展示；本地输出列表较短，增加公开源、页数和爬取深度控件。",
       "notesFile": "visual/free-web.md",
-      "evidence": "抓取结果按组展示长链接列表。 结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。",
-      "remaining": "在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。",
-      "implementationGap": "结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。",
+      "evidence": "真实 Cheerio 提取正文、元描述、去重链接与图片，同站深度/页数可控。实测 Example Domain 返回 200。",
+      "remaining": "任意站点爬取、自动限流重试仍在下载包中单独提供。",
+      "implementationGap": "任意站点爬取、自动限流重试仍在下载包中单独提供。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -2485,6 +2493,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "536f4f5",
+        "script": "src/free-blocks/previews/web-service.browser.mjs"
       }
     },
     {
@@ -2527,11 +2539,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考呈现较长网页提取正文，本站将本地文档、段落、链接和图片分组为较短的审阅区域。",
+      "visualDifference": "分点大纲和引用与公开阅读面板结构相同，本地增加展开式服务响应及重试。",
       "notesFile": "visual/free-web.md",
-      "evidence": "正文由多个段落和项目符号组成，抓取结果以阅读视图排列。 按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。",
-      "remaining": "接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。",
-      "implementationGap": "按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。",
+      "evidence": "真实 Jina Reader 读取自有 Pages，路由返回标题、818 字正文、链接/图片；另测限流恢复与有界抓取。",
+      "remaining": "其他网站的动态渲染与供应商负载仍需观察。",
+      "implementationGap": "其他网站的动态渲染与供应商负载仍需观察。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -2542,6 +2554,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "536f4f5",
+        "script": "src/free-blocks/previews/web-service.browser.mjs"
       }
     },
     {
@@ -2588,11 +2604,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考显示一篇较长的 Markdown 页面，本站把所选本地页面转为简要正文，并保留可展开来源。",
+      "visualDifference": "阅读视图支持展开 Markdown 与复制；本地标题、原创正文和来源选择不同。",
       "notesFile": "visual/free-web.md",
-      "evidence": "公开结果混合分节标题、列表与链接。 标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。",
-      "remaining": "接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。",
-      "implementationGap": "标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。",
+      "evidence": "实测编码路径返回 400 后回退，真实服务对自有 Pages 返回 200、标题、源地址及 522 字 Markdown。",
+      "remaining": "未验证任意外部站点的转换保真度；免费包未定义 PDF 摄取。",
+      "implementationGap": "未验证任意外部站点的转换保真度；免费包未定义 PDF 摄取。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -2603,6 +2619,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "536f4f5",
+        "script": "src/free-blocks/previews/web-service.browser.mjs"
       }
     },
     {
@@ -2643,11 +2663,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图将示例操作及门控提示置于居中面板，本站把操作预设、待审文本和评分刻度放进更紧凑的一张卡。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "顶部可选操作按钮成组排列，下方留出判断结果和说明区域。 建议动作与门控状态分开，显示本地 90% 阈值。风险动作进入人工批准或拒绝路径。",
-      "remaining": "接入实际模型评分和授权执行，覆盖误判、重复批准与审计。",
-      "implementationGap": "建议动作与门控状态分开，显示本地 90% 阈值。风险动作进入人工批准或拒绝路径。接入实际模型评分和授权执行，覆盖误判、重复批准与审计。",
+      "visualDifference": "窄栏八个示例居中，独立双扇门向外开启或短暂抖动，使用原创标记。",
+      "notesFile": "visual/free-jev.md",
+      "evidence": "八项公开示例、门扇动画、2,000 字符、自定义命令、人工记录均已复验。桌面/手机经真实 HTTP 和官方 SDK 验证 0.90 通过、0.8999 拦截以及失败后重试，实际下载源码与 MIT 许可。",
+      "remaining": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
+      "implementationGap": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -2660,6 +2680,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "cf340a9",
+        "script": "src/free-blocks/jev/jev.browser.mjs"
       }
     },
     {
@@ -2704,11 +2728,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图留有较大的路由输出空间，本站默认在请求输入下方直接可见四个本地路由区域。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "紧凑的分类输入区与下方多区域路由结果画布分开。 示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。",
-      "remaining": "验证真实模型置信度与持久化分派，处理不确定输入和重复请求。",
-      "implementationGap": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。",
+      "visualDifference": "窄列输入与示例居上，复核区及 2×2 路由分区居下，扩展设置收纳历史分派。",
+      "notesFile": "visual/free-jev.md",
+      "evidence": "桌面/手机复验四部门、人工复核、清空、历史与三个预设。实际 SDK 元数据确认 0.60/0.70 双阈值、任一项不足和缺失元数据的行为。实收的 MIT 注册包与仓库一致。",
+      "remaining": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
+      "implementationGap": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -2721,6 +2745,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "cf340a9",
+        "script": "src/free-blocks/jev/jev.browser.mjs"
       }
     },
     {
@@ -2779,11 +2807,11 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开把物件散落在货架演示底部，本站将自有符号按规则整齐排成网格并保留文本筛选。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "过滤输入、示例选项置顶，底部铺开一组可筛选物件。 输入和类别置顶，按标签匹配筛选 16 个有文本标签的物件；本地采用整齐网格，参考图为散落的物件。",
-      "remaining": "接入语义模型匹配，验证复杂查询以及物件排列和动态反馈。",
-      "implementationGap": "输入和类别置顶，按标签匹配筛选 16 个有文本标签的物件；本地采用整齐网格，参考图为散落的物件。接入语义模型匹配，验证复杂查询以及物件排列和动态反馈。",
+      "visualDifference": "下方按公开布局散放系统字形，命中项升至上方，支持减少动态效果。",
+      "notesFile": "visual/free-jev.md",
+      "evidence": "复用注册包中的 32 物件、七个示例及布局。双视口实测 3–200 字符、400ms 去抖、立即提交、取消过时响应、空结果与物件详情。实际 HTTP 验证 0.70 纳入、0.6999 排除及 MIT 注册包下载。",
+      "remaining": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
+      "implementationGap": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -2796,6 +2824,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "cf340a9",
+        "script": "src/free-blocks/jev/jev.browser.mjs"
       }
     },
     {
@@ -8309,7 +8341,11 @@
       "evidence": "浏览器在自有 240×160 图上实际绘制自由笔刷，验证描线内变灰、外部像素保持原色。连续执行两次操作、撤销后对比第一次 PNG 字节一致，再重做。百分比框与原有导出一并回归。",
       "remaining": "语义修复、物体移除和跨刷新工程历史待接。当前按图维护最多 20 步本地调色。",
       "implementationGap": "语义修复、物体移除和跨刷新工程历史待接。当前按图维护最多 20 步本地调色。",
-      "visualDifference": "公开画笔遮罩改为蓝色可自由绘制的选区，展示原创风景并保留独立坐标输入。"
+      "visualDifference": "公开画笔遮罩改为蓝色可自由绘制的选区，展示原创风景并保留独立坐标输入。",
+      "browserCheck": {
+        "revision": "e589e2f",
+        "script": "src/image-interactions/browser-check.mjs"
+      }
     },
     {
       "localId": "point-and-ask",
@@ -8352,7 +8388,11 @@
       "evidence": "向真实上传截图的 OCR 行添加标记，问题查看对应文本和测量置信度，导出 JSON 后验证源图像素坐标位于收据总计框内；示例板保留手点、按名称定位、移除和清空。",
       "remaining": "未接通超出识别文字范围的图像语义问答；跨设备共享注释待接。",
       "implementationGap": "未接通超出识别文字范围的图像语义问答；跨设备共享注释待接。",
-      "visualDifference": "按公开图使用蓝色编号标记叠加界面，本地增加选择识别行和导出证据。"
+      "visualDifference": "按公开图使用蓝色编号标记叠加界面，本地增加选择识别行和导出证据。",
+      "browserCheck": {
+        "revision": "e589e2f",
+        "script": "src/image-interactions/browser-check.mjs"
+      }
     },
     {
       "localId": "region-overlay",
@@ -8399,7 +8439,11 @@
       "evidence": "浏览器上传 660×340 原创收据，真实英文 OCR 识别 TOTAL 93.42，检查来源像素框、置信度与可键盘选择的对应行。修改并确认文本，JSON 保留原文/确认值/历史，刷新后重新上传同文件成功恢复。",
       "remaining": "多语言、商户专用字段解析、框几何修订和团队审核仍待接入。当前上传识别输出文本行。",
       "implementationGap": "多语言、商户专用字段解析、框几何修订和团队审核仍待接入。当前上传识别输出文本行。",
-      "visualDifference": "按原站收据与字段侧栏排列，选中框和行使用蓝色。不同尺寸的上传可保持源图坐标。"
+      "visualDifference": "按原站收据与字段侧栏排列，选中框和行使用蓝色。不同尺寸的上传可保持源图坐标。",
+      "browserCheck": {
+        "revision": "e589e2f",
+        "script": "src/image-interactions/browser-check.mjs"
+      }
     },
     {
       "localId": "before-after",
@@ -8444,7 +8488,11 @@
       "evidence": "上传红色 240×160 原图与蓝色 120×120 对比图，测试键盘分割、保存并恢复视图、鼠标拖动。回读合成 PNG，尺寸等于原图，左右抽样分别为原图和对比图颜色。",
       "remaining": "语义编辑、自动图像配准与跨刷新项目仍待接；尺寸不同时按原图居中裁切。",
       "implementationGap": "语义编辑、自动图像配准与跨刷新项目仍待接；尺寸不同时按原图居中裁切。",
-      "visualDifference": "分隔线、滑柄、处理缩略图及主操作对齐公开图，额外提供双图上传、合成导出与视图快照。"
+      "visualDifference": "分隔线、滑柄、处理缩略图及主操作对齐公开图，额外提供双图上传、合成导出与视图快照。",
+      "browserCheck": {
+        "revision": "e589e2f",
+        "script": "src/image-interactions/browser-check.mjs"
+      }
     },
     {
       "localId": "image-results",
@@ -8490,7 +8538,11 @@
       "evidence": "验证真实两列缩略图高度。上传两张独立来源候选图，选择第二张蓝图并下载，回读 PNG 保持 120×120 原始尺寸和颜色，保留原有四项重生成流程。",
       "remaining": "独立模型生成的内容、渐进结果与供应商作业仍待接。",
       "implementationGap": "独立模型生成的内容、渐进结果与供应商作业仍待接。",
-      "visualDifference": "按公开参考修正候选网格按钮高度，让每格显示完整的实际缩略图。样例使用同一张原创照片的多种色调。"
+      "visualDifference": "按公开参考修正候选网格按钮高度，让每格显示完整的实际缩略图。样例使用同一张原创照片的多种色调。",
+      "browserCheck": {
+        "revision": "e589e2f",
+        "script": "src/image-interactions/browser-check.mjs"
+      }
     },
     {
       "localId": "openai-image-loader",
@@ -8535,7 +8587,11 @@
       "evidence": "自动/手动/模拟开启、暂停、取消和重试均回归；增加真实同源图片传输，浏览器覆盖 HTTP 503、取消挂起的请求、重试并完成 1536×1024 图片解码与实际字节计数。",
       "remaining": "真实生成供应商的任务进度和逐帧产出仍待接。",
       "implementationGap": "真实生成供应商的任务进度和逐帧产出仍待接。",
-      "visualDifference": "三栏图像置于各栏标题上方，封面等待自动示例结束，与原站已完成首图并列两张加载图的结构接近。"
+      "visualDifference": "三栏图像置于各栏标题上方，封面等待自动示例结束，与原站已完成首图并列两张加载图的结构接近。",
+      "browserCheck": {
+        "revision": "e589e2f",
+        "script": "src/image-interactions/browser-check.mjs"
+      }
     },
     {
       "localId": "thread-search",

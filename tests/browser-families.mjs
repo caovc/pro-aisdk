@@ -11,6 +11,8 @@ const suites = [
   ['SDK tools, citations and prompt editing', 'src/chat-patterns/browser-check.mjs'],
   ['Agent and utility workflows', 'src/agent-utilities/browser-check.mjs', ...(extended ? [] : ['ai-pdf-ingest', 'xlsx-csv-export', 'local-image-ingest', 'local-image-search'])],
   ...(extended ? [
+    ['Jev decision thresholds and registry packages', 'src/free-blocks/jev/jev.browser.mjs'],
+    ['Public web search and source extraction', 'src/free-blocks/previews/web-service.browser.mjs'],
     ['Basics generation and streamed structured outputs', 'src/free-blocks/previews/basics.browser.mjs'],
     ['Free chat controls, attachments and source delivery', 'src/free-blocks/previews/chat.browser.mjs'],
     ['Licensed component behavior and source packages', 'src/free/licensed.browser.mjs'],
