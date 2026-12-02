@@ -1,0 +1,18 @@
+# Free speech and transcription previews
+
+Chromium comparison on 2026-12-02 used the four publicly visible pattern thumbnails and the four local production gallery routes. The speech thumbnails show a script editor, example choices, voice selector and generation action. The transcription thumbnails show a sample player with a waveform and a transcription action. The OpenAI transcription thumbnail appears faded. The upstream screenshots are retained outside the repository.
+
+| Local route | Browser interaction and observed result | Public reference |
+| --- | --- | --- |
+| `#free-basics-generate-speech-openai` | Played the map workshop preset. Edited the script, selected Mica and generated a 4.02 s WAV. Verified actual playback and downloaded the PCM file. | [OpenAI speech](https://www.aisdkagents.com/patterns/basics-generate-speech-openai) |
+| `#free-basics-generate-speech-elevenlabs` | Played the map workshop preset. Switched to Cedar and generated the same custom script as a 4.88 s WAV. Verified playback and the WAV header in the download. | [ElevenLabs speech](https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs) |
+| `#free-basics-transcribe-openai` | Selected the workshop recording, revealed its prepared transcript, then switched to the river recording. Verified that the old transcript cleared, the new text matched, and the 2.28 s recording played. | [OpenAI transcription](https://www.aisdkagents.com/patterns/basics-transcribe-openai) |
+| `#free-basics-transcribe-elevenlabs` | Switched and transcribed both workshop and river recordings. The Mica river recording played for 2.04 s with working native playback controls. | [ElevenLabs transcription](https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs) |
+
+## Audio and runtime
+
+The project wrote three English sentences and synthesized the recordings locally with FFmpeg's Flite filter. Cedar and Mica use the installed RMS and SLT synthetic voices. Six sample MP3s contain the complete spoken sentences. Two additional compressed sound files contain individually synthesized words, letters and digits with sample offsets at 16 kHz. The waveform bars display the measured RMS amplitudes of sequential windows of each sample recording. None of the sounds or UI images were taken from the reference service.
+
+For an edited English script, the browser assembles the bundled word sounds, spells other words letter by letter and reads digits individually. It exports mono 16-bit PCM WAV. Exact presets return their full-sentence MP3. Both local transcription routes reveal the prepared text for the selected sample. The provider-specific upstream server bundles remain available from each route's installation details for developers who need inference on arbitrary recordings.
+
+The browser checks observed positive media playback time on all four production routes, checked each at a 375 px viewport, and saw zero external HTTP requests. No account, microphone permission or speech service is needed for these previews.

@@ -6,65 +6,65 @@
       "group": "block",
       "label": "ChatGPT",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-chat-gpt"
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。在宿主运行聊天页面，验证代码块、长回答滚动和下一轮发送。"
+      "remaining": "预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。待接入真实在线检索、语音、模型及持久对话。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-claude",
       "group": "block",
       "label": "Chat Claude",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-chat-claude"
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。运行固定样例，检验长回答、发送状态和移动输入区。"
+      "remaining": "暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。接通真实 Claude 服务、文件上传和跨设备历史后验收。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/chat-grok",
       "group": "block",
       "label": "Chat Grok",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-chat-grok"
       ],
       "section": "Chat UIs",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。挂载适配的会话样例，验证问答顺序、工具栏和重发。"
+      "remaining": "窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。本地查找和步骤样例尚需接入真实网络、工具与代理推理。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-openai",
       "group": "block",
       "label": "Generate Speech (OpenAI)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-speech-openai"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。在服务器接入语音 API 和限流器，增加文本、音色、播放、失败和重试的演示。"
+      "remaining": "文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-openai",
       "group": "block",
       "label": "Transcribe Audio (OpenAI)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-transcribe-openai"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。接入音频文件选择和转录结果视图，验证无输入、失败与重试。"
+      "remaining": "选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。增加任意录音或文件的上传和真实语音识别，验证失败与重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-text",
@@ -76,7 +76,7 @@
         "gateway-chat",
         "free-basics-generate-text"
       ],
-      "remaining": "开发服务器支持文本问答；字符统计、提供商结果与真实凭证调用待核验。",
+      "remaining": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
       "section": "Basics",
       "license": "MIT"
     },
@@ -91,7 +91,7 @@
         "gateway-chat",
         "free-basics-stream-text"
       ],
-      "remaining": "浏览器内 transport 和可选开发服务器覆盖流式文本；真实模型调用和错误重试待使用凭证验收。",
+      "remaining": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。",
       "section": "Basics",
       "license": "MIT"
     },
@@ -100,208 +100,208 @@
       "group": "block",
       "label": "Streaming Structured Output",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-stream-object"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。显示逐步生成的结构字段，测试无效中间值与最终校验。"
+      "remaining": "本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。补齐真实提供商分块、截断或不合法对象的端到端验收。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
       "group": "block",
       "label": "OpenAI Structured Output",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-object-openai"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。运行 OpenAI 的 schema 输出，在站内渲染有效结果、空列表和验证失败。"
+      "remaining": "输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
       "group": "block",
       "label": "Claude Structured Output",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-object-claude"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 Claude 结果列表，检验长字段、解析失败和重新生成。"
+      "remaining": "纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。接入 Claude 对象生成，验证真实推理错误和非预置提示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
       "group": "block",
       "label": "Gemini Structured Output",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-object-google"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。接通 Gemini 的结构化输出，验证缺失字段和结果列表。"
+      "remaining": "各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。验证 Gemini 请求、真实结构化输出和返回失败处理。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
       "group": "block",
       "label": "Generate Image (OpenAI)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-image-openai"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。增加图像请求、等待、输出和失败重试，验收 OpenAI 返回的图片。"
+      "remaining": "浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-fal",
       "group": "block",
       "label": "Generate Image (Flux)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-image-fal"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 Fal 提示词表单，验证实际图片、错误消息与重试。"
+      "remaining": "紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。接入实际 Fal 模型，测试异步作业、取消和无图返回。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-grok",
       "group": "block",
       "label": "Generate Image (Grok Imagine)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-image-grok"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。用 Grok 图像端点检验等待、结果预览和错误反馈。"
+      "remaining": "标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。验证实际 Grok Imagine 生成、服务端限制与错误流程。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-google",
       "group": "block",
       "label": "Generate Image (Google Gemini)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-image-google"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 Gemini 图像表单，检验输入修改、完成状态和失败回退。"
+      "remaining": "薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。用真实 Google 模型验证图像、排队状态和异常响应。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs",
       "group": "block",
       "label": "Generate Speech (ElevenLabs)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-generate-speech-elevenlabs"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。接入 ElevenLabs 动作，验证音色选择、语音生成和播放。"
+      "remaining": "文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。验证 ElevenLabs 语音授权、自然发音与服务端限额。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs",
       "group": "block",
       "label": "Transcribe Audio (ElevenLabs)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-transcribe-elevenlabs"
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。增加浏览器音频操作区，验证提交、服务端转录和结果展示。"
+      "remaining": "样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-exa",
       "group": "block",
       "label": "Search - Exa AI (robust)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-tool-search-exa"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。用 Exa 搜索构建可点击来源列表，检查无命中、错误和重试。"
+      "remaining": "结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。对接 Exa 实时召回、排序和网络错误。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-search-firecrawl",
       "group": "block",
       "label": "Search - Firecrawl (robust)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-tool-search-firecrawl"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。渲染 Firecrawl 的摘要、引用和空结果，验证服务异常反馈。"
+      "remaining": "可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-cheerio",
       "group": "block",
       "label": "Scrape - Cheerio (lightweight)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-tool-scrape-cheerio"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。挂载 URL 输入与结果分组，验证 HTML 解析、请求失败与空结果。"
+      "remaining": "结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-jina",
       "group": "block",
       "label": "Scrape - Jina AI (advanced)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-tool-scrape-jina"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。加入目标 URL、抓取状态和结构化阅读视图，并验证 Jina 返回结果。"
+      "remaining": "按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-tool-scrape-markdown-new",
       "group": "block",
       "label": "Scrape - Markdown.new (free)",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-basics-tool-scrape-markdown-new"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。渲染 Markdown 提取结果、原始来源和异常状态，验收长文本。"
+      "remaining": "标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-action-gate",
       "group": "block",
       "label": "Jev Action Gate",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-jev-action-gate"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。运行操作选择、风险判断和拒绝路径，验证服务端检查。"
+      "remaining": "建议动作与门控状态分开，显示本地 90% 阈值。风险动作进入人工批准或拒绝路径。接入实际模型评分和授权执行，覆盖误判、重复批准与审计。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-confidence-router",
@@ -315,20 +315,20 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本地按词汇证据和阈值分流；线上模型评分、路由监控与拒答效果待验证。"
+      "remaining": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-search-filter",
       "group": "block",
       "label": "Jev Search Filter",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-jev-search-filter"
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。运行交互式筛选视图，验证多条件和零命中。"
+      "remaining": "输入和类别置顶，按标签匹配筛选 16 个有文本标签的物件；本地采用整齐网格，参考图为散落的物件。接入语义模型匹配，验证复杂查询以及物件排列和动态反馈。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-memory-agent",
@@ -1554,52 +1554,52 @@
       "group": "block",
       "label": "Evaluator Workflow Pattern",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-wdk-workflows-evaluator-workflow"
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。挂载工作流运行画布，显示生成、评估与再次执行的结果。"
+      "remaining": "横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
       "group": "block",
       "label": "Orchestrator-Worker Workflow Pattern",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-wdk-workflows-orchestrator-worfklow"
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。提供协调器执行记录，验证子任务拆分、聚合和失败恢复。"
+      "remaining": "宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
       "group": "block",
       "label": "Parallel Review Workflow Pattern",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-wdk-workflows-parallel-worfklow"
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。运行并行任务，展示各分支状态及一个分支失败时的合并策略。"
+      "remaining": "多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
       "group": "block",
       "label": "Routing Workflow Pattern",
       "access": "free",
-      "status": "source-only",
+      "status": "partial",
       "localIds": [
         "free-wdk-workflows-routing-worfklow"
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "本站提供 MIT 安装包与宿主要求。运行输入路由，标出实际采用的分支，检验无匹配时的回退。"
+      "remaining": "分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。接入模型分类和真实处理器，覆盖误分、无匹配以及重试。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
@@ -1612,7 +1612,7 @@
         "dispatch-room",
         "free-wdk-workflows-sequential-worfklow"
       ],
-      "remaining": "可顺序处理本地任务，查看状态并取消；尚需可恢复的服务端执行和失败重试。",
+      "remaining": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
       "section": "Workflows",
       "license": "MIT"
     },
@@ -1650,7 +1650,7 @@
         "mode-switcher"
       ],
       "section": "Composer",
-      "remaining": "支持本地模式和能力选择；真实工具授权、执行和权限撤销待验证。"
+      "remaining": "分段和紧凑模式切换会改变提交的本地请求参数、搜索与审批选项。服务端模式路由和真实提供商行为待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mention-menu",
@@ -1662,7 +1662,7 @@
         "mention-menu"
       ],
       "section": "Composer",
-      "remaining": "可筛选并插入样本工作区引用；接入真实文件、成员目录和访问控制待补。"
+      "remaining": "按四种实体分组、筛选与键盘选择，可在提交后解析本地引用。需要连接真实文件、成员目录与权限过滤。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/slash-command-menu",
@@ -1674,7 +1674,7 @@
         "slash-command-menu"
       ],
       "section": "Composer",
-      "remaining": "可按名称选命令并插入语法；实际分派、参数校验和错误回报待补。"
+      "remaining": "列表按命令类别分组并记录当次会话最近使用；三项本地命令可实际执行。宿主工具分派、跨会话历史和失败处理待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-picker",
@@ -1686,7 +1686,7 @@
         "context-picker"
       ],
       "section": "Composer",
-      "remaining": "可按名称或类型筛选、选择上下文并检查预算；连接真实文档与模型 tokenizer 后再验收。"
+      "remaining": "选择来源后出现可移除的标签，提交保留来源标识及 token 预算。真实文档、权限过滤和模型 tokenizer 待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -1707,7 +1707,7 @@
         "prompt-enhancer"
       ],
       "section": "Composer",
-      "remaining": "本地规则改写支持预览、应用或丢弃；待接入模型并保存跨会话修订历史。"
+      "remaining": "本地异步建议支持取消、重生成、采纳、丢弃和恢复。模型生成、跨会话版本历史和并发编辑待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/starter-prompts",
@@ -1720,7 +1720,7 @@
         "free-starter-prompts"
       ],
       "section": "Composer",
-      "remaining": "MIT 横排与竖排模式可选择、展开、按连接能力筛选建议；真实工作区建议生成、检索和跨会话上下文仍待接通。",
+      "remaining": "原创建议含来源筛选、更多建议和可编辑草稿，MIT 版本另有横排与竖排。真实工作区连接与建议生成待接入。",
       "license": "MIT"
     },
     {
@@ -1745,7 +1745,7 @@
         "agent-mention"
       ],
       "section": "Composer",
-      "remaining": "可引用样本代理并展示可用状态；实际可用性与任务调度待接入。"
+      "remaining": "可区分成员和在线或繁忙代理，并记录本地委派。真实存在状态、权限、队列分派和执行回报待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-session",
@@ -1766,7 +1766,7 @@
         "model-picker"
       ],
       "section": "Composer",
-      "remaining": "可调模型和思考力度；模型能力协商及真实服务端请求待验证。"
+      "remaining": "单选行展示上下文容量、样例价格、能力及推理力度。模型能力协商、实时价格与服务端请求待连接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/attachments-tray",
@@ -1778,7 +1778,7 @@
         "attachments-tray"
       ],
       "section": "Composer",
-      "remaining": "支持文件选择、去重和移除；尚缺上传进度、重试以及附件预览。"
+      "remaining": "按类型展示文件卡片，可解码图片缩略图，区分处理中、可用和读取失败，只发送就绪项。远端上传进度、重试与持久化附件待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-input",
@@ -1859,7 +1859,7 @@
         "limit-reached"
       ],
       "section": "Answers",
-      "remaining": "本地计时和容量请求已实现；服务端配额刷新、计费周期和跨端恢复尚缺。"
+      "remaining": "本地包含工作区配额、模型降级、额度用尽和短时限流四个场景，恢复后可重发保留草稿。真实服务端额度、计费和跨会话恢复待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-sources",
@@ -1965,7 +1965,7 @@
         "message-actions"
       ],
       "section": "Answers",
-      "remaining": "支持复制、修改、再生成和评分；真实生成与反馈持久化尚缺。"
+      "remaining": "两段回答均有独立的复制、编辑、重新生成、投票与模型标签。真实生成、服务端反馈和跨会话同步待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/selection-actions",
@@ -1977,7 +1977,7 @@
         "selection-actions"
       ],
       "section": "Answers",
-      "remaining": "支持选择局部文本并预览、应用或撤销规则改写；真实模型改写、多文本格式与复杂选区待适配。"
+      "remaining": "浏览器工具栏锚定原生文本选区并随滚动或缩放定位，支持规则改写与撤销。跨块富文本选择、向会话检索、解释或引用仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-branches",
@@ -2002,7 +2002,7 @@
         "thinking-state"
       ],
       "section": "Answers",
-      "remaining": "可折叠任务摘要与样本时间线；真实运行中的增量事件尚待联动。"
+      "remaining": "紧凑状态行显示耗时，展开可查看时间线并运行或暂停本地重放。真实 SDK 事件、计时和实际步骤附件待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/markdown",
@@ -2127,7 +2127,7 @@
         "free-chat-thread"
       ],
       "section": "Screens",
-      "remaining": "已运行 MIT ChatThread，显示 UIMessage 工具部分、结构化回答与跟进入口。真实流式会话、持久历史和断线恢复待验收。",
+      "remaining": "原创线程及 MIT 线程均已运行，可展开本地工具结果、显示表格并提交追问。真实流式会话、持久历史和断线恢复待验收。",
       "license": "MIT"
     },
     {
@@ -2167,7 +2167,7 @@
         "prose-diff"
       ],
       "section": "Writing",
-      "remaining": "已支持词级差异、逐处或整篇接受和拒绝、前后项导航与撤销。流式修订和富文本格式保留待验收。"
+      "remaining": "差异置于首屏并显示字数；支持逐处或整篇裁决、前后项导航与撤销。流式修订、富文本格式及共享审阅待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inline-prompt",
@@ -2179,7 +2179,7 @@
         "inline-prompt"
       ],
       "section": "Writing",
-      "remaining": "可选中一段文字，用快捷选项或自定规则预览、应用和撤销；光标锚定的富文本浮层、模型执行与编辑冲突待实现。"
+      "remaining": "指令面板锚定光标或选区，支持快捷编辑指令、预览与撤销。富文本宿主、模型任意指令、生成取消与编辑冲突待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ghost-completion",
@@ -2191,7 +2191,7 @@
         "ghost-completion"
       ],
       "section": "Writing",
-      "remaining": "可接受、忽略或撤销本地续写建议；真实低延迟流式补全、光标切换取消和多语种质量待验证。"
+      "remaining": "支持整段或按词接受、本地取消与撤销。真实低延迟模型输出、并发请求取消和多语种质量待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/document-history",
@@ -2203,7 +2203,7 @@
         "document-history"
       ],
       "section": "Writing",
-      "remaining": "可在当前会话保存、比较、恢复版本与撤销恢复；真实版本存储、多用户编辑冲突和长期历史待接入。"
+      "remaining": "快照含模拟作者、UTC 时间与内容差异，新增手工版本标明当前用户，可恢复或撤销。服务端作者身份、持久版本库与编辑冲突待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-server-list",
@@ -2659,7 +2659,7 @@
         "agent-run-tree"
       ],
       "section": "Progress",
-      "remaining": "可展开样本步骤并检查结果；实际并发子任务事件与恢复流程尚缺。"
+      "remaining": "嵌套步骤记录时长、token 和证据，可开始或停止本地重放。真实遥测输入和服务端运行历史待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-card",
@@ -3007,7 +3007,7 @@
         "file-diff"
       ],
       "section": "Code",
-      "remaining": "可以切换变更上下文；真实文件版本解析、长文件和多段差异待验证。"
+      "remaining": "可逐文件折叠、查看增删小计与新旧行号、复制单个文件差异。真实 Git 版本、应用补丁与持久化历史待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terminal-result",
@@ -3028,7 +3028,7 @@
         "test-run-result"
       ],
       "section": "Code",
-      "remaining": "样本用例可按结果过滤并展示失败详情；真实执行器和测试历史尚缺。"
+      "remaining": "本地按测试套件分组，展示预期、实际及差异，可重跑单条或全部失败案例。外部测试进程、修复动作和执行记录待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/commit-history",
@@ -3286,7 +3286,7 @@
         "custom-instructions"
       ],
       "section": "Personalization",
-      "remaining": "已在浏览器保存启用开关和偏好；真实账户同步、服务端指令注入和跨设备权限待接入。"
+      "remaining": "可用预设建议补充指导并在浏览器保存启用状态与偏好。账户级同步、真实服务端提示注入和访问权限待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-library",

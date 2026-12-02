@@ -1,0 +1,112 @@
+.fw-image-workbench {
+  --fw-image-accent: #2d614e;
+  --fw-image-line: #d7e1dc;
+  --fw-image-ink: #223a32;
+  --fw-image-soft: #edf5ee;
+  --fw-image-paper: #fbfdf9;
+  width: min(100%, 640px);
+  color: var(--fw-image-ink);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fw-image-workbench[data-style=color-print] {
+  --fw-image-accent: #634080;
+  --fw-image-line: #ded6e8;
+  --fw-image-ink: #382740;
+  --fw-image-soft: #f1eaf9;
+  --fw-image-paper: #fcfafd;
+}
+.fw-image-workbench[data-style=night-sketch] {
+  --fw-image-accent: #324c73;
+  --fw-image-line: #cfd9e7;
+  --fw-image-ink: #25354b;
+  --fw-image-soft: #eaf0f8;
+  --fw-image-paper: #f9fbff;
+}
+.fw-image-workbench[data-style=color-wash] {
+  --fw-image-accent: #267264;
+  --fw-image-line: #ccdfd9;
+  --fw-image-ink: #243d38;
+  --fw-image-soft: #e6f3ef;
+  --fw-image-paper: #f8fcfa;
+}
+.fw-image-workbench[data-layout=compact] {
+  background: var(--fw-image-paper);
+  border: 1px solid var(--fw-image-line);
+  border-radius: 16px;
+  padding: clamp(12px, 3vw, 22px);
+  box-shadow: 0 12px 25px -20px #1f2f43a1;
+}
+.fw-image-heading { display: flex; align-items: center; gap: 12px; }
+.fw-image-workbench[data-layout=split] .fw-image-heading {
+  background: var(--fw-image-soft);
+  border: 1px solid var(--fw-image-line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.fw-image-heading h3,.fw-image-heading p,.fw-image-note,.fw-image-status { margin: 0; }
+.fw-image-heading h3 { font-size: 20px; letter-spacing: -.045em; }
+.fw-image-heading p { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+.fw-image-mark {
+  display: inline-block;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 69% 27%, var(--fw-image-paper) 10%, transparent 12%),
+    linear-gradient(143deg, transparent 58%, var(--fw-image-accent) 60% 87%, transparent 89%),
+    linear-gradient(37deg, var(--fw-image-accent) 0 42%, transparent 44%),
+    var(--fw-image-soft);
+  border: 1px solid var(--fw-image-accent);
+}
+.fw-image-form {
+  display: grid;
+  gap: 9px;
+  background: white;
+  border: 1px solid var(--fw-image-line);
+  border-radius: 11px;
+  padding: 12px;
+  min-width: 0;
+}
+.fw-image-form label { font-size: 13px; font-weight: 630; }
+.fw-image-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--fw-image-line);
+  border-radius: 7px;
+  color: var(--fw-image-ink);
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+  background: var(--fw-image-paper);
+}
+.fw-image-controls,.fw-image-result figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 11px; justify-content: space-between; }
+.fw-image-controls span,.fw-image-result figcaption { font-size: 12px; font-variant-numeric: tabular-nums; }
+.fw-image-frame { display: inline-flex; align-items: center; gap: 5px; }
+.fw-image-frame select { border: 1px solid var(--fw-image-line); border-radius: 6px; padding: 5px; background: white; color: var(--fw-image-ink); }
+.fw-image-count { margin-inline-start: auto; }
+.fw-image-controls button,.fw-image-result a {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  gap: 5px;
+  background: var(--fw-image-accent);
+  border: 1px solid var(--fw-image-accent);
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  text-decoration: none;
+}
+.fw-image-controls button:disabled { background: var(--fw-image-soft); border-color: var(--fw-image-line); color: var(--fw-image-ink); }
+.fw-image-controls button:enabled:hover,.fw-image-result a:hover { filter: brightness(.89); }
+.fw-image-note,.fw-image-status { font-size: 12px; line-height: 1.4; }
+.fw-image-status:empty { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.fw-image-result { margin: 0; border-radius: 11px; border: 1px solid var(--fw-image-line); background: white; overflow: hidden; }
+.fw-image-result img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; background: var(--fw-image-soft); }
+.fw-image-workbench[data-style=night-sketch] .fw-image-result img { background: #132b3e; }
+.fw-image-result figcaption { padding: 10px 12px; }

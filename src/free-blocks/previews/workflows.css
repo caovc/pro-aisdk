@@ -1,0 +1,84 @@
+.fwk-preview {
+  display: grid;
+  gap: .85rem;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.fwk-title, .fwk-actions, .fwk-checkbox {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .85rem;
+}
+
+.fwk-title { justify-content: space-between; }
+.fwk-preview :is(h3, h4, p) { margin: 0; }
+.fwk-title h3 { font-size: 1.2rem; letter-spacing: -.025em; }
+.fwk-title p { font-size: .87rem; color: var(--muted); }
+.fwk-title .fwk-run-state { padding: .2rem .55rem; border: 1px solid var(--line); border-radius: .35rem; color: var(--accent); background: var(--accent-soft); }
+.fwk-input, .fwk-inspector, .fwk-trace { display: grid; gap: .55rem; padding: .8rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
+.fwk-input label:not(.fwk-checkbox) { display: grid; gap: .35rem; font-weight: 600; font-size: .85rem; }
+.fwk-input .fwk-form-row { display: grid; gap: .35rem; }
+.fwk-input .fwk-form-row > select + label { margin-top: .3rem; }
+.fwk-checkbox { font-size: .83rem; }
+.fwk-checkbox input { margin: 0; accent-color: var(--accent); }
+.fwk-preview :is(textarea, select) { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: .4rem; padding: .45rem .58rem; background: var(--surface); color: var(--ink); font-size: .88rem; }
+.fwk-preview textarea { resize: vertical; }
+.fwk-preview button { padding: .4rem .68rem; border: 1px solid var(--line); border-radius: .38rem; background: var(--surface); color: var(--ink); font-size: .85rem; }
+.fwk-preview button:disabled { opacity: .5; }
+.fwk-preview .fwk-primary { background: var(--accent); color: white; border-color: var(--accent); }
+
+.fwk-canvas {
+  display: grid;
+  gap: .75rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px), var(--surface-subtle);
+  background-size: 20px 20px;
+}
+
+.fwk-graph { display: grid; gap: .65rem; list-style: none; padding: 0; margin: 0; }
+.fwk-lane { display: grid; gap: .45rem; grid-template-columns: minmax(0, 1fr); align-content: center; position: relative; }
+.fwk-nodes { display: grid; gap: .35rem; }
+.fwk-lane[data-grouped="true"] { padding: .45rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface-subtle); }
+.fwk-lane h4, .fwk-loop > span { color: var(--muted); font: .74rem/1.3 var(--mono); }
+.fwk-preview .fwk-node {
+  width: 100%;
+  min-width: 0;
+  min-height: 5.65rem;
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  text-align: start;
+  padding: .5rem;
+  box-shadow: 0 2px 3px #1111;
+}
+.fwk-node strong { font-size: .82rem; line-height: 1.25; }
+.fwk-node > span { color: var(--muted); font-size: .73rem; line-height: 1.35; }
+.fwk-node small { margin-top: .2rem; font: .72rem/1.2 var(--mono); }
+.fwk-preview .fwk-node[aria-pressed="true"] { border-color: var(--accent); outline: 1px solid var(--accent); }
+.fwk-node[data-state="running"] { background: var(--accent-soft); }
+.fwk-node[data-state="done"] small { color: #14604b; }
+.fwk-node:is([data-state="skipped"],[data-state="stopped"]) small { color: var(--muted); }
+.fwk-edge { position: absolute; inset-inline-start: calc(50% - .2rem); bottom: -.82rem; color: var(--accent); transform: rotate(90deg); }
+.fwk-loop { display: grid; gap: .4rem; margin: 0 auto; width: min(14rem, 100%); padding: .42rem; border: 1px dashed var(--accent); border-radius: .5rem; background: var(--surface-subtle); }
+
+.fwk-inspector h4 { font-size: .9rem; }
+.fwk-inspector :is(p, li), .fwk-trace li p { white-space: pre-wrap; font-size: .85rem; }
+.fwk-inspector ol { margin: 0; padding-inline-start: 1.2rem; }
+.fwk-trace summary { cursor: pointer; font-weight: 600; font-size: .86rem; }
+.fwk-trace ol { max-height: 19rem; overflow-y: auto; margin: .55rem 0 0; padding-inline-start: 1.35rem; }
+.fwk-trace li { padding-block: .35rem; border-bottom: 1px solid var(--line); font-size: .83rem; }
+.fwk-trace li span { margin-inline-start: .5rem; color: var(--muted); }
+.fwk-trace li p { margin-top: .16rem; }
+
+@container (min-width: 590px) {
+  .fwk-graph { grid-template-columns: repeat(var(--lanes), minmax(0, 1fr)); gap: 1rem; }
+  .fwk-edge { inset-inline-start: auto; inset-inline-end: -.87rem; bottom: calc(50% - .62rem); transform: none; }
+  .fwk-lane[data-grouped="true"] { margin-block: .1rem; }
+}

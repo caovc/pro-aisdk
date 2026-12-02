@@ -16,7 +16,7 @@ let entries
 try {
   const { groups } = await vite.ssrLoadModule('/src/library.ts')
   entries = groups.flatMap(group => group.entries).filter(entry =>
-    !['free-blocks', 'live'].includes(entry.directory))
+    entry.directory !== 'live')
 } finally {
   await vite.close()
 }
@@ -73,6 +73,10 @@ try {
     const view = page.locator('.preview:visible')
     await view.waitFor()
     if (entry.directory === 'free') await view.locator('.registry-stage').waitFor()
+    if (entry.directory === 'free-blocks') {
+      await view.locator('.free-block-canvas > :not(.free-block-loading)').first().waitFor()
+      await view.locator('[data-preview-loading]').waitFor({state: 'hidden'})
+    }
     await setDemoState(entry.id, view)
     await view.evaluate(async node => {
       // Keep all demo styling, constrain the surrounding documentation canvas.
@@ -81,7 +85,7 @@ try {
       node.scrollIntoView({ block: 'center', behavior: 'instant' })
     })
     const clip = await view.evaluate((node, heightLimit) => {
-      const target = node.querySelector('.registry-stage') ?? (node.children.length === 1 ? node.firstElementChild : node)
+      const target = node.querySelector('.registry-stage, .free-block-canvas') ?? (node.children.length === 1 ? node.firstElementChild : node)
       const box = target.getBoundingClientRect()
       return {
         x: Math.max(0, Math.floor(box.left + scrollX)), y: Math.max(0, Math.floor(box.top + scrollY)),

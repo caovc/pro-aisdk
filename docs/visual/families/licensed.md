@@ -9,4 +9,4 @@
 | [free-chat-thread](https://caovc.github.io/pro-aisdk/#free-chat-thread) | 用户消息靠右，工具记录与包含表格的回复靠左，追问框固定在卡片底部。[参考](https://www.aisdkagents.com/ai-components/chat-thread) | 线程组件读取 AI SDK 消息，展示工具结果和表格。发送追问会追加一轮消息。 | 回复使用本地交货记录。 |
 | [free-tool-call-card](https://caovc.github.io/pro-aisdk/#free-tool-call-card) | 场景切换、提问气泡、可折叠的调用组、耗时及逐项状态。[参考](https://www.aisdkagents.com/ai-components/tool-call-card) | 运行中自动转到完成。可切换单项、审批、完成状态，展开参数和结果并批准或拒绝。 | 工具运行与审批只作用于本页内存。 |
 
-另有 30 个免费 Block 入口展示带 MIT 许可的注册包、依赖和安装命令。它们的目录卡片标记为 Guide。Gateway 的 Pages 入口展示本地服务配置。这 31 个入口在[逐项视觉台账](../../VISUAL-REVIEW.md)分别记录公开 UI 与当前交付形式的差异。
+另有 30 个免费 Block 提供独立的浏览器演示，展示区下方保留获许可的注册包下载和安装要求。Gateway 的 Pages 入口提供本地服务配置。各项的对照范围和待验证的真实服务在[免费 Block 记录](source-guides.md)。

@@ -1,0 +1,16 @@
+.web-tool { max-width: 680px; min-width: 0; margin-inline: auto; background: #fff; color: #202124; padding: clamp(12px,3vw,28px); border-radius: 13px; }
+.web-query,.web-paste form { display: flex; align-items: end; flex-wrap: wrap; column-gap: 8px; row-gap: 6px; }
+.web-tool label { display: grid; gap: 4px; flex: 1 1 150px; min-width: 0; font-size: 12px; }
+.web-tool :is(input, select, textarea) { width: 100%; min-width: 0; border: 1px solid #d8d9dc; padding: 7px 9px; border-radius: 7px; background: white; color: inherit; }
+.web-tool button { border: 1px solid #d8d9dc; border-radius: 7px; background: #f6f6f7; color: inherit; padding: 7px 11px; font-size: 13px; }
+.web-tool button:hover,.web-tool button[aria-pressed=true] { background: #e7e7ea; }
+.web-tool button:disabled { opacity: .5; }
+.web-query > a,.web-tool small { font-size: 12px; }
+.web-query > a { padding: 7px 0; }.web-tool a { color: #38558a; overflow-wrap: anywhere; }
+.web-report { margin: 18px 0; padding-top: 13px; border-top: 1px solid #eee; font-size: 14px; line-height: 1.52; }
+.web-report h3 { margin: 0; font-size: 19px; letter-spacing: -.035em; }.web-report h4 { margin: 15px 0 4px; font-size: 14px; }
+.web-report p,.web-report ul,.web-report ol { margin: 6px 0; }.web-report ul,.web-report ol { padding-left: 20px; }.web-report li { margin: 4px 0; }
+.web-report small,.web-report time { font-size: 11px; color: #666; }.web-report small { padding-left: 6px; }.web-report pre { overflow-wrap: anywhere; white-space: pre-wrap; background: #f6f6f7; border-radius: 8px; padding: 12px; }
+.web-tool summary { cursor: pointer; }.web-paste { margin-top: 9px; font-size: 12px; }.web-paste form { margin-top: 8px; }.web-paste label { flex-basis: 100%; }
+.web-markdown-controls { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.web-tool footer { font-size: 11px; color: #6b6d72; }

@@ -1,3 +1,4 @@
+import { verifyRegistryBlocks } from './registry-blocks.mjs'
 import { verifyRecordings } from './recordings.mjs'
 import assert from 'node:assert/strict'
 import { verifyLicensed } from './licensed.mjs'
@@ -337,6 +338,7 @@ try {
   await verifyDesk(desktop, url)
   await verifyRecordings(desktop, url)
   await verifyLicensed(desktop, url)
+  await verifyRegistryBlocks(desktop, url)
 
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },

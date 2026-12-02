@@ -31,6 +31,10 @@ try {
     const panel = page.locator('.preview:visible')
     await panel.locator(':scope > *').first().waitFor()
     if (item.localSurface === 'interactive-licensed-component') await panel.locator('.registry-stage').waitFor()
+    if (item.implementationDirectory === 'src/free-blocks') {
+      await panel.locator('.free-block-canvas > :not(.free-block-loading)').first().waitFor()
+      await panel.locator('[data-preview-loading]').waitFor({state:'hidden'})
+    }
     await page.evaluate(() => document.fonts.ready)
     const screenshot = await panel.screenshot({path: join(directory, item.localId + '-local.png')})
     const reference = item.publicReferences.find(ref => ref.relation === 'primary' && ref.thumbnailCaptured)

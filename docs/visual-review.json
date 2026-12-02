@@ -20,14 +20,13 @@
     "localSurface": {
       "interactive-original": 112,
       "local-server-setup": 1,
-      "licensed-source-guide": 30,
+      "interactive-original-with-licensed-package": 30,
       "interactive-licensed-component": 4
     },
     "inspection": {
-      "inspected-pair": 114,
+      "inspected-pair": 144,
       "local-inspected-no-reference": 2,
-      "inspected-setup-guide": 1,
-      "inspected-source-guide": 30
+      "inspected-setup-guide": 1
     },
     "referenceVisual": {
       "public-detail-preview-and-thumbnail": 12,
@@ -78,7 +77,7 @@
       "notesFile": "visual/families/sdk.md",
       "evidence": "Compact multiline prompt, character counter and send action. A 4,000-character textarea, live count and send action drive a real useChat stream with stop and regenerate. Three sample questions exercise the local transport.",
       "remaining": "Scripted replies run in the browser. The optional gateway is a separate demo.",
-      "implementationGap": "浏览器内 transport 和可选开发服务器覆盖流式文本；真实模型调用和错误重试待使用凭证验收。"
+      "implementationGap": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。"
     },
     {
       "localId": "stream-chat",
@@ -386,7 +385,7 @@
       "notesFile": "visual/families/workflows.md",
       "evidence": "The public preview diagram shows sequential stages and a conditional regeneration path through a quality check. Changed stage rows to an ordered grid and added a visible quality gate. Enabling the missing-detail fixture runs a corrective step before the handoff.",
       "remaining": "Interactive graph navigation, genuine evaluation, persisted execution and dynamic workflow branches.",
-      "implementationGap": "可顺序处理本地任务，查看状态并取消；尚需可恢复的服务端执行和失败重试。"
+      "implementationGap": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。"
     },
     {
       "localId": "format-workbench",
@@ -641,7 +640,7 @@
       "notesFile": "visual/families/source-guides.md",
       "evidence": "参考图把用途说明放在输入框上方，右下角直接显示字符数和发送按钮。本站的静态版本呈现本机启动命令、环境变量名称和可用的流式演示链接。",
       "remaining": "运行本地 API，填写网关凭证，验证发送、停止、无效凭证和网络失败。",
-      "implementationGap": "开发服务器支持文本问答；字符统计、提供商结果与真实凭证调用待核验。"
+      "implementationGap": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。"
     },
     {
       "localId": "confidence-router",
@@ -684,7 +683,7 @@
       "notesFile": "visual/families/data.md",
       "evidence": "请求编辑器、预设和人工复核状态与路由区域分开。 请求、可切换例子与决策面板分清，显示各部门证据和当前去向，弱证据可转人工复核。",
       "remaining": "模型评分和工单提交待接入。",
-      "implementationGap": "本地按词汇证据和阈值分流；线上模型评分、路由监控与拒答效果待验证。"
+      "implementationGap": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。"
     },
     {
       "localId": "composite-scorecard",
@@ -981,11 +980,11 @@
     },
     {
       "localId": "free-chat-gpt",
-      "title": "ChatGPT · source",
+      "title": "ChatGPT · Free block",
       "kind": "block",
       "localRoute": "#free-chat-gpt",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/chat-gpt",
@@ -993,22 +992,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-gpt-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "New conversation",
+          "2 project notes",
+          "Prompt",
+          "Ask about the release plan…",
+          "Attach",
+          "Sample sources"
         ],
         "visibleHeadings": [
-          "Local chat example"
+          "Review the import handoff"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1016,20 +1015,20 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "可见多段回答、项目列表、代码块和底部输入工具。",
-      "remaining": "在宿主运行聊天页面，验证代码块、长回答滚动和下一轮发送。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。在宿主运行聊天页面，验证代码块、长回答滚动和下一轮发送。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-chat.md",
+      "evidence": "可见多段回答、项目列表、代码块和底部输入工具。 预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。",
+      "remaining": "待接入真实在线检索、语音、模型及持久对话。",
+      "implementationGap": "预置问题、来源、分节答复、代码和输入工具按对话顺序排列。快捷提示可填入输入框，本地笔记查询结果随流式回复呈现。待接入真实在线检索、语音、模型及持久对话。",
       "hostRequirements": []
     },
     {
       "localId": "free-chat-claude",
-      "title": "Chat Claude · source",
+      "title": "Chat Claude · Free block",
       "kind": "block",
       "localRoute": "#free-chat-claude",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/chat-claude",
@@ -1037,22 +1036,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-claude-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "New conversation",
+          "2 project notes",
+          "Prompt",
+          "Continue the working notes…",
+          "Attach",
+          "Detailed notes"
         ],
         "visibleHeadings": [
-          "Local chat example"
+          "Review the import handoff"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1060,20 +1059,20 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "偏暖的单列消息区中出现提问、分节回答和底部输入栏。",
-      "remaining": "运行固定样例，检验长回答、发送状态和移动输入区。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。运行固定样例，检验长回答、发送状态和移动输入区。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-chat.md",
+      "evidence": "偏暖的单列消息区中出现提问、分节回答和底部输入栏。 暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。",
+      "remaining": "接通真实 Claude 服务、文件上传和跨设备历史后验收。",
+      "implementationGap": "暖色阅读区和衬线答复与底部编辑器分开。界面提供附件及笔记模式，能追加流式回复。接通真实 Claude 服务、文件上传和跨设备历史后验收。",
       "hostRequirements": []
     },
     {
       "localId": "free-chat-grok",
-      "title": "Chat Grok · source",
+      "title": "Chat Grok · Free block",
       "kind": "block",
       "localRoute": "#free-chat-grok",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/chat-grok",
@@ -1081,22 +1080,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/chat-grok-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "New conversation",
+          "2 project notes",
+          "Prompt",
+          "Explore the project evidence…",
+          "Attach",
+          "Sample sources"
         ],
         "visibleHeadings": [
-          "Local chat example"
+          "Review the import handoff"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1104,20 +1103,20 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "浅色单栏中可见右对齐提问、标题分级的回答和贴底工具栏。",
-      "remaining": "挂载适配的会话样例，验证问答顺序、工具栏和重发。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。挂载适配的会话样例，验证问答顺序、工具栏和重发。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-chat.md",
+      "evidence": "浅色单栏中可见右对齐提问、标题分级的回答和贴底工具栏。 窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。",
+      "remaining": "本地查找和步骤样例尚需接入真实网络、工具与代理推理。",
+      "implementationGap": "窄栏会话包含右对齐的提问、证据折叠区和贴在输入框底部的来源与复核选项。本地查找和步骤样例尚需接入真实网络、工具与代理推理。",
       "hostRequirements": []
     },
     {
       "localId": "free-basics-generate-speech-openai",
-      "title": "Generate Speech (OpenAI) · source",
+      "title": "Generate Speech (OpenAI) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-speech-openai",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-speech-openai",
@@ -1125,22 +1124,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-speech-openai-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Script 42/200",
+          "1",
+          "2",
+          "3",
+          "The blue door opens into the print studio.",
+          "Voice Cedar Mica"
         ],
         "visibleHeadings": [
-          "Server action source"
+          "Speech studio"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1148,11 +1147,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "朗读文本占据上方输入区域，下方并列音色选择与生成按钮。",
-      "remaining": "在服务器接入语音 API 和限流器，增加文本、音色、播放、失败和重试的演示。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。在服务器接入语音 API 和限流器，增加文本、音色、播放、失败和重试的演示。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-audio.md",
+      "evidence": "朗读文本占据上方输入区域，下方并列音色选择与生成按钮。 文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。",
+      "remaining": "接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。",
+      "implementationGap": "文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。",
       "hostRequirements": [
         "OPENAI_API_KEY",
         "UPSTASH_REDIS_REST_URL",
@@ -1161,11 +1160,11 @@
     },
     {
       "localId": "free-basics-transcribe-openai",
-      "title": "Transcribe Audio (OpenAI) · source",
+      "title": "Transcribe Audio (OpenAI) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-transcribe-openai",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-transcribe-openai",
@@ -1173,22 +1172,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-transcribe-openai-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Sample audio Print studio River walk Map workshop",
+          "Print studio River walk Map workshop",
+          "Download MP3",
+          "Transcribe sample",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Server action source"
+          "Audio transcript"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1196,11 +1195,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "音频输入与浅色操作条上下排列，输出区域初始留白。",
-      "remaining": "接入音频文件选择和转录结果视图，验证无输入、失败与重试。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。接入音频文件选择和转录结果视图，验证无输入、失败与重试。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-audio.md",
+      "evidence": "音频输入与浅色操作条上下排列，输出区域初始留白。 选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。",
+      "remaining": "增加任意录音或文件的上传和真实语音识别，验证失败与重试。",
+      "implementationGap": "选择样例后出现音频播放器、实测波形与转录操作。更换样例会清除旧文本并显示匹配的预写转录。增加任意录音或文件的上传和真实语音识别，验证失败与重试。",
       "hostRequirements": [
         "OPENAI_API_KEY",
         "UPSTASH_REDIS_REST_URL",
@@ -1209,11 +1208,11 @@
     },
     {
       "localId": "free-basics-generate-text",
-      "title": "Generate Text · source",
+      "title": "Generate Text · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-text",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-text",
@@ -1228,15 +1227,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Prompt",
+          "Ask about local generation or a release check…",
+          "Generate",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Generate a reply"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1244,22 +1242,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "图标和用途居中，底部输入框显示空提示、字数和发送。",
-      "remaining": "运行输入、字符上限、服务端生成和错误状态。",
-      "implementationGap": "开发服务器支持文本问答；字符统计、提供商结果与真实凭证调用待核验。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-chat.md",
+      "evidence": "图标和用途居中，底部输入框显示空提示、字数和发送。 居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。",
+      "remaining": "配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
+      "implementationGap": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-stream-text",
-      "title": "Stream Text · source",
+      "title": "Stream Text · Free block",
       "kind": "block",
       "localRoute": "#free-basics-stream-text",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-stream-text",
@@ -1274,15 +1272,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Prompt",
+          "Ask about local generation or a release check…",
+          "Stream",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Stream a reply"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1290,22 +1287,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "初始视图为居中标题和带计数、发送圆钮的空输入框。",
-      "remaining": "挂载流式输出并检查取消、增量片段及中断后的重试。",
-      "implementationGap": "浏览器内 transport 和可选开发服务器覆盖流式文本；真实模型调用和错误重试待使用凭证验收。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-chat.md",
+      "evidence": "初始视图为居中标题和带计数、发送圆钮的空输入框。 同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。",
+      "remaining": "连接实际模型服务后验证断流、重接及跨请求历史。",
+      "implementationGap": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-stream-object",
-      "title": "Streaming Structured Output · source",
+      "title": "Streaming Structured Output · Free block",
       "kind": "block",
       "localRoute": "#free-basics-stream-object",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-stream-object",
@@ -1313,22 +1310,21 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-object-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Menu brief",
+          "Try mint, lime, peach or tea…",
+          "Stream menu",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Streaming drinks menu"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1336,22 +1332,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "居中标题下有已填写提示词和实时字数区域。",
-      "remaining": "显示逐步生成的结构字段，测试无效中间值与最终校验。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。显示逐步生成的结构字段，测试无效中间值与最终校验。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "居中标题下有已填写提示词和实时字数区域。 本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。",
+      "remaining": "补齐真实提供商分块、截断或不合法对象的端到端验收。",
+      "implementationGap": "本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。补齐真实提供商分块、截断或不合法对象的端到端验收。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-object-openai",
-      "title": "OpenAI Structured Output · source",
+      "title": "OpenAI Structured Output · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-object-openai",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
@@ -1359,22 +1355,23 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-openai-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Menu brief",
+          "Try mint, lime, peach or tea…",
+          "Generate menu",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "OpenAI structured menu",
+          "Orchard fizz",
+          "Ginger cooler"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1382,22 +1379,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "结果按名称与材料说明排列成多张纵向卡片。",
-      "remaining": "运行 OpenAI 的 schema 输出，在站内渲染有效结果、空列表和验证失败。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。运行 OpenAI 的 schema 输出，在站内渲染有效结果、空列表和验证失败。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "结果按名称与材料说明排列成多张纵向卡片。 输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。",
+      "remaining": "用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。",
+      "implementationGap": "输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-object-claude",
-      "title": "Claude Structured Output · source",
+      "title": "Claude Structured Output · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-object-claude",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
@@ -1405,22 +1402,23 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-claude-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Menu brief",
+          "Try mint, lime, peach or tea…",
+          "Generate menu",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Claude structured menu",
+          "Citrus highball",
+          "Mint garden"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1428,22 +1426,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "各结果由单独带小图标的行组成，包含标题和多行说明。",
-      "remaining": "挂载 Claude 结果列表，检验长字段、解析失败和重新生成。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。挂载 Claude 结果列表，检验长字段、解析失败和重新生成。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "各结果由单独带小图标的行组成，包含标题和多行说明。 纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。",
+      "remaining": "接入 Claude 对象生成，验证真实推理错误和非预置提示。",
+      "implementationGap": "纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。接入 Claude 对象生成，验证真实推理错误和非预置提示。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-object-google",
-      "title": "Gemini Structured Output · source",
+      "title": "Gemini Structured Output · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-object-google",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
@@ -1451,22 +1449,23 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-google-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Menu brief",
+          "Try mint, lime, peach or tea…",
+          "Generate menu",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Google structured menu",
+          "Amber tea",
+          "Lime spritz"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1474,22 +1473,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "列表逐行显示对象名称与材料、步骤两个字段。",
-      "remaining": "接通 Gemini 的结构化输出，验证缺失字段和结果列表。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。接通 Gemini 的结构化输出，验证缺失字段和结果列表。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "列表逐行显示对象名称与材料、步骤两个字段。 各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。",
+      "remaining": "验证 Gemini 请求、真实结构化输出和返回失败处理。",
+      "implementationGap": "各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。验证 Gemini 请求、真实结构化输出和返回失败处理。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-image-openai",
-      "title": "Generate Image (OpenAI) · source",
+      "title": "Generate Image (OpenAI) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-image-openai",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
@@ -1497,22 +1496,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-openai-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Image prompt",
+          "Describe a landscape, color, or time of day",
+          "Framing Square Landscape Portrait",
+          "Square Landscape Portrait",
+          "Generate image",
+          "Download registry JSON"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Scene study"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1520,22 +1519,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "居中模型标题、描述与预填图像提示词输入框，右下显示字数与提交。",
-      "remaining": "增加图像请求、等待、输出和失败重试，验收 OpenAI 返回的图片。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。增加图像请求、等待、输出和失败重试，验收 OpenAI 返回的图片。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-images.md",
+      "evidence": "居中模型标题、描述与预填图像提示词输入框，右下显示字数与提交。 浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。",
+      "remaining": "使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。",
+      "implementationGap": "浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-image-fal",
-      "title": "Generate Image (Flux) · source",
+      "title": "Generate Image (Flux) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-image-fal",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-image-fal",
@@ -1543,22 +1542,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-fal-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Image prompt",
+          "Describe a landscape, color, or time of day",
+          "Framing Square Landscape Portrait",
+          "Square Landscape Portrait",
+          "Generate image",
+          "Download registry JSON"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Color print"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1566,22 +1565,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "居中用途说明下面是预填文本提示词和圆形提交按钮。",
-      "remaining": "挂载 Fal 提示词表单，验证实际图片、错误消息与重试。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。挂载 Fal 提示词表单，验证实际图片、错误消息与重试。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-images.md",
+      "evidence": "居中用途说明下面是预填文本提示词和圆形提交按钮。 紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。",
+      "remaining": "接入实际 Fal 模型，测试异步作业、取消和无图返回。",
+      "implementationGap": "紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。接入实际 Fal 模型，测试异步作业、取消和无图返回。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-image-grok",
-      "title": "Generate Image (Grok Imagine) · source",
+      "title": "Generate Image (Grok Imagine) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-image-grok",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-image-grok",
@@ -1589,22 +1588,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-grok-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Image prompt",
+          "Describe a landscape, color, or time of day",
+          "Framing Square Landscape Portrait",
+          "Square Landscape Portrait",
+          "Generate image",
+          "Download registry JSON"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Night sketch"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1612,22 +1611,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "左对齐标题、小标签和嵌在白色面板内的提示词编辑框。",
-      "remaining": "用 Grok 图像端点检验等待、结果预览和错误反馈。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。用 Grok 图像端点检验等待、结果预览和错误反馈。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-images.md",
+      "evidence": "左对齐标题、小标签和嵌在白色面板内的提示词编辑框。 标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。",
+      "remaining": "验证实际 Grok Imagine 生成、服务端限制与错误流程。",
+      "implementationGap": "标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。验证实际 Grok Imagine 生成、服务端限制与错误流程。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-image-google",
-      "title": "Generate Image (Google Gemini) · source",
+      "title": "Generate Image (Google Gemini) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-image-google",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-image-google",
@@ -1635,22 +1634,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-image-google-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Image prompt",
+          "Describe a landscape, color, or time of day",
+          "Framing Square Landscape Portrait",
+          "Square Landscape Portrait",
+          "Generate image",
+          "Download registry JSON"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Color wash"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1658,22 +1657,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "浅色面板的标题在左上，预填提示词框内有字数与蓝色箭头。",
-      "remaining": "挂载 Gemini 图像表单，检验输入修改、完成状态和失败回退。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。挂载 Gemini 图像表单，检验输入修改、完成状态和失败回退。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-images.md",
+      "evidence": "浅色面板的标题在左上，预填提示词框内有字数与蓝色箭头。 薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。",
+      "remaining": "用真实 Google 模型验证图像、排队状态和异常响应。",
+      "implementationGap": "薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。用真实 Google 模型验证图像、排队状态和异常响应。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-generate-speech-elevenlabs",
-      "title": "Generate Speech (ElevenLabs) · source",
+      "title": "Generate Speech (ElevenLabs) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-generate-speech-elevenlabs",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs",
@@ -1681,22 +1680,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-speech-elevenlabs-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Script 42/200",
+          "1",
+          "2",
+          "3",
+          "The blue door opens into the print studio.",
+          "Voice Cedar Mica"
         ],
         "visibleHeadings": [
-          "Server action source"
+          "Speech studio"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1704,22 +1703,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "上方为多行文本，下方并列音色选择和蓝色生成按钮。",
-      "remaining": "接入 ElevenLabs 动作，验证音色选择、语音生成和播放。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。接入 ElevenLabs 动作，验证音色选择、语音生成和播放。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-audio.md",
+      "evidence": "上方为多行文本，下方并列音色选择和蓝色生成按钮。 文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。",
+      "remaining": "验证 ElevenLabs 语音授权、自然发音与服务端限额。",
+      "implementationGap": "文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。验证 ElevenLabs 语音授权、自然发音与服务端限额。",
       "hostRequirements": [
         "ELEVENLABS_API_KEY"
       ]
     },
     {
       "localId": "free-basics-transcribe-elevenlabs",
-      "title": "Transcribe Audio (ElevenLabs) · source",
+      "title": "Transcribe Audio (ElevenLabs) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-transcribe-elevenlabs",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs",
@@ -1727,22 +1726,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-transcribe-elevenlabs-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Sample audio Print studio River walk Map workshop",
+          "Print studio River walk Map workshop",
+          "Download MP3",
+          "Transcribe sample",
           "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Installation and server requirements"
         ],
         "visibleHeadings": [
-          "Server action source"
+          "Audio transcript"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1750,22 +1749,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "短音频播放器带进度轴，提交按钮在播放器下方。",
-      "remaining": "增加浏览器音频操作区，验证提交、服务端转录和结果展示。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。增加浏览器音频操作区，验证提交、服务端转录和结果展示。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-audio.md",
+      "evidence": "短音频播放器带进度轴，提交按钮在播放器下方。 样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。",
+      "remaining": "接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。",
+      "implementationGap": "样例名、播放时间和进度轴置于转录按钮之前，切换样本能播放不同音色并读取对应的预写文本。接入 ElevenLabs 任意音频转录，验证无声录音、长音频和错误响应。",
       "hostRequirements": [
         "ELEVENLABS_API_KEY"
       ]
     },
     {
       "localId": "free-basics-tool-search-exa",
-      "title": "Search - Exa AI (robust) · source",
+      "title": "Search - Exa AI (robust) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-tool-search-exa",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-tool-search-exa",
@@ -1773,22 +1772,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-search-exa-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Search studio notes",
+          "studio",
+          "Search",
+          "Studio dispatch report ↗",
+          "Binding workshop ↗",
+          "Edition handoff ↗"
         ],
         "visibleHeadings": [
-          "Server and tool source"
+          "Search results"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1796,11 +1795,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "公开画面主要是纵向搜索命中列表，标题后带蓝色来源链接。",
-      "remaining": "用 Exa 搜索构建可点击来源列表，检查无命中、错误和重试。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。用 Exa 搜索构建可点击来源列表，检查无命中、错误和重试。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-web.md",
+      "evidence": "公开画面主要是纵向搜索命中列表，标题后带蓝色来源链接。 结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。",
+      "remaining": "对接 Exa 实时召回、排序和网络错误。",
+      "implementationGap": "结果按排名排列，包含带链接的标题、日期和摘要。搜索本地文本集合并处理无命中。对接 Exa 实时召回、排序和网络错误。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "EXA_API_KEY"
@@ -1808,11 +1807,11 @@
     },
     {
       "localId": "free-basics-tool-search-firecrawl",
-      "title": "Search - Firecrawl (robust) · source",
+      "title": "Search - Firecrawl (robust) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-tool-search-firecrawl",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-tool-search-firecrawl",
@@ -1820,22 +1819,24 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-search-firecrawl-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Search studio notes",
+          "studio",
+          "Source All notes Edition handoff Binding workshop Studio dispatch report",
+          "All notes Edition handoff Binding workshop Studio dispatch report",
+          "Search",
+          "Studio dispatch report ↗"
         ],
         "visibleHeadings": [
-          "Server and tool source"
+          "Research digest",
+          "Findings",
+          "Source notes"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1843,11 +1844,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "分节的搜索摘要包含项目列表和内嵌来源链接。",
-      "remaining": "渲染 Firecrawl 的摘要、引用和空结果，验证服务异常反馈。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。渲染 Firecrawl 的摘要、引用和空结果，验证服务异常反馈。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-web.md",
+      "evidence": "分节的搜索摘要包含项目列表和内嵌来源链接。 可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。",
+      "remaining": "接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。",
+      "implementationGap": "可按来源过滤，研究要点排在来源摘录之前。打开一条命中可以阅读支持该要点的上下文。接入 Firecrawl 抓取、搜索和模型综合，核验真实引用与空结果。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "FIRECRAWL_API_KEY"
@@ -1855,11 +1856,11 @@
     },
     {
       "localId": "free-basics-tool-scrape-cheerio",
-      "title": "Scrape - Cheerio (lightweight) · source",
+      "title": "Scrape - Cheerio (lightweight) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-tool-scrape-cheerio",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-tool-scrape-cheerio",
@@ -1867,22 +1868,24 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-cheerio-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Source document Edition handoff Binding workshop Studio dispatch report",
+          "Edition handoff Binding workshop Studio dispatch report",
+          "View source page ↗",
+          "Extract from your own HTML",
+          "Fieldwork Studio Notes ↗",
+          "Paper and binding guide ↗"
         ],
         "visibleHeadings": [
-          "Server and tool source"
+          "Edition handoff",
+          "Links found · 3",
+          "Images found · 1"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1890,22 +1893,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "抓取结果按组展示长链接列表。",
-      "remaining": "挂载 URL 输入与结果分组，验证 HTML 解析、请求失败与空结果。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。挂载 URL 输入与结果分组，验证 HTML 解析、请求失败与空结果。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-web.md",
+      "evidence": "抓取结果按组展示长链接列表。 结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。",
+      "remaining": "在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。",
+      "implementationGap": "结果列出找到的链接及图片，选择文档或粘贴 HTML 后会重新分类和展示提取结果。在服务端验证 Cheerio 和远端抓取，覆盖页面超时与相对 URL。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-tool-scrape-jina",
-      "title": "Scrape - Jina AI (advanced) · source",
+      "title": "Scrape - Jina AI (advanced) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-tool-scrape-jina",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-tool-scrape-jina",
@@ -1913,22 +1916,23 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-jina-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Source document Edition handoff Binding workshop Studio dispatch report",
+          "Edition handoff Binding workshop Studio dispatch report",
+          "View source page ↗",
+          "Extract from your own HTML",
+          "Fieldwork Studio Notes ↗",
+          "Paper and binding guide ↗"
         ],
         "visibleHeadings": [
-          "Server and tool source"
+          "Edition handoff",
+          "Source links"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1936,22 +1940,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "正文由多个段落和项目符号组成，抓取结果以阅读视图排列。",
-      "remaining": "加入目标 URL、抓取状态和结构化阅读视图，并验证 Jina 返回结果。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。加入目标 URL、抓取状态和结构化阅读视图，并验证 Jina 返回结果。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-web.md",
+      "evidence": "正文由多个段落和项目符号组成，抓取结果以阅读视图排列。 按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。",
+      "remaining": "接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。",
+      "implementationGap": "按层级呈现文档要点和来源。更换或粘贴文档可重建阅读提纲。接入 Jina Reader 并验证真实复杂网页、脚本渲染和模型摘要。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-basics-tool-scrape-markdown-new",
-      "title": "Scrape - Markdown.new (free) · source",
+      "title": "Scrape - Markdown.new (free) · Free block",
       "kind": "block",
       "localRoute": "#free-basics-tool-scrape-markdown-new",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-tool-scrape-markdown-new",
@@ -1959,22 +1963,24 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-tool-scrape-markdown-new-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Source document Edition handoff Binding workshop Studio dispatch report",
+          "Edition handoff Binding workshop Studio dispatch report",
+          "View source page ↗",
+          "Extract from your own HTML",
+          "View Markdown",
+          "Copy Markdown"
         ],
         "visibleHeadings": [
-          "Server and tool source"
+          "Edition handoff",
+          "Proof review",
+          "Send the handoff"
         ],
         "mobileViewport": {
           "width": 390,
@@ -1982,22 +1988,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "公开结果混合分节标题、列表与链接。",
-      "remaining": "渲染 Markdown 提取结果、原始来源和异常状态，验收长文本。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。渲染 Markdown 提取结果、原始来源和异常状态，验收长文本。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-web.md",
+      "evidence": "公开结果混合分节标题、列表与链接。 标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。",
+      "remaining": "接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。",
+      "implementationGap": "标题、无序列表和来源链接构成阅读视图，可切换 Markdown 并复制同一份提取内容。接入真实 Markdown.new 转换，覆盖复杂 HTML、表格和 PDF。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ]
     },
     {
       "localId": "free-jev-action-gate",
-      "title": "Jev Action Gate · source",
+      "title": "Jev Action Gate · Free block",
       "kind": "block",
       "localRoute": "#free-jev-action-gate",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/jev-action-gate",
@@ -2005,22 +2011,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-action-gate-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Count the print proofs",
+          "Replace the final layout",
+          "Archive the client folder",
+          "Proposed action",
+          "Describe a studio action",
+          "Evaluate"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Action gate"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2028,11 +2034,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "顶部可选操作按钮成组排列，下方留出判断结果和说明区域。",
-      "remaining": "运行操作选择、风险判断和拒绝路径，验证服务端检查。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。运行操作选择、风险判断和拒绝路径，验证服务端检查。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "顶部可选操作按钮成组排列，下方留出判断结果和说明区域。 建议动作与门控状态分开，显示本地 90% 阈值。风险动作进入人工批准或拒绝路径。",
+      "remaining": "接入实际模型评分和授权执行，覆盖误判、重复批准与审计。",
+      "implementationGap": "建议动作与门控状态分开，显示本地 90% 阈值。风险动作进入人工批准或拒绝路径。接入实际模型评分和授权执行，覆盖误判、重复批准与审计。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -2041,11 +2047,11 @@
     },
     {
       "localId": "free-jev-confidence-router",
-      "title": "Jev Confidence Router · source",
+      "title": "Jev Confidence Router · Free block",
       "kind": "block",
       "localRoute": "#free-jev-confidence-router",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/jev-confidence-router",
@@ -2060,15 +2066,17 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Refund a duplicate charge",
+          "The integration crashes",
+          "My account has a billing error",
+          "Incoming message",
+          "Describe the request…",
+          "Route"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Confidence router",
+          "Billing",
+          "Technical"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2076,11 +2084,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "紧凑的分类输入区与下方多区域路由结果画布分开。",
-      "remaining": "挂载分类输入和分流结果，验证阈值边界与回退。",
-      "implementationGap": "本地按词汇证据和阈值分流；线上模型评分、路由监控与拒答效果待验证。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "紧凑的分类输入区与下方多区域路由结果画布分开。 示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。",
+      "remaining": "验证真实模型置信度与持久化分派，处理不确定输入和重复请求。",
+      "implementationGap": "示例和输入位于上方，下方有人工复核区和四个路由队列。提交消息会按两道本地阈值分配。验证真实模型置信度与持久化分派，处理不确定输入和重复请求。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -2089,11 +2097,11 @@
     },
     {
       "localId": "free-jev-search-filter",
-      "title": "Jev Search Filter · source",
+      "title": "Jev Search Filter · Free block",
       "kind": "block",
       "localRoute": "#free-jev-search-filter",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/jev-search-filter",
@@ -2101,22 +2109,22 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-search-filter-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Search this catalog",
+          "Try something sweet…",
+          "Food",
+          "Tools",
+          "Sound",
+          "Wear"
         ],
         "visibleHeadings": [
-          "Next.js source"
+          "Search the item shelf"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2124,11 +2132,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "过滤输入、示例选项置顶，底部铺开一组可筛选物件。",
-      "remaining": "运行交互式筛选视图，验证多条件和零命中。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。运行交互式筛选视图，验证多条件和零命中。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-structured.md",
+      "evidence": "过滤输入、示例选项置顶，底部铺开一组可筛选物件。 输入和类别置顶，按标签匹配筛选 16 个有文本标签的物件；本地采用整齐网格，参考图为散落的物件。",
+      "remaining": "接入语义模型匹配，验证复杂查询以及物件排列和动态反馈。",
+      "implementationGap": "输入和类别置顶，按标签匹配筛选 16 个有文本标签的物件；本地采用整齐网格，参考图为散落的物件。接入语义模型匹配，验证复杂查询以及物件排列和动态反馈。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -2137,11 +2145,11 @@
     },
     {
       "localId": "free-wdk-workflows-evaluator-workflow",
-      "title": "Evaluator Workflow Pattern · source",
+      "title": "Evaluator Workflow Pattern · Free block",
       "kind": "block",
       "localRoute": "#free-wdk-workflows-evaluator-workflow",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
@@ -2149,22 +2157,23 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/wdk-workflows-evaluator-workflow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Source sentence",
+          "Place labeled envelopes on the table by noon. Leave two seed packets beside the ",
+          "Target language",
+          "Spanish French",
+          "Run workflow",
+          "Improve translation Fill the terms missing from the draft. Waiting"
         ],
         "visibleHeadings": [
-          "Workflow module"
+          "Evaluate and improve",
+          "Accept input"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2172,22 +2181,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "节点在宽画布上横向连接，另有一层评估分支。",
-      "remaining": "挂载工作流运行画布，显示生成、评估与再次执行的结果。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。挂载工作流运行画布，显示生成、评估与再次执行的结果。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-workflows.md",
+      "evidence": "节点在宽画布上横向连接，另有一层评估分支。 横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。",
+      "remaining": "接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。",
+      "implementationGap": "横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ]
     },
     {
       "localId": "free-wdk-workflows-orchestrator-worfklow",
-      "title": "Orchestrator-Worker Workflow Pattern · source",
+      "title": "Orchestrator-Worker Workflow Pattern · Free block",
       "kind": "block",
       "localRoute": "#free-wdk-workflows-orchestrator-worfklow",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
@@ -2195,22 +2204,24 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/wdk-workflows-orchestrator-worfklow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Work request",
+          "Create a check-in guide Update the shift roster Archive the old signup note",
+          "Run workflow",
+          "Accept input Record the request for this run. Waiting",
+          "Coordinator Map requests to worker queues. Waiting",
+          "Prepare new material Draft a new item from the request. Waiting"
         ],
         "visibleHeadings": [
-          "Workflow module"
+          "Plan and delegate",
+          "Workers run concurrently",
+          "Accept input"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2218,22 +2229,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "横向流程中有多个并列子节点，再合并到右侧节点。",
-      "remaining": "提供协调器执行记录，验证子任务拆分、聚合和失败恢复。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。提供协调器执行记录，验证子任务拆分、聚合和失败恢复。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-workflows.md",
+      "evidence": "横向流程中有多个并列子节点，再合并到右侧节点。 宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。",
+      "remaining": "部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。",
+      "implementationGap": "宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ]
     },
     {
       "localId": "free-wdk-workflows-parallel-worfklow",
-      "title": "Parallel Review Workflow Pattern · source",
+      "title": "Parallel Review Workflow Pattern · Free block",
       "kind": "block",
       "localRoute": "#free-wdk-workflows-parallel-worfklow",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
@@ -2241,22 +2252,24 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/wdk-workflows-parallel-worfklow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Snippet to review",
+          "function count(entries) { return entries.filter(item => item.active).sort().leng",
+          "Run workflow",
+          "Accept input Record the request for this run. Waiting",
+          "Input boundaries Check how incoming values are handled. Waiting",
+          "Efficiency Look for repeated scans or sorts. Waiting"
         ],
         "visibleHeadings": [
-          "Workflow module"
+          "Review in parallel",
+          "Concurrent review",
+          "Accept input"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2264,22 +2277,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "流程从起点分成多个平行节点，再汇聚为一次输出。",
-      "remaining": "运行并行任务，展示各分支状态及一个分支失败时的合并策略。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。运行并行任务，展示各分支状态及一个分支失败时的合并策略。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-workflows.md",
+      "evidence": "流程从起点分成多个平行节点，再汇聚为一次输出。 多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。",
+      "remaining": "验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。",
+      "implementationGap": "多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ]
     },
     {
       "localId": "free-wdk-workflows-routing-worfklow",
-      "title": "Routing Workflow Pattern · source",
+      "title": "Routing Workflow Pattern · Free block",
       "kind": "block",
       "localRoute": "#free-wdk-workflows-routing-worfklow",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
@@ -2287,22 +2300,24 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/wdk-workflows-routing-worfklow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "source-only"
+          "inventoryStatus": "partial"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Visitor question",
+          "Can I get a refund for a workshop ticket?",
+          "Run workflow",
+          "Accept input Record the request for this run. Waiting",
+          "Classify question Identify category and complexity. Waiting",
+          "General questions Answer event and collection questions. Waiting"
         ],
         "visibleHeadings": [
-          "Workflow module"
+          "Classify and route",
+          "One selected route",
+          "Accept input"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2310,22 +2325,22 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "分类节点引出多条备选路径，再回到收敛节点。",
-      "remaining": "运行输入路由，标出实际采用的分支，检验无匹配时的回退。",
-      "implementationGap": "本站提供 MIT 安装包与宿主要求。运行输入路由，标出实际采用的分支，检验无匹配时的回退。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-workflows.md",
+      "evidence": "分类节点引出多条备选路径，再回到收敛节点。 分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。",
+      "remaining": "接入模型分类和真实处理器，覆盖误分、无匹配以及重试。",
+      "implementationGap": "分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。接入模型分类和真实处理器，覆盖误分、无匹配以及重试。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ]
     },
     {
       "localId": "free-wdk-workflows-sequential-worfklow",
-      "title": "Sequential Workflow Pattern · source",
+      "title": "Sequential Workflow Pattern · Free block",
       "kind": "block",
       "localRoute": "#free-wdk-workflows-sequential-worfklow",
       "implementationDirectory": "src/free-blocks",
-      "localSurface": "licensed-source-guide",
+      "localSurface": "interactive-original-with-licensed-package",
       "publicReferences": [
         {
           "detail": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
@@ -2340,15 +2355,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Download registry JSON",
-          "Upstream source ↗",
-          "Copy dry run",
-          "Files and server requirements",
-          "License",
-          "Pattern details ↗"
+          "Event brief",
+          "A neighborhood seed exchange at the library courtyard",
+          "Include a registration instruction in the first draft",
+          "on",
+          "Run workflow",
+          "Revise the notice Add an action and rerun the check. Waiting"
         ],
         "visibleHeadings": [
-          "Workflow module"
+          "Draft, check, publish",
+          "Accept input"
         ],
         "mobileViewport": {
           "width": 390,
@@ -2356,11 +2372,11 @@
           "documentWidth": 390
         }
       },
-      "inspection": "inspected-source-guide",
-      "notesFile": "visual/families/source-guides.md",
-      "evidence": "主链由多张横向连接的步骤卡组成，上方还有附属节点。",
-      "remaining": "运行顺序流程并展示每步输入输出，验证失败后从指定步骤继续。",
-      "implementationGap": "可顺序处理本地任务，查看状态并取消；尚需可恢复的服务端执行和失败重试。",
+      "inspection": "inspected-pair",
+      "notesFile": "visual/free-workflows.md",
+      "evidence": "主链由多张横向连接的步骤卡组成，上方还有附属节点。 横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。",
+      "remaining": "接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
+      "implementationGap": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ]
@@ -3091,6 +3107,7 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "✓ Checked the release log",
           "Prompt",
           "Send"
         ],
@@ -3103,9 +3120,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The public card shows a compact prompt and an answer with a metric table. The local thread separates author roles and provides a working follow-up composer.",
-      "remaining": "No embedded structured answer/table in this demo.",
-      "implementationGap": "已运行 MIT ChatThread，显示 UIMessage 工具部分、结构化回答与跟进入口。真实流式会话、持久历史和断线恢复待验收。"
+      "evidence": "The card shows a compact prompt and an answer with a metric table. Fieldwork renders a disclosed tool result, a three-row checks table and an inline prompt with a local follow-up.",
+      "remaining": "Live tools and models, plus multiline composition in this route.",
+      "implementationGap": "原创线程及 MIT 线程均已运行，可展开本地工具结果、显示表格并提交追问。真实流式会话、持久历史和断线恢复待验收。"
     },
     {
       "localId": "prompt-input",
@@ -3169,12 +3186,16 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Model",
-          "Swift Focus Vista",
-          "Response effort",
-          "Fast Balanced Thorough"
+          "Swift 32k context $0.30 / 1M input",
+          "Focus 128k context $1.80 / 1M input",
+          "Vista 64k context $0.90 / 1M input",
+          "Atlas 256k context $3.20 / 1M input",
+          "Fast",
+          "Balanced"
         ],
-        "visibleHeadings": [],
+        "visibleHeadings": [
+          "Available models"
+        ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -3183,9 +3204,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows models with capacity, pricing and capability details alongside effort controls. The local model and effort selectors update the selected configuration.",
-      "remaining": "Capacity, price and capability metadata in the choice list.",
-      "implementationGap": "可调模型和思考力度；模型能力协商及真实服务端请求待验证。"
+      "evidence": "The card shows models with capacity, pricing and capabilities alongside effort controls. Fieldwork shows four keyboard-accessible choices, illustrative capacity and per-token prices, selected capabilities and effort.",
+      "remaining": "Provider metadata and model execution.",
+      "implementationGap": "单选行展示上下文容量、样例价格、能力及推理力度。模型能力协商、实时价格与服务端请求待连接。"
     },
     {
       "localId": "starter-prompts",
@@ -3208,10 +3229,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Summarize these notes",
-          "Draft a release checklist",
-          "Turn this into a decision brief",
-          "Draft prompt"
+          "Handbook",
+          "Project log",
+          "Pick up yesterday’s validation review Recent work",
+          "Summarize the decisions in the release handbook Handbook",
+          "Find which assignments changed in the project log Project log",
+          "Draft a release checklist General"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3222,9 +3245,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card groups starter tasks alongside their connected workspaces. The local suggestion buttons populate an editable draft.",
-      "remaining": "Context-specific suggestions and connector categories.",
-      "implementationGap": "MIT 横排与竖排模式可选择、展开、按连接能力筛选建议；真实工作区建议生成、检索和跨会话上下文仍待接通。"
+      "evidence": "The card groups starter tasks alongside their connected workspaces. Fieldwork shows provenance, source toggles and more/fewer controls. A selection populates an editable draft.",
+      "remaining": "Live connectors and history personalization.",
+      "implementationGap": "原创建议含来源筛选、更多建议和可编辑草稿，MIT 版本另有横排与竖排。真实工作区连接与建议生成待接入。"
     },
     {
       "localId": "thinking-state",
@@ -3255,8 +3278,8 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Work summary · 2 of 3 steps",
-          "Finish draft step"
+          "Replay steps",
+          "Work timeline"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3267,9 +3290,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a condensed status and an expanded step trail. The local disclosure reveals a three-step timeline that can advance to completion.",
-      "remaining": "Elapsed duration, activity attachments and replay.",
-      "implementationGap": "可折叠任务摘要与样本时间线；真实运行中的增量事件尚待联动。"
+      "evidence": "The card shows a condensed status and an expanded step trail. Fieldwork shows completed duration and ordered outcomes, with timed replay and pause.",
+      "remaining": "Real execution traces and activity attachments.",
+      "implementationGap": "紧凑状态行显示耗时，展开可查看时间线并运行或暂停本地重放。真实 SDK 事件、计时和实际步骤附件待接入。"
     },
     {
       "localId": "knowledge-sources",
@@ -3329,7 +3352,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Add files"
+          "Draft",
+          "Sent Preview",
+          "Add files",
+          "Remove",
+          "Remove",
+          "Remove"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3340,9 +3368,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows file tiles with thumbnails and ready/uploading/error states. Local attachments can be added and removed with a count cap.",
-      "remaining": "Thumbnail rendering, upload progress and sent-message tray.",
-      "implementationGap": "支持文件选择、去重和移除；尚缺上传进度、重试以及附件预览。"
+      "evidence": "The card shows file tiles with thumbnails and ready/uploading/error states. Fieldwork shows decoded local image previews, file-checking status, removable errors and a sent preview containing only ready files.",
+      "remaining": "Upload persistence and remote retry.",
+      "implementationGap": "按类型展示文件卡片，可解码图片缩略图，区分处理中、可用和读取失败，只发送就绪项。远端上传进度、重试与持久化附件待接入。"
     },
     {
       "localId": "message-actions",
@@ -3369,7 +3397,8 @@
           "Edit",
           "Try another draft",
           "Helpful",
-          "Needs work"
+          "Needs work",
+          "Copy"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3380,9 +3409,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card places a response action row inside the thread. Locally copy, edit, regenerate and rating actions follow the sample response.",
-      "remaining": "Per-message inline presentation and additional actions.",
-      "implementationGap": "支持复制、修改、再生成和评分；真实生成与反馈持久化尚缺。"
+      "evidence": "The card places a response action row inside the thread. Fieldwork attaches copy, edit, replacement draft, independent feedback and model label to each response in a two-turn conversation.",
+      "remaining": "Live regeneration, reporting and durable feedback.",
+      "implementationGap": "两段回答均有独立的复制、编辑、重新生成、投票与模型标签。真实生成、服务端反馈和跨会话同步待接入。"
     },
     {
       "localId": "context-window",
@@ -3447,8 +3476,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Request more capacity",
-          "Reset demo window"
+          "Workspace quota",
+          "Model quota",
+          "Credit balance",
+          "Short wait",
+          "Saved request",
+          "Request more capacity"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3459,9 +3492,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card previews several limit reasons with a pending request and recovery. The local notice shows a countdown and records a capacity request.",
-      "remaining": "Reason-specific recovery and actual billing or credit changes.",
-      "implementationGap": "本地计时和容量请求已实现；服务端配额刷新、计费周期和跨端恢复尚缺。"
+      "evidence": "The card previews several limit reasons with a pending request. Fieldwork keeps an editable draft through workspace quota, model quota, credit balance and short-wait cases. Local recoveries include capacity requests, model fallback and countdown-based send.",
+      "remaining": "Provider allowance and payments.",
+      "implementationGap": "本地包含工作区配额、模型降级、额度用尽和短时限流四个场景，恢复后可重发保留草稿。真实服务端额度、计费和跨会话恢复待接入。"
     },
     {
       "localId": "spend-breakdown",
@@ -3607,7 +3640,10 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Weekly digest Running 08.2 s"
+          "Weekly digest Failed 3.2 s · 1,370 tokens",
+          "Fetch project updates Finished 2.4 s · 1,050 tokens",
+          "Review flagged events Failed 0.8 s · 320 tokens",
+          "Replay trace"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3618,9 +3654,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows nested runs with metrics and an expanded detail. Local nested disclosures expose duration, state and notes.",
-      "remaining": "Token metrics, step-specific evidence and replay.",
-      "implementationGap": "可展开样本步骤并检查结果；实际并发子任务事件与恢复流程尚缺。"
+      "evidence": "The card shows nested runs with metrics and an expanded detail. Fieldwork shows per-step duration and tokens, expandable evidence and outputs, and a stoppable, repeatable replay.",
+      "remaining": "Live telemetry, historical run storage and external replay.",
+      "implementationGap": "嵌套步骤记录时长、token 和证据，可开始或停止本地重放。真实遥测输入和服务端运行历史待接入。"
     },
     {
       "localId": "schedule-card",
@@ -3725,10 +3761,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Normalize recipients",
+          "Use UTC for schedule",
           "Failures only",
+          "Rerun failed",
           "Builds a stable report Passed",
-          "Rejects duplicate recipients Failed",
-          "Fetches live calendar events Skipped"
+          "Rejects duplicate recipients Failed"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3739,9 +3777,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card surfaces expected/actual differences and suites. The local list filters failures and discloses details and timings.",
-      "remaining": "Suite grouping, structured assertions and rerun/fix actions.",
-      "implementationGap": "样本用例可按结果过滤并展示失败详情；真实执行器和测试历史尚缺。"
+      "evidence": "The card surfaces expected/actual differences and suites. Fieldwork shows two suites with expected/actual values, location and timing, and reruns one case or all failures against editable fixtures.",
+      "remaining": "External runner results, source navigation and actual fixes.",
+      "implementationGap": "本地按测试套件分组，展示预期、实际及差异，可重跑单条或全部失败案例。外部测试进程、修复动作和执行记录待接入。"
     },
     {
       "localId": "file-diff",
@@ -3764,7 +3802,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Changes only"
+          "Changes only",
+          "▾ src/report.ts",
+          "Copy diff",
+          "▾ src/recipients.ts",
+          "Copy diff",
+          "▸ docs/digest.md"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3775,9 +3818,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows several file sections and contextual code. The local single-file view shows insertions/removals with an optional context toggle.",
-      "remaining": "Multi-file summaries, line numbers and per-file copy.",
-      "implementationGap": "可以切换变更上下文；真实文件版本解析、长文件和多段差异待验证。"
+      "evidence": "The card shows several file sections and contextual code. Fieldwork shows expandable file cards and counts, numbered context and changes, and per-file unified diff copy.",
+      "remaining": "Git-backed multi-hunk ingestion, acceptance and persistence.",
+      "implementationGap": "可逐文件折叠、查看增删小计与新旧行号、复制单个文件差异。真实 Git 版本、应用补丁与持久化历史待接入。"
     },
     {
       "localId": "message-queue",
@@ -3844,9 +3887,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Segmented",
+          "Compact",
           "Explain",
           "Research",
-          "Review"
+          "Review",
+          "Mode prompt"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3857,9 +3903,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card binds mode choice to a composer and request parameters. Local mode controls update descriptions and declared capabilities.",
-      "remaining": "Composer integration and permission enforcement.",
-      "implementationGap": "支持本地模式和能力选择；真实工具授权、执行和权限撤销待验证。"
+      "evidence": "The card binds mode choice to a composer and request parameters. Fieldwork offers segmented and compact mode controls, request inspection and submission, local source lookup and approval for review mode.",
+      "remaining": "Server-side permissions and provider execution.",
+      "implementationGap": "分段和紧凑模式切换会改变提交的本地请求参数、搜索与审批选项。服务端模式路由和真实提供商行为待接入。"
     },
     {
       "localId": "mention-menu",
@@ -3883,11 +3929,17 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Mention workspace context",
-          "Project brief File · product planning",
-          "Lena Ito Person · project owner",
-          "Issue tracker Tool · workspace tickets"
+          "F Project brief Studio / planning ↵",
+          "F Proof index Studio / proofs",
+          "¶ Handoff notes Team handbook",
+          "LI Lena Ito Project owner",
+          "T Issue tracker Connected · workspace tickets"
         ],
-        "visibleHeadings": [],
+        "visibleHeadings": [
+          "Files",
+          "Pages",
+          "People"
+        ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -3896,9 +3948,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card groups file, document, person and tool choices near a draft. Local menu searches names and inserts results by mouse or keyboard.",
-      "remaining": "Grouped sections, additional entity types and connection status.",
-      "implementationGap": "可筛选并插入样本工作区引用；接入真实文件、成员目录和访问控制待补。"
+      "evidence": "The card groups file, document, person and tool choices near a draft. Fieldwork provides keyboard and pointer insertion across grouped sources, then resolves mentions when a draft is submitted.",
+      "remaining": "Live source discovery and connection status.",
+      "implementationGap": "按四种实体分组、筛选与键盘选择，可在提交后解析本地引用。需要连接真实文件、成员目录与权限过滤。"
     },
     {
       "localId": "slash-command-menu",
@@ -3922,11 +3974,15 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Run a prompt command",
-          "Summarize Usage: /summarize <document>",
-          "Checklist Usage: /checklist <milestone>",
-          "Compare Usage: /compare <first> <second>"
+          "≡ Summarize /summarize <text> ↵",
+          "✓ Checklist /checklist <items>",
+          "⇄ Compare /compare <first> | <second>",
+          "↑"
         ],
-        "visibleHeadings": [],
+        "visibleHeadings": [
+          "Writing",
+          "Planning"
+        ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -3935,9 +3991,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card groups recent, agent and chat commands. Local options insert a command and show argument syntax.",
-      "remaining": "Recency, command sections and execution.",
-      "implementationGap": "可按名称选命令并插入语法；实际分派、参数校验和错误回报待补。"
+      "evidence": "The card groups recent, agent and chat commands. Fieldwork groups commands and session recents and runs local summary, checklist and term-comparison commands.",
+      "remaining": "Remote commands and persisted recents.",
+      "implementationGap": "列表按命令类别分组并记录当次会话最近使用；三项本地命令可实际执行。宿主工具分派、跨会话历史和失败处理待接入。"
     },
     {
       "localId": "context-picker",
@@ -3963,7 +4019,9 @@
           "Find context",
           "Product brief",
           "Interview notes",
-          "Open issues"
+          "Open issues",
+          "Product brief ×",
+          "Build request"
         ],
         "visibleHeadings": [
           "Include context"
@@ -3976,9 +4034,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card includes a document and page search with selection and token budgeting. Local search now filters name/type while keeping selection totals.",
-      "remaining": "Host document discovery, paging and inline composer chips.",
-      "implementationGap": "可按名称或类型筛选、选择上下文并检查预算；连接真实文档与模型 tokenizer 后再验收。"
+      "evidence": "The card searches documents and pages with selection and token budgeting. Fieldwork keeps budget totals and removable source chips, then records context IDs and tokens in a local composer submission.",
+      "remaining": "Server discovery and tokenization, plus pagination.",
+      "implementationGap": "选择来源后出现可移除的标签，提交保留来源标识及 token 预算。真实文档、权限过滤和模型 tokenizer 待接入。"
     },
     {
       "localId": "prompt-enhancer",
@@ -4014,9 +4072,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a proposal before applying it to the input. Local preview now allows use, discard or later restoration of the original.",
-      "remaining": "Model-backed rewrite and cancellation of in-flight work.",
-      "implementationGap": "本地规则改写支持预览、应用或丢弃；待接入模型并保存跨会话修订历史。"
+      "evidence": "The card shows a proposal before applying it to the input. Fieldwork offers a cancellable proposal, use or discard controls, and restoration of the original draft.",
+      "remaining": "Model-backed transformation.",
+      "implementationGap": "本地异步建议支持取消、重生成、采纳、丢弃和恢复。模型生成、跨会话版本历史和并发编辑待接入。"
     },
     {
       "localId": "agent-mention",
@@ -4040,11 +4098,16 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Choose a teammate",
-          "Researcher Available · searches project sources",
-          "Editor Busy · drafting the weekly digest",
-          "Planner Available · decomposes a project into tasks"
+          "↑",
+          "R Researcher Available · project sources ↵",
+          "E Editor Busy · weekly digest",
+          "P Planner Available · milestones",
+          "JL Jules Lee Online · production"
         ],
-        "visibleHeadings": [],
+        "visibleHeadings": [
+          "Agents",
+          "People"
+        ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -4053,9 +4116,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows availability and assignments with agent and person choices. The local keyboard menu lists available and disabled busy agents.",
-      "remaining": "Live assignment changes and people suggestions in the same picker.",
-      "implementationGap": "可引用样本代理并展示可用状态；实际可用性与任务调度待接入。"
+      "evidence": "The card shows availability and assignments with agent and person choices. Fieldwork groups agents and people, skips busy agents during keyboard navigation and records a local assignment.",
+      "remaining": "Real-time presence and persisted assignments.",
+      "implementationGap": "可区分成员和在线或繁忙代理，并记录本地委派。真实存在状态、权限、队列分派和执行回报待接入。"
     },
     {
       "localId": "ai-answer",
@@ -4559,7 +4622,7 @@
       "evidence": "状态切换、提示行、行尾提示和换一组操作。参考 切换场景、选择和翻页。Layout 可切换实际运行的横排与竖排组件。",
       "remaining": "建议来自本地清单。公开目录首图展示竖排。",
       "interactionVerified": "切换横排布局并选择建议。",
-      "implementationGap": "MIT 横排与竖排模式可选择、展开、按连接能力筛选建议；真实工作区建议生成、检索和跨会话上下文仍待接通。"
+      "implementationGap": "原创建议含来源筛选、更多建议和可编辑草稿，MIT 版本另有横排与竖排。真实工作区连接与建议生成待接入。"
     },
     {
       "localId": "free-markdown",
@@ -4645,7 +4708,7 @@
       "evidence": "用户消息靠右，工具记录与包含表格的回复靠左，追问框固定在卡片底部。参考 线程组件读取 AI SDK 消息，展示工具结果和表格。发送追问会追加一轮消息。",
       "remaining": "回复使用本地交货记录。",
       "interactionVerified": "提交追问后显示新增的一轮消息。",
-      "implementationGap": "已运行 MIT ChatThread，显示 UIMessage 工具部分、结构化回答与跟进入口。真实流式会话、持久历史和断线恢复待验收。"
+      "implementationGap": "原创线程及 MIT 线程均已运行，可展开本地工具结果、显示表格并提交追问。真实流式会话、持久历史和断线恢复待验收。"
     },
     {
       "localId": "free-tool-call-card",
@@ -5603,8 +5666,8 @@
           "Revision name",
           "Save revision",
           "Undo restore",
-          "Route review r2",
-          "First draft r1"
+          "Route review Jo · 2 Dec, 08:30 UTC r2",
+          "First draft Lee · 1 Dec, 16:45 UTC r1"
         ],
         "visibleHeadings": [
           "Route briefing revisions",
@@ -5619,9 +5682,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a revision rail and diff before restore. Local snapshots support comparison, restore and undo.",
-      "remaining": "Timestamp/author attribution and persisted revision history.",
-      "implementationGap": "可在当前会话保存、比较、恢复版本与撤销恢复；真实版本存储、多用户编辑冲突和长期历史待接入。"
+      "evidence": "The card shows a revision rail and diff before restore. Local snapshots include author and UTC time, with comparison, restore and undo. Newly saved snapshots show the actual save time.",
+      "remaining": "Authenticated attribution and persisted revision history.",
+      "implementationGap": "快照含模拟作者、UTC 时间与内容差异，新增手工版本标明当前用户，可恢复或撤销。服务端作者身份、持久版本库与编辑冲突待接入。"
     },
     {
       "localId": "prose-diff",
@@ -5663,9 +5726,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card has tracked text and controls to choose a change. Local word-level review now supports previous/next, per-change or whole-passage decisions and undo.",
+      "evidence": "The card has tracked text and controls to choose a change. Fieldwork shows the annotated draft and word counts before the editable passages, with previous/next, per-change or whole-passage decisions and undo.",
       "remaining": "Streamed proposals and rich-text formatting.",
-      "implementationGap": "已支持词级差异、逐处或整篇接受和拒绝、前后项导航与撤销。流式修订和富文本格式保留待验收。"
+      "implementationGap": "差异置于首屏并显示字数；支持逐处或整篇裁决、前后项导航与撤销。流式修订、富文本格式及共享审阅待接入。"
     },
     {
       "localId": "selection-actions",
@@ -5689,10 +5752,10 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Working draft",
-          "Select opening sentence",
           "Tighten",
           "Sentence case",
           "Bullets",
+          "Select opening sentence",
           "Undo edit"
         ],
         "visibleHeadings": [
@@ -5707,9 +5770,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a floating action strip for a highlighted answer passage. Local selection reveals rule rewrites and supports preview, discard, apply and undo.",
-      "remaining": "Floating toolbar and ask/explain/quote forwarding into chat.",
-      "implementationGap": "支持选择局部文本并预览、应用或撤销规则改写；真实模型改写、多文本格式与复杂选区待适配。"
+      "evidence": "The card shows a floating action strip for a highlighted answer passage. Fieldwork positions rewrite choices at the textarea selection and updates their position on scroll or resize, with preview, discard, apply and undo.",
+      "remaining": "Ask/explain/quote forwarding into chat and provider-backed rewriting.",
+      "implementationGap": "浏览器工具栏锚定原生文本选区并随滚动或缩放定位，支持规则改写与撤销。跨块富文本选择、向会话检索、解释或引用仍待接入。"
     },
     {
       "localId": "inline-prompt",
@@ -5749,9 +5812,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a text instruction with quick rewrite choices for a passage. Local selected text now offers quick rule choices beside the instruction input.",
-      "remaining": "Cursor-anchored rich editor popover and model execution.",
-      "implementationGap": "可选中一段文字，用快捷选项或自定规则预览、应用和撤销；光标锚定的富文本浮层、模型执行与编辑冲突待实现。"
+      "evidence": "The card shows a text instruction with quick rewrite choices for a passage. Fieldwork positions a popup near the selection or cursor, with three quick rules and literal insertion.",
+      "remaining": "Rich-text selection and model execution.",
+      "implementationGap": "指令面板锚定光标或选区，支持快捷编辑指令、预览与撤销。富文本宿主、模型任意指令、生成取消与编辑冲突待验证。"
     },
     {
       "localId": "ghost-completion",
@@ -5776,6 +5839,7 @@
         "visibleControls": [
           "Draft",
           "Accept suggestion",
+          "Accept next word",
           "Dismiss suggestion",
           "Undo completion"
         ],
@@ -5791,9 +5855,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows muted continuation text and keyboard hints. Local continuation is visible in the editor and accepts Tab or dismisses on Escape.",
-      "remaining": "One-word acceptance and a model-backed suggestion stream.",
-      "implementationGap": "可接受、忽略或撤销本地续写建议；真实低延迟流式补全、光标切换取消和多语种质量待验证。"
+      "evidence": "The card shows muted continuation and keyboard hints. Fieldwork supports one word with Alt+Right or a button, the remainder with Tab, and dismissal with Escape.",
+      "remaining": "Model-backed suggestions beyond the three local suffix cases.",
+      "implementationGap": "支持整段或按词接受、本地取消与撤销。真实低延迟模型输出、并发请求取消和多语种质量待验证。"
     },
     {
       "localId": "custom-instructions",
@@ -5836,9 +5900,9 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows an enabled toggle, freeform guidance and an example. The local settings now persist an enabled toggle alongside tone, audience, format and guidance.",
-      "remaining": "Account-level preference synchronization and integration with server-side prompts.",
-      "implementationGap": "已在浏览器保存启用开关和偏好；真实账户同步、服务端指令注入和跨设备权限待接入。"
+      "evidence": "The card shows an enabled toggle, quick choices, freeform guidance and an example. Fieldwork has editable guidance chips and persists the toggle, tone, audience, format and guidance.",
+      "remaining": "Account-level synchronization and prompt injection through a provider integration.",
+      "implementationGap": "可用预设建议补充指导并在浏览器保存启用状态与偏好。账户级同步、真实服务端提示注入和访问权限待接入。"
     },
     {
       "localId": "file-import",

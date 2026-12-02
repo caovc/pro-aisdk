@@ -1,0 +1,8 @@
+.free-block-example { min-width: 0; }
+.free-block-canvas { min-width: 0; }
+.free-block-package { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 13px; color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.free-block-package > div { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom: 8px; }
+.free-block-package strong,.free-block-package a { color:var(--ink); }
+.free-block-package pre { white-space: pre-wrap; overflow-wrap:anywhere; }
+.free-block-package summary { cursor:pointer; }
+.free-block-package button { border: 1px solid var(--line); border-radius: 7px; background:white; padding:5px 8px; }

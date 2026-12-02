@@ -2,25 +2,24 @@ import { useRef } from 'react'
 import { catalog, groups, type CatalogEntry } from './library'
 import { GalleryTopics, entryMatchesTopic } from './GalleryTopics'
 
-const featured = ['prompt-input', 'message-queue', 'approval-queue', 'context-window', 'trial-banner', 'sdk-stream']
+const featured = ['prompt-input', 'message-queue', 'mode-switcher', 'mention-menu', 'slash-command-menu', 'context-picker',
+  'approval-queue', 'context-window', 'sdk-stream']
 const rank = new Map(featured.map((id, index) => [id, index]))
 const gallery = [...catalog].sort((a, b) => {
-  const rankA = rank.get(a.id) ?? (a.directory.startsWith('free') ? 9 : 8)
-  const rankB = rank.get(b.id) ?? (b.directory.startsWith('free') ? 9 : 8)
+  const rankA = rank.get(a.id) ?? (a.directory.startsWith('free') ? featured.length + 1 : featured.length)
+  const rankB = rank.get(b.id) ?? (b.directory.startsWith('free') ? featured.length + 1 : featured.length)
   return rankA - rankB
 })
 function isGuide(entry: CatalogEntry) {
-  return entry.directory === 'free-blocks' || entry.directory === 'live'
+  return entry.directory === 'live'
 }
 const guideCount = gallery.filter(isGuide).length
 
 function Thumbnail({ entry, priority }: { entry: CatalogEntry; priority: boolean }) {
   if (isGuide(entry)) {
-    const isServer = entry.directory === 'live'
     return <div className="code-print" aria-hidden="true">
-      <div className="print-title"><span className="file-icon">{'{ }'}</span>{isServer ? 'dev:api' : 'registry.json'}</div>
-      <code><b>{isServer ? '$ npm' : '"name"'}</b>{isServer ? ' run dev:api' : ': "' + (entry.directory === 'free-blocks' ? entry.id : entry.id.replace(/^free-/, '')) + '"'}</code>
-      <code><b>{isServer ? 'POST' : '"type"'}</b>{isServer ? ' /api/chat' : ': "registry:' + (entry.kind === 'Block' ? 'block' : 'component') + '"'}</code>
+      <div className="print-title"><span className="file-icon">{'{ }'}</span>Local development server</div>
+      <code><b>$ npm</b> run dev:api</code><code><b>POST</b> /api/chat</code>
     </div>
   }
   return <img className="thumbnail" alt="" loading={priority ? 'eager' : 'lazy'} decoding="async"
@@ -40,7 +39,7 @@ export default function Gallery({ category, query, topic, setTopic, setCategory,
   return <main className="catalog-home">
     <header className="gallery-hero">
       <h1>Pattern library <span>for AI SDK</span></h1>
-      <p>Explore AI blocks, components and templates.<br/>{catalog.length - guideCount} live previews and {guideCount} source or setup guides.</p>
+      <p>Explore AI blocks, components and templates.<br/>{catalog.length - guideCount} live previews and {guideCount} setup {guideCount === 1 ? 'guide' : 'guides'}.</p>
     </header>
     <div className="gallery-controls">
       <div className="category-tabs" role="group" aria-label="Pattern category">

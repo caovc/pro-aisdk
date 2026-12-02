@@ -1,0 +1,30 @@
+.fwa { width: min(100%, 34rem); margin: auto; color: var(--ink, #202124); text-align: left; }
+.fwa header, .fwa-line, .fwa-options, .fwa-controls { display: flex; align-items: center; gap: .65rem; }
+.fwa header > span { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .8rem; color: #573d8e; background: #eee9f8; font-size: 1.3rem; }
+.fwa h3 { margin: 0; font-size: 1.25rem; letter-spacing: -.035em; }
+.fwa p { margin: .65rem 0 1rem; font-size: .9rem; }
+.fwa small, .fwa p, .fwa [role=status] { color: var(--muted, #62616b); }
+.fwa small { font-size: .75rem; }
+.fwa label, .fwa strong { font-size: .85rem; font-weight: 600; display: block; }
+.fwa textarea, .fwa select, .fwa button { border: 1px solid var(--line,#d4d3da); background: var(--surface,#fff); color: inherit; border-radius: .45rem; font: inherit; }
+.fwa textarea, .fwa select { padding: .6rem; width: 100%; }
+.fwa textarea { display: block; min-height: 5rem; resize: vertical; }
+.fwa select { margin-top: .25rem; }
+.fwa-line { justify-content: space-between; margin-bottom: .35rem; }
+.fwa-line small { margin-left: .25rem; font-weight: 400; }
+.fwa .fwa-options { gap: .22rem; }
+.fwa .fwa-options button { min-width: 1.9rem; padding: .25rem; }
+.fwa button { cursor: pointer; }
+.fwa button[aria-pressed=true] { color: #573d8e; background: #eee9f8; }
+.fwa .fwa-submit { width: 100%; min-height: 2.8rem; padding: .6rem; background: var(--accent,#583fb2); color: white; font-weight: 600; }
+.fwa button:disabled { opacity: .6; cursor: default; }
+.fwa-controls { margin-top: .7rem; align-items: end; flex-wrap: wrap; }
+.fwa-controls > * { flex: 1 1 8rem; }
+.fwa [role=status]:not(:empty) { font-size: .82rem; margin-top: .8rem; }
+.fwa-player, .fwa-transcript { background: var(--surface-subtle,#f8f8fa); border: 1px solid var(--line,#dedde3); border-radius: .65rem; padding: .75rem; margin: .7rem 0; }
+.fwa-player audio { display: block; width: 100%; height: 2.6rem; margin: .4rem 0; }
+.fwa-player a { font-size: .82rem; }
+.fwa .fwa-transcript p { margin: .25rem 0 0; color: var(--ink,#202124); }
+.fwa-signal { display: flex; align-items: center; gap: 2px; height: 1.15rem; margin-top: .45rem; color: var(--accent, #583fb2); }
+.fwa-signal:empty { display: none; }
+.fwa-signal i { flex: 1; min-width: 0; border-radius: 2px; background: currentColor; opacity: .68; }
