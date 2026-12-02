@@ -1,0 +1,8 @@
+html, body { margin: 0; background: transparent; }
+html { font-family: system-ui, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+.aw-demo.aw-standalone-widget { width:100%; min-height:0; padding:6px; }
+.aw-standalone-widget .aw-widget { width:min(100%, 340px); }
+.aw-standalone-widget .aw-widget-panel { background:#fff; }
+.aw-standalone-widget button { cursor:pointer; }
+.aw-standalone-widget button:disabled { cursor:default; }

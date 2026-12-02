@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import { verifyInstalledWidget } from './installed-widget.browser.mjs'
 
 const base = new URL(process.env.SMOKE_SITE_URL || process.argv[2] || 'http://127.0.0.1:5173/')
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
@@ -173,6 +174,12 @@ try {
       await field('First message').fill('Ask us about paper')
       await text('Press assistant').waitFor()
       await demo.locator('.aw-widget').getByText('Ask us about paper', { exact: true }).waitFor()
+      await field('Assistant name').fill('Press "A&B"')
+      await field('First message').fill('Ask about <editions>.')
+      await page.reload()
+      assert.equal(await field('Assistant name').inputValue(),'Press "A&B"')
+      await text('Install widget').click()
+      await verifyInstalledWidget(context,await field('Iframe embed code').inputValue(),'Press "A&B"','Ask about <editions>.')
     },
     'embed-widget': async () => {
       await button('Close widget').click()

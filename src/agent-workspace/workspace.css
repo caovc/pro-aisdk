@@ -316,13 +316,13 @@
   align-content: start;
   gap: 7px;
 }
-.aw-widget > section {
+.aw-widget > .aw-widget-panel {
   width: 100%;
   border: 1px solid var(--aw-line);
   border-radius: 12px;
   overflow: hidden;
 }
-.aw-widget header {
+.aw-widget .aw-widget-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -372,14 +372,14 @@
   padding-bottom: 8px;
 }
 
-.aw-widget > section {
+.aw-widget > .aw-widget-panel {
   display: flex;
   flex-direction: column;
   min-height: 310px;
   background: #fff;
   box-shadow: 0 4px 18px #20272812;
 }
-.aw-widget header { border-bottom: 1px solid var(--aw-line); }
+.aw-widget .aw-widget-header { border-bottom: 1px solid var(--aw-line); }
 .aw-widget-identity { display: flex; align-items: center; gap: 7px; }
 .aw-widget-identity i { width: 10px; height: 10px; border-radius: 50%; }
 .aw-widget-identity small { display: block; font-size: 9px; }
@@ -396,3 +396,5 @@
 .aw-demo .aw-panel { display: block; }
 .aw-demo .aw-panel > [data-slot='card-header'] { padding: 0; }
 .aw-demo .aw-toggle { min-width: 0; padding: 0; }
+
+.aw-widget > .aw-widget-panel { padding: 0; gap: 0; }
