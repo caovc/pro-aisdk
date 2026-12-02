@@ -101,7 +101,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-elements-chat-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "stream-chat 已提供会话区、消息、输入、流式生成、取消和继续，以及可选 Gateway。公开详情指定 v7 AI Elements 组合；独立实现沿用本站组件和 SDK。真实模型上线的凭据/托管需另配；外部搜索不是此详情要求。"
         },
         {
           "detail": "https://www.aisdkagents.com/ai-components/interrupted-reply",
@@ -110,7 +111,7 @@
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
           "inventoryStatus": "partial",
-          "scopeReview": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。"
+          "scopeReview": "stream-chat 有停止和继续，独立 interrupted-reply 已从 SDK onFinish 区分停止/断网/长度，并测试呼吸点、接续、网络恢复自动继续及 HTTP 记录字节恢复。对公开交互已有验收；跨设备继续生成的托管远程任务需要部署。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -142,8 +143,8 @@
       "visualDifference": "根据公开卡片居中三枚原创小符号、三条文字建议和底部独立输入框，右下角改为发送图标。本站可选择本地工作预设并提供模型连接说明。",
       "notesFile": "../src/blocks/README.md",
       "evidence": "在生产构建真实执行 AI SDK 流式文本、中止、断点续写和重试；searchNotebook 工具事件返回原文来源。通过现有 HTTP 服务验证历史传递、测试模型回复、503 报错和重试恢复。",
-      "remaining": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。",
-      "implementationGap": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。",
+      "remaining": "stream-chat 已提供会话区、消息、输入、流式生成、取消和继续，以及可选 Gateway。公开详情指定 v7 AI Elements 组合；独立实现沿用本站组件和 SDK。真实模型上线的凭据/托管需另配；外部搜索不是此详情要求。",
+      "implementationGap": "stream-chat 已提供会话区、消息、输入、流式生成、取消和继续，以及可选 Gateway。公开详情指定 v7 AI Elements 组合；独立实现沿用本站组件和 SDK。真实模型上线的凭据/托管需另配；外部搜索不是此详情要求。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -217,8 +218,8 @@
       "visualDifference": "公开页以三个样本列表开场。本站保留两种笔记模式；已导入索引可从摄入向导直接进入检索，其余场景可展开三行样本选择器或上传文件。",
       "notesFile": "../src/templates/KNOWLEDGE-INDEX.md",
       "evidence": "独立浏览器用导出模型向量和同模型查询向量进行余弦排名，golden 在低维可替换模型中命中 MDX 原文 saffron 第 3 行；不同模型 ID 拒绝查询。离线 256 维 SDK 模型可重开文件定位第 5 行。保留预构建三样本、TF–IDF v1、旧源文件迁移、工作表与 PDF 引用及流式答案编号。",
-      "remaining": "静态 Pages 可本地检索和定位；服务模型生成答案、远程学习型查询嵌入及其效果需配置匹配模型和密钥。默认无索引时仍显示田野笔记。",
-      "implementationGap": "静态 Pages 可本地检索和定位；服务模型生成答案、远程学习型查询嵌入及其效果需配置匹配模型和密钥。默认无索引时仍显示田野笔记。",
+      "remaining": "已验证本地文档引文能打开并高亮原始段落。公开契约还包括 Perplexity Sonar 检索回答和可点击的网页来源链接，待接入并验证外部网页查证流程。",
+      "implementationGap": "已验证本地文档引文能打开并高亮原始段落。公开契约还包括 Perplexity Sonar 检索回答和可点击的网页来源链接，待接入并验证外部网页查证流程。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -246,7 +247,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-human-in-the-loop-light.png",
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "本地/账号审批可批准、拒绝、持久审计并幂等执行自有操作。公开示例将审批置于 AI 聊天和工具生命周期内；早期队列单页的 SDK 请求与聊天中原位回复事件尚缺一套端到端验收。"
         },
         {
           "detail": "https://www.aisdkagents.com/patterns/ai-elements-confirmation",
@@ -254,7 +256,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-elements-confirmation-light.png",
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已有工具意图、参数、确认/拒绝和可重开决定记录；本地自有工具支持重复操作去重。公开核心为确认后执行及保留决定。仍需验证直接从 AI SDK 工具消息走到该确认卡并回填原消息的完整交互。"
         },
         {
           "detail": "https://www.aisdkagents.com/patterns/ai-chat-agent-tool-approval",
@@ -262,7 +265,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-chat-agent-tool-approval-light.png",
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已验证待审、编辑、拒绝、审批、执行和历史。本条另指定 async generator 向聊天持续反馈工具状态；现有队列仍缺异步生成器逐次产出、决定后继续以及故障/取消的端到端证据。"
         },
         {
           "detail": "https://www.aisdkagents.com/ai-components/tool-call-approval",
@@ -270,7 +274,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/tool-call-approval-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "早期队列已有计时、快捷键、拒绝理由、可编辑参数及决定记录，账号模式已验收幂等执行。公开展示要求直接读取一个 SDK 待审批工具调用并在对话内折叠为单行结果；此直接适配和折叠状态尚需验收。"
         },
         {
           "detail": "https://www.aisdkagents.com/ai-components/edit-before-run",
@@ -279,7 +284,7 @@
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
           "inventoryStatus": "partial",
-          "scopeReview": "自有工具已验证编辑参数、确认并执行。公开契约要求直接接收 AI SDK tool part 并返回编辑后输入与逐项差异；该入口当前以本地字段配置和表单回调驱动。对接第三方业务工具不是本项前提。"
+          "scopeReview": "approval-queue 与 edit-before-run 均可改自有工具参数并执行，后者支持用户/账号工作区表单。公开要求从 AI SDK tool part 接收提议并返回编辑后输入与逐项差异；现以本地字段和回调驱动，仍缺直接适配器。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -314,8 +319,8 @@
       "visualDifference": "公开 Confirmation 缩略图展示居中图标、简短说明和启动按钮，本站 Confirmation 场景独立实现该构图，并将自有归档操作接回可检查参数的审批卡。其余参考共用同一入口；Shared approvals 展开后显示授权库、待决与署名回执，窄屏顺序排列。",
       "notesFile": "../src/blocks/README.md",
       "evidence": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
-      "remaining": "第三方工具执行与生产共享审批服务托管未验收。静态 Pages 使用设备 IndexedDB；跨设备审批依赖单独部署 Commonroom。公开缩略图以外的付费原站状态未核验。",
-      "implementationGap": "第三方工具执行与生产共享审批服务托管未验收。静态 Pages 使用设备 IndexedDB；跨设备审批依赖单独部署 Commonroom。公开缩略图以外的付费原站状态未核验。",
+      "remaining": "早期队列已有计时、快捷键、拒绝理由、可编辑参数及决定记录，账号模式已验收幂等执行。公开展示要求直接读取一个 SDK 待审批工具调用并在对话内折叠为单行结果；此直接适配和折叠状态尚需验收。",
+      "implementationGap": "早期队列已有计时、快捷键、拒绝理由、可编辑参数及决定记录，账号模式已验收幂等执行。公开展示要求直接读取一个 SDK 待审批工具调用并在对话内折叠为单行结果；此直接适配和折叠状态尚需验收。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -343,7 +348,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。"
+          "scopeReview": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。"
         }
       ],
       "referenceVisual": "public-detail-preview-and-thumbnail",
@@ -377,8 +382,8 @@
       "visualDifference": "原站是多轮对话加历史树。本站保留对应树形浮层及父版本选择，在消息区下方增加收起的账户/文件面板；390px 可完整浏览与操作。",
       "notesFile": "../src/blocks/README.md",
       "evidence": "两个独立浏览器共用真实账户，保存新增父子分支；第一端提交新版本后第二端过期保存返回冲突并保留本地改动。下载分支 JSON、载入账号新版，撤销后恢复分支，并验证导入同类型文件。",
-      "remaining": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。",
-      "implementationGap": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。",
+      "remaining": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。",
+      "implementationGap": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -445,7 +450,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/wdk-workflows-sequential-worfklow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -481,8 +487,8 @@
       "visualDifference": "公开画面是宽点阵画布、主链与上方修订回路；本站用同一层级和可点缩放控件，仍保留卡外输入和阶段明细。",
       "notesFile": "../src/blocks/README.md",
       "evidence": "在 390px 缩放到 125% 并滚至末节点。提交 Radio 和 Survey 两组任务，空负责人由 Lina 补上，另一任务保留 June；取消、刷新并从检查点继续后产出实际交接表。",
-      "remaining": "任意图拓扑、外部评估、后台持久执行与跨设备工作流。",
-      "implementationGap": "任意图拓扑、外部评估、后台持久执行与跨设备工作流。",
+      "remaining": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。",
+      "implementationGap": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -505,7 +511,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/csv-tsv-json-export-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可粘贴 CSV/TSV/JSON 数组，独立实现分隔符检测、矩形校验、表格预览和四种浏览器导出。实际文件/下载/带引号换行和嵌套 JSON 已验收。公开操作流程已有覆盖，解析器由本站实现，非原站 Papa Parse；超大文件与跨表联结不是其要求。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -541,8 +548,8 @@
       "visualDifference": "公开预览将输入类型、分隔符和表头放在左栏，将输出格式和表格放在右栏。本站保持双栏并增加文件入口、命名记录选项和多页预览，手机堆叠显示。",
       "notesFile": "visual/families/data.md",
       "evidence": "CSV、TSV、JSON 可粘贴或从本地 UTF-8 文件流读取。最多取 16 条逻辑记录检测分隔符，预览可翻页。浏览器导入九条含嵌套对象、数组、数值、布尔和 null 的记录，翻到第九条并将下载的 JSON 与原始结构逐项比对，也验证了带引号换行的 TSV 和无效输入。",
-      "remaining": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。",
-      "implementationGap": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。",
+      "remaining": "可粘贴 CSV/TSV/JSON 数组，独立实现分隔符检测、矩形校验、表格预览和四种浏览器导出。实际文件/下载/带引号换行和嵌套 JSON 已验收。公开操作流程已有覆盖，解析器由本站实现，非原站 Papa Parse；超大文件与跨表联结不是其要求。",
+      "implementationGap": "可粘贴 CSV/TSV/JSON 数组，独立实现分隔符检测、矩形校验、表格预览和四种浏览器导出。实际文件/下载/带引号换行和嵌套 JSON 已验收。公开操作流程已有覆盖，解析器由本站实现，非原站 Papa Parse；超大文件与跨表联结不是其要求。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -569,7 +576,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/agent-text-artifact-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "支持结构化简报和原始 Markdown 编辑、历史版本、导入导出及可选模型草稿。公开详情要求 data-textDelta 驱动 artifact session、富文本编辑、版本间 diff 和 quick prompts；仍需在同一编辑器逐项接线与验收。官方明确无需数据库，跨设备版本库不属于缺口。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -598,8 +606,8 @@
       "visualDifference": "公开文本产物默认突出文档标题、任务和正文，背景对话退居后方。本站保留原创纸张预览、淡化背景，新加完整 Markdown 编辑、文件导入及非破坏式版本选择。",
       "notesFile": "visual/families/data.md",
       "evidence": "保留原有标题、任务与概述的快速编辑，同时支持导入和编辑完整 Markdown。浏览器确认表格和加粗文本实际渲染，下载内容逐字节还原，并在刷新后恢复任一已存修订。可配置本地 Gateway 生成需确认的 Markdown 草稿。",
-      "remaining": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。",
-      "implementationGap": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。",
+      "remaining": "支持结构化简报和原始 Markdown 编辑、历史版本、导入导出及可选模型草稿。公开详情要求 data-textDelta 驱动 artifact session、富文本编辑、版本间 diff 和 quick prompts；仍需在同一编辑器逐项接线与验收。官方明确无需数据库，跨设备版本库不属于缺口。",
+      "implementationGap": "支持结构化简报和原始 Markdown 编辑、历史版本、导入导出及可选模型草稿。公开详情要求 data-textDelta 驱动 artifact session、富文本编辑、版本间 diff 和 quick prompts；仍需在同一编辑器逐项接线与验收。官方明确无需数据库，跨设备版本库不属于缺口。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -626,7 +634,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-artifact-chart-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可导入交易、核算月度收支、交互筛选及导出图表。公开核心是 agent 以结构化输出流式创建可交互图表；此入口由本地 CSV 驱动，仍需模型图表规格增量→图表更新→完成验收。银行联机和汇率不属于此契约。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -662,8 +671,8 @@
       "visualDifference": "公开财务产物以蓝色趋势图、指标和逐期收支明细为主。本站将原来的紫色图线改为蓝色，加入可选月份与逐行账目，支持小额美元显示。",
       "notesFile": "visual/families/data.md",
       "evidence": "可导入按月表、含正负金额的交易流水或独立 Debit/Credit 列，按分汇总每月收入和支出。折线/柱状图和收支明细共用选中月份，跨刷新保存。浏览器验证 2000 美元收入与 725 美元支出、导出 CSV 以及无效日期不会覆盖上次成功导入。",
-      "remaining": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。",
-      "implementationGap": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。",
+      "remaining": "可导入交易、核算月度收支、交互筛选及导出图表。公开核心是 agent 以结构化输出流式创建可交互图表；此入口由本地 CSV 驱动，仍需模型图表规格增量→图表更新→完成验收。银行联机和汇率不属于此契约。",
+      "implementationGap": "可导入交易、核算月度收支、交互筛选及导出图表。公开核心是 agent 以结构化输出流式创建可交互图表；此入口由本地 CSV 驱动，仍需模型图表规格增量→图表更新→完成验收。银行联机和汇率不属于此契约。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -690,7 +699,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/local-rag-chunk-compare-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已能对同一原文比较三列余弦检索、导入词向量及测试标注查询。公开三组为小块、大块、段落窗口；本站当前是同一长度的固定宽度/单词边界与独立段落。仍需实现不同块长及跨段窗口，复核同一查询的命中差异。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -718,8 +728,8 @@
       "visualDifference": "公开查询卡片在标题旁显示块数，下方有预设问题和圆形提交。本站调整为轻边框紧凑卡片与圆形提交，保留带匹配词和余弦值的三栏结果；高级评测折叠在设置中。",
       "notesFile": "visual/families/data.md",
       "evidence": "三种切块策略可在 TF–IDF 和上传的等长词向量上比较。导入自有词向量后，查询 grove 命中没有该词的 orchard 段落；一条命中、一条未命中的金标集在下载报告中返回 [1, null] 和 0.50 MRR。支持自定义标注和逐策略导出。",
-      "remaining": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。",
-      "implementationGap": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。",
+      "remaining": "已能对同一原文比较三列余弦检索、导入词向量及测试标注查询。公开三组为小块、大块、段落窗口；本站当前是同一长度的固定宽度/单词边界与独立段落。仍需实现不同块长及跨段窗口，复核同一查询的命中差异。",
+      "implementationGap": "已能对同一原文比较三列余弦检索、导入词向量及测试标注查询。公开三组为小块、大块、段落窗口；本站当前是同一长度的固定宽度/单词边界与独立段落。仍需实现不同块长及跨段窗口，复核同一查询的命中差异。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -858,7 +868,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-confidence-router-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -893,8 +904,8 @@
       "visualDifference": "参考的去向区占较大画布，本站让阈值、路由决策、四条去向泳道与历史在较紧凑的面板内排列。",
       "notesFile": "visual/families/data.md",
       "evidence": "物流请求进入对应泳道，含糊请求转人工。调高阈值后账务请求可暂缓分派，空白输入不能提交。",
-      "remaining": "路由分数来自本地词汇规则；接入经标定的模型评分及实际团队收件箱。",
-      "implementationGap": "路由分数来自本地词汇规则；接入经标定的模型评分及实际团队收件箱。",
+      "remaining": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。",
+      "implementationGap": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -917,7 +928,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-composite-scorecard-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已通过真实 SDK evaluate 对三个独立问题输出 0–3 级评分，在界面按权重组合；默认 40/40/20，达到 2.00 通过，调权重无需重发。桌面/手机和受控 Jev 接口均验收。商业真实概率/评分需凭据；静态页仍是本地规则评分。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -946,8 +958,8 @@
       "visualDifference": "参考使用纵向的提交与评分卡，本站将可编辑笔记与三条加权评分并排。",
       "notesFile": "visual/families/data.md",
       "evidence": "完整备注可评至 100 分，稀疏备注转入待核。支持按维度调权；权重全为零时要求修正。",
-      "remaining": "评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。",
-      "implementationGap": "评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。",
+      "remaining": "已通过真实 SDK evaluate 对三个独立问题输出 0–3 级评分，在界面按权重组合；默认 40/40/20，达到 2.00 通过，调权重无需重发。桌面/手机和受控 Jev 接口均验收。商业真实概率/评分需凭据；静态页仍是本地规则评分。",
+      "implementationGap": "已通过真实 SDK evaluate 对三个独立问题输出 0–3 级评分，在界面按权重组合；默认 40/40/20，达到 2.00 通过，调权重无需重发。桌面/手机和受控 Jev 接口均验收。商业真实概率/评分需凭据；静态页仍是本地规则评分。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -970,7 +982,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-best-of-n-judge-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可编辑三份预置回复，以官方 SDK choice 提交问题及三项候选；0.70 及以上展示选中，0.69 由同一流程弃选，浏览器确认没有高亮获胜卡。公开要求三份准备好的回复，不要求动态生成候选。静态页保留本地词项评审，商业模型质量待实测。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -998,8 +1011,8 @@
       "visualDifference": "参考中输入到候选结果间留有较大空白，本站在同一紧凑画布中直接显示并排候选和当前优先答案。",
       "notesFile": "visual/families/data.md",
       "evidence": "编辑并排候选，检查平分时保持草稿顺序和首项高亮，清除候选后显示空状态。",
-      "remaining": "候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。",
-      "implementationGap": "候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。",
+      "remaining": "可编辑三份预置回复，以官方 SDK choice 提交问题及三项候选；0.70 及以上展示选中，0.69 由同一流程弃选，浏览器确认没有高亮获胜卡。公开要求三份准备好的回复，不要求动态生成候选。静态页保留本地词项评审，商业模型质量待实测。",
+      "implementationGap": "可编辑三份预置回复，以官方 SDK choice 提交问题及三项候选；0.70 及以上展示选中，0.69 由同一流程弃选，浏览器确认没有高亮获胜卡。公开要求三份准备好的回复，不要求动态生成候选。静态页保留本地词项评审，商业模型质量待实测。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1022,7 +1035,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-output-verifier-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "本地证据相关性、引文一致性、声明置信度门槛及一次受限重写已验收。本条明确以 Jev 判断是否回答了问题，低于 0.90 后仅重写一次并重新评估；现有本地机制尚未接上该 Jev→改写→复评链路。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1051,8 +1065,8 @@
       "visualDifference": "公开示例首屏显示通过的答复、状态和阈值条；本站首屏现也呈现已验证答复和绿色判定，保留开发者可展开的 JSON 和资料库。",
       "notesFile": "../src/decisions/README.md",
       "evidence": "先展示有来源的 97% 答案。对有效的 R2 声称 100% 却改变时间时拒绝展示。换成仅含 S7 的自定义 CSV，改写出原文 “The kiln is in bay nine.”，展开可核对来源 ID 和问题。",
-      "remaining": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。",
-      "implementationGap": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。",
+      "remaining": "本地证据相关性、引文一致性、声明置信度门槛及一次受限重写已验收。本条明确以 Jev 判断是否回答了问题，低于 0.90 后仅重写一次并重新评估；现有本地机制尚未接上该 Jev→改写→复评链路。",
+      "implementationGap": "本地证据相关性、引文一致性、声明置信度门槛及一次受限重写已验收。本条明确以 Jev 判断是否回答了问题，低于 0.90 后仅重写一次并重新评估；现有本地机制尚未接上该 Jev→改写→复评链路。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1079,7 +1093,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-loop-breaker-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "现有逐项查询可在覆盖率达标、找不到证据或耗尽预算时停止，并保有旧的循环检测。公开规则要求每次查询后询问 Jev，达到 90% 或最迟第 3 次即停；该入口尚未验证真实 SDK 判断及固定三次策略。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1109,8 +1124,8 @@
       "visualDifference": "对照公开首屏，现默认展示已完成的一次查询、任务选择区、停止决定及带阈值的覆盖率条；可切换原有手工工具轨迹。",
       "notesFile": "../src/decisions/README.md",
       "evidence": "实际检索可编辑事实集，两问后两条原文达到 100%；一步预算留下 50% 并因预算停止，未知问题返回证据耗尽。390px 能重新运行两问并查看两份引用，原有重复调用与预算演示保留。",
-      "remaining": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。",
-      "implementationGap": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。",
+      "remaining": "现有逐项查询可在覆盖率达标、找不到证据或耗尽预算时停止，并保有旧的循环检测。公开规则要求每次查询后询问 Jev，达到 90% 或最迟第 3 次即停；该入口尚未验证真实 SDK 判断及固定三次策略。",
+      "implementationGap": "现有逐项查询可在覆盖率达标、找不到证据或耗尽预算时停止，并保有旧的循环检测。公开规则要求每次查询后询问 Jev，达到 90% 或最迟第 3 次即停；该入口尚未验证真实 SDK 判断及固定三次策略。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1137,7 +1152,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-email-tags-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "五封封闭演示邮件按每封四个标签提交独立 SDK boolean 判定，概率达到可调门槛才贴标签，失败可重试。生产桌面/手机验证 0.70 及 0.71 下的筛选差异。公开要求封闭邮箱，无需接真实邮箱。商业 Jev 质量待凭据验证。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1174,8 +1190,8 @@
       "visualDifference": "参考用纵向邮件列表和标签展示分拣；本站将收件箱与当前邮件的文字和标签解释并排。",
       "notesFile": "visual/families/data.md",
       "evidence": "为五封原创邮件打标签，按账务筛选得到两封；将未分类的邮件编辑成排程请求，标签和计数同步变更。",
-      "remaining": "接入真实邮箱及学习型分类器，并校准多标签与歧义输入。",
-      "implementationGap": "接入真实邮箱及学习型分类器，并校准多标签与歧义输入。",
+      "remaining": "五封封闭演示邮件按每封四个标签提交独立 SDK boolean 判定，概率达到可调门槛才贴标签，失败可重试。生产桌面/手机验证 0.70 及 0.71 下的筛选差异。公开要求封闭邮箱，无需接真实邮箱。商业 Jev 质量待凭据验证。",
+      "implementationGap": "五封封闭演示邮件按每封四个标签提交独立 SDK boolean 判定，概率达到可调门槛才贴标签，失败可重试。生产桌面/手机验证 0.70 及 0.71 下的筛选差异。公开要求封闭邮箱，无需接真实邮箱。商业 Jev 质量待凭据验证。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1198,7 +1214,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-entity-resolution-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可从卡账描述、别名和目录匹配商家，人工修正、处理退款并按商家汇总。仍需验证 Jev 对含歧义描述与候选商家的独立判断和低置信时复核。自动银行同步和外部商户数据库不是公开详情的必要条件。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1232,8 +1249,8 @@
       "visualDifference": "公开示例为密集账单清单加右侧商户区；本站现在直接展示日期、描述、金额、匹配及两个面板，使用原创样本，保留独立的组织名称模式。",
       "notesFile": "../src/decisions/README.md",
       "evidence": "按账单日期、商户描述和金额匹配七笔交易，合计 $159.90；Lantern Paper 三笔含退款净额 $55.90。重新分配到新商户、导出实际 JSON，导入两笔 CSV 净额 $3.10。390px 可检查并重新分配退款。",
-      "remaining": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。",
-      "implementationGap": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。",
+      "remaining": "可从卡账描述、别名和目录匹配商家，人工修正、处理退款并按商家汇总。仍需验证 Jev 对含歧义描述与候选商家的独立判断和低置信时复核。自动银行同步和外部商户数据库不是公开详情的必要条件。",
+      "implementationGap": "可从卡账描述、别名和目录匹配商家，人工修正、处理退款并按商家汇总。仍需验证 Jev 对含歧义描述与候选商家的独立判断和低置信时复核。自动银行同步和外部商户数据库不是公开详情的必要条件。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1260,7 +1277,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-table-query-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已有自然语言规则筛选、排序、金额和日期及隐藏非匹配行。公开要求每个封闭表行独立 Jev 问题且列名留在本应用；需实现仅传所需行事实/不传列名的 SDK 适配，验证逐行响应如何改变筛选和排序。外部发票系统不是前提。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1295,8 +1313,8 @@
       "visualDifference": "首屏由固定库存换成与公开画面对应的筛选/排序、供应商简述、金额、日期及匹配强调。样本、标签与示例业务均原创。",
       "notesFile": "../src/decisions/README.md",
       "evidence": "按已付款筛出两行 $80.20，再输入 paid under $40 缩至 $39.00。验证排序优先推匹配、隐藏非匹配、CSV 导入及窄屏签字筛选；旧版库存表功能可切换保留。",
-      "remaining": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。",
-      "implementationGap": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。",
+      "remaining": "已有自然语言规则筛选、排序、金额和日期及隐藏非匹配行。公开要求每个封闭表行独立 Jev 问题且列名留在本应用；需实现仅传所需行事实/不传列名的 SDK 适配，验证逐行响应如何改变筛选和排序。外部发票系统不是前提。",
+      "implementationGap": "已有自然语言规则筛选、排序、金额和日期及隐藏非匹配行。公开要求每个封闭表行独立 Jev 问题且列名留在本应用；需实现仅传所需行事实/不传列名的 SDK 适配，验证逐行响应如何改变筛选和排序。外部发票系统不是前提。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -2730,7 +2748,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-confidence-router-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -2763,8 +2782,8 @@
       "visualDifference": "窄列输入与示例居上，复核区及 2×2 路由分区居下，扩展设置收纳历史分派。",
       "notesFile": "visual/free-jev.md",
       "evidence": "桌面/手机复验四部门、人工复核、清空、历史与三个预设。实际 SDK 元数据确认 0.60/0.70 双阈值、任一项不足和缺失元数据的行为。实收的 MIT 注册包与仓库一致。",
-      "remaining": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
-      "implementationGap": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
+      "remaining": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。",
+      "implementationGap": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY",
         "UPSTASH_REDIS_REST_URL (optional)",
@@ -3158,7 +3177,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/wdk-workflows-sequential-worfklow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -3195,8 +3215,8 @@
       "visualDifference": "保留上方修订分支和底部五个顺序节点；本地分支位置和线型与公开图不同，小屏改为上下排列。",
       "notesFile": "visual/free-workflows.md",
       "evidence": "初稿缺失报名指引触发重写和二次质量门。杀死后台进程并从原数据库恢复，阶段写入故障回滚，两次重试后每个完成阶段仅一份输出。",
-      "remaining": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。",
-      "implementationGap": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。",
+      "remaining": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。",
+      "implementationGap": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -4598,7 +4618,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "自有工具已验证编辑参数、确认并执行。公开契约要求直接接收 AI SDK tool part 并返回编辑后输入与逐项差异；该入口当前以本地字段配置和表单回调驱动。对接第三方业务工具不是本项前提。"
+          "scopeReview": "approval-queue 与 edit-before-run 均可改自有工具参数并执行，后者支持用户/账号工作区表单。公开要求从 AI SDK tool part 接收提议并返回编辑后输入与逐项差异；现以本地字段和回调驱动，仍缺直接适配器。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -4627,8 +4647,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/components/EDIT-BEFORE-RUN.md",
       "evidence": "在独立表单改写来源、目的地、多行正文和引用策略。通过三个独立服务端账户，让编辑者在 #approval-queue 看到相同的待决参数，读者只能查看；拒绝非法目的地和同键改参，再次批准仍只写入一份文档。重载后从文档读取原始四项参数。静态设备模式也可跨页面审批并读回保存的正文。",
-      "remaining": "自有工具已验证编辑参数、确认并执行。公开契约要求直接接收 AI SDK tool part 并返回编辑后输入与逐项差异；该入口当前以本地字段配置和表单回调驱动。对接第三方业务工具不是本项前提。",
-      "implementationGap": "自有工具已验证编辑参数、确认并执行。公开契约要求直接接收 AI SDK tool part 并返回编辑后输入与逐项差异；该入口当前以本地字段配置和表单回调驱动。对接第三方业务工具不是本项前提。",
+      "remaining": "approval-queue 与 edit-before-run 均可改自有工具参数并执行，后者支持用户/账号工作区表单。公开要求从 AI SDK tool part 接收提议并返回编辑后输入与逐项差异；现以本地字段和回调驱动，仍缺直接适配器。",
+      "implementationGap": "approval-queue 与 edit-before-run 均可改自有工具参数并执行，后者支持用户/账号工作区表单。公开要求从 AI SDK tool part 接收提议并返回编辑后输入与逐项差异；现以本地字段和回调驱动，仍缺直接适配器。",
       "visualDifference": "公开缩略图采用紧凑的标签/参数两列、开关和右对齐决策操作；本站保留该布局，使用独立的保存草稿场景、多行指示和可选的共享审核账户。",
       "browserCheck": {
         "revision": "13d24cd",
@@ -5266,7 +5286,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。"
+          "scopeReview": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5293,8 +5313,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
       "evidence": "带模型标记的三层历史可以直接选到孙回复，前后按钮在该节点的同级版本间切换。",
-      "remaining": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。",
-      "implementationGap": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。",
+      "remaining": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。",
+      "implementationGap": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。",
       "visualDifference": "公开历史菜单按层级编号、展示模型和选中路径。旧版只有平铺的三种草稿。"
     },
     {
@@ -5357,7 +5377,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。"
+          "scopeReview": "stream-chat 有停止和继续，独立 interrupted-reply 已从 SDK onFinish 区分停止/断网/长度，并测试呼吸点、接续、网络恢复自动继续及 HTTP 记录字节恢复。对公开交互已有验收；跨设备继续生成的托管远程任务需要部署。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5382,8 +5402,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/reply-actions.md",
       "evidence": "三种真实 useChat onFinish 结果；人工停止、网络错误和长度限制均保留 SDK 消息前缀，继续后与完整文本逐字相同。手机另用 TCP 物理断流后触发浏览器 online，检查 Range 精确续传及 UTF-8 结果。",
-      "remaining": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。",
-      "implementationGap": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。",
+      "remaining": "stream-chat 有停止和继续，独立 interrupted-reply 已从 SDK onFinish 区分停止/断网/长度，并测试呼吸点、接续、网络恢复自动继续及 HTTP 记录字节恢复。对公开交互已有验收；跨设备继续生成的托管远程任务需要部署。",
+      "implementationGap": "stream-chat 有停止和继续，独立 interrupted-reply 已从 SDK onFinish 区分停止/断网/长度，并测试呼吸点、接续、网络恢复自动继续及 HTTP 记录字节恢复。对公开交互已有验收；跨设备继续生成的托管远程任务需要部署。",
       "visualDifference": "对照公开的三种原因、问答、末尾圆点和下方继续按钮；增设独立 SDK/HTTP 操作用于核验，当系统设置减少动画时停用呼吸动画。",
       "browserCheck": {
         "revision": "ac1a79b",
@@ -6536,11 +6556,11 @@
         "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Chromium 导入含 200 输入、88 输出、20 缓存读取、5 缓存写入和 30 推理 token 的 SDK/Gateway 形状 JSON，核对 0.02400 美元及导出字段；样例 FW-217 导出 3,382 token。",
+      "notesFile": "visual/families/run-metering.md",
+      "evidence": "生产 Chromium 双视口实际执行 generateText 两步、两模型与本地工具，500 个令牌按五类计价 $0.00187、缓存节省 $0.00015；检查按工具、未知价格、导出后重新导入。旧版 FW-217 的 3,382 令牌导出保持通过。",
       "remaining": "账单可导入 SDK 用量并区分新输入、缓存读写、输出和推理。当前已增补步骤费率、按步骤或工具查看费用和缓存节省；实际供应商发票不属于此收据控件的公开契约。",
       "implementationGap": "账单可导入 SDK 用量并区分新输入、缓存读写、输出和推理。当前已增补步骤费率、按步骤或工具查看费用和缓存节省；实际供应商发票不属于此收据控件的公开契约。",
-      "visualDifference": "对照公开成本卡调整分段色条与逐调用成本行，本地样例首屏保留三列指标，导入后展示五类 token。",
+      "visualDifference": "对照公开费用、分段色带、各类单价、步骤/工具明细与缓存节省的层次；使用原创模型和费率，留有兼容旧数据的运行选择。",
       "browserCheck": {
         "revision": "935cda9",
         "script": "tests/browser.mjs"
@@ -6756,11 +6776,11 @@
         "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "实际本地 HTTP 在两个成功请求后返回 429，按钮锁定，选择到期重试后只发送一次并得到 200；浏览器另核对粘贴响应头的 7/80 请求和 65/1000 token 余额。",
+      "notesFile": "visual/families/run-metering.md",
+      "evidence": "生产桌面及手机读取两次实际 SDK 调用的响应头，核对请求/令牌分钟计数、受限者前置和实时倒数。导入同一份导出文件，验证旧观测过期后重新排序。单元测试覆盖请求与令牌均耗尽时选取最晚恢复期限。",
       "remaining": "已增补按供应商合并 SDK 步骤响应头、受限者前置、分钟请求/令牌计数和实时倒数。供应商需要在响应中返回配额头，Pages 内有可验证的本地样本。",
       "implementationGap": "已增补按供应商合并 SDK 步骤响应头、受限者前置、分钟请求/令牌计数和实时倒数。供应商需要在响应中返回配额头，Pages 内有可验证的本地样本。",
-      "visualDifference": "对照公开的限流、接近上限与正常三种状态，加入倒计时及双列余量表；本地额外保留受控时钟和头导入面板。",
+      "visualDifference": "对照公开的触限倒数和供应商请求/令牌分列，对耗尽的指标单独标色。手机保留同一表格，额外数据导入及实际 SDK 命令收进折叠区。",
       "browserCheck": {
         "revision": "935cda9",
         "script": "tests/browser.mjs"
@@ -6834,7 +6854,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。"
+          "scopeReview": "本机与登录服务的邀请交付已验证，公开画面已对照。实际邮件投递仍需账号邮件服务。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6860,12 +6880,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
-      "evidence": "从预填地址开始，逐个移除地址、规范化粘贴、检查重复和非法地址，超过可用席位无法提交。新邀请占座，生成限时可在本浏览器目录中接受的链接。自托管入口签发真实一次性编辑或阅读代码。",
-      "remaining": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。",
-      "implementationGap": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。",
-      "visualDifference": "复现已录入地址芯片、角色选择、席位和主要操作的层级，本站批量结果给每个地址一个独立链接。",
+      "evidence": "在大小写、空格及分号混合的地址串中，通过问题标签选中原始无效地址并替换。重复地址不占新席位，超额阻止、受限兑换、跨标签持久保存均有回归。",
+      "remaining": "本机与登录服务的邀请交付已验证，公开画面已对照。实际邮件投递仍需账号邮件服务。",
+      "implementationGap": "本机与登录服务的邀请交付已验证，公开画面已对照。实际邮件投递仍需账号邮件服务。",
+      "visualDifference": "沿用公开图的标签、席位说明与发送动作，本站额外提供本机链接和可选账号服务。",
       "browserCheck": {
-        "revision": "d47c6fb",
+        "revision": "43f22ec",
         "script": "src/workspace-members/members-and-threads.browser.mjs"
       }
     },
@@ -7074,7 +7094,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/document-history-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "版本含作者、时间、标签和原文，可按词比较、还原为新检查点，支持账号传输和冲突提示。公开要求自动从 SDK 消息取出导致模型修改的指令并关联该修订；当前作者/标签和文本快照尚无此消息来源映射。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7101,8 +7122,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 实测保存、刷新恢复、还原和撤销、同一设备双标签冲突保留草稿和另存、两个浏览器账号同步及独立账号隔离。",
-      "remaining": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。",
-      "implementationGap": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。",
+      "remaining": "版本含作者、时间、标签和原文，可按词比较、还原为新检查点，支持账号传输和冲突提示。公开要求自动从 SDK 消息取出导致模型修改的指令并关联该修订；当前作者/标签和文本快照尚无此消息来源映射。",
+      "implementationGap": "版本含作者、时间、标签和原文，可按词比较、还原为新检查点，支持账号传输和冲突提示。公开要求自动从 SDK 消息取出导致模型修改的指令并关联该修订；当前作者/标签和文本快照尚无此消息来源映射。",
       "visualDifference": "公开缩略图和本地桌面/手机核对了紧凑版本行、署名时间、还原按钮和变更标记。采用原创路线文案和可折叠编辑区。",
       "browserCheck": {
         "revision": "7fbbd3c",
@@ -7123,7 +7144,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/prose-diff-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "词级 diff、逐项/整稿采纳拒绝、撤回和模型草稿已有入口。公开要求行内建议键盘决策、实时字数并直接接受 SDK 流式 completion；当前多为列表/按钮或草稿确认后应用，需逐项验收。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7159,8 +7181,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 实测场景与回放、逐处接受和拒绝、整批决策与撤销、格式预览、真实 Gateway 传输注入测试模型提案。",
-      "remaining": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。",
-      "implementationGap": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。",
+      "remaining": "词级 diff、逐项/整稿采纳拒绝、撤回和模型草稿已有入口。公开要求行内建议键盘决策、实时字数并直接接受 SDK 流式 completion；当前多为列表/按钮或草稿确认后应用，需逐项验收。",
+      "implementationGap": "词级 diff、逐项/整稿采纳拒绝、撤回和模型草稿已有入口。公开要求行内建议键盘决策、实时字数并直接接受 SDK 流式 completion；当前多为列表/按钮或草稿确认后应用，需逐项验收。",
       "visualDifference": "已在公开图、本地桌面和手机核对工具行及正文内红绿行内变更。采用原创文案，底部可展开源文本和格式面板。",
       "browserCheck": {
         "revision": "7fbbd3c",
@@ -7181,7 +7203,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/selection-actions-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "编辑器可选中文字，原文跟随提问、解释或引用进回复，也支持可选模型传输。公开控件可包裹任意文档/回答，应提供复制动作并向调用方输出可直接传给 sendMessage 的载荷；当前为专用编辑器与内部回调。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7213,8 +7236,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证手动圈选和一键选首句、浮动操作、摘引至输入框、依据草稿提问、解释、改写预览、应用和撤销，移动工具栏边界通过。Gateway 引用问答传输已测。",
-      "remaining": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。",
-      "implementationGap": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。",
+      "remaining": "编辑器可选中文字，原文跟随提问、解释或引用进回复，也支持可选模型传输。公开控件可包裹任意文档/回答，应提供复制动作并向调用方输出可直接传给 sendMessage 的载荷；当前为专用编辑器与内部回调。",
+      "implementationGap": "编辑器可选中文字，原文跟随提问、解释或引用进回复，也支持可选模型传输。公开控件可包裹任意文档/回答，应提供复制动作并向调用方输出可直接传给 sendMessage 的载荷；当前为专用编辑器与内部回调。",
       "visualDifference": "公开图与本地桌面、手机比对了选区旁操作栏及下方提问框，封面实际选中首句；采用原创稿件和独立操作名称。",
       "browserCheck": {
         "revision": "7fbbd3c",
@@ -7235,7 +7258,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/inline-prompt-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "光标或选区旁弹窗、预置/自由指令、替换和撤回均可用。公开控件还要在划掉的原文旁流式显示改写，并允许丢弃/要求更多，且适配外部编辑器 selection；本站仍绑定本地编辑区与独立 Gateway 草稿预览。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7260,8 +7284,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证选区指令、缩短和语气建议、光标插入、模型自由指令、预览应用、撤销与其他段落保留；目录封面使用真实键盘选区。",
-      "remaining": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。",
-      "implementationGap": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。",
+      "remaining": "光标或选区旁弹窗、预置/自由指令、替换和撤回均可用。公开控件还要在划掉的原文旁流式显示改写，并允许丢弃/要求更多，且适配外部编辑器 selection；本站仍绑定本地编辑区与独立 Gateway 草稿预览。",
+      "implementationGap": "光标或选区旁弹窗、预置/自由指令、替换和撤回均可用。公开控件还要在划掉的原文旁流式显示改写，并允许丢弃/要求更多，且适配外部编辑器 selection；本站仍绑定本地编辑区与独立 Gateway 草稿预览。",
       "visualDifference": "比对了桌面和手机中的随光标指令弹框、语气按钮与选段；原创建议和对比确认区。",
       "browserCheck": {
         "revision": "7fbbd3c",
@@ -7282,7 +7306,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/ghost-completion-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "按 Tab 接受全部、Alt+Right 接受一词、Esc 关闭和续写草稿已有验收。公开要求按任意其它键取消、沿建议继续键入时保留余下部分，以及任意光标位置接受流式补全；当前段中建议使用独立预览，完整键盘/流式契约仍待验证。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7309,8 +7334,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证 Tab 接受、Alt+右方向键单词接受、Esc 关闭、撤销、段落之间依据上文补全、保留后文及流式模型生成。",
-      "remaining": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。",
-      "implementationGap": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。",
+      "remaining": "按 Tab 接受全部、Alt+Right 接受一词、Esc 关闭和续写草稿已有验收。公开要求按任意其它键取消、沿建议继续键入时保留余下部分，以及任意光标位置接受流式补全；当前段中建议使用独立预览，完整键盘/流式契约仍待验证。",
+      "implementationGap": "按 Tab 接受全部、Alt+Right 接受一词、Esc 关闭和续写草稿已有验收。公开要求按任意其它键取消、沿建议继续键入时保留余下部分，以及任意光标位置接受流式补全；当前段中建议使用独立预览，完整键盘/流式契约仍待验证。",
       "visualDifference": "比对公开缩略图与本地桌面、手机的灰色行内续写、编辑框和键盘提示，另提供按钮使触屏可用。",
       "browserCheck": {
         "revision": "7fbbd3c",
@@ -7331,7 +7356,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/custom-instructions-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "保存、暂停、恢复、编译设置与可选模型试答已可用。公开交互还包含输入时立即改写示例、建议 chip 可双向切换；当前示例读已保存值，chip 添加后禁用。还需把编译文本作为 SDK instructions 接口输入验收。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7366,8 +7392,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证保存、暂停、重载、语气和格式示例、两个浏览器同账号传输、两个账号隔离、陈旧更新阻止覆盖；Gateway 确实收到保存后的指导和问题。",
-      "remaining": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。",
-      "implementationGap": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。",
+      "remaining": "保存、暂停、恢复、编译设置与可选模型试答已可用。公开交互还包含输入时立即改写示例、建议 chip 可双向切换；当前示例读已保存值，chip 添加后禁用。还需把编译文本作为 SDK instructions 接口输入验收。",
+      "implementationGap": "保存、暂停、恢复、编译设置与可选模型试答已可用。公开交互还包含输入时立即改写示例、建议 chip 可双向切换；当前示例读已保存值，chip 添加后禁用。还需把编译文本作为 SDK instructions 接口输入验收。",
       "visualDifference": "比对了公开图、桌面及手机的开关、指令编辑与样例区域，窄屏纵向排列，使用原创建议和路线任务。",
       "browserCheck": {
         "revision": "7fbbd3c",
@@ -7957,7 +7983,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。"
+          "scopeReview": "公开选择和前端报价均已检验，账本使用本地数据。真实支付动作和真实续费金额需相应账单服务。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7983,12 +8009,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
-      "evidence": "验算 31 天周期剩余 17 天的 $19.74 升级；两标签同时确认也只生成一笔记录，刷新可读回。年度切换可撤回；重新确认后 1 月 1 日才切为年付，状态页读回下一次续期为 2028 年 1 月 1 日。",
-      "remaining": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。",
-      "implementationGap": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。",
-      "visualDifference": "保留三档价格、用量条和选中边框。本站采用紧凑的原生计费周期选择和单独报价确认，公开图为分段切换与底部摘要。",
+      "evidence": "三个套餐（含当前未选项）均展示使用量对上限的进度；相同账期的按比例金额、并发去重、次年续费、撤销与跨标签恢复有回归。",
+      "remaining": "公开选择和前端报价均已检验，账本使用本地数据。真实支付动作和真实续费金额需相应账单服务。",
+      "implementationGap": "公开选择和前端报价均已检验，账本使用本地数据。真实支付动作和真实续费金额需相应账单服务。",
+      "visualDifference": "根据公开图逐行对齐名称、价格和用量比例。本站以原创套餐、账户和本地结算日历演示。",
       "browserCheck": {
-        "revision": "3777f27",
+        "revision": "43f22ec",
         "script": "src/subscriptions/subscriptions.browser.mjs"
       }
     },
@@ -8794,7 +8820,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/thread-search-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "输入全文、结果高亮、相邻上下文和跳到指定轮次已有测试。模糊拼写可找到线程，高亮当前按实际词段匹配。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8833,12 +8860,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
-      "evidence": "标题、文件、模型、工作区及正文按相关性排序，保留筛选和键盘打开；浏览器用拼错的 relesae 实际找到发布检查，列表改名后的新标题也可检索。",
-      "remaining": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。",
-      "implementationGap": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。",
-      "visualDifference": "保持公开双栏结果和内容预览、上方查询与筛选；修正多行结果的按钮高度，行内保留原创对话和状态。",
+      "evidence": "桌面与手机布局复查。桌面对同一线程两处命中切换，右栏展示相邻消息，按 Enter 后聊天界面的第二处命中确实取得键盘焦点。",
+      "remaining": "输入全文、结果高亮、相邻上下文和跳到指定轮次已有测试。模糊拼写可找到线程，高亮当前按实际词段匹配。",
+      "implementationGap": "输入全文、结果高亮、相邻上下文和跳到指定轮次已有测试。模糊拼写可找到线程，高亮当前按实际词段匹配。",
+      "visualDifference": "沿用公开图的模型/日期/项目/附件筛选、分栏结果和上下文卡片。本站使用原创发行检查会话，窄屏堆叠。",
       "browserCheck": {
-        "revision": "d47c6fb",
+        "revision": "43f22ec",
         "script": "src/workspace-members/members-and-threads.browser.mjs"
       }
     },
@@ -18862,9 +18889,9 @@
         "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图为并排的食物照片与长列表，本站以一张原创横图开头，再分栏显示配料和做法。",
-      "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Food photography, servings, ingredients and cooking actions. Fieldwork scales the original recipe, checks ingredients and advances through steps.",
+      "visualDifference": "三张站方原创菜品/备料画面组成双图轮播，以较窄竖卡从上到下排列份量、配料、烹饪步骤。",
+      "notesFile": "visual/families/display-tools.md",
+      "evidence": "桌面与 390px 实测相邻食物图片轮播、键盘翻页、3 人量 2.25 美制杯转 532.3 毫升；核对剪贴板与下载文件内容完全一致，检查打印文档和打印调用；倒计时经过启动、暂停、恢复、到时及重置。",
       "remaining": "已浏览器实测食谱图片轮播、份量和公制换算、复制、打印及步骤倒计时。三张原创食物画面组成双图轮播，窄卡内配料和步骤纵向排列。会员态的工具数据格式与步骤细节未观察。",
       "implementationGap": "已浏览器实测食谱图片轮播、份量和公制换算、复制、打印及步骤倒计时。三张原创食物画面组成双图轮播，窄卡内配料和步骤纵向排列。会员态的工具数据格式与步骤细节未观察。"
     },
@@ -18907,9 +18934,9 @@
         "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图在留白的消息预览右下显示打开外部应用操作，本站常驻一个可编辑文本框并将复制和跳转放在左下。",
-      "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Message alternatives, copy and device handoff. Fieldwork edits or copies two separate drafts and creates a user-opened SMS draft link.",
+      "visualDifference": "宽文本编辑区域下方右对齐复制、重置与短信操作；文案使用原创调度场景。",
+      "notesFile": "visual/families/display-tools.md",
+      "evidence": "桌面与手机分别修改两种短信文案，键盘重置其中一版，实测另一版保留修改。复制与 sms 链接继续检验有效。具名变体可外部传入，系统短信入口可关闭。",
       "remaining": "已覆盖草稿切换、独立修改、当前版本重置、复制及可选短信链接，支持从工具输出传入命名文案。原站使用轻量文本区域和内嵌操作，私有字体、间距和系统短信应用的最终打开状态未验收。",
       "implementationGap": "已覆盖草稿切换、独立修改、当前版本重置、复制及可选短信链接，支持从工具输出传入命名文案。原站使用轻量文本区域和内嵌操作，私有字体、间距和系统短信应用的最终打开状态未验收。"
     },
@@ -18953,9 +18980,9 @@
         "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图将正文像邮件成品排版，本站将主题、正文与签名呈现在可编辑的原生表单中。",
-      "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Tone variants, subject/body, copy and editor handoff. Fieldwork preserves separately editable versions and generates a mailto draft.",
+      "visualDifference": "同一卡内保留语气、主题与正文，复制、重置、Gmail 和系统邮件入口排列在底端。",
+      "notesFile": "visual/families/display-tools.md",
+      "evidence": "桌面与手机回读 Gmail compose 的 URL 参数，验证主题含 &、正文含 Unicode 和换行。重置同时恢复当前变体主题与正文，浏览器既有复制和 mailto 回归通过。",
       "remaining": "已覆盖主题和正文的多个版本、当前版本重置、复制、Gmail compose 和 mailto，使用浏览器读回编码后的 Unicode、换行与特殊字符。原站会员面板细节及登录后的邮箱撰写界面未观察。",
       "implementationGap": "已覆盖主题和正文的多个版本、当前版本重置、复制、Gmail compose 和 mailto，使用浏览器读回编码后的 Unicode、换行与特殊字符。原站会员面板细节及登录后的邮箱撰写界面未观察。"
     },
@@ -18997,9 +19024,9 @@
         "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图的图墙固定为相近主题的结果，本站附加本地图库搜索框，默认跨主题显示自有图像。",
-      "notesFile": "../src/display-patterns/README.md",
-      "evidence": "A source-labeled image result grid. Fieldwork searches an original local photo and illustration set, selects one result and downloads it.",
+      "visualDifference": "主体为一大两小图片拼贴，深色域名标签浮于图片底部。灯箱展示当前原图、源页面和轮播信息。",
+      "notesFile": "visual/families/display-tools.md",
+      "evidence": "桌面与手机导入实际 SDK 校验的 image_search 工具消息，确认拼贴域名、favicon、来源地址，键盘前后翻页、Escape 关闭、焦点归还缩略图及无效替换保留前次结果。",
       "remaining": "已支持 image_search 结果或 AI SDK 工具消息、域名与可选 favicon、拼贴、带键盘导航的灯箱、原文链接。公开首屏为同一搜索的网页结果，本站首屏采用三张自有图片，额外网络来源需提供对应结果数据。",
       "implementationGap": "已支持 image_search 结果或 AI SDK 工具消息、域名与可选 favicon、拼贴、带键盘导航的灯箱、原文链接。公开首屏为同一搜索的网页结果，本站首屏采用三张自有图片，额外网络来源需提供对应结果数据。"
     },

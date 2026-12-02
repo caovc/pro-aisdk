@@ -126,7 +126,8 @@
         ],
         "test": "tests/next-basics-host/run.mjs",
         "notes": "docs/visual/free-basics-packages.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-stream-text",
@@ -160,7 +161,8 @@
         ],
         "test": "tests/next-basics-host/run.mjs",
         "notes": "docs/visual/free-basics-packages.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-stream-object",
@@ -182,7 +184,8 @@
         ],
         "test": "tests/next-basics-host/run.mjs",
         "notes": "docs/visual/free-basics-packages.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
@@ -204,7 +207,8 @@
         ],
         "test": "tests/next-basics-host/run.mjs",
         "notes": "docs/visual/free-basics-packages.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
@@ -226,7 +230,8 @@
         ],
         "test": "tests/next-basics-host/run.mjs",
         "notes": "docs/visual/free-basics-packages.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
@@ -248,7 +253,8 @@
         ],
         "test": "tests/next-basics-host/run.mjs",
         "notes": "docs/visual/free-basics-packages.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
@@ -424,13 +430,14 @@
       ],
       "section": "Tools & Utilities",
       "license": "MIT",
-      "remaining": "公开前端、规则、适配源码交付及受控 HTTP/SDK 契约验收通过。商业 Jev 返回的真实概率未经凭据实测。",
+      "remaining": "同一官方条目有付费风格的本地词项路由与 MIT 免费入口。免费入口已接实际 SDK 评估、置信度和已选概率双门槛，边界及受控响应均验收。商业模型返回质量待凭据实测，外接团队邮箱并非公开契约。",
       "earlyBlockChecks": {
         "confidence-router": {
           "observed": "物流请求进入对应泳道，含糊请求转人工。调高阈值后账务请求可暂缓分派，空白输入不能提交。",
           "remaining": "路由分数来自本地词汇规则；接入经标定的模型评分及实际团队收件箱。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-search-filter",
@@ -455,7 +462,8 @@
         "eve-memory-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "已能在选定工作区保存、列出、检索和删除事实，样本验证刷新与工作区隔离。公开实现从认证身份派生租户并动态构造 instructions；本页的租户来自选择框，尚无 Eve 服务端身份与上下文注入。"
+      "remaining": "已能在选定工作区保存、列出、检索和删除事实，样本验证刷新与工作区隔离。公开实现从认证身份派生租户并动态构造 instructions；本页的租户来自选择框，尚无 Eve 服务端身份与上下文注入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent",
@@ -467,7 +475,8 @@
         "eve-triage-orchestrator-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "分诊演示运行分类及派发两个 SDK 工具，账务样本会返回调整草稿建议。公开方案定义账务、技术、升级三个专员及各自工具，本页用词表匹配和固定下一步，缺实际升级专员及独立工具权限。"
+      "remaining": "分诊演示运行分类及派发两个 SDK 工具，账务样本会返回调整草稿建议。公开方案定义账务、技术、升级三个专员及各自工具，本页用词表匹配和固定下一步，缺实际升级专员及独立工具权限。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent",
@@ -479,7 +488,8 @@
         "eve-scheduled-digest-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "可以设置投递小时、加入事件、推进时间、生成摘要并清除未读。公开 cron 会在无人打开页面时收集指标、推送日报并维护各租户提醒；当前运行于标签页，没有后台投递或个人提醒管理。"
+      "remaining": "可以设置投递小时、加入事件、推进时间、生成摘要并清除未读。公开 cron 会在无人打开页面时收集指标、推送日报并维护各租户提醒；当前运行于标签页，没有后台投递或个人提醒管理。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-simple-agent",
@@ -491,7 +501,8 @@
         "eve-simple-agent"
       ],
       "section": "Agent Patterns",
-      "remaining": "可查看四个文件的职责、调用带 schema 的天气工具并跑三项确定性检查，完全离线。公开示例还可作为 filesystem-first Eve 项目运行并通过其 eval，本页展示的文件片段没有组成可运行的 Eve 项目。"
+      "remaining": "可查看四个文件的职责、调用带 schema 的天气工具并跑三项确定性检查，完全离线。公开示例还可作为 filesystem-first Eve 项目运行并通过其 eval，本页展示的文件片段没有组成可运行的 Eve 项目。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-approval-operations-agent",
@@ -503,7 +514,8 @@
         "eve-approval-operations-agent"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "同源事务能挂起和安全恢复已确认操作、避免并发重复，演示空间有阈值策略。公开的租户隔离仍需可信服务端身份边界，另应验证运行遇到歧义时发起澄清并续跑。"
+      "remaining": "同源事务能挂起和安全恢复已确认操作、避免并发重复，演示空间有阈值策略。公开的租户隔离仍需可信服务端身份边界，另应验证运行遇到歧义时发起澄清并续跑。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-routing",
@@ -515,7 +527,8 @@
         "ai-agents-routing"
       ],
       "section": "Agent Patterns",
-      "remaining": "可提交自选请求，查看 SDK 的分类记录、专员和答复。当前通过固定意图词表和模板派发，公开模式中的模型意图分类和各专员的推理回复仍待实现。"
+      "remaining": "可提交自选请求，查看 SDK 的分类记录、专员和答复。当前通过固定意图词表和模板派发，公开模式中的模型意图分类和各专员的推理回复仍待实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-email",
@@ -527,7 +540,8 @@
         "json-render-email"
       ],
       "section": "Artifacts",
-      "remaining": "本站可从 JSON 渲染邮件预览并查看、下载 HTML/纯文本。公开说明还包含 React Email 模板生成和复制输出；本站使用固定字段的自有模板，输出区缺少直接复制操作。"
+      "remaining": "本站可从 JSON 渲染邮件预览并查看、下载 HTML/纯文本。公开说明还包含 React Email 模板生成和复制输出；本站使用固定字段的自有模板，输出区缺少直接复制操作。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop",
@@ -538,14 +552,15 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
+      "remaining": "本地/账号审批可批准、拒绝、持久审计并幂等执行自有操作。公开示例将审批置于 AI 聊天和工具生命周期内；早期队列单页的 SDK 请求与聊天中原位回复事件尚缺一套端到端验收。",
       "section": "Human-in-the-Loop",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
           "remaining": "静态 Pages 在设备 IndexedDB 中执行样例工具；跨设备使用已验收的 Commonroom/SQLite 服务。第三方工具执行和生产托管仍待接入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-chat",
@@ -556,14 +571,15 @@
       "localIds": [
         "stream-chat"
       ],
-      "remaining": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。",
+      "remaining": "stream-chat 已提供会话区、消息、输入、流式生成、取消和继续，以及可选 Gateway。公开详情指定 v7 AI Elements 组合；独立实现沿用本站组件和 SDK。真实模型上线的凭据/托管需另配；外部搜索不是此详情要求。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "stream-chat": {
           "observed": "在生产构建真实执行 AI SDK 流式文本、中止、断点续写和重试；searchNotebook 工具事件返回原文来源。通过现有 HTTP 服务验证历史传递、测试模型回复、503 报错和重试恢复。",
           "remaining": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-plan",
@@ -575,7 +591,8 @@
         "ai-elements-plan"
       ],
       "section": "Chat UIs",
-      "remaining": "可编辑结构化计划、导入既有完成状态并导出 Markdown。公开模式的“agent 逐步写入卡片，按要求开始构建”尚未接到此清单，跨设备编辑不是前提。"
+      "remaining": "可编辑结构化计划、导入既有完成状态并导出 Markdown。公开模式的“agent 逐步写入卡片，按要求开始构建”尚未接到此清单，跨设备编辑不是前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-confirmation",
@@ -586,14 +603,15 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
+      "remaining": "已有工具意图、参数、确认/拒绝和可重开决定记录；本地自有工具支持重复操作去重。公开核心为确认后执行及保留决定。仍需验证直接从 AI SDK 工具消息走到该确认卡并回填原消息的完整交互。",
       "section": "Human-in-the-Loop",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
           "remaining": "静态 Pages 在设备 IndexedDB 中执行样例工具；跨设备使用已验收的 Commonroom/SQLite 服务。第三方工具执行和生产托管仍待接入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-sources-chat",
@@ -604,14 +622,15 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "静态 Pages 可本地检索和定位；服务模型生成答案、远程学习型查询嵌入及其效果需配置匹配模型和密钥。默认无索引时仍显示田野笔记。",
+      "remaining": "已验证本地文档引文能打开并高亮原始段落。公开契约还包括 Perplexity Sonar 检索回答和可点击的网页来源链接，待接入并验证外部网页查证流程。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "retrieval-notebook": {
           "observed": "工作区索引模式读取当前代理允许的文档。第二个独立登录浏览器重开库，单工作表命中 Night shift 第 2 行，Markdown 命中第 3 行，刷新后仍可从 PDF 第 2 页打开高亮引文。",
           "remaining": "外部托管向量库、学习型嵌入、提供商在线模型及服务端逐文档授权；当前是可迁移源快照和浏览器内重建 TF–IDF 检索。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-task-demo",
@@ -623,7 +642,8 @@
         "ai-elements-task-demo"
       ],
       "section": "Chat UIs",
-      "remaining": "任务支持依赖、负责人和状态转换。公开演示还需要把项目任务作为结构化对象增量流入，并在每个任务中展示步骤和受影响文件。"
+      "remaining": "任务支持依赖、负责人和状态转换。公开演示还需要把项目任务作为结构化对象增量流入，并在每个任务中展示步骤和受影响文件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-queue",
@@ -635,7 +655,8 @@
         "ai-elements-queue"
       ],
       "section": "Chat UIs",
-      "remaining": "有消息、任务、文件分组和持久队列。公开合同要求聊天请求驱动 agent 创建这些条目，且每组可逐项核对已完成/待办；当前主要经手工队列控制台操作。"
+      "remaining": "有消息、任务、文件分组和持久队列。公开合同要求聊天请求驱动 agent 创建这些条目，且每组可逐项核对已完成/待办；当前主要经手工队列控制台操作。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-parallel-processing",
@@ -647,7 +668,8 @@
         "ai-agents-parallel-processing"
       ],
       "section": "Agent Patterns",
-      "remaining": "会同时执行市场、产品、运营三个 SDK 工具并合并真实工具返回。并发路径可复验；三条工具使用本地规则，公开模式的并行模型分析待接。"
+      "remaining": "会同时执行市场、产品、运营三个 SDK 工具并合并真实工具返回。并发路径可复验；三条工具使用本地规则，公开模式的并行模型分析待接。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-table",
@@ -659,7 +681,8 @@
         "ai-artifact-table"
       ],
       "section": "Artifacts",
-      "remaining": "CSV 导入、逐格编辑与导出已验证。公开说明包含代理生成和修改 CSV；该入口目前需用户手动输入或编辑，尚缺会体现在网格中的代理变更。"
+      "remaining": "CSV 导入、逐格编辑与导出已验证。公开说明包含代理生成和修改 CSV；该入口目前需用户手动输入或编辑，尚缺会体现在网格中的代理变更。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-agentic-context-builder",
@@ -671,7 +694,8 @@
         "ai-human-in-the-loop-agentic-context-builder"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "可从已有网站简报和人工回答形成品牌资料。公开模式的 AI 主动选择澄清问题、执行网页调研再据证据填充品牌档案仍需真正串联。"
+      "remaining": "可从已有网站简报和人工回答形成品牌资料。公开模式的 AI 主动选择澄清问题、执行网页调研再据证据填充品牌档案仍需真正串联。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-chart",
@@ -682,14 +706,15 @@
       "localIds": [
         "data-bars"
       ],
-      "remaining": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。",
+      "remaining": "可导入交易、核算月度收支、交互筛选及导出图表。公开核心是 agent 以结构化输出流式创建可交互图表；此入口由本地 CSV 驱动，仍需模型图表规格增量→图表更新→完成验收。银行联机和汇率不属于此契约。",
       "section": "Artifacts",
       "earlyBlockChecks": {
         "data-bars": {
           "observed": "可导入按月表、含正负金额的交易流水或独立 Debit/Credit 列，按分汇总每月收入和支出。折线/柱状图和收支明细共用选中月份，跨刷新保存。浏览器验证 2000 美元收入与 725 美元支出、导出 CSV 以及无效日期不会覆盖上次成功导入。",
           "remaining": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-tool",
@@ -701,7 +726,8 @@
         "ai-elements-tool"
       ],
       "section": "Chat UIs",
-      "remaining": "聊天直接渲染 SDK 工具 part 的流式参数、返回值和失败状态，并能折叠。独立控件覆盖公开行为，实际天气不构成组件缺口；没有对照付费内部实现。"
+      "remaining": "聊天直接渲染 SDK 工具 part 的流式参数、返回值和失败状态，并能折叠。独立控件覆盖公开行为，实际天气不构成组件缺口；没有对照付费内部实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-reasoning-chat",
@@ -713,7 +739,8 @@
         "ai-elements-reasoning-chat"
       ],
       "section": "Chat UIs",
-      "remaining": "实际 SDK reasoning part 流入时自动展开，结束后可折叠。公开组件行为可由计算摘要验证；开放领域推理内容随模型改变。"
+      "remaining": "实际 SDK reasoning part 流入时自动展开，结束后可折叠。公开组件行为可由计算摘要验证；开放领域推理内容随模型改变。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-prompt-few-shot",
@@ -725,7 +752,8 @@
         "ai-sdk-prompt-few-shot"
       ],
       "section": "Basics",
-      "remaining": "示例对、测试问题和参考答案可编辑，实际 generateText 调用按角色传入示例，可评分、修正和导出。公开实验闭环已覆盖，模型能力与业务评测另计。"
+      "remaining": "示例对、测试问题和参考答案可编辑，实际 generateText 调用按角色传入示例，可评分、修正和导出。公开实验闭环已覆盖，模型能力与业务评测另计。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/prompt-ui-improver",
@@ -737,7 +765,8 @@
         "prompt-ui-improver"
       ],
       "section": "Real-world Examples",
-      "remaining": "能输入短需求、选择平台，导出的 Markdown 包含需求、指定平台和预置的交互/验收段落。目标平台外的交互建议仍相同，缺根据具体需求生成布局、视觉细节及实现约束。本地采用紧凑双栏，公开画面给右侧待生成结果留出更多空间。"
+      "remaining": "能输入短需求、选择平台，导出的 Markdown 包含需求、指定平台和预置的交互/验收段落。目标平台外的交互建议仍相同，缺根据具体需求生成布局、视觉细节及实现约束。本地采用紧凑双栏，公开画面给右侧待生成结果留出更多空间。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-enrich-form",
@@ -749,7 +778,8 @@
         "ai-sdk-enrich-form"
       ],
       "section": "Real-world Examples",
-      "remaining": "修改履历可得到带姓名、职位和技能标签的 JSON。标签由有限词表在文本中匹配，简介沿用提交内容，未生成针对个人处境的履历改进建议或职业发展路径。目前是并列的简历和空结果卡，公开截图表单纵向排列更长。"
+      "remaining": "修改履历可得到带姓名、职位和技能标签的 JSON。标签由有限词表在文本中匹配，简介沿用提交内容，未生成针对个人处境的履历改进建议或职业发展路径。目前是并列的简历和空结果卡，公开截图表单纵向排列更长。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/cheerio-scraper",
@@ -761,7 +791,8 @@
         "cheerio-scraper"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可对三篇随站 HTML 切换正文、链接和图片。此路由使用 DOMParser，本页尚未接入真正的 Cheerio 网络抓取、链接跟进与限速。"
+      "remaining": "可对三篇随站 HTML 切换正文、链接和图片。此路由使用 DOMParser，本页尚未接入真正的 Cheerio 网络抓取、链接跟进与限速。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jina-scraper",
@@ -773,7 +804,8 @@
         "jina-scraper"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可展开本地资料的分节正文、日期及字数。公开 Jina Reader 的远端读取、JavaScript 渲染、代理及限流状态尚未接到此页。"
+      "remaining": "可展开本地资料的分节正文、日期及字数。公开 Jina Reader 的远端读取、JavaScript 渲染、代理及限流状态尚未接到此页。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-new-scraper",
@@ -785,7 +817,8 @@
         "markdown-new-scraper"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可从三篇随站 HTML 提取标题、段落、列表并下载 Markdown。公开 Cloudflare markdown.new 将外部网页转换为 Markdown 的请求尚未接到本路由。"
+      "remaining": "可从三篇随站 HTML 提取标题、段落、列表并下载 Markdown。公开 Cloudflare markdown.new 将外部网页转换为 Markdown 的请求尚未接到本路由。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-websearch",
@@ -797,7 +830,8 @@
         "ai-websearch"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可搜索随站资料并打开来源。公开 AI SDK 搜索工具调用、在线结果流和来源反馈尚未接到此路由。"
+      "remaining": "可搜索随站资料并打开来源。公开 AI SDK 搜索工具调用、在线结果流和来源反馈尚未接到此路由。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-pdf-ingest",
@@ -809,7 +843,8 @@
         "ai-pdf-ingest"
       ],
       "section": "Tools & Utilities",
-      "remaining": "用户可上传 PDF，PDF.js 提取最多 60 页的文字层，关键词命中会显示页号和原文。公开模式还将文档作为模型上下文并支持连续对话，本页目前仅单次检索。"
+      "remaining": "用户可上传 PDF，PDF.js 提取最多 60 页的文字层，关键词命中会显示页号和原文。公开模式还将文档作为模型上下文并支持连续对话，本页目前仅单次检索。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-image",
@@ -821,7 +856,8 @@
         "ai-elements-image"
       ],
       "section": "Media",
-      "remaining": "可输入提示、创建本地程序图像及下载 PNG。公开说明的 DALL-E 3 生图、点击成图放大全尺寸和重新生成候选仍待对齐，同一提示目前重绘确定性结果。"
+      "remaining": "可输入提示、创建本地程序图像及下载 PNG。公开说明的 DALL-E 3 生图、点击成图放大全尺寸和重新生成候选仍待对齐，同一提示目前重绘确定性结果。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-inline-citation",
@@ -833,7 +869,8 @@
         "ai-elements-inline-citation"
       ],
       "section": "Chat UIs",
-      "remaining": "SDK source parts 与正文编号关联，可点开摘录和 URL。公开说明特别要求悬停即可打开 citation 卡，当前以按钮点击为主，还应补鼠标与键盘焦点同效。"
+      "remaining": "SDK source parts 与正文编号关联，可点开摘录和 URL。公开说明特别要求悬停即可打开 citation 卡，当前以按钮点击为主，还应补鼠标与键盘焦点同效。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-text",
@@ -845,7 +882,8 @@
         "ai-sdk-gemini-flash-text"
       ],
       "section": "Basics",
-      "remaining": "可根据本地示例生成研究说明并绘制季度图表。公开明确使用 Gemini 2.5 Flash，该入口目前使用本地模型；应接可配置 Gemini，对图表与结果的互动保持实测。"
+      "remaining": "可根据本地示例生成研究说明并绘制季度图表。公开明确使用 Gemini 2.5 Flash，该入口目前使用本地模型；应接可配置 Gemini，对图表与结果的互动保持实测。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image",
@@ -857,7 +895,8 @@
         "ai-sdk-gemini-flash-image"
       ],
       "section": "Media",
-      "remaining": "本站可选择示例、输入提示并生成本地风景图。公开说明的 Gemini 图像输出、提示优化、风格适配及可定制生成参数未在此入口实现。"
+      "remaining": "本站可选择示例、输入提示并生成本地风景图。公开说明的 Gemini 图像输出、提示优化、风格适配及可定制生成参数未在此入口实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image-edit",
@@ -869,7 +908,8 @@
         "ai-sdk-gemini-flash-image-edit"
       ],
       "section": "Media",
-      "remaining": "可上传源图、按本地指令调色、对照与还原。公开说明中的 Nano Banana 生成初始图和通过模型编辑图像仍缺。"
+      "remaining": "可上传源图、按本地指令调色、对照与还原。公开说明中的 Nano Banana 生成初始图和通过模型编辑图像仍缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/gemini-flash-image-merge",
@@ -881,7 +921,8 @@
         "gemini-flash-image-merge"
       ],
       "section": "Media",
-      "remaining": "两个输入可生成本地示例或上传，支持互换及 Canvas 拼接、混合。公开说明的 Nano Banana 图像生成、编辑和根据源图内容合成新图尚未接入。"
+      "remaining": "两个输入可生成本地示例或上传，支持互换及 Canvas 拼接、混合。公开说明的 Nano Banana 图像生成、编辑和根据源图内容合成新图尚未接入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern",
@@ -893,7 +934,8 @@
         "ai-chat-agent-multi-step-tool-pattern"
       ],
       "section": "Agent Patterns",
-      "remaining": "可以追踪搜索、读文、摘录三步，改问或停止后重跑。当前由代码指定下一工具并逐步发布记录，公开描述中的模型决定步骤及 token 流式回答尚未实现。"
+      "remaining": "可以追踪搜索、读文、摘录三步，改问或停止后重跑。当前由代码指定下一工具并逐步发布记录，公开描述中的模型决定步骤及 token 流式回答尚未实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-orchestrater-pattern",
@@ -905,7 +947,8 @@
         "ai-chat-agent-orchestrater-pattern"
       ],
       "section": "Agent Patterns",
-      "remaining": "可分派并行工作、逐项查看进度与汇总。当前按分号或换行拆任务，专员以固定规则返回；公开编排者自主规划、工人执行项目并综合结果的模型链仍有差距。"
+      "remaining": "可分派并行工作、逐项查看进度与汇总。当前按分号或换行拆任务，专员以固定规则返回；公开编排者自主规划、工人执行项目并综合结果的模型链仍有差距。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-evaluator-optimizer-pattern",
@@ -917,7 +960,8 @@
         "ai-chat-agent-evaluator-optimizer-pattern"
       ],
       "section": "Agent Patterns",
-      "remaining": "提交初稿后可看检查、修改、复核记录及新稿。当前仅固定三个指标和一轮修改，公开双 agent 的迭代反馈与停止条件尚未实现。"
+      "remaining": "提交初稿后可看检查、修改、复核记录及新稿。当前仅固定三个指标和一轮修改，公开双 agent 的迭代反馈与停止条件尚未实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-claude",
@@ -929,7 +973,8 @@
         "tool-websearch-claude"
       ],
       "section": "Tools & Utilities",
-      "remaining": "本地答复显示可点选的编号引文和来源。公开 Claude 网搜的结果过滤、搜索类型选择、语言选项及服务端搜索尚未实现。"
+      "remaining": "本地答复显示可点选的编号引文和来源。公开 Claude 网搜的结果过滤、搜索类型选择、语言选项及服务端搜索尚未实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-exa",
@@ -941,7 +986,8 @@
         "tool-websearch-exa"
       ],
       "section": "Tools & Utilities",
-      "remaining": "会排列本地命中并显示日期、摘要、链接。公开 Exa API 工具调用与模型流式生成尚未接到此路由。"
+      "remaining": "会排列本地命中并显示日期、摘要、链接。公开 Exa API 工具调用与模型流式生成尚未接到此路由。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-exa-2",
@@ -953,7 +999,8 @@
         "tool-websearch-exa-2"
       ],
       "section": "Tools & Utilities",
-      "remaining": "支持标亮本地匹配片段并核对原文。公开技术组合为 @exalabs/ai-sdk 的 webSearch 和 Claude Sonnet；此页仍按本地字符串匹配。"
+      "remaining": "支持标亮本地匹配片段并核对原文。公开技术组合为 @exalabs/ai-sdk 的 webSearch 和 Claude Sonnet；此页仍按本地字符串匹配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-firecrawl",
@@ -965,7 +1012,8 @@
         "tool-websearch-firecrawl"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可查本地命中材料，展开完整 Markdown 并打开原页。公开 Firecrawl 接收网址、爬取、生成 Markdown 和结构化抽取的远端调用尚未接到此页。"
+      "remaining": "可查本地命中材料，展开完整 Markdown 并打开原页。公开 Firecrawl 接收网址、爬取、生成 Markdown 和结构化抽取的远端调用尚未接到此页。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-workflow-basic",
@@ -977,7 +1025,8 @@
         "ai-workflow-basic"
       ],
       "section": "Workflows",
-      "remaining": "可以实际读取允许跨域的 URL、提取内容并分阶段输出。目前分析和摘要由本地规则生成；公开 AI prompt chaining 应把抓取结果交给连续的模型调用。"
+      "remaining": "可以实际读取允许跨域的 URL、提取内容并分阶段输出。目前分析和摘要由本地规则生成；公开 AI prompt chaining 应把抓取结果交给连续的模型调用。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-tool-approval",
@@ -988,14 +1037,15 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
+      "remaining": "已验证待审、编辑、拒绝、审批、执行和历史。本条另指定 async generator 向聊天持续反馈工具状态；现有队列仍缺异步生成器逐次产出、决定后继续以及故障/取消的端到端证据。",
       "section": "Human-in-the-Loop",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
           "remaining": "静态 Pages 在设备 IndexedDB 中执行样例工具；跨设备使用已验收的 Commonroom/SQLite 服务。第三方工具执行和生产托管仍待接入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-multiple-choice",
@@ -1007,7 +1057,8 @@
         "ai-human-in-the-loop-inquire-multiple-choice"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "选择题收集、确认、一次性回执和标签同步可运行。公开描述的 AI 动态产题及回答回流后继续下一轮仍需接入；外部身份系统不是前提。"
+      "remaining": "选择题收集、确认、一次性回执和标签同步可运行。公开描述的 AI 动态产题及回答回流后继续下一轮仍需接入；外部身份系统不是前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-text",
@@ -1019,7 +1070,8 @@
         "ai-human-in-the-loop-inquire-text"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "自由文本、跳过、修订和人审回执可用。仍须从调用中的 agent 动态渲染问题，并把回答交回同一运行继续收集信息。"
+      "remaining": "自由文本、跳过、修订和人审回执可用。仍须从调用中的 agent 动态渲染问题，并把回答交回同一运行继续收集信息。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-input-lifecycle-hooks",
@@ -1031,7 +1083,8 @@
         "tool-api-input-lifecycle-hooks"
       ],
       "section": "Tools & Utilities",
-      "remaining": "SDK 的 onInputStart、onInputDelta、onInputAvailable 已实际执行，流式输入可见，截断与取消有测试。公开演示合同已覆盖，商业供应商分片时序未观察。"
+      "remaining": "SDK 的 onInputStart、onInputDelta、onInputAvailable 已实际执行，流式输入可见，截断与取消有测试。公开演示合同已覆盖，商业供应商分片时序未观察。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-preliminary-tool-results",
@@ -1043,7 +1096,8 @@
         "tool-api-preliminary-tool-results"
       ],
       "section": "Tools & Utilities",
-      "remaining": "SDK 的异步迭代器展示执行中的初步更新和唯一最终结果，取消、恢复均有测试。公开模式已覆盖；浏览器关闭后的任务托管不在公开描述中。"
+      "remaining": "SDK 的异步迭代器展示执行中的初步更新和唯一最终结果，取消、恢复均有测试。公开模式已覆盖；浏览器关闭后的任务托管不在公开描述中。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-context",
@@ -1055,7 +1109,8 @@
         "tool-api-context"
       ],
       "section": "Tools & Utilities",
-      "remaining": "工具 execute 读取 experimental_context，也能对比显式模型参数与继承上下文。公开上下文传递已覆盖，生产调度服务属于调用方。"
+      "remaining": "工具 execute 读取 experimental_context，也能对比显式模型参数与继承上下文。公开上下文传递已覆盖，生产调度服务属于调用方。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-tool-call-repair",
@@ -1067,7 +1122,8 @@
         "tool-api-tool-call-repair"
       ],
       "section": "Tools & Utilities",
-      "remaining": "真实 experimental_repairToolCall 修复示例 schema 的校验错误，错误分支不会执行工具。应再从 SDK 调用时收到的消息与修复后的历史逐条核实“不会污染消息历史”的承诺。"
+      "remaining": "真实 experimental_repairToolCall 修复示例 schema 的校验错误，错误分支不会执行工具。应再从 SDK 调用时收到的消息与修复后的历史逐条核实“不会污染消息历史”的承诺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-dynamic-tool",
@@ -1079,7 +1135,8 @@
         "tool-api-dynamic-tool"
       ],
       "section": "Tools & Utilities",
-      "remaining": "dynamicTool 支持运行时发现/配置两个不同 schema，实际 HTTP 执行并显示结果。当前用户只能配置内置操作，公开的用户自定义/插件式工具以及按实际动态 schema 渲染仍可扩展。"
+      "remaining": "dynamicTool 支持运行时发现/配置两个不同 schema，实际 HTTP 执行并显示结果。当前用户只能配置内置操作，公开的用户自定义/插件式工具以及按实际动态 schema 渲染仍可扩展。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-choice",
@@ -1091,7 +1148,8 @@
         "agent-api-structured-agent-output-choice"
       ],
       "section": "Agent Patterns",
-      "remaining": "实际 ToolLoopAgent 和 Output.choice 拒绝集合外值、允许修正重试。公开类型约束已验证，领域分类质量取决于接入模型。"
+      "remaining": "实际 ToolLoopAgent 和 Output.choice 拒绝集合外值、允许修正重试。公开类型约束已验证，领域分类质量取决于接入模型。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-array",
@@ -1103,7 +1161,8 @@
         "agent-api-structured-agent-output-array"
       ],
       "section": "Agent Patterns",
-      "remaining": "实际 Output.array 校验每个结构化任务，无效元素令本次结果失败，纠正后可重试。公开数组合同已覆盖，生产模型抽取精度另计。"
+      "remaining": "实际 Output.array 校验每个结构化任务，无效元素令本次结果失败，纠正后可重试。公开数组合同已覆盖，生产模型抽取精度另计。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-loop-control-stop-when",
@@ -1115,7 +1174,8 @@
         "agent-api-loop-control-stop-when"
       ],
       "section": "Agent Patterns",
-      "remaining": "浏览器与服务端真实执行 ToolLoopAgent 的 stopWhen，能组合步数/谓词并检查停止原因。公开模式已覆盖，提供商的选择、延迟与成本属于调用环境。"
+      "remaining": "浏览器与服务端真实执行 ToolLoopAgent 的 stopWhen，能组合步数/谓词并检查停止原因。公开模式已覆盖，提供商的选择、延迟与成本属于调用环境。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-prepare-step-trim-messages",
@@ -1127,7 +1187,8 @@
         "agent-api-prepare-step-trim-messages"
       ],
       "section": "Agent Patterns",
-      "remaining": "真实 prepareStep 以完整轮次裁剪输入，对照未裁剪调用并保持工具调用和结果成对。公开模式已覆盖；供应商分词或外部历史存储不是其必要条件。"
+      "remaining": "真实 prepareStep 以完整轮次裁剪输入，对照未裁剪调用并保持工具调用和结果成对。公开模式已覆盖；供应商分词或外部历史存储不是其必要条件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-call-options-customer-context",
@@ -1139,7 +1200,8 @@
         "agent-api-call-options-customer-context"
       ],
       "section": "Agent Patterns",
-      "remaining": "同一 ToolLoopAgent 通过 callOptionsSchema 和 prepareCall 随请求改变可用工具及上下文，已验证允许表。生产客户资料可外接，公开合同不要求 CRM。"
+      "remaining": "同一 ToolLoopAgent 通过 callOptionsSchema 和 prepareCall 随请求改变可用工具及上下文，已验证允许表。生产客户资料可外接，公开合同不要求 CRM。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-experimental-context-tools",
@@ -1151,7 +1213,8 @@
         "agent-api-experimental-context-tools"
       ],
       "section": "Agent Patterns",
-      "remaining": "切换工作区后，真实 SDK experimental_context 会向同一无参工具注入不同排班。公开请求上下文还应来自服务端验证的身份、数据库和会话；此页由浏览器选择工作区。"
+      "remaining": "切换工作区后，真实 SDK experimental_context 会向同一无参工具注入不同排班。公开请求上下文还应来自服务端验证的身份、数据库和会话；此页由浏览器选择工作区。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/examples-chat-base-clone",
@@ -1163,7 +1226,8 @@
         "examples-chat-base-clone"
       ],
       "section": "Chat UIs",
-      "remaining": "可展开/收起、使用建议问题、发送流式客服回复。公开说明中的模型选择器和服务端允许列表仍未接入；工单、人工客服和跨会话身份不是这一入口前提。"
+      "remaining": "可展开/收起、使用建议问题、发送流式客服回复。公开说明中的模型选择器和服务端允许列表仍未接入；工单、人工客服和跨会话身份不是这一入口前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/examples-form-generator",
@@ -1175,7 +1239,8 @@
         "examples-form-generator"
       ],
       "section": "Real-world Examples",
-      "remaining": "可按字段名逐行生成真实可填表单，识别邮箱、检查首个必填项，并下载回答 JSON。自然语言描述尚不能推断多种字段类型、校验规则和必填关系，页面也未提供对应可运行的 Zod schema。公开画面将生成控制放在左侧窄栏，本地把生成前后的内容并列在短卡内。"
+      "remaining": "可按字段名逐行生成真实可填表单，识别邮箱、检查首个必填项，并下载回答 JSON。自然语言描述尚不能推断多种字段类型、校验规则和必填关系，页面也未提供对应可运行的 Zod schema。公开画面将生成控制放在左侧窄栏，本地把生成前后的内容并列在短卡内。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/sub-agent-orchestrator",
@@ -1187,7 +1252,8 @@
         "sub-agent-orchestrator"
       ],
       "section": "Agent Patterns",
-      "remaining": "会按主题选取至多两个随站文档，运行两个 SDK 工具并合并提要。公开内容描述的自定义 Agent 接口及研究、分析等不同职责子 agent 尚未实现。"
+      "remaining": "会按主题选取至多两个随站文档，运行两个 SDK 工具并合并提要。公开内容描述的自定义 Agent 接口及研究、分析等不同职责子 agent 尚未实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-agent-workflow",
@@ -1199,7 +1265,8 @@
         "agent-agent-workflow"
       ],
       "section": "Workflows",
-      "remaining": "已按研究、扩展和综合分阶段呈现，有导入来源与命中段落。公开的三 agent 链仍需真正的研究来源获取、扩展与综合调用以及各阶段间的输出移交。"
+      "remaining": "已按研究、扩展和综合分阶段呈现，有导入来源与命中段落。公开的三 agent 链仍需真正的研究来源获取、扩展与综合调用以及各阶段间的输出移交。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-hil-plan",
@@ -1211,7 +1278,8 @@
         "agent-hil-plan"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "本地能收集需求、确认草案并导出清单。公开描述的实际 ToolLoopAgent 收集与生成 Markdown 结构化待办仍需接入。"
+      "remaining": "本地能收集需求、确认草案并导出清单。公开描述的实际 ToolLoopAgent 收集与生成 Markdown 结构化待办仍需接入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-usecase-marketing-plan-implement",
@@ -1223,7 +1291,8 @@
         "agent-usecase-marketing-plan-implement"
       ],
       "section": "Real-world Examples",
-      "remaining": "选择受众渠道和目标后可起草、批准、取消和下载三步执行交接。尚无由网址或手动资料形成的独立品牌上下文阶段，规划也不追问具体要求，执行阶段为本地预置任务。公开画面由居中启动对话引入，本地直接显示目标和渠道表单。"
+      "remaining": "选择受众渠道和目标后可起草、批准、取消和下载三步执行交接。尚无由网址或手动资料形成的独立品牌上下文阶段，规划也不追问具体要求，执行阶段为本地预置任务。公开画面由居中启动对话引入，本地直接显示目标和渠道表单。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-branding",
@@ -1235,7 +1304,8 @@
         "example-agent-branding"
       ],
       "section": "Real-world Examples",
-      "remaining": "样例组织有调色板、排版、定位与可导出的品牌笔记；组织来自预装资料。没有输入任意 URL 后从实际页面提取颜色、字体及文案的路径，也无逐项来源核实。公开布局带独立信息侧栏和右侧报告，本地为并排等宽卡。"
+      "remaining": "样例组织有调色板、排版、定位与可导出的品牌笔记；组织来自预装资料。没有输入任意 URL 后从实际页面提取颜色、字体及文案的路径，也无逐项来源核实。公开布局带独立信息侧栏和右侧报告，本地为并排等宽卡。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-image-generation",
@@ -1247,7 +1317,8 @@
         "example-brand-image-generation"
       ],
       "section": "Real-world Examples",
-      "remaining": "选择自有品牌、画面位置并修改产品名，可由 Canvas 绘制并导出一张 PNG。仍需从输入网址提取品牌信号、形成摄影简报，并为同一产品生成四张不同场景图。公开截图从居中的网址输入开始，本地从品牌选择和画面预设开始。"
+      "remaining": "选择自有品牌、画面位置并修改产品名，可由 Canvas 绘制并导出一张 PNG。仍需从输入网址提取品牌信号、形成摄影简报，并为同一产品生成四张不同场景图。公开截图从居中的网址输入开始，本地从品牌选择和画面预设开始。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-mood-image-generation",
@@ -1259,7 +1330,8 @@
         "example-brand-mood-image-generation"
       ],
       "section": "Real-world Examples",
-      "remaining": "选择原创品牌样例和氛围预设可生成并下载色块纹理板。照片级环境场景、从目标网址衍生的氛围简报和同批四张可挑选结果仍缺。公开截图以简短单行生成控件起步，本地展示完整预设和右栏空状态。"
+      "remaining": "选择原创品牌样例和氛围预设可生成并下载色块纹理板。照片级环境场景、从目标网址衍生的氛围简报和同批四张可挑选结果仍缺。公开截图以简短单行生成控件起步，本地展示完整预设和右栏空状态。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-brand-guidelines-image-generation",
@@ -1271,7 +1343,8 @@
         "example-brand-guidelines-image-generation"
       ],
       "section": "Real-world Examples",
-      "remaining": "可切换色盘、字体及封面样式，绘制并下载一张原创规范示例。尚不支持从用户站点采集标识/字体、拟定标准或生成色彩、版式网格和字体等整套手册跨页。公开画面将规范类型集中成一行，本地的类型选择位于品牌表单内。"
+      "remaining": "可切换色盘、字体及封面样式，绘制并下载一张原创规范示例。尚不支持从用户站点采集标识/字体、拟定标准或生成色彩、版式网格和字体等整套手册跨页。公开画面将规范类型集中成一行，本地的类型选择位于品牌表单内。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-competitor",
@@ -1283,7 +1356,8 @@
         "example-agent-competitor"
       ],
       "section": "Real-world Examples",
-      "remaining": "可在本地对照两个样例组织的定位、报价/行动入口与改进机会并导出。不能输入竞争者网址、从其站内页面提取有出处的证据，现有对比只适用于预装样例。公开画面并排显示资料栏和研究详情，本地采用标签页与简短比较列。"
+      "remaining": "可在本地对照两个样例组织的定位、报价/行动入口与改进机会并导出。不能输入竞争者网址、从其站内页面提取有出处的证据，现有对比只适用于预装样例。公开画面并排显示资料栏和研究详情，本地采用标签页与简短比较列。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-data-analysis",
@@ -1295,7 +1369,8 @@
         "example-agent-data-analysis"
       ],
       "section": "Real-world Examples",
-      "remaining": "粘贴 CSV 后可切换数字列，查看柱形图并核对总数和均值。尚缺实际文件选择、JSON 数据上传、按问题生成分析及可交互探索的多类图表。公开布局包括数据栏和带输入区的分析工作区，本地直接展示编辑框与默认柱状图。"
+      "remaining": "粘贴 CSV 后可切换数字列，查看柱形图并核对总数和均值。尚缺实际文件选择、JSON 数据上传、按问题生成分析及可交互探索的多类图表。公开布局包括数据栏和带输入区的分析工作区，本地直接展示编辑框与默认柱状图。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-a11y-audit",
@@ -1307,7 +1382,8 @@
         "example-agent-a11y-audit"
       ],
       "section": "Real-world Examples",
-      "remaining": "可粘贴 HTML，运行图片替代文本、表单标签、按钮名和一级标题检查，切换修复样例后会重算。链接目的、标题层级跳跃和地标范围尚未完整分析，缺少对问题节点的逐项定位。公开预览首先展示获取页面的入口，本地直接打开粘贴标记编辑器。"
+      "remaining": "可粘贴 HTML，运行图片替代文本、表单标签、按钮名和一级标题检查，切换修复样例后会重算。链接目的、标题层级跳跃和地标范围尚未完整分析，缺少对问题节点的逐项定位。公开预览首先展示获取页面的入口，本地直接打开粘贴标记编辑器。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-seo-audit",
@@ -1319,7 +1395,8 @@
         "example-agent-seo-audit"
       ],
       "section": "Real-world Examples",
-      "remaining": "可粘贴页面标记，计算标题、描述、主标题及图片替代文字检查，并验证修复样例得分变化。尚未从目标网址抓取实时页面、处理失败与重定向，也缺 canonical 和站内链接等站点证据。公开预览已展示分数和多项检查，本地初始画面停在待检查状态。"
+      "remaining": "可粘贴页面标记，计算标题、描述、主标题及图片替代文字检查，并验证修复样例得分变化。尚未从目标网址抓取实时页面、处理失败与重定向，也缺 canonical 和站内链接等站点证据。公开预览已展示分数和多项检查，本地初始画面停在待检查状态。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-just-bash-marketing",
@@ -1331,7 +1408,8 @@
         "example-agent-just-bash-marketing"
       ],
       "section": "Real-world Examples",
-      "remaining": "本地命令面板能列出随包笔记，按名称读文件，遇到其他命令会显示反馈，也能导出记录。缺公开说明中的模型 ToolLoopAgent 对话、按任务选择磁盘技能及读取其关联参考文件。公开展示聊天记录与底部输入框，本地命令表单位于记录上方。"
+      "remaining": "本地命令面板能列出随包笔记，按名称读文件，遇到其他命令会显示反馈，也能导出记录。缺公开说明中的模型 ToolLoopAgent 对话、按任务选择磁盘技能及读取其关联参考文件。公开展示聊天记录与底部输入框，本地命令表单位于记录上方。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pattern-just-bash",
@@ -1343,7 +1421,8 @@
         "agent-pattern-just-bash"
       ],
       "section": "Agent Patterns",
-      "remaining": "本页列出、读取、统计随站文档。公开工作流是 ToolLoopAgent 先调用 skill 取得磁盘 SKILL.md 和文件路径，再调用 readFile 读取值班清单；尚无这条技能发现与续读链路。"
+      "remaining": "本页列出、读取、统计随站文档。公开工作流是 ToolLoopAgent 先调用 skill 取得磁盘 SKILL.md 和文件路径，再调用 readFile 读取值班清单；尚无这条技能发现与续读链路。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-reddit-validation",
@@ -1355,7 +1434,8 @@
         "example-agent-reddit-validation"
       ],
       "section": "Real-world Examples",
-      "remaining": "按关键词与勾选社区筛选原创讨论，能查看命中证据和主题。当前社区是预设集，未实现先发现相关 subreddit、再依据真实讨论判断痛点、替代方案、支付意愿和趋势的两阶段研究。公开画面由左栏发起研究，右侧展示证据卡，本地以关键词和社区勾选项作为初始面板。"
+      "remaining": "按关键词与勾选社区筛选原创讨论，能查看命中证据和主题。当前社区是预设集，未实现先发现相关 subreddit、再依据真实讨论判断痛点、替代方案、支付意愿和趋势的两阶段研究。公开画面由左栏发起研究，右侧展示证据卡，本地以关键词和社区勾选项作为初始面板。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/levee-brand-strategy",
@@ -1367,7 +1447,8 @@
         "levee-brand-strategy"
       ],
       "section": "Real-world Examples",
-      "remaining": "实测四个阶段与逐项锁定：输入组织、行业与使命后补问价值观和个性；至少三项不同价值才能继续。比较替代品并记录依据后可导出策略；修订前段会重新锁定后段，已填答案保留。当前补问依赖本地规则，未接模型按自由回答主动调用工具追问或服务端共享项目。新预览以四阶段侧栏和右侧身份表单并列，保留自有色彩和紧凑字号。"
+      "remaining": "实测四个阶段与逐项锁定：输入组织、行业与使命后补问价值观和个性；至少三项不同价值才能继续。比较替代品并记录依据后可导出策略；修订前段会重新锁定后段，已填答案保留。当前补问依赖本地规则，未接模型按自由回答主动调用工具追问或服务端共享项目。新预览以四阶段侧栏和右侧身份表单并列，保留自有色彩和紧凑字号。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/levee-user-research",
@@ -1379,7 +1460,8 @@
         "levee-user-research"
       ],
       "section": "Real-world Examples",
-      "remaining": "实测四阶段从研究背景、问题、访谈提纲到计划整合。研究类型会改变任务式或探索式提问，提纲引用参与者和研究问题，支持编辑、刷新恢复及连同招募和分析计划导出。启发式提问可重复生成，真实模型随访谈调整工具调用与跨账户协同仍未验证。新预览并列显示阶段、条件清单和右侧四项研究背景字段；手机上进度区收为两列。"
+      "remaining": "实测四阶段从研究背景、问题、访谈提纲到计划整合。研究类型会改变任务式或探索式提问，提纲引用参与者和研究问题，支持编辑、刷新恢复及连同招募和分析计划导出。启发式提问可重复生成，真实模型随访谈调整工具调用与跨账户协同仍未验证。新预览并列显示阶段、条件清单和右侧四项研究背景字段；手机上进度区收为两列。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-shadcn",
@@ -1391,7 +1473,8 @@
         "json-render-shadcn"
       ],
       "section": "Artifacts",
-      "remaining": "已有可填写并提交的本地表单。公开说明中的自然语言描述、AI 选择组件以及生成过程中逐步呈现界面尚未接入，当前来源是手工 JSON。"
+      "remaining": "已有可填写并提交的本地表单。公开说明中的自然语言描述、AI 选择组件以及生成过程中逐步呈现界面尚未接入，当前来源是手工 JSON。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-threejs",
@@ -1403,7 +1486,8 @@
         "json-render-threejs"
       ],
       "section": "Artifacts",
-      "remaining": "可编辑 JSON、旋转查看 CSS 立体示例。与公开说明相比，尚缺从自然语言生成场景规格并交给 React Three Fiber 渲染的流程。"
+      "remaining": "可编辑 JSON、旋转查看 CSS 立体示例。与公开说明相比，尚缺从自然语言生成场景规格并交给 React Three Fiber 渲染的流程。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-table",
@@ -1415,7 +1499,8 @@
         "json-render-table"
       ],
       "section": "Artifacts",
-      "remaining": "可选择预设、修改行 JSON、生成并导出表格。尚缺公开说明中的自然语言列/行配置、规格增量到达，以及同一张表上的排序、筛选与配套工具栏。"
+      "remaining": "可选择预设、修改行 JSON、生成并导出表格。尚缺公开说明中的自然语言列/行配置、规格增量到达，以及同一张表上的排序、筛选与配套工具栏。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-sheet-artifact",
@@ -1427,7 +1512,8 @@
         "agent-sheet-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "已验证可编辑网格、添加行与 XLSX 导出。公开说明指定 CSV 网格、data-sheetDelta 增量、内存版本切换与快捷提问；本站尚缺这些增量、版本及提示操作，也未提供该入口的 CSV 交换。数据库持久化未列为该示例要求。"
+      "remaining": "已验证可编辑网格、添加行与 XLSX 导出。公开说明指定 CSV 网格、data-sheetDelta 增量、内存版本切换与快捷提问；本站尚缺这些增量、版本及提示操作，也未提供该入口的 CSV 交换。数据库持久化未列为该示例要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-xlsx-artifact",
@@ -1439,7 +1525,8 @@
         "agent-xlsx-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "CSV 命名、网格预览和真实 XLSX 下载已验证。公开说明还要求由聊天中的代理创建并流式更新 Excel 产物；当前入口需手动提交 CSV 才生成工作簿。"
+      "remaining": "CSV 命名、网格预览和真实 XLSX 下载已验证。公开说明还要求由聊天中的代理创建并流式更新 Excel 产物；当前入口需手动提交 CSV 才生成工作簿。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-docx-artifact",
@@ -1451,7 +1538,8 @@
         "agent-docx-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "Word 预览与真实 .docx 下载已核验，本地 Gateway 能流回待确认草稿。公开说明指定工具调用逐段送入 Markdown；当前文本流需要先接受再构建文档，工具增量到预览的路径尚缺。"
+      "remaining": "Word 预览与真实 .docx 下载已核验，本地 Gateway 能流回待确认草稿。公开说明指定工具调用逐段送入 Markdown；当前文本流需要先接受再构建文档，工具增量到预览的路径尚缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pdf-artifact",
@@ -1463,7 +1551,8 @@
         "agent-pdf-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "已验证模型草稿接入、预览以及可回读的实际 PDF。公开说明中的 Markdown 工具调用与实时 PDF 预览尚未完成；当前草稿先独立展示，采用后才能构建文档。"
+      "remaining": "已验证模型草稿接入、预览以及可回读的实际 PDF。公开说明中的 Markdown 工具调用与实时 PDF 预览尚未完成；当前草稿先独立展示，采用后才能构建文档。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-slides-artifact",
@@ -1475,7 +1564,8 @@
         "agent-slides-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "排序、预览以及 Markdown 导出可用。公开说明中的 data-slidesDelta 增量、会话内多版本切换、可直接执行的快捷提示仍缺；当前本地保存单个卡组，模型草稿需接受、追加。"
+      "remaining": "排序、预览以及 Markdown 导出可用。公开说明中的 data-slidesDelta 增量、会话内多版本切换、可直接执行的快捷提示仍缺；当前本地保存单个卡组，模型草稿需接受、追加。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-text-artifact",
@@ -1486,14 +1576,15 @@
       "localIds": [
         "markdown-brief"
       ],
-      "remaining": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。",
+      "remaining": "支持结构化简报和原始 Markdown 编辑、历史版本、导入导出及可选模型草稿。公开详情要求 data-textDelta 驱动 artifact session、富文本编辑、版本间 diff 和 quick prompts；仍需在同一编辑器逐项接线与验收。官方明确无需数据库，跨设备版本库不属于缺口。",
       "section": "Artifacts",
       "earlyBlockChecks": {
         "markdown-brief": {
           "observed": "保留原有标题、任务与概述的快速编辑，同时支持导入和编辑完整 Markdown。浏览器确认表格和加粗文本实际渲染，下载内容逐字节还原，并在刷新后恢复任一已存修订。可配置本地 Gateway 生成需确认的 Markdown 草稿。",
           "remaining": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-document-editor",
@@ -1505,7 +1596,8 @@
         "agent-document-editor"
       ],
       "section": "Artifacts",
-      "remaining": "Markdown 阅读、编辑、导出、修订和内置模型草拟均有本地浏览器证据。带模型额度的真实输出及公开后台的私有交互尚未经验证；公开说明未将多人协作或远端版本库列为要求。"
+      "remaining": "Markdown 阅读、编辑、导出、修订和内置模型草拟均有本地浏览器证据。带模型额度的真实输出及公开后台的私有交互尚未经验证；公开说明未将多人协作或远端版本库列为要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-code-artifact",
@@ -1517,7 +1609,8 @@
         "agent-code-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "已有编号源码视图和复制、下载操作。公开说明中的 CodeMirror Python 编辑、Pyodide 本地运行、data-codeDelta 流、内存版本和快捷提示仍缺。"
+      "remaining": "已有编号源码视图和复制、下载操作。公开说明中的 CodeMirror Python 编辑、Pyodide 本地运行、data-codeDelta 流、内存版本和快捷提示仍缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-mermaid-artifact",
@@ -1529,7 +1622,8 @@
         "agent-mermaid-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "真正的 Mermaid 渲染、源码编辑、SVG 与 .mmd 下载已验证。公开列出的 PNG 导出、data-mermaidDelta 增量、内存版本及快捷提示仍缺。"
+      "remaining": "真正的 Mermaid 渲染、源码编辑、SVG 与 .mmd 下载已验证。公开列出的 PNG 导出、data-mermaidDelta 增量、内存版本及快捷提示仍缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-map-artifact",
@@ -1541,7 +1635,8 @@
         "agent-map-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "已验证 WGS84 GeoJSON 源码编辑、导入导出、图层、缩放和坐标编辑。公开说明列出的 MapLibre 预览、data-mapDelta 增量、会话内版本切换及快捷提示仍未接入；当前地理视图使用自有投影渲染。"
+      "remaining": "已验证 WGS84 GeoJSON 源码编辑、导入导出、图层、缩放和坐标编辑。公开说明列出的 MapLibre 预览、data-mapDelta 增量、会话内版本切换及快捷提示仍未接入；当前地理视图使用自有投影渲染。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-canvas-draw-artifact",
@@ -1553,7 +1648,8 @@
         "agent-canvas-draw-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "可在本地 Canvas 绘制笔迹、撤销和下载 PNG。公开说明列出 Excalidraw 场景、data-whiteboardDelta、架构与用户流程模板以及 SVG/.excalidraw 导出；这些场景操作和格式仍缺。"
+      "remaining": "可在本地 Canvas 绘制笔迹、撤销和下载 PNG。公开说明列出 Excalidraw 场景、data-whiteboardDelta、架构与用户流程模板以及 SVG/.excalidraw 导出；这些场景操作和格式仍缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-generate",
@@ -1565,7 +1661,8 @@
         "json-render-generate"
       ],
       "section": "Artifacts",
-      "remaining": "本地组件可渲染经过校验的表单规格，提交并导出结果。公开说明中的自然语言生成、逐段接收规格并随着增量展示 shadcn 界面尚未接入。"
+      "remaining": "本地组件可渲染经过校验的表单规格，提交并导出结果。公开说明中的自然语言生成、逐段接收规格并随着增量展示 shadcn 界面尚未接入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-pdf",
@@ -1577,7 +1674,8 @@
         "json-render-pdf"
       ],
       "section": "Artifacts",
-      "remaining": "JSON 文本章节可以排版成可读回的 PDF。公开说明中还包含从自然语言生成 PDF 规格并由 json-render PDF 组件渲染；当前需手工填写规格，公开图的输入、规格和文档并列方式也有差异。"
+      "remaining": "JSON 文本章节可以排版成可读回的 PDF。公开说明中还包含从自然语言生成 PDF 规格并由 json-render PDF 组件渲染；当前需手工填写规格，公开图的输入、规格和文档并列方式也有差异。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-image",
@@ -1589,7 +1687,8 @@
         "json-render-image"
       ],
       "section": "Artifacts",
-      "remaining": "已验证按 JSON 绘制标题卡并导出 PNG。尚缺公开说明中的自然语言生成社交卡/营销图片规格、流式规格预览和 SVG 导出。"
+      "remaining": "已验证按 JSON 绘制标题卡并导出 PNG。尚缺公开说明中的自然语言生成社交卡/营销图片规格、流式规格预览和 SVG 导出。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-brand-pdf",
@@ -1601,7 +1700,8 @@
         "firecrawl-brand-pdf"
       ],
       "section": "Real-world Examples",
-      "remaining": "能从多个原创组织样例生成可读取的品牌 PDF，内容包括受众、语气、用字与色值。缺任意站点 URL 的实时品牌提取、流式增量预览和多页品牌规范版式。公开画面右侧是独立 PDF 查看器，本地仅在生成后显示报告分段和下载。"
+      "remaining": "能从多个原创组织样例生成可读取的品牌 PDF，内容包括受众、语气、用字与色值。缺任意站点 URL 的实时品牌提取、流式增量预览和多页品牌规范版式。公开画面右侧是独立 PDF 查看器，本地仅在生成后显示报告分段和下载。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-landing-page-teardown-pdf",
@@ -1613,7 +1713,8 @@
         "firecrawl-landing-page-teardown-pdf"
       ],
       "section": "Real-world Examples",
-      "remaining": "可选择样例站点、编辑评估重点，预览并下载含优势与改进建议的 PDF。尚不能同时接收目标网址及二至五个竞品网址，也未基于抓取的页面证据做逐项转化比较。公开画面将网址配置、过程和文件结果分开，本地为单个样例选择器和文本预览。"
+      "remaining": "可选择样例站点、编辑评估重点，预览并下载含优势与改进建议的 PDF。尚不能同时接收目标网址及二至五个竞品网址，也未基于抓取的页面证据做逐项转化比较。公开画面将网址配置、过程和文件结果分开，本地为单个样例选择器和文本预览。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-remotion",
@@ -1625,7 +1726,8 @@
         "json-render-remotion"
       ],
       "section": "Artifacts",
-      "remaining": "已有本地三秒标题动画、拖动预览及 WebM 导出。公开说明中的自然语言生成视频、Remotion 组合渲染尚缺；未把音轨或托管渲染服务器视为公开要求。"
+      "remaining": "已有本地三秒标题动画、拖动预览及 WebM 导出。公开说明中的自然语言生成视频、Remotion 组合渲染尚缺；未把音轨或托管渲染服务器视为公开要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-parser-export",
@@ -1646,7 +1748,8 @@
         ],
         "test": "src/agent-utilities/exports.browser.mjs",
         "notes": "src/agent-utilities/README.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/csv-tsv-json-export",
@@ -1657,14 +1760,15 @@
       "localIds": [
         "format-workbench"
       ],
-      "remaining": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。",
+      "remaining": "可粘贴 CSV/TSV/JSON 数组，独立实现分隔符检测、矩形校验、表格预览和四种浏览器导出。实际文件/下载/带引号换行和嵌套 JSON 已验收。公开操作流程已有覆盖，解析器由本站实现，非原站 Papa Parse；超大文件与跨表联结不是其要求。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "format-workbench": {
           "observed": "CSV、TSV、JSON 可粘贴或从本地 UTF-8 文件流读取。最多取 16 条逻辑记录检测分隔符，预览可翻页。浏览器导入九条含嵌套对象、数组、数值、布尔和 null 的记录，翻到第九条并将下载的 JSON 与原始结构逐项比对，也验证了带引号换行的 TSV 和无效输入。",
           "remaining": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/xlsx-csv-export",
@@ -1685,7 +1789,8 @@
         ],
         "test": "src/agent-utilities/exports.browser.mjs",
         "notes": "src/agent-utilities/README.md"
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-gateway-cache-openai",
@@ -1697,7 +1802,8 @@
         "agent-gateway-cache-openai"
       ],
       "section": "Agent Patterns",
-      "remaining": "本地前缀表可演示冷启动、重复命中、更改前缀和重置。公开流程的 Gateway promptCacheKey 与供应商每回合 cachedPromptTokens 尚未接入，本页只显示空白分词估算。"
+      "remaining": "本地前缀表可演示冷启动、重复命中、更改前缀和重置。公开流程的 Gateway promptCacheKey 与供应商每回合 cachedPromptTokens 尚未接入，本页只显示空白分词估算。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-gateway-cache-anthropic",
@@ -1709,7 +1815,8 @@
         "agent-gateway-cache-anthropic"
       ],
       "section": "Agent Patterns",
-      "remaining": "可启停缓存断点、比较本地命中与未命中。公开 Gateway 的 Anthropic ephemeral cacheControl 以及实际回合缓存写入、读取元数据尚未接入。"
+      "remaining": "可启停缓存断点、比较本地命中与未命中。公开 Gateway 的 Anthropic ephemeral cacheControl 以及实际回合缓存写入、读取元数据尚未接入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-ingest",
@@ -1721,7 +1828,8 @@
         "knowledge-workbench"
       ],
       "remaining": "已从初始步骤验收来源、分批嵌入与导出三阶段。真实 SDK embedMany 可切换离线 token hash 和服务器指定 Gateway 模型；两段落盘后关闭整个 Chromium，重开、模拟失败和续跑，仅完成剩余三段。支持直接打开现存索引、旧版迁移与含位置和模型 ID 的计算结果导出。静态 Pages 可运行本地模型；商业嵌入质量/计费未用真密钥实测。入口由组合模板的 Index builder 标签打开。",
-      "section": "Tools & Utilities"
+      "section": "Tools & Utilities",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-memory-supermemory",
@@ -1733,7 +1841,8 @@
         "tool-memory-supermemory"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可在浏览器保存、召回或忘记事实，刷新后仍可读。公开的 Supermemory addMemory 和 searchMemories 服务尚未接入，当前为本机存储和关键词匹配。"
+      "remaining": "可在浏览器保存、召回或忘记事实，刷新后仍可读。公开的 Supermemory addMemory 和 searchMemories 服务尚未接入，当前为本机存储和关键词匹配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-chat",
@@ -1752,7 +1861,8 @@
           "observed": "工作区索引模式读取当前代理允许的文档。第二个独立登录浏览器重开库，单工作表命中 Night shift 第 2 行，Markdown 命中第 3 行，刷新后仍可从 PDF 第 2 页打开高亮引文。",
           "remaining": "外部托管向量库、学习型嵌入、提供商在线模型及服务端逐文档授权；当前是可迁移源快照和浏览器内重建 TF–IDF 检索。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-image-ingest",
@@ -1764,7 +1874,8 @@
         "local-image-ingest"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可解码上传图像，生成缩略图、尺寸、简单颜色标签并选择预览。本页尚未对精选图片生成模型描述及 caption embedding，也未导出公开描述中的可移植图像索引。"
+      "remaining": "可解码上传图像，生成缩略图、尺寸、简单颜色标签并选择预览。本页尚未对精选图片生成模型描述及 caption embedding，也未导出公开描述中的可移植图像索引。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-image-search",
@@ -1776,7 +1887,8 @@
         "local-image-search"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可按文件名、手工标签或颜色词搜索六张图片和会话上传项。公开模式读取可移植索引并比较 caption embeddings，本页尚无索引导入及向量检索。"
+      "remaining": "可按文件名、手工标签或颜色词搜索六张图片和会话上传项。公开模式读取可移植索引并比较 caption embeddings，本页尚无索引导入及向量检索。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-chunk-compare",
@@ -1787,14 +1899,15 @@
       "localIds": [
         "chunk-inspector"
       ],
-      "remaining": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。",
+      "remaining": "已能对同一原文比较三列余弦检索、导入词向量及测试标注查询。公开三组为小块、大块、段落窗口；本站当前是同一长度的固定宽度/单词边界与独立段落。仍需实现不同块长及跨段窗口，复核同一查询的命中差异。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "chunk-inspector": {
           "observed": "三种切块策略可在 TF–IDF 和上传的等长词向量上比较。导入自有词向量后，查询 grove 命中没有该词的 orchard 段落；一条命中、一条未命中的金标集在下载报告中返回 [1, null] 和 0.50 MRR。支持自定义标注和逐策略导出。",
           "remaining": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-composite-scorecard",
@@ -1806,13 +1919,14 @@
         "composite-scorecard"
       ],
       "section": "Tools & Utilities",
-      "remaining": "完整备注可评至 100 分，稀疏备注转入待核。支持按维度调权；权重全为零时要求修正。 评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。",
+      "remaining": "已通过真实 SDK evaluate 对三个独立问题输出 0–3 级评分，在界面按权重组合；默认 40/40/20，达到 2.00 通过，调权重无需重发。桌面/手机和受控 Jev 接口均验收。商业真实概率/评分需凭据；静态页仍是本地规则评分。",
       "earlyBlockChecks": {
         "composite-scorecard": {
           "observed": "完整备注可评至 100 分，稀疏备注转入待核。支持按维度调权；权重全为零时要求修正。",
           "remaining": "评分及手工覆盖为本地规则，需接入在真实样本上标定的独立评估器。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-output-verifier",
@@ -1824,13 +1938,14 @@
         "output-verifier"
       ],
       "section": "Tools & Utilities",
-      "remaining": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。",
+      "remaining": "本地证据相关性、引文一致性、声明置信度门槛及一次受限重写已验收。本条明确以 Jev 判断是否回答了问题，低于 0.90 后仅重写一次并重新评估；现有本地机制尚未接上该 Jev→改写→复评链路。",
       "earlyBlockChecks": {
         "output-verifier": {
           "observed": "先展示有来源的 97% 答案。对有效的 R2 声称 100% 却改变时间时拒绝展示。换成仅含 S7 的自定义 CSV，改写出原文 “The kiln is in bay nine.”，展开可核对来源 ID 和问题。",
           "remaining": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-loop-breaker",
@@ -1842,13 +1957,14 @@
         "loop-breaker"
       ],
       "section": "Tools & Utilities",
-      "remaining": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。",
+      "remaining": "现有逐项查询可在覆盖率达标、找不到证据或耗尽预算时停止，并保有旧的循环检测。公开规则要求每次查询后询问 Jev，达到 90% 或最迟第 3 次即停；该入口尚未验证真实 SDK 判断及固定三次策略。",
       "earlyBlockChecks": {
         "loop-breaker": {
           "observed": "实际检索可编辑事实集，两问后两条原文达到 100%；一步预算留下 50% 并因预算停止，未知问题返回证据耗尽。390px 能重新运行两问并查看两份引用，原有重复调用与预算演示保留。",
           "remaining": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-sub-agent-delegation",
@@ -1860,7 +1976,8 @@
         "jev-sub-agent-delegation"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可比较三个专员的命中词数、查看首选建议及零命中分诊。公开 Jev choice 同时检查总体置信度及所选概率，只运行通过的专员；本页尚未实现双阈值及专员执行。"
+      "remaining": "可比较三个专员的命中词数、查看首选建议及零命中分诊。公开 Jev choice 同时检查总体置信度及所选概率，只运行通过的专员；本页尚未实现双阈值及专员执行。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-best-of-n-judge",
@@ -1872,13 +1989,14 @@
         "best-of-n-judge"
       ],
       "section": "Tools & Utilities",
-      "remaining": "编辑并排候选，检查平分时保持草稿顺序和首项高亮，清除候选后显示空状态。 候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。",
+      "remaining": "可编辑三份预置回复，以官方 SDK choice 提交问题及三项候选；0.70 及以上展示选中，0.69 由同一流程弃选，浏览器确认没有高亮获胜卡。公开要求三份准备好的回复，不要求动态生成候选。静态页保留本地词项评审，商业模型质量待实测。",
       "earlyBlockChecks": {
         "best-of-n-judge": {
           "observed": "编辑并排候选，检查平分时保持草稿顺序和首项高亮，清除候选后显示空状态。",
           "remaining": "候选是预设或手动输入，评价使用指定术语；需要真实候选生成和模型评审。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-infinite-faq",
@@ -1890,7 +2008,8 @@
         "jev-infinite-faq"
       ],
       "section": "Tools & Utilities",
-      "remaining": "当前追加输入问题与手册答案，未知问题显示无条目。公开模式匹配时展开已有 FAQ、未知时生成有依据的新答案；本页没有 Jev 匹配、已有行复用及新答案生成。"
+      "remaining": "当前追加输入问题与手册答案，未知问题显示无条目。公开模式匹配时展开已有 FAQ、未知时生成有依据的新答案；本页没有 Jev 匹配、已有行复用及新答案生成。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-tool-permissions",
@@ -1902,7 +2021,8 @@
         "jev-tool-permissions"
       ],
       "section": "Tools & Utilities",
-      "remaining": "本页按词匹配建议工具，可手动增减并查看允许列表。公开模式先应用确定性允许/拒绝规则，再以一次 Jev 查询判定每个候选的相关性并限制模型可见工具；当前仅改变界面列表。"
+      "remaining": "本页按词匹配建议工具，可手动增减并查看允许列表。公开模式先应用确定性允许/拒绝规则，再以一次 Jev 查询判定每个候选的相关性并限制模型可见工具；当前仅改变界面列表。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-json-render",
@@ -1914,7 +2034,8 @@
         "jev-json-render"
       ],
       "section": "Artifacts",
-      "remaining": "本站可完成预设的两步账户表单并导出回答。公开说明是让 Jev 在预备的 json-render 候选中选择并组合账户设置表单；目前由人选择预设或编辑规格，缺少这段选择过程。"
+      "remaining": "本站可完成预设的两步账户表单并导出回答。公开说明是让 Jev 在预备的 json-render 候选中选择并组合账户设置表单；目前由人选择预设或编辑规格，缺少这段选择过程。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/code-mode-compare",
@@ -1926,7 +2047,8 @@
         "code-mode-compare"
       ],
       "section": "Tools & Utilities",
-      "remaining": "当前比较逐条读取与合计收入或件数，并量度消息字节数。公开问题是核对库存能否覆盖未完成订单，模型用一个程序执行两次查找及相减；本页的输入、计算及执行模型均不同。"
+      "remaining": "当前比较逐条读取与合计收入或件数，并量度消息字节数。公开问题是核对库存能否覆盖未完成订单，模型用一个程序执行两次查找及相减；本页的输入、计算及执行模型均不同。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-aeo-audit",
@@ -1938,7 +2060,8 @@
         "jev-aeo-audit"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可编辑问题和段落并看四项规则评分。公开入口接收网址、用 Firecrawl 取得网页，再由 Jev 评估回答区的引用价值；当前须粘贴正文且无这两次服务调用。"
+      "remaining": "可编辑问题和段落并看四项规则评分。公开入口接收网址、用 Firecrawl 取得网页，再由 Jev 评估回答区的引用价值；当前须粘贴正文且无这两次服务调用。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-email-tags",
@@ -1950,13 +2073,14 @@
         "email-tags"
       ],
       "section": "Tools & Utilities",
-      "remaining": "为五封原创邮件打标签，按账务筛选得到两封；将未分类的邮件编辑成排程请求，标签和计数同步变更。 接入真实邮箱及学习型分类器，并校准多标签与歧义输入。",
+      "remaining": "五封封闭演示邮件按每封四个标签提交独立 SDK boolean 判定，概率达到可调门槛才贴标签，失败可重试。生产桌面/手机验证 0.70 及 0.71 下的筛选差异。公开要求封闭邮箱，无需接真实邮箱。商业 Jev 质量待凭据验证。",
       "earlyBlockChecks": {
         "email-tags": {
           "observed": "为五封原创邮件打标签，按账务筛选得到两封；将未分类的邮件编辑成排程请求，标签和计数同步变更。",
           "remaining": "接入真实邮箱及学习型分类器，并校准多标签与歧义输入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-table-query",
@@ -1968,13 +2092,14 @@
         "table-query"
       ],
       "section": "Tools & Utilities",
-      "remaining": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。",
+      "remaining": "已有自然语言规则筛选、排序、金额和日期及隐藏非匹配行。公开要求每个封闭表行独立 Jev 问题且列名留在本应用；需实现仅传所需行事实/不传列名的 SDK 适配，验证逐行响应如何改变筛选和排序。外部发票系统不是前提。",
       "earlyBlockChecks": {
         "table-query": {
           "observed": "按已付款筛出两行 $80.20，再输入 paid under $40 缩至 $39.00。验证排序优先推匹配、隐藏非匹配、CSV 导入及窄屏签字筛选；旧版库存表功能可切换保留。",
           "remaining": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-memory",
@@ -1986,7 +2111,8 @@
         "jev-memory"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可手动审批保存、检索和删除事实。公开 Jev 对长期保留、token 预算内召回、过期逐出作三次判断；本页尚无自动判断、预算召回或陈旧项逐出。"
+      "remaining": "可手动审批保存、检索和删除事实。公开 Jev 对长期保留、token 预算内召回、过期逐出作三次判断；本页尚无自动判断、预算召回或陈旧项逐出。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-web-context",
@@ -1998,7 +2124,8 @@
         "jev-web-context"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可对比启用与禁用本地来源后的摘要，查看三篇随站资料。公开流程含 Exa 实时检索、两次 Jev 回答和逐条移除来源的贡献权重；本页尚无这些调用和权重。"
+      "remaining": "可对比启用与禁用本地来源后的摘要，查看三篇随站资料。公开流程含 Exa 实时检索、两次 Jev 回答和逐条移除来源的贡献权重；本页尚无这些调用和权重。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-evals",
@@ -2010,7 +2137,8 @@
         "jev-evals"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可从目标拆出评分标准，并对三个固定回答按命中数评分。公开 jev-evals 对每个用例一次评完全部标准，并用基线差分检测小数级退化；本页无实际 Jev、分数基线与差分。"
+      "remaining": "可从目标拆出评分标准，并对三个固定回答按命中数评分。公开 jev-evals 对每个用例一次评完全部标准，并用基线差分检测小数级退化；本页无实际 Jev、分数基线与差分。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-semantic-clustering",
@@ -2022,7 +2150,8 @@
         "jev-semantic-clustering"
       ],
       "section": "Tools & Utilities",
-      "remaining": "可编辑逐行反馈并展开分组。当前为预设分类词典，公开模式先用嵌入筛选候选对，再以 Jev 布尔判断组成无预置标签的主题，两阶段均待实现。"
+      "remaining": "可编辑逐行反馈并展开分组。当前为预设分类词典，公开模式先用嵌入筛选候选对，再以 Jev 布尔判断组成无预置标签的主题，两阶段均待实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-entity-resolution",
@@ -2034,13 +2163,14 @@
         "entity-resolution"
       ],
       "section": "Tools & Utilities",
-      "remaining": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。",
+      "remaining": "可从卡账描述、别名和目录匹配商家，人工修正、处理退款并按商家汇总。仍需验证 Jev 对含歧义描述与候选商家的独立判断和低置信时复核。自动银行同步和外部商户数据库不是公开详情的必要条件。",
       "earlyBlockChecks": {
         "entity-resolution": {
           "observed": "按账单日期、商户描述和金额匹配七笔交易，合计 $159.90；Lantern Paper 三笔含退款净额 $55.90。重新分配到新商户、导出实际 JSON，导入两笔 CSV 净额 $3.10。390px 可检查并重新分配退款。",
           "remaining": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/spreadsheet-agent",
@@ -2052,7 +2182,8 @@
         "spreadsheet-agent"
       ],
       "section": "Artifacts",
-      "remaining": "主网格可编辑，并能用固定命令筛选、排序和求和。公开说明强调以网格为中心的浮动 copilot；本站命令框固定在表格下方，尚缺浮动聊天层与代理处理请求后更新网格的交互。"
+      "remaining": "主网格可编辑，并能用固定命令筛选、排序和求和。公开说明强调以网格为中心的浮动 copilot；本站命令框固定在表格下方，尚缺浮动聊天层与代理处理请求后更新网格的交互。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
@@ -2141,7 +2272,7 @@
         "dispatch-room",
         "free-wdk-workflows-sequential-worfklow"
       ],
-      "remaining": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。",
+      "remaining": "付费风格 workflow-run、dispatch-room 及 MIT 免费 WDK 入口共享此 URL。免费示例已有真实 WDK 源码和可选持久工作进程；本地顺序、质量门和条件修订已有覆盖。应区分下载包/自托管运行与静态演示，实际商业模型及托管部署依环境另验。",
       "section": "Workflows",
       "license": "MIT",
       "earlyBlockChecks": {
@@ -2153,7 +2284,8 @@
           "observed": "初稿缺失报名指引触发重写和二次质量门。杀死后台进程并从原数据库恢复，阶段写入故障回滚，两次重试后每个完成阶段仅一份输出。",
           "remaining": "接入真实写作模型和托管 WDK，验证托管环境中重试、取消与外部工具副作用。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-input",
@@ -2165,7 +2297,8 @@
         "prompt-input"
       ],
       "section": "Composer",
-      "remaining": "@ 来源、/ 动作、附件和两种密度可用。公开说明的模型选择、展开式输入及圆角/胶囊外观仍未在同一控件完整组合。服务器上传和真实检索并非展示控件的必要验收条件。"
+      "remaining": "@ 来源、/ 动作、附件和两种密度可用。公开说明的模型选择、展开式输入及圆角/胶囊外观仍未在同一控件完整组合。服务器上传和真实检索并非展示控件的必要验收条件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-queue",
@@ -2177,7 +2310,8 @@
         "message-queue"
       ],
       "section": "Composer",
-      "remaining": "已验证编辑不改序、排序、移除、折叠、重试与逐条派发。公开说明还包含队列项携带附件、立即插队发出、撤销移除，以及可复用 useMessageQueue 钩子；跨设备不是该契约。"
+      "remaining": "已验证编辑不改序、排序、移除、折叠、重试与逐条派发。公开说明还包含队列项携带附件、立即插队发出、撤销移除，以及可复用 useMessageQueue 钩子；跨设备不是该契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mode-switcher",
@@ -2189,7 +2323,8 @@
         "mode-switcher"
       ],
       "section": "Composer",
-      "remaining": "可切换模式并查看工具、权限及请求预览。公开说明的推理努力参数、Shift+Tab 循环和滑动分段/弹出变体尚需完整核验；服务端授权不是选择器本身。"
+      "remaining": "可切换模式并查看工具、权限及请求预览。公开说明的推理努力参数、Shift+Tab 循环和滑动分段/弹出变体尚需完整核验；服务端授权不是选择器本身。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mention-menu",
@@ -2201,7 +2336,8 @@
         "mention-menu"
       ],
       "section": "Composer",
-      "remaining": "按类型分组、键盘导航及插入已实现。现阶段插入普通文本；待支持一次删除完整 mention 及输出有身份标识的 SDK data parts。"
+      "remaining": "按类型分组、键盘导航及插入已实现。现阶段插入普通文本；待支持一次删除完整 mention 及输出有身份标识的 SDK data parts。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/slash-command-menu",
@@ -2213,7 +2349,8 @@
         "slash-command-menu"
       ],
       "section": "Composer",
-      "remaining": "可通过键盘插入命令、记录最近使用及运行本地示例。尚缺与 MCP prompt 形状兼容的参数提示和可选参数菜单、解析为 SDK sendMessage 可消费的消息。"
+      "remaining": "可通过键盘插入命令、记录最近使用及运行本地示例。尚缺与 MCP prompt 形状兼容的参数提示和可选参数菜单、解析为 SDK sendMessage 可消费的消息。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-picker",
@@ -2225,7 +2362,8 @@
         "context-picker"
       ],
       "section": "Composer",
-      "remaining": "来源标签、逐项成本、搜索分页和预算检查均可用。公开契约还包括选择一段文本、选取前使放不下的项变灰，以及将选择编码为 SDK data parts；服务端目录不是前提。"
+      "remaining": "来源标签、逐项成本、搜索分页和预算检查均可用。公开契约还包括选择一段文本、选取前使放不下的项变灰，以及将选择编码为 SDK data parts；服务端目录不是前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -2237,7 +2375,8 @@
         "voice-dictation"
       ],
       "section": "Composer",
-      "remaining": "已有麦克风录音、计时、录后 SDK 转写和示例逐字回放。公开说明还要求浏览器语音识别 hook 将实时词写入输入框、按 Escape 恢复录制前草稿；录音时的波形应反映音量。本站波形来自固定条形。"
+      "remaining": "已有麦克风录音、计时、录后 SDK 转写和示例逐字回放。公开说明还要求浏览器语音识别 hook 将实时词写入输入框、按 Escape 恢复录制前草稿；录音时的波形应反映音量。本站波形来自固定条形。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-enhancer",
@@ -2249,7 +2388,8 @@
         "prompt-enhancer"
       ],
       "section": "Composer",
-      "remaining": "已有改写预览、使用及恢复原稿。公开说明还要求消费 SDK 流式 completion，并在原输入框上方渐进展示；现有接口等待整体字符串才展示。"
+      "remaining": "已有改写预览、使用及恢复原稿。公开说明还要求消费 SDK 流式 completion，并在原输入框上方渐进展示；现有接口等待整体字符串才展示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/starter-prompts",
@@ -2272,7 +2412,8 @@
         "localIds": [
           "free-starter-prompts"
         ]
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-window",
@@ -2284,7 +2425,8 @@
         "context-window"
       ],
       "section": "Composer",
-      "remaining": "已实现彩色预算矩阵、文件明细、实际 BPE、真实正文及历史压缩/撤销。公开说明的丢入文件到预算面板以及固定到 SDK usage 总数仍需补充；账单核对不属于展示契约。"
+      "remaining": "已实现彩色预算矩阵、文件明细、实际 BPE、真实正文及历史压缩/撤销。公开说明的丢入文件到预算面板以及固定到 SDK usage 总数仍需补充；账单核对不属于展示契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-mention",
@@ -2296,7 +2438,8 @@
         "agent-mention"
       ],
       "section": "Composer",
-      "remaining": "搜索、人员与代理选择已有演示。仍需动态显示正在执行多久、阻塞对象以及直接可用/忙时排队或打断的选择流程，并输出 SDK data parts。后台存在感服务不属于界面契约。"
+      "remaining": "搜索、人员与代理选择已有演示。仍需动态显示正在执行多久、阻塞对象以及直接可用/忙时排队或打断的选择流程，并输出 SDK data parts。后台存在感服务不属于界面契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-session",
@@ -2308,7 +2451,8 @@
         "voice-session"
       ],
       "section": "Composer",
-      "remaining": "本站以音轨回放、转录稿、静音和挂断演示通话；尚缺绑定 useRealtime 的实时 listening/thinking/speaking 波形、插入对话位置的真实工具事件和打断当次语音回复。"
+      "remaining": "本站以音轨回放、转录稿、静音和挂断演示通话；尚缺绑定 useRealtime 的实时 listening/thinking/speaking 波形、插入对话位置的真实工具事件和打断当次语音回复。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-picker",
@@ -2320,7 +2464,8 @@
         "model-picker"
       ],
       "section": "Composer",
-      "remaining": "可展示各个模型的上下文、成本、能力并选择模型与推理等级。演示当前仅显示两项选择；需验证向调用方一起交付可直接用于 SDK 请求的模型 ID 和推理参数。"
+      "remaining": "可展示各个模型的上下文、成本、能力并选择模型与推理等级。演示当前仅显示两项选择；需验证向调用方一起交付可直接用于 SDK 请求的模型 ID 和推理参数。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/attachments-tray",
@@ -2332,7 +2477,8 @@
         "attachments-tray"
       ],
       "section": "Composer",
-      "remaining": "现有文件选择、拖放、缩略图、状态和本地重试。仍需按公开说明验证从剪贴板粘贴、内置媒体阅读器、附件与 SDK file parts 相互映射。远端上传托管不是完成这些 UI 交互的前提。"
+      "remaining": "现有文件选择、拖放、缩略图、状态和本地重试。仍需按公开说明验证从剪贴板粘贴、内置媒体阅读器、附件与 SDK file parts 相互映射。远端上传托管不是完成这些 UI 交互的前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-input",
@@ -2344,7 +2490,8 @@
         "claude-input"
       ],
       "section": "Composer",
-      "remaining": "已有圆角输入、文件、本地模型档位和分类起始词；公开模型菜单的 extended thinking 开关及输入框语音控制还未实现，视觉上仍使用独立文本区域和工具行。"
+      "remaining": "已有圆角输入、文件、本地模型档位和分类起始词；公开模型菜单的 extended thinking 开关及输入框语音控制还未实现，视觉上仍使用独立文本区域和工具行。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-chat-image",
@@ -2356,7 +2503,8 @@
         "openai-chat-image"
       ],
       "section": "Composer",
-      "remaining": "有创意轮播、上传与本地或网关生成操作；公开的 image/ask-anything 模式切换、输入框内的附件缩略图和多样化创意卡片未完整对照。公开说明没有要求实现托管图像编辑服务。"
+      "remaining": "有创意轮播、上传与本地或网关生成操作；公开的 image/ask-anything 模式切换、输入框内的附件缩略图和多样化创意卡片未完整对照。公开说明没有要求实现托管图像编辑服务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/research-report",
@@ -2368,7 +2516,8 @@
         "research-report"
       ],
       "section": "Answers",
-      "remaining": "有 KPI、分区、原始记录表、顺序揭示及 Markdown/打印；公开稿的滚动跟踪粘性大纲、行内引用预览并跳转书目、条形图与真实增量报告输入仍缺。"
+      "remaining": "有 KPI、分区、原始记录表、顺序揭示及 Markdown/打印；公开稿的滚动跟踪粘性大纲、行内引用预览并跳转书目、条形图与真实增量报告输入仍缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/pdf-viewer",
@@ -2380,7 +2529,8 @@
         "pdf-viewer"
       ],
       "section": "Answers",
-      "remaining": "PDF.js 已渲染分页、缩放、缩略栏、搜索及文本/OCR 高亮；公开要求的 Cmd/Ctrl+F 聚焦文档搜索、接收归一化引用边界并由引用入口跳到页内区域尚待接通。公开说明没有要求多语言 OCR。"
+      "remaining": "PDF.js 已渲染分页、缩放、缩略栏、搜索及文本/OCR 高亮；公开要求的 Cmd/Ctrl+F 聚焦文档搜索、接收归一化引用边界并由引用入口跳到页内区域尚待接通。公开说明没有要求多语言 OCR。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/follow-up-suggestions",
@@ -2392,7 +2542,8 @@
         "follow-up-suggestions"
       ],
       "section": "Answers",
-      "remaining": "公开增量建议和一次派发已验证。调用方可提供自己的建议生成接口，Pages 使用原创录制 JSON。"
+      "remaining": "公开增量建议和一次派发已验证。调用方可提供自己的建议生成接口，Pages 使用原创录制 JSON。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/code-block",
@@ -2404,7 +2555,8 @@
         "code-block"
       ],
       "section": "Answers",
-      "remaining": "代码折叠、行号、Copy、换行、标行和逐步生长均可操作。尚需直接从 SDK 消息提取 fenced code blocks 并验证在持续追加长代码时保持阅读位置。"
+      "remaining": "代码折叠、行号、Copy、换行、标行和逐步生长均可操作。尚需直接从 SDK 消息提取 fenced code blocks 并验证在持续追加长代码时保持阅读位置。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/read-aloud",
@@ -2416,7 +2568,8 @@
         "read-aloud"
       ],
       "section": "Answers",
-      "remaining": "有语音、速率、拖动进度、错误提示及 SDK 语音服务操作；公开首态只显示 Listen，按下才请求音频、同处展开播放器。本站预载示例元数据并直接显示完整播放器，网关入口另置。"
+      "remaining": "有语音、速率、拖动进度、错误提示及 SDK 语音服务操作；公开首态只显示 Listen，按下才请求音频、同处展开播放器。本站预载示例元数据并直接显示完整播放器，网关入口另置。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/limit-reached",
@@ -2428,7 +2581,8 @@
         "limit-reached"
       ],
       "section": "Answers",
-      "remaining": "可演示不同配额原因、倒数及恢复动作。公开说明还要求读取 useChat 错误、按计划能力只给可用出路，并在限额解除时变为 Send now；接入真实支付并非 UI 验收要求。"
+      "remaining": "可演示不同配额原因、倒数及恢复动作。公开说明还要求读取 useChat 错误、按计划能力只给可用出路，并在限额解除时变为 Send now；接入真实支付并非 UI 验收要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-sources",
@@ -2440,7 +2594,8 @@
         "knowledge-sources"
       ],
       "section": "Answers",
-      "remaining": "实测导入、进度、失败原因、展开和移除可用，并有全文与定位。公开说明中的按来源重新索引、网站来源及聊天引用次数仍未在该组件内实现。大规模向量数据库与多人协作并非该卡片契约。"
+      "remaining": "实测导入、进度、失败原因、展开和移除可用，并有全文与定位。公开说明中的按来源重新索引、网站来源及聊天引用次数仍未在该组件内实现。大规模向量数据库与多人协作并非该卡片契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-graph",
@@ -2452,7 +2607,8 @@
         "knowledge-graph"
       ],
       "section": "Answers",
-      "remaining": "已显示实体类型、关系、搜索、相邻过滤，并可导入持久图数据；公开还包含悬停高亮邻居、按流式 SDK data parts 增量读取实体和关系。第三方认证数据库不是公开组件要求。"
+      "remaining": "已显示实体类型、关系、搜索、相邻过滤，并可导入持久图数据；公开还包含悬停高亮邻居、按流式 SDK data parts 增量读取实体和关系。第三方认证数据库不是公开组件要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/report-output",
@@ -2464,7 +2620,8 @@
         "report-output"
       ],
       "section": "Answers",
-      "remaining": "公开举报组件交互已验证。接入应用可用 onSubmit 向自己的审核系统提交，本站演示储存在当前浏览器。"
+      "remaining": "公开举报组件交互已验证。接入应用可用 onSubmit 向自己的审核系统提交，本站演示储存在当前浏览器。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-compare",
@@ -2476,7 +2633,8 @@
         "model-compare"
       ],
       "section": "Answers",
-      "remaining": "公开比较器与所选回复续聊已验证。延时、价格和模型输出为标注的示例；应用接真实模型后可传入自己的指标。"
+      "remaining": "公开比较器与所选回复续聊已验证。延时、价格和模型输出为标注的示例；应用接真实模型后可传入自己的指标。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/interrupted-reply",
@@ -2489,13 +2647,14 @@
         "interrupted-reply"
       ],
       "section": "Answers",
-      "remaining": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。",
+      "remaining": "stream-chat 有停止和继续，独立 interrupted-reply 已从 SDK onFinish 区分停止/断网/长度，并测试呼吸点、接续、网络恢复自动继续及 HTTP 记录字节恢复。对公开交互已有验收；跨设备继续生成的托管远程任务需要部署。",
       "earlyBlockChecks": {
         "stream-chat": {
           "observed": "在生产构建真实执行 AI SDK 流式文本、中止、断点续写和重试；searchNotebook 工具事件返回原文来源。通过现有 HTTP 服务验证历史传递、测试模型回复、503 报错和重试恢复。",
           "remaining": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-unavailable",
@@ -2507,7 +2666,8 @@
         "model-unavailable"
       ],
       "section": "Answers",
-      "remaining": "已有具名模型、倒数、自动尝试和替代模型。公开说明还要求从 APICallError/RetryError/useChat 错误读取原因与 Retry-After，指数退避、长等待显示时间，以及有限次数后只提供备用模型。"
+      "remaining": "已有具名模型、倒数、自动尝试和替代模型。公开说明还要求从 APICallError/RetryError/useChat 错误读取原因与 Retry-After，指数退避、长等待显示时间，以及有限次数后只提供备用模型。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-answer",
@@ -2519,7 +2679,8 @@
         "ai-answer"
       ],
       "section": "Answers",
-      "remaining": "已验证编号引用关联来源卡、从文件定位原文、加载与错误状态及反馈追问。公开说明还包括复制时附带出处、反馈原因和 SDK message mapping；生成质量或远程向量库不是呈现组件验收项。"
+      "remaining": "已验证编号引用关联来源卡、从文件定位原文、加载与错误状态及反馈追问。公开说明还包括复制时附带出处、反馈原因和 SDK message mapping；生成质量或远程向量库不是呈现组件验收项。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-viewer",
@@ -2537,7 +2698,8 @@
           "observed": "工作区索引模式读取当前代理允许的文档。第二个独立登录浏览器重开库，单工作表命中 Night shift 第 2 行，Markdown 命中第 3 行，刷新后仍可从 PDF 第 2 页打开高亮引文。",
           "remaining": "外部托管向量库、学习型嵌入、提供商在线模型及服务端逐文档授权；当前是可迁移源快照和浏览器内重建 TF–IDF 检索。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-actions",
@@ -2549,7 +2711,8 @@
         "message-actions"
       ],
       "section": "Answers",
-      "remaining": "已具备复制、编辑、换稿、反馈及可选模型再生成。真实版本树钩子、编辑后重发、按所选替代模型重试，以及保留并切换 useChat 丢弃的回复版本仍需对接该入口。"
+      "remaining": "已具备复制、编辑、换稿、反馈及可选模型再生成。真实版本树钩子、编辑后重发、按所选替代模型重试，以及保留并切换 useChat 丢弃的回复版本仍需对接该入口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/selection-actions",
@@ -2561,7 +2724,8 @@
         "selection-actions"
       ],
       "section": "Answers",
-      "remaining": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。"
+      "remaining": "编辑器可选中文字，原文跟随提问、解释或引用进回复，也支持可选模型传输。公开控件可包裹任意文档/回答，应提供复制动作并向调用方输出可直接传给 sendMessage 的载荷；当前为专用编辑器与内部回调。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-branches",
@@ -2574,13 +2738,14 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "可通过深层树和同级分页选择版本。公开说明还要求通过计数打开含预览的版本树，并用 hook 保留 useChat 编辑/重试后被替换的版本；现有演示树为固定输入。",
+      "remaining": "branch-history 可实际创建/重生成分支并保存树，message-branches 组件有选项与版本预览。两者共享公开详情；仍需对 useChat 编辑/重试被替换版本的捕获 hook、点击计数打开任意深度树及其集成共同验收。",
       "earlyBlockChecks": {
         "branch-history": {
           "observed": "两个独立浏览器共用真实账户，保存新增父子分支；第一端提交新版本后第二端过期保存返回冲突并保留本地改动。下载分支 JSON、载入账号新版，撤销后恢复分支，并验证导入同类型文件。",
           "remaining": "公开 Pages 的账户服务托管、同时编辑的实时合并及真实模型生成分支。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thinking-state",
@@ -2592,7 +2757,8 @@
         "thinking-state"
       ],
       "section": "Answers",
-      "remaining": "可回放逐步状态、耗时和工具结果。此独立入口接收自有时间线数据；尚缺把 SDK 的 reasoning、tool、source 消息 parts 转成步骤以及单行状态胶囊。"
+      "remaining": "可回放逐步状态、耗时和工具结果。此独立入口接收自有时间线数据；尚缺把 SDK 的 reasoning、tool、source 消息 parts 转成步骤以及单行状态胶囊。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/markdown",
@@ -2626,7 +2792,8 @@
         "edit-region"
       ],
       "section": "Images",
-      "remaining": "三档笔刷、撤销、遮罩和提示交付均已实现；原站会员态其他交互及特定供应商返回的图像未观察。"
+      "remaining": "三档笔刷、撤销、遮罩和提示交付均已实现；原站会员态其他交互及特定供应商返回的图像未观察。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/point-and-ask",
@@ -2638,7 +2805,8 @@
         "point-and-ask"
       ],
       "section": "Images",
-      "remaining": "公开描述的点标、拖框与 SDK 消息交付已实测。原站会员态的布局细节和模型回答未观察。"
+      "remaining": "公开描述的点标、拖框与 SDK 消息交付已实测。原站会员态的布局细节和模型回答未观察。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/region-overlay",
@@ -2650,7 +2818,8 @@
         "region-overlay"
       ],
       "section": "Images",
-      "remaining": "已验证点击/键盘从文字行定位图框、从框选中列表行，并可复核 OCR。公开说明还要求悬停即在图与字段间双向聚焦，以及直接接收带字段框的 AI SDK 结构化视觉结果；当前上传来源为本地英文 OCR 文本行。"
+      "remaining": "已验证点击/键盘从文字行定位图框、从框选中列表行，并可复核 OCR。公开说明还要求悬停即在图与字段间双向聚焦，以及直接接收带字段框的 AI SDK 结构化视觉结果；当前上传来源为本地英文 OCR 文本行。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/before-after",
@@ -2662,7 +2831,8 @@
         "before-after"
       ],
       "section": "Images",
-      "remaining": "嵌入图像的 SDK 结果和聊天版本可切换、分割与导出。尚未对照原站会员态连续生成过程，远程 URL 类型附件未验收。"
+      "remaining": "嵌入图像的 SDK 结果和聊天版本可切换、分割与导出。尚未对照原站会员态连续生成过程，远程 URL 类型附件未验收。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/image-results",
@@ -2674,7 +2844,8 @@
         "image-results"
       ],
       "section": "Images",
-      "remaining": "两列候选、上传独立图片、选择并下载已验证。公开说明中的逐张到达淡入、点击放大并再次返回全组、使用结果的回调以及接收 SDK 文件 parts/generateImage 返回值尚缺。"
+      "remaining": "两列候选、上传独立图片、选择并下载已验证。公开说明中的逐张到达淡入、点击放大并再次返回全组、使用结果的回调以及接收 SDK 文件 parts/generateImage 返回值尚缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-image-loader",
@@ -2686,7 +2857,8 @@
         "openai-image-loader"
       ],
       "section": "Images",
-      "remaining": "自动、手动、模拟揭示和按进度变化的文字已验证。公开说明要求 WebGL 像素马赛克及可分别组合的一体/复合组件 API；本站使用 DOM 格子和单一演示组件。真实供应商生成进度并非这项公开说明的必要条件。"
+      "remaining": "自动、手动、模拟揭示和按进度变化的文字已验证。公开说明要求 WebGL 像素马赛克及可分别组合的一体/复合组件 API；本站使用 DOM 格子和单一演示组件。真实供应商生成进度并非这项公开说明的必要条件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-search",
@@ -2698,7 +2870,8 @@
         "thread-search"
       ],
       "section": "Sessions",
-      "remaining": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。"
+      "remaining": "输入全文、结果高亮、相邻上下文和跳到指定轮次已有测试。模糊拼写可找到线程，高亮当前按实际词段匹配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-list",
@@ -2710,7 +2883,8 @@
         "session-list"
       ],
       "section": "Sessions",
-      "remaining": "日期分组、搜索、置顶、内联改名及会话持久保存已覆盖；公开合同还要求删除前确认及运行中会话的独立标记。"
+      "remaining": "日期分组、搜索、置顶、内联改名及会话持久保存已覆盖；公开合同还要求删除前确认及运行中会话的独立标记。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-tabs",
@@ -2722,7 +2896,8 @@
         "session-tabs"
       ],
       "section": "Sessions",
-      "remaining": "支持拖放、键盘切换、未读标记、关闭和新增。公开顶部栏还有标签内改名、运行中标记、滑动选中线和溢出边缘渐隐。"
+      "remaining": "支持拖放、键盘切换、未读标记、关闭和新增。公开顶部栏还有标签内改名、运行中标记、滑动选中线和溢出边缘渐隐。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agents-screen",
@@ -2734,7 +2909,8 @@
         "agents-screen"
       ],
       "section": "Screens",
-      "remaining": "可切换代理、选择运行并检查追踪。公开说明中的按需关注程度排序、运行日志过滤和可替换侧栏插槽仍缺。"
+      "remaining": "可切换代理、选择运行并检查追踪。公开说明中的按需关注程度排序、运行日志过滤和可替换侧栏插槽仍缺。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/board-screen",
@@ -2746,7 +2922,8 @@
         "board-screen"
       ],
       "section": "Screens",
-      "remaining": "频道讨论和决策视图可操作。仍需在 Ask/Wait 中用提及选择收件代理，并在侧栏切换当前工作的人员、待谁处理、任务池和线程镜像。"
+      "remaining": "频道讨论和决策视图可操作。仍需在 Ask/Wait 中用提及选择收件代理，并在侧栏切换当前工作的人员、待谁处理、任务池和线程镜像。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-thread",
@@ -2769,7 +2946,8 @@
         "localIds": [
           "free-chat-thread"
         ]
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/panel-dock",
@@ -2781,7 +2959,8 @@
         "panel-dock"
       ],
       "section": "Screens",
-      "remaining": "已在本站复核文档、来源、浏览器预览的开启、切换与关闭。切换标签时浏览器页面和未提交的输入保留，关闭后重新打开才重置；公开说明内无已知交互缺口。"
+      "remaining": "已在本站复核文档、来源、浏览器预览的开启、切换与关闭。切换标签时浏览器页面和未提交的输入保留，关闭后重新打开才重置；公开说明内无已知交互缺口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-header",
@@ -2793,7 +2972,8 @@
         "thread-header"
       ],
       "section": "Screens",
-      "remaining": "标题、模型、分享、详情均可使用。仍需统一可插入的模型控件，模型生成标题进入时的动画，以及随线程滚动显示的细分隔线。"
+      "remaining": "标题、模型、分享、详情均可使用。仍需统一可插入的模型控件，模型生成标题进入时的动画，以及随线程滚动显示的细分隔线。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-screen",
@@ -2805,7 +2985,8 @@
         "chat-screen"
       ],
       "section": "Screens",
-      "remaining": "侧栏、标题、输入和右侧资料共用选定会话。现有 Gateway 可采纳流式追问，主消息列表仍需直接接收 useChat 的 status、stop 与 regenerate。"
+      "remaining": "侧栏、标题、输入和右侧资料共用选定会话。现有 Gateway 可采纳流式追问，主消息列表仍需直接接收 useChat 的 status、stop 与 regenerate。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prose-diff",
@@ -2817,7 +2998,8 @@
         "prose-diff"
       ],
       "section": "Writing",
-      "remaining": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。"
+      "remaining": "词级 diff、逐项/整稿采纳拒绝、撤回和模型草稿已有入口。公开要求行内建议键盘决策、实时字数并直接接受 SDK 流式 completion；当前多为列表/按钮或草稿确认后应用，需逐项验收。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inline-prompt",
@@ -2829,7 +3011,8 @@
         "inline-prompt"
       ],
       "section": "Writing",
-      "remaining": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。"
+      "remaining": "光标或选区旁弹窗、预置/自由指令、替换和撤回均可用。公开控件还要在划掉的原文旁流式显示改写，并允许丢弃/要求更多，且适配外部编辑器 selection；本站仍绑定本地编辑区与独立 Gateway 草稿预览。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ghost-completion",
@@ -2841,7 +3024,8 @@
         "ghost-completion"
       ],
       "section": "Writing",
-      "remaining": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。"
+      "remaining": "按 Tab 接受全部、Alt+Right 接受一词、Esc 关闭和续写草稿已有验收。公开要求按任意其它键取消、沿建议继续键入时保留余下部分，以及任意光标位置接受流式补全；当前段中建议使用独立预览，完整键盘/流式契约仍待验证。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/document-history",
@@ -2853,7 +3037,8 @@
         "document-history"
       ],
       "section": "Writing",
-      "remaining": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。"
+      "remaining": "版本含作者、时间、标签和原文，可按词比较、还原为新检查点，支持账号传输和冲突提示。公开要求自动从 SDK 消息取出导致模型修改的指令并关联该修订；当前作者/标签和文本快照尚无此消息来源映射。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-server-list",
@@ -2865,7 +3050,8 @@
         "mcp-server-list"
       ],
       "section": "Configuration",
-      "remaining": "现有两级开关按服务器生成 activeTools，本地新增连接放入固定 get_status。原组件还区分断线与凭据失效，并分别提供重连和登录；这两条恢复路径尚未实现。"
+      "remaining": "现有两级开关按服务器生成 activeTools，本地新增连接放入固定 get_status。原组件还区分断线与凭据失效，并分别提供重连和登录；这两条恢复路径尚未实现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-tool-inspector",
@@ -2877,7 +3063,8 @@
         "mcp-tool-inspector"
       ],
       "section": "Configuration",
-      "remaining": "可选内置工具、填写参数并查看执行结果。公开工具台还可浏览 Resources/Prompts、双向同步 JSON 与 schema 表单、确认破坏性调用、显示耗时/体积并复制 SDK 片段，当前均未覆盖。"
+      "remaining": "可选内置工具、填写参数并查看执行结果。公开工具台还可浏览 Resources/Prompts、双向同步 JSON 与 schema 表单、确认破坏性调用、显示耗时/体积并复制 SDK 片段，当前均未覆盖。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/connector-sync",
@@ -2889,7 +3076,8 @@
         "connector-sync"
       ],
       "section": "Configuration",
-      "remaining": "可显示上次同步、文档数量以及逐项重连和重试。公开说明还要求上次变更明细、失败项自动展开指引，以及按每个应用汇总 SDK citations。"
+      "remaining": "可显示上次同步、文档数量以及逐项重连和重试。公开说明还要求上次变更明细、失败项自动展开指引，以及按每个应用汇总 SDK citations。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/instructions-editor",
@@ -2901,7 +3089,8 @@
         "instructions-editor"
       ],
       "section": "Configuration",
-      "remaining": "能定义缺失变量并预览替换后的文字。编辑区仍是普通文本，变量按钮追加到末尾；待补插入点上的变量芯片、输入双左括号后的 Tab 补全，以及按 token 计算的预算告警。"
+      "remaining": "能定义缺失变量并预览替换后的文字。编辑区仍是普通文本，变量按钮追加到末尾；待补插入点上的变量芯片、输入双左括号后的 Tab 补全，以及按 token 计算的预算告警。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-picker",
@@ -2913,7 +3102,8 @@
         "tool-picker"
       ],
       "section": "Configuration",
-      "remaining": "本地固定工具可以按服务分组和开关，输出字段名为 enabledTools。尚未从传入的 AI SDK tool set 生成参数展开行、展示逐工具确认要求，以及同时返回 activeTools 和 toolApproval。"
+      "remaining": "本地固定工具可以按服务分组和开关，输出字段名为 enabledTools。尚未从传入的 AI SDK tool set 生成参数展开行、展示逐工具确认要求，以及同时返回 activeTools 和 toolApproval。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-permissions",
@@ -2925,7 +3115,8 @@
         "tool-permissions"
       ],
       "section": "Configuration",
-      "remaining": "逐工具 Always/Ask/Never 及批量改为 Ask 已可操作。当前导出工具名到规则的对象，尚未按公开契约从 SDK 工具集合输出 activeTools 和 toolApproval；显示的启用数也没有单独统计无需询问的工具。"
+      "remaining": "逐工具 Always/Ask/Never 及批量改为 Ask 已可操作。当前导出工具名到规则的对象，尚未按公开契约从 SDK 工具集合输出 activeTools 和 toolApproval；显示的启用数也没有单独统计无需询问的工具。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-list",
@@ -2937,7 +3128,8 @@
         "agent-list"
       ],
       "section": "Configuration",
-      "remaining": "搜索、创建草稿和展开状态已可用。失败代理目前是预置在首行，未按运行结果重排；列表还缺每行暂停、复制、删除的操作菜单。"
+      "remaining": "搜索、创建草稿和展开状态已可用。失败代理目前是预置在首行，未按运行结果重排；列表还缺每行暂停、复制、删除的操作菜单。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-create",
@@ -2949,7 +3141,8 @@
         "agent-create"
       ],
       "section": "Configuration",
-      "remaining": "一句描述可生成可编辑的名称、指令及工具草稿。完整的公开交付包含按流到达的字段、逐工具确认规则、模型和步数限制，并返回可直接构造 ToolLoopAgent 的设置；当前是本地模板草稿。"
+      "remaining": "一句描述可生成可编辑的名称、指令及工具草稿。完整的公开交付包含按流到达的字段、逐工具确认规则、模型和步数限制，并返回可直接构造 ToolLoopAgent 的设置；当前是本地模板草稿。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-summary",
@@ -2961,7 +3154,8 @@
         "agent-summary"
       ],
       "section": "Configuration",
-      "remaining": "可原位改名、暂停和查看十四天柱状图。柱值和故障提示取自预设场景，尚未从已存 SDK 运行聚合活动或定位需要用户决策的具体运行。"
+      "remaining": "可原位改名、暂停和查看十四天柱状图。柱值和故障提示取自预设场景，尚未从已存 SDK 运行聚合活动或定位需要用户决策的具体运行。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-settings",
@@ -2973,7 +3167,8 @@
         "model-settings"
       ],
       "section": "Configuration",
-      "remaining": "已有模型、推理、步数、后备方案与高级温度设置。后备项是策略文案；仍需可调用的备用模型、输出长度以及根据模型能力隐藏或校验不支持的选项。"
+      "remaining": "已有模型、推理、步数、后备方案与高级温度设置。后备项是策略文案；仍需可调用的备用模型、输出长度以及根据模型能力隐藏或校验不支持的选项。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-step",
@@ -2985,7 +3180,8 @@
         "workflow-step"
       ],
       "section": "Configuration",
-      "remaining": "浏览器节点可显示分支、端口与执行结果，SQLite 自托管路径可恢复自定义图。公开节点还允许画布库注入连接手柄，并直接从 AI SDK 模型/工具/交接结果还原运行状态；本站仅消费自己的运行结构。"
+      "remaining": "浏览器节点可显示分支、端口与执行结果，SQLite 自托管路径可恢复自定义图。公开节点还允许画布库注入连接手柄，并直接从 AI SDK 模型/工具/交接结果还原运行状态；本站仅消费自己的运行结构。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-canvas",
@@ -2997,7 +3193,8 @@
         "workflow-canvas"
       ],
       "section": "Configuration",
-      "remaining": "本地可移动节点、编辑连接、播放执行并恢复检查点。连接通过编辑目的节点完成，仍缺拖线建边、编辑撤销、一键整理布局和消费 AI SDK 流式 data parts 的入口。"
+      "remaining": "本地可移动节点、编辑连接、播放执行并恢复检查点。连接通过编辑目的节点完成，仍缺拖线建边、编辑撤销、一键整理布局和消费 AI SDK 流式 data parts 的入口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-picker",
@@ -3009,7 +3206,8 @@
         "step-picker"
       ],
       "section": "Configuration",
-      "remaining": "可在 Add step 打开的面板中检索固定步骤和工具，并追加到本地列表。公开选择器还支持键盘方向导航、独立挂载及由传入的 SDK 工具集合建立工具行。"
+      "remaining": "可在 Add step 打开的面板中检索固定步骤和工具，并追加到本地列表。公开选择器还支持键盘方向导航、独立挂载及由传入的 SDK 工具集合建立工具行。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-inspector",
@@ -3021,7 +3219,8 @@
         "step-inspector"
       ],
       "section": "Configuration",
-      "remaining": "类型切换、输入来源选择和本地试算已可用。工具字段仍是通用文本，需从各工具 JSON Schema 生成字段、逐字段绑定上游值、标出缺项并保留有名称的条件分支。"
+      "remaining": "类型切换、输入来源选择和本地试算已可用。工具字段仍是通用文本，需从各工具 JSON Schema 生成字段、逐字段绑定上游值、标出缺项并保留有名称的条件分支。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/version-history",
@@ -3033,7 +3232,8 @@
         "version-history"
       ],
       "section": "Configuration",
-      "remaining": "能选择版本、查看预置说明和切换在线版本。需从两份真实代理设置计算指令、模型、工具的字段级差异，并生成可发布/可恢复的完整配置快照。"
+      "remaining": "能选择版本、查看预置说明和切换在线版本。需从两份真实代理设置计算指令、模型、工具的字段级差异，并生成可发布/可恢复的完整配置快照。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-ingest",
@@ -3045,7 +3245,8 @@
         "source-ingest"
       ],
       "section": "Configuration",
-      "remaining": "可导入文本文件或粘贴正文，点击 Index 后直接标记已索引。仍缺拖放、链接输入及上传/读取/分段/索引四阶段的 SDK 数据事件和具体失败原因。"
+      "remaining": "可导入文本文件或粘贴正文，点击 Index 后直接标记已索引。仍缺拖放、链接输入及上传/读取/分段/索引四阶段的 SDK 数据事件和具体失败原因。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/retrieval-inspector",
@@ -3057,7 +3258,8 @@
         "retrieval-inspector"
       ],
       "section": "Configuration",
-      "remaining": "词项评分和最低分阈值可改变本地 Used/Passed over 标签。公开诊断读取一次回答实际搜索结果及 citations；本站尚不能识别被回答跳过的更优段落，展开也未定位具体引用词句。"
+      "remaining": "词项评分和最低分阈值可改变本地 Used/Passed over 标签。公开诊断读取一次回答实际搜索结果及 citations；本站尚不能识别被回答跳过的更优段落，展开也未定位具体引用词句。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/secrets-manager",
@@ -3069,7 +3271,8 @@
         "secrets-manager"
       ],
       "section": "Configuration",
-      "remaining": "可按环境添加、遮盖和移除示例值。还没有解析 .env 批量粘贴、按工具 contextSchema 找出缺少的字段并优先列出，或由只返回提示片段的写入接口处理替换。"
+      "remaining": "可按环境添加、遮盖和移除示例值。还没有解析 .env 批量粘贴、按工具 contextSchema 找出缺少的字段并优先列出，或由只返回提示片段的写入接口处理替换。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trigger-list",
@@ -3081,7 +3284,8 @@
         "trigger-list"
       ],
       "section": "Triggers",
-      "remaining": "可切换示例触发器、重试失败项和手动运行。重试和计数来自本地状态，尚未从 SDK 运行读取最近启动原因，也未在顶部摘要中指出具体故障。"
+      "remaining": "可切换示例触发器、重试失败项和手动运行。重试和计数来自本地状态，尚未从 SDK 运行读取最近启动原因，也未在顶部摘要中指出具体故障。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/webhook-trigger",
@@ -3093,7 +3297,8 @@
         "webhook-trigger"
       ],
       "section": "Triggers",
-      "remaining": "可复制示例地址、编辑模板、轮换示例密钥并模拟投递。待补两次确认轮换、从实际载荷路径插入变量、展开最近五次投递的原始载荷，并在测试发送时保持列表高度。"
+      "remaining": "可复制示例地址、编辑模板、轮换示例密钥并模拟投递。待补两次确认轮换、从实际载荷路径插入变量、展开最近五次投递的原始载荷，并在测试发送时保持列表高度。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/event-trigger",
@@ -3105,7 +3310,8 @@
         "event-trigger"
       ],
       "section": "Triggers",
-      "remaining": "可选团队、事件类型及附加条件，在样例事件上得到匹配计数。仍缺断开应用/条件不全时禁止启用并说明原因，以及可供 webhook 执行的匹配函数与提示模板。"
+      "remaining": "可选团队、事件类型及附加条件，在样例事件上得到匹配计数。仍缺断开应用/条件不全时禁止启用并说明原因，以及可供 webhook 执行的匹配函数与提示模板。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/publish-review",
@@ -3117,7 +3323,8 @@
         "publish-review"
       ],
       "section": "Deploy",
-      "remaining": "回归和连接故障可挡住本地发布，用户可确认或修复再发布。公开卡片还从两份 SDK 设置导出变更、等待评测结束，并在非阻塞异常时要求同一发布动作二次确认。"
+      "remaining": "回归和连接故障可挡住本地发布，用户可确认或修复再发布。公开卡片还从两份 SDK 设置导出变更、等待评测结束，并在非阻塞异常时要求同一发布动作二次确认。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/deploy-channels",
@@ -3129,7 +3336,8 @@
         "deploy-channels"
       ],
       "section": "Deploy",
-      "remaining": "能在示例渠道上切换上线状态及模拟修复。尚未用 SDK 数据事件更新渠道，逐行展开地址和实际使用量，并把未配置渠道接到可完成的配置流程。"
+      "remaining": "能在示例渠道上切换上线状态及模拟修复。尚未用 SDK 数据事件更新渠道，逐行展开地址和实际使用量，并把未配置渠道接到可完成的配置流程。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/channel-setup",
@@ -3141,7 +3349,8 @@
         "channel-setup"
       ],
       "section": "Deploy",
-      "remaining": "本地可连接工作区、选择回复方式和频道。尚未将所得规则应用到实际传入的消息并给出「是否应调用模型」的判断，渠道授权和消息派发也仅是演示。"
+      "remaining": "本地可连接工作区、选择回复方式和频道。尚未将所得规则应用到实际传入的消息并给出「是否应调用模型」的判断，渠道授权和消息派发也仅是演示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-configurator",
@@ -3153,7 +3362,8 @@
         "embed-configurator"
       ],
       "section": "Deploy",
-      "remaining": "可调整名称、问候语、颜色、角落并生成可运行 iframe。当前安装 URL 内联设置；尚未以稳定代理 ID 读取已保存设置并传播更新，也缺配置允许嵌入站点和服务端来源校验。"
+      "remaining": "可调整名称、问候语、颜色、角落并生成可运行 iframe。当前安装 URL 内联设置；尚未以稳定代理 ID 读取已保存设置并传播更新，也缺配置允许嵌入站点和服务端来源校验。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-widget",
@@ -3165,7 +3375,8 @@
         "embed-widget"
       ],
       "section": "Deploy",
-      "remaining": "安装后的小部件可展开、点建议、按 Enter 发送并保存会话。尚未完整按真实 useChat 状态处理用户向上滚动后的跟随、工具等待提示和关闭面板期间的新回复标记。"
+      "remaining": "安装后的小部件可展开、点建议、按 Enter 发送并保存会话。尚未完整按真实 useChat 状态处理用户向上滚动后的跟随、工具等待提示和关闭面板期间的新回复标记。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/test-run-panel",
@@ -3177,7 +3388,8 @@
         "test-run-panel"
       ],
       "section": "Evals",
-      "remaining": "可编辑指令并重新运行本地检索示例。答案和三步进度由固定逻辑驱动；每次回答尚未绑定生成它的草稿版本，也缺编辑后淡化旧答案和真实流式工具调用记录。"
+      "remaining": "可编辑指令并重新运行本地检索示例。答案和三步进度由固定逻辑驱动；每次回答尚未绑定生成它的草稿版本，也缺编辑后淡化旧答案和真实流式工具调用记录。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/review-queue",
@@ -3189,7 +3401,8 @@
         "review-queue"
       ],
       "section": "Evals",
-      "remaining": "已从 AI SDK 消息配对问题/回答，以键盘通过、带理由拒绝、跳过、回退和改判；JSONL 导出保留原消息 ID 并排除跳过项。默认仍为原创样例，其他对话经导入文件进入队列，未与线上对话源自动订阅。"
+      "remaining": "已从 AI SDK 消息配对问题/回答，以键盘通过、带理由拒绝、跳过、回退和改判；JSONL 导出保留原消息 ID 并排除跳过项。默认仍为原创样例，其他对话经导入文件进入队列，未与线上对话源自动订阅。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-scorecard",
@@ -3201,7 +3414,8 @@
         "eval-scorecard"
       ],
       "section": "Evals",
-      "remaining": "通过与退步由已存快照和已录用例测量计算。界面采用逐项展开和可下载的历史；跨账号汇总尚无实际服务。"
+      "remaining": "通过与退步由已存快照和已录用例测量计算。界面采用逐项展开和可下载的历史；跨账号汇总尚无实际服务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-dataset",
@@ -3213,7 +3427,8 @@
         "eval-dataset"
       ],
       "section": "Evals",
-      "remaining": "已支持真实 JSONL 导入导出、逐例编辑和持久化。待补 CSV 与拖放/粘贴导入、固定末行录入、采用真实运行答案、按标签/失败筛选并仅运行筛选集，以及 AI SDK 评测与 Review Queue 适配。"
+      "remaining": "已支持真实 JSONL 导入导出、逐例编辑和持久化。待补 CSV 与拖放/粘贴导入、固定末行录入、采用真实运行答案、按标签/失败筛选并仅运行筛选集，以及 AI SDK 评测与 Review Queue 适配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-case-editor",
@@ -3225,7 +3440,8 @@
         "eval-case-editor"
       ],
       "section": "Evals",
-      "remaining": "页面内保存、同设备两标签冲突和导入导出已有测试。不同账号同时修改同一用例仍需部署服务。"
+      "remaining": "页面内保存、同设备两标签冲突和导入导出已有测试。不同账号同时修改同一用例仍需部署服务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-criteria-editor",
@@ -3237,7 +3453,8 @@
         "eval-criteria-editor"
       ],
       "section": "Evals",
-      "remaining": "三类题型和映射在固定 SDK 版本通过。公开图同时展示多条标准，本站用选择器逐项编辑；提供商判断质量尚无真账号测试。"
+      "remaining": "三类题型和映射在固定 SDK 版本通过。公开图同时展示多条标准，本站用选择器逐项编辑；提供商判断质量尚无真账号测试。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-run-history",
@@ -3249,7 +3466,8 @@
         "eval-run-history"
       ],
       "section": "Evals",
-      "remaining": "已支持真实时间轴、运行列表选择、可选基线、回退和数据集目标变化计数。待补在图上滑动选中历史运行，以及从历史项打开完整的对应评测 scorecard。"
+      "remaining": "已支持真实时间轴、运行列表选择、可选基线、回退和数据集目标变化计数。待补在图上滑动选中历史运行，以及从历史项打开完整的对应评测 scorecard。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-trend",
@@ -3261,7 +3479,8 @@
         "quality-trend"
       ],
       "section": "Evals",
-      "remaining": "已按 UTC 排列真实导入快照并比较精确匹配率。公开趋势还需从真实对话和 experimental_evaluate 读取评审指标、按日聚合、显示负反馈和重试，标记模型/提示/发布变更。"
+      "remaining": "已按 UTC 排列真实导入快照并比较精确匹配率。公开趋势还需从真实对话和 experimental_evaluate 读取评审指标、按日聚合、显示负反馈和重试，标记模型/提示/发布变更。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-drop",
@@ -3273,7 +3492,8 @@
         "quality-drop"
       ],
       "section": "Evals",
-      "remaining": "能按上传的时间序列计算相对基线的降幅，展开异常案例和评语。回滚切换到预设恢复数据；尚未关联真实发布变更、执行回退并跟踪随后到达的评测桶。"
+      "remaining": "能按上传的时间序列计算相对基线的降幅，展开异常案例和评语。回滚切换到预设恢复数据；尚未关联真实发布变更、执行回退并跟踪随后到达的评测桶。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/change-impact",
@@ -3285,7 +3505,8 @@
         "change-impact"
       ],
       "section": "Evals",
-      "remaining": "已验证配对质量、耗时与用户反馈的本地分析。发布/回滚目前下载决策记录，执行真实版本变更及采集用户流量仍需部署方连接。"
+      "remaining": "已验证配对质量、耗时与用户反馈的本地分析。发布/回滚目前下载决策记录，执行真实版本变更及采集用户流量仍需部署方连接。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/failure-clusters",
@@ -3297,7 +3518,8 @@
         "failure-clusters"
       ],
       "section": "Evals",
-      "remaining": "已按分类显示所占全部错误的比例，并对比基线原始错误数。待按失败占比的历史变化排序、显示逐条评审理由，并将整个主题一键转为评测集。"
+      "remaining": "已按分类显示所占全部错误的比例，并对比基线原始错误数。待按失败占比的历史变化排序、显示逐条评审理由，并将整个主题一键转为评测集。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-alerts",
@@ -3309,7 +3531,8 @@
         "quality-alerts"
       ],
       "section": "Evals",
-      "remaining": "已验证整体通过率及配对回退规则、刷新恢复、确认撤销和通知队列。待提供逐指标/时间窗口/收件人的句式规则编辑、历史按天回放和服务端同规则核算。"
+      "remaining": "已验证整体通过率及配对回退规则、刷新恢复、确认撤销和通知队列。待提供逐指标/时间窗口/收件人的句式规则编辑、历史按天回放和服务端同规则核算。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/judge-sampling",
@@ -3321,7 +3544,8 @@
         "judge-sampling"
       ],
       "section": "Evals",
-      "remaining": "新增按聊天 ID 稳定取样的 shouldJudge，负反馈强制入样只计一次；成本和可检测降幅按本地样本计算，并以真实 SDK onFinish 验证选择。生产流量、实际判断调用、价格和质量基线仍需部署方输入。"
+      "remaining": "新增按聊天 ID 稳定取样的 shouldJudge，负反馈强制入样只计一次；成本和可检测降幅按本地样本计算，并以真实 SDK onFinish 验证选择。生产流量、实际判断调用、价格和质量基线仍需部署方输入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-pool",
@@ -3333,7 +3557,8 @@
         "task-pool"
       ],
       "section": "Progress",
-      "remaining": "可新增、认领并筛选任务。仍缺从 SDK 工具事件构建任务、显示持有人占用时长，以及失联/阻塞/失败任务自动展开和针对性处理提示。"
+      "remaining": "可新增、认领并筛选任务。仍缺从 SDK 工具事件构建任务、显示持有人占用时长，以及失联/阻塞/失败任务自动展开和针对性处理提示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/swarm-roster",
@@ -3345,7 +3570,8 @@
         "swarm-roster"
       ],
       "section": "Progress",
-      "remaining": "可选工作场景、展开成员并重试失败示例。公开组件还从子代理消息与聊天状态派生工作者状态；本站未显示占用时钟、自动展开待确认操作、打开对应线程或二次确认停止。"
+      "remaining": "可选工作场景、展开成员并重试失败示例。公开组件还从子代理消息与聊天状态派生工作者状态；本站未显示占用时钟、自动展开待确认操作、打开对应线程或二次确认停止。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-thread",
@@ -3357,7 +3583,8 @@
         "task-thread"
       ],
       "section": "Progress",
-      "remaining": "能回复、切换等待状态和标记结束。当前是预置任务时间线，仍缺从 SDK 消息映射帖子与提问、连续同一作者合并、折叠工具活动和尊重手动滚动的跟随。"
+      "remaining": "能回复、切换等待状态和标记结束。当前是预置任务时间线，仍缺从 SDK 消息映射帖子与提问、连续同一作者合并、折叠工具活动和尊重手动滚动的跟随。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/research-job",
@@ -3369,7 +3596,8 @@
         "research-job"
       ],
       "section": "Progress",
-      "remaining": "本地进度播放、来源折叠和通知开关可操作。待从一条真实 SDK 消息逐步提取状态、阶段发现与来源，并在离开页面之后继续跟踪同一任务。"
+      "remaining": "本地进度播放、来源折叠和通知开关可操作。待从一条真实 SDK 消息逐步提取状态、阶段发现与来源，并在离开页面之后继续跟踪同一任务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-tray",
@@ -3381,7 +3609,8 @@
         "task-tray"
       ],
       "section": "Progress",
-      "remaining": "可打开任务、处理本地待办并折叠托盘。需按各聊天实际状态推导单条摘要的优先级，点开后显示每个后台任务的实际进度和最终结果。"
+      "remaining": "可打开任务、处理本地待办并折叠托盘。需按各聊天实际状态推导单条摘要的优先级，点开后显示每个后台任务的实际进度和最终结果。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/browser-session",
@@ -3393,7 +3622,8 @@
         "browser-session"
       ],
       "section": "Progress",
-      "remaining": "可逐步回放预置调度页面和模拟接管。公开组件从 SDK computer 工具调用复原操作、指针轨迹与当前页面；本站未接收该类调用或交还真实浏览器控制。"
+      "remaining": "可逐步回放预置调度页面和模拟接管。公开组件从 SDK computer 工具调用复原操作、指针轨迹与当前页面；本站未接收该类调用或交还真实浏览器控制。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-recovery",
@@ -3405,7 +3635,8 @@
         "run-recovery"
       ],
       "section": "Progress",
-      "remaining": "IndexedDB 检查点支持改目的地、接着执行、过期重启，并对并发投递去重。公开卡片还可由 SDK 消息中的工具步骤生成；本站目前限定印刷派送，输入常显，尚未提供通用的原位 Change input 与 SDK 步骤映射。"
+      "remaining": "IndexedDB 检查点支持改目的地、接着执行、过期重启，并对并发投递去重。公开卡片还可由 SDK 消息中的工具步骤生成；本站目前限定印刷派送，输入常显，尚未提供通用的原位 Change input 与 SDK 步骤映射。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-run-tree",
@@ -3417,7 +3648,8 @@
         "agent-run-tree"
       ],
       "section": "Progress",
-      "remaining": "可展开嵌套代理、步骤、耗时、tokens 与状态并回放示例。公开说明的并行代理实时更新及 SDK tool parts 到树节点的映射仍待验证，外部监控平台不属于组件本身。"
+      "remaining": "可展开嵌套代理、步骤、耗时、tokens 与状态并回放示例。公开说明的并行代理实时更新及 SDK tool parts 到树节点的映射仍待验证，外部监控平台不属于组件本身。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-card",
@@ -3440,7 +3672,8 @@
         "localIds": [
           "free-tool-call-card"
         ]
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-inbox",
@@ -3452,7 +3685,8 @@
         "agent-inbox"
       ],
       "section": "Inbox",
-      "remaining": "已有优先排序、状态圈、多选、归档及搁置。待补七个列表快捷键、单独标已读、定时/下次代理回复时唤醒，以及从 AI SDK chat 推导状态与进度。"
+      "remaining": "已有优先排序、状态圈、多选、归档及搁置。待补七个列表快捷键、单独标已读、定时/下次代理回复时唤醒，以及从 AI SDK chat 推导状态与进度。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-thread",
@@ -3464,7 +3698,8 @@
         "agent-thread"
       ],
       "section": "Inbox",
-      "remaining": "有本地对话线、可展开工具样例、回复和内联审批。待接收实际 AI SDK messages/addToolApprovalResponse，并根据状态提供进度、耗时与 Stop/Review/Retry。"
+      "remaining": "有本地对话线、可展开工具样例、回复和内联审批。待接收实际 AI SDK messages/addToolApprovalResponse，并根据状态提供进度、耗时与 Stop/Review/Retry。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inbox-views",
@@ -3476,7 +3711,8 @@
         "inbox-views"
       ],
       "section": "Inbox",
-      "remaining": "状态和代理视图的数量取自同一列表，筛选随变更更新。待只在确有待处理时给计数使用橙色强调。"
+      "remaining": "状态和代理视图的数量取自同一列表，筛选随变更更新。待只在确有待处理时给计数使用橙色强调。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/waiting-on",
@@ -3488,7 +3724,8 @@
         "waiting-on"
       ],
       "section": "Inbox",
-      "remaining": "有优先打开、建议/文字回答、倒计时和撤销。待给撤销配置有效期、将等待他人项目折成一行，并从 input-available 工具接收问题、以 addToolOutput 回答。"
+      "remaining": "有优先打开、建议/文字回答、倒计时和撤销。待给撤销配置有效期、将等待他人项目折成一行，并从 input-available 工具接收问题、以 addToolOutput 回答。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ask-and-wait",
@@ -3500,7 +3737,8 @@
         "ask-and-wait"
       ],
       "section": "Inbox",
-      "remaining": "有发问后折叠、收件者、时钟、答复和到期。待在临近截止时改为剩余倒计时、为收到答复绘制完成标记，并接入等待中的 AI SDK 工具状态。"
+      "remaining": "有发问后折叠、收件者、时钟、答复和到期。待在临近截止时改为剩余倒计时、为收到答复绘制完成标记，并接入等待中的 AI SDK 工具状态。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inbox-screen",
@@ -3512,7 +3750,8 @@
         "inbox-screen"
       ],
       "section": "Inbox",
-      "remaining": "有离开摘要、三栏、共享列表计数和对话内审批。待让各线程接收 useChat 的 messages/addToolApprovalResponse，并由实际消息更新列表及审批结果。"
+      "remaining": "有离开摘要、三栏、共享列表计数和对话内审批。待让各线程接收 useChat 的 messages/addToolApprovalResponse，并由实际消息更新列表及审批结果。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/file-import",
@@ -3524,7 +3763,8 @@
         "file-import"
       ],
       "section": "Bulk runs",
-      "remaining": "已验证 CSV、TSV、JSON、真实多表 XLSX、分隔符和编码选择、坏文件重试。待自动推断表头所在行及列类型，并为猜测编码、乱码和不规则行提供逐项修复建议。本站 XLSX 解析使用工作簿库。"
+      "remaining": "已验证 CSV、TSV、JSON、真实多表 XLSX、分隔符和编码选择、坏文件重试。待自动推断表头所在行及列类型，并为猜测编码、乱码和不规则行提供逐项修复建议。本站 XLSX 解析使用工作簿库。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/column-mapper",
@@ -3536,7 +3776,8 @@
         "column-mapper"
       ],
       "section": "Bulk runs",
-      "remaining": "已验证表头别名、邮件值推断和手动映射预设。待逐列显示模型匹配置信度、样本值与原因，流式返回结构化匹配，并提供可复用的 Output.object schema 和提示。"
+      "remaining": "已验证表头别名、邮件值推断和手动映射预设。待逐列显示模型匹配置信度、样本值与原因，流式返回结构化匹配，并提供可复用的 Output.object schema 和提示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/import-review",
@@ -3548,7 +3789,8 @@
         "import-review"
       ],
       "section": "Bulk runs",
-      "remaining": "已验证重复合并、修改、排除、JSON 下载及本机幂等入库。待记录每项自动清理并可单独撤销、Enter 跳下一处、模型建议修复，以及分别导出纳入与跳过的 CSV。"
+      "remaining": "已验证重复合并、修改、排除、JSON 下载及本机幂等入库。待记录每项自动清理并可单独撤销、Enter 跳下一处、模型建议修复，以及分别导出纳入与跳过的 CSV。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/enrichment-grid",
@@ -3560,7 +3802,8 @@
         "enrichment-grid"
       ],
       "section": "Bulk runs",
-      "remaining": "已验证逐单元异步处理、可暂停/刷新恢复、定向重试和保留人工覆盖。待支持大表虚拟滚动、方向键导航和复制、并排多 AI 列，以及消费 SDK 自定义数据流。"
+      "remaining": "已验证逐单元异步处理、可暂停/刷新恢复、定向重试和保留人工覆盖。待支持大表虚拟滚动、方向键导航和复制、并排多 AI 列，以及消费 SDK 自定义数据流。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-column-create",
@@ -3572,7 +3815,8 @@
         "ai-column-create"
       ],
       "section": "Bulk runs",
-      "remaining": "已接入任意提示与本地 Gateway 的前三行试跑。待补多列 {{Column}} 占位符补全和未知列提示、按列配置模型与文本/数字/布尔/枚举输出类型。"
+      "remaining": "已接入任意提示与本地 Gateway 的前三行试跑。待补多列 {{Column}} 占位符补全和未知列提示、按列配置模型与文本/数字/布尔/枚举输出类型。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-estimate",
@@ -3584,7 +3828,8 @@
         "run-estimate"
       ],
       "section": "Bulk runs",
-      "remaining": "样本费用、上下限、串行时间、可容纳行数及本地补足余额均已验证。真实并发调度时长和实际付费账户的充值不在本地演示范围。"
+      "remaining": "样本费用、上下限、串行时间、可容纳行数及本地补足余额均已验证。真实并发调度时长和实际付费账户的充值不在本地演示范围。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cell-inspector",
@@ -3596,7 +3841,8 @@
         "cell-inspector"
       ],
       "section": "Bulk runs",
-      "remaining": "已验证来源、状态、十条本标签历史、手动覆盖和重新运行。待从 SDK 结果展示真实引用、推理与 token/费用，显示提示中的行值并支持 J/K 切行及枚举编辑。"
+      "remaining": "已验证来源、状态、十条本标签历史、手动覆盖和重新运行。待从 SDK 结果展示真实引用、推理与 token/费用，显示提示中的行值并支持 J/K 切行及枚举编辑。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-gate",
@@ -3608,7 +3854,8 @@
         "agent-gate"
       ],
       "section": "Approvals",
-      "remaining": "八类关卡有独立样例选择和结果。待分页呈现问题组，并为计划、评分卡、机密、连接、交接及定时运行呈现各自专用的输入与确认内容。"
+      "remaining": "八类关卡有独立样例选择和结果。待分页呈现问题组，并为计划、评分卡、机密、连接、交接及定时运行呈现各自专用的输入与确认内容。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/decision-inbox",
@@ -3620,7 +3867,8 @@
         "decision-inbox"
       ],
       "section": "Approvals",
-      "remaining": "已有聚焦单项、参数、风险、剩余量、批准与拒绝理由。待补 SDK 工具审批 ID 与批准/拒绝响应的输入输出映射。真实身份服务并非该展示组件必需。"
+      "remaining": "已有聚焦单项、参数、风险、剩余量、批准与拒绝理由。待补 SDK 工具审批 ID 与批准/拒绝响应的输入输出映射。真实身份服务并非该展示组件必需。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-approval",
@@ -3632,13 +3880,14 @@
         "approval-queue"
       ],
       "section": "Approvals",
-      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
+      "remaining": "早期队列已有计时、快捷键、拒绝理由、可编辑参数及决定记录，账号模式已验收幂等执行。公开展示要求直接读取一个 SDK 待审批工具调用并在对话内折叠为单行结果；此直接适配和折叠状态尚需验收。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
           "remaining": "静态 Pages 在设备 IndexedDB 中执行样例工具；跨设备使用已验收的 Commonroom/SQLite 服务。第三方工具执行和生产托管仍待接入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/generative-form",
@@ -3650,7 +3899,8 @@
         "generative-form"
       ],
       "section": "Approvals",
-      "remaining": "已有两个示例渐次填入字段、人工校正和提交。待以实际 useObject 流驱动，按 JSON Schema 或抵达字段泛化表单并保留用户修正。"
+      "remaining": "已有两个示例渐次填入字段、人工校正和提交。待以实际 useObject 流驱动，按 JSON Schema 或抵达字段泛化表单并保留用户修正。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/edit-before-run",
@@ -3663,13 +3913,14 @@
         "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "自有工具已验证编辑参数、确认并执行。公开契约要求直接接收 AI SDK tool part 并返回编辑后输入与逐项差异；该入口当前以本地字段配置和表单回调驱动。对接第三方业务工具不是本项前提。",
+      "remaining": "approval-queue 与 edit-before-run 均可改自有工具参数并执行，后者支持用户/账号工作区表单。公开要求从 AI SDK tool part 接收提议并返回编辑后输入与逐项差异；现以本地字段和回调驱动，仍缺直接适配器。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "1360px 桌面和 390px 手机 Chromium 实测，拥有者两个标签和另一个已授权编辑者在同一请求上同时点击批准，三个会话返回同一决定，数据库只有一个工具文档。陈旧反向决定冲突；回执与拒绝理由、决定人和时间在刷新、数据库重开后可读。读者只读，独立账户拒绝访问。现有 Commonroom / SQLite 事务经中途失败注入验证回滚。设备场景、计时和归档继续通过。",
           "remaining": "静态 Pages 在设备 IndexedDB 中执行样例工具；跨设备使用已验收的 Commonroom/SQLite 服务。第三方工具执行和生产托管仍待接入。"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/guardrail-notice",
@@ -3681,7 +3932,8 @@
         "guardrail-notice"
       ],
       "section": "Approvals",
-      "remaining": "有各类拦截通知、证据和复核/继续操作。待从 AI SDK data parts 读取被拦截或已更改的具体内容与替代物，并用简短文案显示。"
+      "remaining": "有各类拦截通知、证据和复核/继续操作。待从 AI SDK data parts 读取被拦截或已更改的具体内容与替代物，并用简短文案显示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/schedule-card",
@@ -3693,7 +3945,8 @@
         "schedule-card"
       ],
       "section": "Approvals",
-      "remaining": "已实现按时区算下次任务、暂停恢复、手动运行及本地历史。仍需按公开契约验证实时倒数、可擦选的历史运行条，以及从 SDK 消息读取运行结果；后台调度执行并非卡片契约。"
+      "remaining": "已实现按时区算下次任务、暂停恢复、手动运行及本地历史。仍需按公开契约验证实时倒数、可擦选的历史运行条，以及从 SDK 消息读取运行结果；后台调度执行并非卡片契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-plan",
@@ -3705,7 +3958,8 @@
         "agent-plan"
       ],
       "section": "Approvals",
-      "remaining": "可先改步骤再批准，将同一列表切换为运行状态并续跑失败项。待计量逐步耗时，并将 AI SDK tool parts 与对应步骤状态、重试衔接。"
+      "remaining": "可先改步骤再批准，将同一列表切换为运行状态并续跑失败项。待计量逐步耗时，并将 AI SDK tool parts 与对应步骤状态、重试衔接。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cursor-questions-panel",
@@ -3717,7 +3971,8 @@
         "cursor-questions-panel"
       ],
       "section": "Approvals",
-      "remaining": "支持逐题键盘操作、单选、多选、输入及汇总。待从 AI SDK tool call 读入问题，并把汇总答案以文本形式回传。"
+      "remaining": "支持逐题键盘操作、单选、多选、输入及汇总。待从 AI SDK tool call 读入问题，并把汇总答案以文本形式回传。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/line-items",
@@ -3729,7 +3984,8 @@
         "line-items"
       ],
       "section": "Results",
-      "remaining": "已支持行编辑、增加/删除、税额、总计和确认。公开的 useObject 流式数组行到达、字段逐步补齐并过渡到可编辑状态仍缺；支付结算不是该组件的公开职责。"
+      "remaining": "已支持行编辑、增加/删除、税额、总计和确认。公开的 useObject 流式数组行到达、字段逐步补齐并过渡到可编辑状态仍缺；支付结算不是该组件的公开职责。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/artifact-panel",
@@ -3741,7 +3997,8 @@
         "artifact-panel"
       ],
       "section": "Results",
-      "remaining": "已有文档、代码和图表视图、版本、复制及下载；原站还描述了带语法高亮的代码、图表对应的数据表、全屏及从 AI SDK 工具输入实时更新。现有固定两版示例尚未覆盖这些入口。"
+      "remaining": "已有文档、代码和图表视图、版本、复制及下载；原站还描述了带语法高亮的代码、图表对应的数据表、全屏及从 AI SDK 工具输入实时更新。现有固定两版示例尚未覆盖这些入口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/live-preview",
@@ -3753,7 +4010,8 @@
         "live-preview"
       ],
       "section": "Results",
-      "remaining": "已有沙箱中实际渲染的示例、重载及模拟修复。尚缺从 AI SDK 消息读取 HTML 或加载沙箱应用 URL、采集运行时错误、接收外部构建错误并以统一回调将错误送回模型。"
+      "remaining": "已有沙箱中实际渲染的示例、重载及模拟修复。尚缺从 AI SDK 消息读取 HTML 或加载沙箱应用 URL、采集运行时错误、接收外部构建错误并以统一回调将错误送回模型。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-table-result",
@@ -3765,7 +4023,8 @@
         "data-table-result"
       ],
       "section": "Results",
-      "remaining": "现有派遣表可筛选、排序、展开、查看 SQL 和复制/下载 CSV；尚缺读取任意 SDK 查询工具 part、从返回行推断列类型及区别真实上游截断和本站只展示部分行。执行云数据库本身不是此展示组件的公开要求。"
+      "remaining": "现有派遣表可筛选、排序、展开、查看 SQL 和复制/下载 CSV；尚缺读取任意 SDK 查询工具 part、从返回行推断列类型及区别真实上游截断和本站只展示部分行。执行云数据库本身不是此展示组件的公开要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chart-result",
@@ -3777,7 +4036,8 @@
         "chart-result"
       ],
       "section": "Results",
-      "remaining": "示例 Canvas 覆盖折线、面积、柱形、条形、饼图，支持切表格。公开入口还要求读取 SDK 工具数据、从行判断图型，并展示由数据支持的一句结论；当前使用固定序列和固定标签。"
+      "remaining": "示例 Canvas 覆盖折线、面积、柱形、条形、饼图，支持切表格。公开入口还要求读取 SDK 工具数据、从行判断图型，并展示由数据支持的一句结论；当前使用固定序列和固定标签。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-map-itinerary-tool",
@@ -3789,7 +4049,8 @@
         "claude-map-itinerary-tool"
       ],
       "section": "Results",
-      "remaining": "已有每日行程、选站、照片、缩放、导入 GeoJSON、可选实景底图和道路路由；公开卡片默认并排铺开逐日地点照片与 Leaflet 真实地图。本站默认原创 Canvas 地形，外部底图另开，尚待统一公开布局和行程工具输出接入。"
+      "remaining": "已有每日行程、选站、照片、缩放、导入 GeoJSON、可选实景底图和道路路由；公开卡片默认并排铺开逐日地点照片与 Leaflet 真实地图。本站默认原创 Canvas 地形，外部底图另开，尚待统一公开布局和行程工具输出接入。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-recipe-tool",
@@ -3801,7 +4062,8 @@
         "claude-recipe-tool"
       ],
       "section": "Results",
-      "remaining": "已浏览器实测食谱图片轮播、份量和公制换算、复制、打印及步骤倒计时。三张原创食物画面组成双图轮播，窄卡内配料和步骤纵向排列。会员态的工具数据格式与步骤细节未观察。"
+      "remaining": "已浏览器实测食谱图片轮播、份量和公制换算、复制、打印及步骤倒计时。三张原创食物画面组成双图轮播，窄卡内配料和步骤纵向排列。会员态的工具数据格式与步骤细节未观察。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-text-tool",
@@ -3813,7 +4075,8 @@
         "claude-text-tool"
       ],
       "section": "Results",
-      "remaining": "已覆盖草稿切换、独立修改、当前版本重置、复制及可选短信链接，支持从工具输出传入命名文案。原站使用轻量文本区域和内嵌操作，私有字体、间距和系统短信应用的最终打开状态未验收。"
+      "remaining": "已覆盖草稿切换、独立修改、当前版本重置、复制及可选短信链接，支持从工具输出传入命名文案。原站使用轻量文本区域和内嵌操作，私有字体、间距和系统短信应用的最终打开状态未验收。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-email-tool",
@@ -3825,7 +4088,8 @@
         "claude-email-tool"
       ],
       "section": "Results",
-      "remaining": "已覆盖主题和正文的多个版本、当前版本重置、复制、Gmail compose 和 mailto，使用浏览器读回编码后的 Unicode、换行与特殊字符。原站会员面板细节及登录后的邮箱撰写界面未观察。"
+      "remaining": "已覆盖主题和正文的多个版本、当前版本重置、复制、Gmail compose 和 mailto，使用浏览器读回编码后的 Unicode、换行与特殊字符。原站会员面板细节及登录后的邮箱撰写界面未观察。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-image-search-tool",
@@ -3837,7 +4101,8 @@
         "claude-image-search-tool"
       ],
       "section": "Results",
-      "remaining": "已支持 image_search 结果或 AI SDK 工具消息、域名与可选 favicon、拼贴、带键盘导航的灯箱、原文链接。公开首屏为同一搜索的网页结果，本站首屏采用三张自有图片，额外网络来源需提供对应结果数据。"
+      "remaining": "已支持 image_search 结果或 AI SDK 工具消息、域名与可选 favicon、拼贴、带键盘导航的灯箱、原文链接。公开首屏为同一搜索的网页结果，本站首屏采用三张自有图片，额外网络来源需提供对应结果数据。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/file-diff",
@@ -3849,7 +4114,8 @@
         "file-diff"
       ],
       "section": "Code",
-      "remaining": "文本 unified diff 导入、多文件、行号、折叠及接受导出已验。公开说明还包含词级高亮、固定行号、Shiki 着色和拒绝操作；读取远端仓库不是此前端组件前提。"
+      "remaining": "文本 unified diff 导入、多文件、行号、折叠及接受导出已验。公开说明还包含词级高亮、固定行号、Shiki 着色和拒绝操作；读取远端仓库不是此前端组件前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terminal-result",
@@ -3861,7 +4127,8 @@
         "terminal-result"
       ],
       "section": "Code",
-      "remaining": "本站展示命令、退出码、可展开输出和固定回放耗时。尚缺来自 AI SDK 工具 part 的输出、运行时实时计时、ANSI 颜色和长输出仅保留末行的折叠状态；失败项默认展开需保持。"
+      "remaining": "本站展示命令、退出码、可展开输出和固定回放耗时。尚缺来自 AI SDK 工具 part 的输出、运行时实时计时、ANSI 颜色和长输出仅保留末行的折叠状态；失败项默认展开需保持。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/test-run-result",
@@ -3873,7 +4140,8 @@
         "test-run-result"
       ],
       "section": "Code",
-      "remaining": "现可直接执行本站断言，查看失败、期望及实际值。尚缺 Jest/Vitest JSON 与 SDK tool parts 导入，以及逐条 Fix 回调交付可直接给代理的提示。替用户修改外部项目并非该组件契约。"
+      "remaining": "现可直接执行本站断言，查看失败、期望及实际值。尚缺 Jest/Vitest JSON 与 SDK tool parts 导入，以及逐条 Fix 回调交付可直接给代理的提示。替用户修改外部项目并非该组件契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/commit-history",
@@ -3885,7 +4153,8 @@
         "commit-history"
       ],
       "section": "Code",
-      "remaining": "已有分支、合并筛选、展开条目及可选 GitHub 历史读取。公开图仍要求弧形合并轨道、文件芯片完整路径提示、复制 SHA、增删 diff 统计、Committing 过渡和 SDK Git 工具消息绑定。"
+      "remaining": "已有分支、合并筛选、展开条目及可选 GitHub 历史读取。公开图仍要求弧形合并轨道、文件芯片完整路径提示、复制 SHA、增删 diff 统计、Committing 过渡和 SDK Git 工具消息绑定。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/command-bar",
@@ -3897,7 +4166,8 @@
         "command-bar"
       ],
       "section": "App shell",
-      "remaining": "已有内联与模态搜索、资源过滤及方向键导航。还需全局 ⌘/Ctrl+K、内联询问助手、带上下文继续聊天及 AI SDK useChat 对接。"
+      "remaining": "已有内联与模态搜索、资源过滤及方向键导航。还需全局 ⌘/Ctrl+K、内联询问助手、带上下文继续聊天及 AI SDK useChat 对接。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/channel-tree",
@@ -3909,7 +4179,8 @@
         "channel-tree"
       ],
       "section": "App shell",
-      "remaining": "已有分组折叠、过滤、选择和标记已读。待补提及置顶、路径跳转或创建、方向键树导航、无未读时显示活跃代理及 AI SDK 元数据计数。"
+      "remaining": "已有分组折叠、过滤、选择和标记已读。待补提及置顶、路径跳转或创建、方向键树导航、无未读时显示活跃代理及 AI SDK 元数据计数。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/app-sidebar",
@@ -3921,7 +4192,8 @@
         "app-sidebar"
       ],
       "section": "App shell",
-      "remaining": "已复核新建聊天、搜索、导航、近期聊天、用量与账户入口。收合时保留图标原位与提示文字；公开说明内无已知演示交互缺口。"
+      "remaining": "已复核新建聊天、搜索、导航、近期聊天、用量与账户入口。收合时保留图标原位与提示文字；公开说明内无已知演示交互缺口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-layout",
@@ -3933,7 +4205,8 @@
         "chat-layout"
       ],
       "section": "App shell",
-      "remaining": "已复核桌面拖动分隔线、双击复位、键盘调节、窄屏导航和笔记覆层。隐藏或换屏时原笔记节点及预览状态保留；公开说明内无已知演示交互缺口。"
+      "remaining": "已复核桌面拖动分隔线、双击复位、键盘调节、窄屏导航和笔记覆层。隐藏或换屏时原笔记节点及预览状态保留；公开说明内无已知演示交互缺口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-center",
@@ -3945,7 +4218,8 @@
         "notification-center"
       ],
       "section": "Notifications",
-      "remaining": "已验证本地质量/审计事件、日期分组、队列、已读/归档/撤销与跨页恢复。公开契约还需审批/提及等不同待办类型、只看需处理事件、滚动分页和 AI SDK activityFromChat 适配。"
+      "remaining": "已验证本地质量/审计事件、日期分组、队列、已读/归档/撤销与跨页恢复。公开契约还需审批/提及等不同待办类型、只看需处理事件、滚动分页和 AI SDK activityFromChat 适配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-preferences",
@@ -3957,7 +4231,8 @@
         "notification-preferences"
       ],
       "section": "Notifications",
-      "remaining": "已验证四列渠道、持久化逐项开关和实际事件路由。待补未配置渠道的设置入口、强制渠道及原因、整列批量开关和服务端路由；外部邮件、Slack、推送仍需授权后投递。"
+      "remaining": "已验证四列渠道、持久化逐项开关和实际事件路由。待补未配置渠道的设置入口、强制渠道及原因、整列批量开关和服务端路由；外部邮件、Slack、推送仍需授权后投递。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-channels",
@@ -3969,7 +4244,8 @@
         "notification-channels"
       ],
       "section": "Notifications",
-      "remaining": "当前验证、连接和测试是本地状态。待补按下后才请求浏览器权限、被拒时的解除说明、各就绪渠道独立测试，以及实际验证邮件和 Slack 私信连接。"
+      "remaining": "当前验证、连接和测试是本地状态。待补按下后才请求浏览器权限、被拒时的解除说明、各就绪渠道独立测试，以及实际验证邮件和 Slack 私信连接。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quiet-hours",
@@ -3981,7 +4257,8 @@
         "quiet-hours"
       ],
       "section": "Notifications",
-      "remaining": "已验证小时暂停、IANA 周期、跨夜/DST、质量告警例外和批量释放。公开契约另含到明日/周一的快捷暂停、审批事件豁免，以及关闭标签时仍会执行的服务端调度。"
+      "remaining": "已验证小时暂停、IANA 周期、跨夜/DST、质量告警例外和批量释放。公开契约另含到明日/周一的快捷暂停、审批事件豁免，以及关闭标签时仍会执行的服务端调度。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/email-unsubscribe",
@@ -3993,7 +4270,8 @@
         "email-unsubscribe"
       ],
       "section": "Notifications",
-      "remaining": "已有免登录本地退订、撤销、降频、全部停用、过期和设置入口。待补由新链接实际应用对应邮件类别，以及请求失败的反馈和恢复。"
+      "remaining": "已有免登录本地退订、撤销、降频、全部停用、过期和设置入口。待补由新链接实际应用对应邮件类别，以及请求失败的反馈和恢复。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/away-digest",
@@ -4005,7 +4283,8 @@
         "away-digest"
       ],
       "section": "Notifications",
-      "remaining": "已有审批优先、完成项折叠、按项跳转与关闭。仍需接收通知中心 ActivityEvent，按上次离开时间筛选并在持久已读记录后避免重复展示。"
+      "remaining": "已有审批优先、完成项折叠、按项跳转与关闭。仍需接收通知中心 ActivityEvent，按上次离开时间筛选并在持久已读记录后避免重复展示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notify-when-done",
@@ -4017,7 +4296,8 @@
         "notify-when-done"
       ],
       "section": "Notifications",
-      "remaining": "已有运行倒计时与标签标题提示。待补复用上次渠道选择、浏览器/邮件/Slack 菜单、需要时才请求权限、页面隐藏时发系统通知，以及从 useChat 状态驱动。"
+      "remaining": "已有运行倒计时与标签标题提示。待补复用上次渠道选择、浏览器/邮件/Slack 菜单、需要时才请求权限、页面隐藏时发系统通知，以及从 useChat 状态驱动。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-finished-toast",
@@ -4029,7 +4309,8 @@
         "run-finished-toast"
       ],
       "section": "Notifications",
-      "remaining": "已有完成、失败、待审批状态和结果入口。同时结束的运行仍拆成多个提示，待补原位合并计数、避免重复触发及从运行列表驱动的调用接口。"
+      "remaining": "已有完成、失败、待审批状态和结果入口。同时结束的运行仍拆成多个提示，待补原位合并计数、避免重复触发及从运行列表驱动的调用接口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/email-layout",
@@ -4041,7 +4322,8 @@
         "email-layout"
       ],
       "section": "Notifications",
-      "remaining": "已有品牌区、消息卡片、指标、动作和设置/退订链接。待补可复用的邮件内容部件、发送原因、内联样式 HTML 与 Gmail/Outlook、支持客户端的暗色渲染验收。"
+      "remaining": "已有品牌区、消息卡片、指标、动作和设置/退订链接。待补可复用的邮件内容部件、发送原因、内联样式 HTML 与 Gmail/Outlook、支持客户端的暗色渲染验收。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/connector-setup",
@@ -4053,7 +4335,8 @@
         "connector-setup"
       ],
       "section": "Onboarding",
-      "remaining": "已有逐项连接、受限来源提示和样例问答。待补登录与读取进度、失败原因、可始终跳过、AI SDK 数据片段驱动与 activeTools 输出。"
+      "remaining": "已有逐项连接、受限来源提示和样例问答。待补登录与读取进度、失败原因、可始终跳过、AI SDK 数据片段驱动与 activeTools 输出。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/sign-up-card",
@@ -4065,7 +4348,8 @@
         "sign-up-card"
       ],
       "section": "Onboarding",
-      "remaining": "已有提供商按钮、邮箱输入、验证码和待发消息示例。待补上次登录方式提示、常见邮箱误写纠正、打开收件箱、验证码自动填充及登录后恢复发送 AI SDK 消息。"
+      "remaining": "已有提供商按钮、邮箱输入、验证码和待发消息示例。待补上次登录方式提示、常见邮箱误写纠正、打开收件箱、验证码自动填充及登录后恢复发送 AI SDK 消息。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/role-goal-picker",
@@ -4077,7 +4361,8 @@
         "role-goal-picker"
       ],
       "section": "Onboarding",
-      "remaining": "已有角色、目标两步及本地保存。目标清单尚不随角色改变，仍需组合后的设置预览、接收 AI SDK 流式目标并返回模型指示。"
+      "remaining": "已有角色、目标两步及本地保存。目标清单尚不随角色改变，仍需组合后的设置预览、接收 AI SDK 流式目标并返回模型指示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/setup-checklist",
@@ -4089,7 +4374,8 @@
         "setup-checklist"
       ],
       "section": "Onboarding",
-      "remaining": "已有逐步展开、重试和进度。待补从真实 AI SDK 消息/工具调用自动勾选、完成后自动离开，以及避免已完成清单重新出现。"
+      "remaining": "已有逐步展开、重试和进度。待补从真实 AI SDK 消息/工具调用自动勾选、完成后自动离开，以及避免已完成清单重新出现。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terms-consent",
@@ -4101,7 +4387,8 @@
         "terms-consent"
       ],
       "section": "Onboarding",
-      "remaining": "已有使用提示、工作区训练策略、年龄确认和同意。待补条款链接、可选年龄门槛、按版本仅展示修订差异并重新同意，以及模态展示。"
+      "remaining": "已有使用提示、工作区训练策略、年龄确认和同意。待补条款链接、可选年龄门槛、按版本仅展示修订差异并重新同意，以及模态展示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-whats-new-dialog",
@@ -4113,7 +4400,8 @@
         "openai-whats-new-dialog"
       ],
       "section": "Onboarding",
-      "remaining": "已有自制主视觉、多步说明、下一步与完成的对话框。公开介绍未要求发布受众服务；互动契约在本地可演示。"
+      "remaining": "已有自制主视觉、多步说明、下一步与完成的对话框。公开介绍未要求发布受众服务；互动契约在本地可演示。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-create",
@@ -4125,7 +4413,8 @@
         "workspace-create"
       ],
       "section": "Onboarding",
-      "remaining": "已有名称、地址格式和本地保留名检查。仍需在手动改址前由名称派生地址、冲突时给出可用替代、实时可用性以及根据企业邮箱显示加入开关。"
+      "remaining": "已有名称、地址格式和本地保留名检查。仍需在手动改址前由名称派生地址、冲突时给出可用替代、实时可用性以及根据企业邮箱显示加入开关。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invite-accept",
@@ -4137,7 +4426,8 @@
         "invite-accept"
       ],
       "section": "Onboarding",
-      "remaining": "可核验签入账号、一次性代码、撤销/过期/已用状态；本机接受先写入持久名册，再显示可刷新恢复的成功状态。公开图的邀请者资料与工作区标识需进一步逐状态对照。"
+      "remaining": "可核验签入账号、一次性代码、撤销/过期/已用状态；本机接受先写入持久名册，再显示可刷新恢复的成功状态。公开图的邀请者资料与工作区标识需进一步逐状态对照。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/whats-new",
@@ -4149,7 +4439,8 @@
         "whats-new"
       ],
       "section": "Onboarding",
-      "remaining": "已有变更清单、打开与持久关闭。待补带主图的单条发布公告、逐版本已读与菜单未读点、可复用 seen 状态以及模态版本。"
+      "remaining": "已有变更清单、打开与持久关闭。待补带主图的单条发布公告、逐版本已读与菜单未读点、可复用 seen 状态以及模态版本。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-controls",
@@ -4161,7 +4452,8 @@
         "data-controls"
       ],
       "section": "Personalization",
-      "remaining": "已有训练和历史开关、JSON 导出及确认删除。待补输入指定词后删除、保存失败回滚、从 AI SDK 消息构造导出及把所选偏好用于实际 SDK 请求。"
+      "remaining": "已有训练和历史开关、JSON 导出及确认删除。待补输入指定词后删除、保存失败回滚、从 AI SDK 消息构造导出及把所选偏好用于实际 SDK 请求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/memory-manager",
@@ -4173,7 +4465,8 @@
         "memory-manager"
       ],
       "section": "Personalization",
-      "remaining": "已有分组、新增、编辑和删除。本入口尚缺记忆来源查看、删除后撤销，以及从 AI SDK 工具调用读取记忆。"
+      "remaining": "已有分组、新增、编辑和删除。本入口尚缺记忆来源查看、删除后撤销，以及从 AI SDK 工具调用读取记忆。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/scheduled-tasks",
@@ -4185,7 +4478,8 @@
         "scheduled-tasks"
       ],
       "section": "Personalization",
-      "remaining": "已有周期、暂停和失败重试。待补每项下次运行时间、最早即将运行项目的摘要、具体失败原因，以及从 AI SDK 消息读取上次结果。"
+      "remaining": "已有周期、暂停和失败重试。待补每项下次运行时间、最早即将运行项目的摘要、具体失败原因，以及从 AI SDK 消息读取上次结果。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/custom-instructions",
@@ -4197,7 +4491,8 @@
         "custom-instructions"
       ],
       "section": "Personalization",
-      "remaining": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。"
+      "remaining": "保存、暂停、恢复、编译设置与可选模型试答已可用。公开交互还包含输入时立即改写示例、建议 chip 可双向切换；当前示例读已保存值，chip 添加后禁用。还需把编译文本作为 SDK instructions 接口输入验收。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-library",
@@ -4209,7 +4504,8 @@
         "skill-library"
       ],
       "section": "Extensions",
-      "remaining": "已有搜索、发现、添加、启停和详情。待补按创建者分组、原位展开、自动/按需策略、更新与移除、首次发现引导及模型 instructions 输出。"
+      "remaining": "已有搜索、发现、添加、启停和详情。待补按创建者分组、原位展开、自动/按需策略、更新与移除、首次发现引导及模型 instructions 输出。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-detail",
@@ -4221,7 +4517,8 @@
         "skill-detail"
       ],
       "section": "Extensions",
-      "remaining": "已有版本、工具与文件示例及启停。待补从 SKILL.md 读取允许工具、信任边界与触发说明，并标出可运行的文件。"
+      "remaining": "已有版本、工具与文件示例及启停。待补从 SKILL.md 读取允许工具、信任边界与触发说明，并标出可运行的文件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/extension-directory",
@@ -4233,7 +4530,8 @@
         "extension-directory"
       ],
       "section": "Extensions",
-      "remaining": "已有分类过滤及本地添加/移除。待补显示添加进度、失败重试和将已安装扩展转换为 AI SDK activeTools。标识使用独立视觉。"
+      "remaining": "已有分类过滤及本地添加/移除。待补显示添加进度、失败重试和将已安装扩展转换为 AI SDK activeTools。标识使用独立视觉。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invite-members",
@@ -4245,7 +4543,8 @@
         "invite-members"
       ],
       "section": "Team",
-      "remaining": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。"
+      "remaining": "本机与登录服务的邀请交付已验证，公开画面已对照。实际邮件投递仍需账号邮件服务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/members-table",
@@ -4257,7 +4556,8 @@
         "members-table"
       ],
       "section": "Team",
-      "remaining": "同页展示活跃成员、活动时间及待处理邀请，能改角色、续邀、撤销和保护最后一位所有者。角色与移除操作目前分为两个控件，公开图将操作集中在行菜单。"
+      "remaining": "同页展示活跃成员、活动时间及待处理邀请，能改角色、续邀、撤销和保护最后一位所有者。角色与移除操作目前分为两个控件，公开图将操作集中在行菜单。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/access-request",
@@ -4269,7 +4569,8 @@
         "access-request"
       ],
       "section": "Team",
-      "remaining": "申请人与指定所有者在真实账户服务完成权限申请、批准或带理由拒绝。需从 useChat 实际的权限错误预填所需操作并自动送到决策收件箱。"
+      "remaining": "申请人与指定所有者在真实账户服务完成权限申请、批准或带理由拒绝。需从 useChat 实际的权限错误预填所需操作并自动送到决策收件箱。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-switcher",
@@ -4281,7 +4582,8 @@
         "workspace-switcher"
       ],
       "section": "Team",
-      "remaining": "按键选择、建立及加入工作区后会切换成员与策略数据，账号权限也用于过滤可选空间。尚需在变更失败时验证界面的乐观切换与回滚。"
+      "remaining": "按键选择、建立及加入工作区后会切换成员与策略数据，账号权限也用于过滤可选空间。尚需在变更失败时验证界面的乐观切换与回滚。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/profile-settings",
@@ -4293,7 +4595,8 @@
         "profile-settings"
       ],
       "section": "Account",
-      "remaining": "已有姓名、邮箱、时区、语言与头像预览。待补失焦保存、新邮箱验证后生效、设备时区切换提示与实际可复用的 profileInstructions 输出。"
+      "remaining": "已有姓名、邮箱、时区、语言与头像预览。待补失焦保存、新邮箱验证后生效、设备时区切换提示与实际可复用的 profileInstructions 输出。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/account-security",
@@ -4305,7 +4608,8 @@
         "account-security"
       ],
       "section": "Account",
-      "remaining": "已有样例登录方式、两步验证和最后一种方式不可移除。恢复码目前可重复显示，待补仅展示一次、Authenticator/通行密钥的真实路径及优先呈现工作区保护缺口。"
+      "remaining": "已有样例登录方式、两步验证和最后一种方式不可移除。恢复码目前可重复显示，待补仅展示一次、Authenticator/通行密钥的真实路径及优先呈现工作区保护缺口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/device-sessions",
@@ -4317,7 +4621,8 @@
         "device-sessions"
       ],
       "section": "Account",
-      "remaining": "已有设备位置、上次活动、本机标记和未识别设备优先。待补其他设备批量退出的再次确认，以及列出用令牌登录的 CLI/MCP 客户端。"
+      "remaining": "已有设备位置、上次活动、本机标记和未识别设备优先。待补其他设备批量退出的再次确认，以及列出用令牌登录的 CLI/MCP 客户端。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/leave-workspace",
@@ -4329,7 +4634,8 @@
         "leave-workspace"
       ],
       "section": "Account",
-      "remaining": "已有唯一所有者交接及二次确认。唯一成员目前走归档示例，待明确离开即删除工作区，并在删除账号前列出聊天、代理及 API 密钥的影响。"
+      "remaining": "已有唯一所有者交接及二次确认。唯一成员目前走归档示例，待明确离开即删除工作区，并在删除账号前列出聊天、代理及 API 密钥的影响。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/checkout-summary",
@@ -4341,7 +4647,8 @@
         "checkout-summary"
       ],
       "section": "Billing",
-      "remaining": "可直接输入或增减席位、切换年/月、展开试用优惠，并逐行核对抵扣、税额、当期应付和续费。浏览器回归下载的估价单保存整数美分；用量附加额按席位固定估算，优惠只识别样例码，仍缺按实际 SDK 用量预测、服务商核码及 Stripe Checkout/Payment Element 交接。封面上的分项和总计结构已相近，本地估价区占画面更宽。"
+      "remaining": "可直接输入或增减席位、切换年/月、展开试用优惠，并逐行核对抵扣、税额、当期应付和续费。浏览器回归下载的估价单保存整数美分；用量附加额按席位固定估算，优惠只识别样例码，仍缺按实际 SDK 用量预测、服务商核码及 Stripe Checkout/Payment Element 交接。封面上的分项和总计结构已相近，本地估价区占画面更宽。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/upgrade-paywall",
@@ -4353,7 +4660,8 @@
         "upgrade-paywall"
       ],
       "section": "Billing",
-      "remaining": "受限的来源核查操作能打开升级弹窗，保留原始问题，支持按席位/周期重算并对照最近导入的用量。浏览器可验证打开、关闭、预览权限与刷新恢复；缺独立内嵌布局、支付结账跳转、购买结果回写真实账户权限。本地已有半透明遮罩与单方案弹窗，底层仍是原创简报输入界面。"
+      "remaining": "受限的来源核查操作能打开升级弹窗，保留原始问题，支持按席位/周期重算并对照最近导入的用量。浏览器可验证打开、关闭、预览权限与刷新恢复；缺独立内嵌布局、支付结账跳转、购买结果回写真实账户权限。本地已有半透明遮罩与单方案弹窗，底层仍是原创简报输入界面。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/plan-picker",
@@ -4365,7 +4673,8 @@
         "plan-picker"
       ],
       "section": "Billing",
-      "remaining": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。"
+      "remaining": "公开选择和前端报价均已检验，账本使用本地数据。真实支付动作和真实续费金额需相应账单服务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-banner",
@@ -4377,7 +4686,8 @@
         "trial-banner"
       ],
       "section": "Billing",
-      "remaining": "通过模拟日期观察按天、时、分变化和付款方式对紧急色的影响。还需匹配顶栏/侧栏两种布局、展示用量并对照到期后的可见性。"
+      "remaining": "通过模拟日期观察按天、时、分变化和付款方式对紧急色的影响。还需匹配顶栏/侧栏两种布局、展示用量并对照到期后的可见性。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-ended",
@@ -4389,7 +4699,8 @@
         "trial-ended"
       ],
       "section": "Billing",
-      "remaining": "套餐恢复、单次延长、免费路径和取回待发送消息已本地验证。尚需由实际 useChat 的试用到期错误触发这一流程。"
+      "remaining": "套餐恢复、单次延长、免费路径和取回待发送消息已本地验证。尚需由实际 useChat 的试用到期错误触发这一流程。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subscription-status",
@@ -4401,7 +4712,8 @@
         "subscription-status"
       ],
       "section": "Billing",
-      "remaining": "日期、暂停时长、撤回与恢复已经本地测量；当前使用本站账本，需要适配真实或可导入的 Stripe Subscription 对象以验证原站的数据接口。"
+      "remaining": "日期、暂停时长、撤回与恢复已经本地测量；当前使用本站账本，需要适配真实或可导入的 Stripe Subscription 对象以验证原站的数据接口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/downgrade-impact",
@@ -4413,7 +4725,8 @@
         "downgrade-impact"
       ],
       "section": "Billing",
-      "remaining": "可两次确认缩减计划，选择保留席位并撤回；生效后的实际本地成员与代理权限有回归。还需用 SDK token 回执而非样例执行量汇总超限，并由套餐选择器直接转入影响说明。"
+      "remaining": "可两次确认缩减计划，选择保留席位并撤回；生效后的实际本地成员与代理权限有回归。还需用 SDK token 回执而非样例执行量汇总超限，并由套餐选择器直接转入影响说明。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cancel-flow",
@@ -4425,7 +4738,8 @@
         "cancel-flow"
       ],
       "section": "Billing",
-      "remaining": "理由、匹配报价、日期和撤回均有本地状态验收。其他原因的自由文本仍需模型分类并带回正确的单项挽留选择。"
+      "remaining": "理由、匹配报价、日期和撤回均有本地状态验收。其他原因的自由文本仍需模型分类并带回正确的单项挽留选择。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/share-thread",
@@ -4437,7 +4751,8 @@
         "share-thread"
       ],
       "section": "Collaboration",
-      "remaining": "已有消息截断、受众和工具/文件开关及 JSON 快照。待补可拖动的截断标记、读者与范围摘要、一键创建并复制分享链接，以及 AI SDK 消息裁剪接口。"
+      "remaining": "已有消息截断、受众和工具/文件开关及 JSON 快照。待补可拖动的截断标记、读者与范围摘要、一键创建并复制分享链接，以及 AI SDK 消息裁剪接口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/multiplayer-thread",
@@ -4449,7 +4764,8 @@
         "multiplayer-thread"
       ],
       "section": "Collaboration",
-      "remaining": "已有按作者发送、排队和移除待发内容。待补实际在线状态、回复流期间自动排队、拖动重排和根据 AI SDK chat status 出队。"
+      "remaining": "已有按作者发送、排队和移除待发内容。待补实际在线状态、回复流期间自动排队、拖动重排和根据 AI SDK chat status 出队。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/handoff-card",
@@ -4461,7 +4777,8 @@
         "handoff-card"
       ],
       "section": "Collaboration",
-      "remaining": "已有交接说明、已做与受阻项及接受操作。待补从 AI SDK partial object 增量更新、展示待决事项，以及接手时把该运行的审批一并转移。"
+      "remaining": "已有交接说明、已做与受阻项及接受操作。待补从 AI SDK partial object 增量更新、展示待决事项，以及接手时把该运行的审批一并转移。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/actor-byline",
@@ -4473,7 +4790,8 @@
         "actor-byline"
       ],
       "section": "Collaboration",
-      "remaining": "已有不同作者类型及归属详情。待补代理头像角标与 via 归属组合、叠放人物头像、独立生成的代理标记和 AI SDK 消息适配。"
+      "remaining": "已有不同作者类型及归属详情。待补代理头像角标与 via 归属组合、叠放人物头像、独立生成的代理标记和 AI SDK 消息适配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-sync",
@@ -4485,7 +4803,8 @@
         "thread-sync"
       ],
       "section": "Collaboration",
-      "remaining": "已有目的地、受众人数、公开和失败情景。待补访客/公开/失败的逐行自动展开、暂停/恢复、两次确认停止，以及 AI SDK data parts 适配。"
+      "remaining": "已有目的地、受众人数、公开和失败情景。待补访客/公开/失败的逐行自动展开、暂停/恢复、两次确认停止，以及 AI SDK data parts 适配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/answer-comments",
@@ -4497,7 +4816,8 @@
         "answer-comments"
       ],
       "section": "Collaboration",
-      "remaining": "已有评论新增、解决、重新打开和汇总修改指令。待补任意选区锚点、线程回复、修订后重新定位，以及与 AI SDK chat status 的联动。"
+      "remaining": "已有评论新增、解决、重新打开和汇总修改指令。待补任意选区锚点、线程回复、修订后重新定位，以及与 AI SDK chat status 的联动。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-library",
@@ -4509,7 +4829,8 @@
         "prompt-library"
       ],
       "section": "Collaboration",
-      "remaining": "已有模板搜索、变量填写与复制。待补归属和使用次数、输入时实时填充、改自己模板/另存他人副本，以及交给 AI SDK sendMessage。"
+      "remaining": "已有模板搜索、变量填写与复制。待补归属和使用次数、输入时实时填充、改自己模板/另存他人副本，以及交给 AI SDK sendMessage。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-receipt",
@@ -4521,7 +4842,8 @@
         "run-receipt"
       ],
       "section": "Logs & traces",
-      "remaining": "账单可导入 SDK 用量并区分新输入、缓存读写、输出和推理。当前已增补步骤费率、按步骤或工具查看费用和缓存节省；实际供应商发票不属于此收据控件的公开契约。"
+      "remaining": "账单可导入 SDK 用量并区分新输入、缓存读写、输出和推理。当前已增补步骤费率、按步骤或工具查看费用和缓存节省；实际供应商发票不属于此收据控件的公开契约。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trace-viewer",
@@ -4533,7 +4855,8 @@
         "trace-viewer"
       ],
       "section": "Logs & traces",
-      "remaining": "现有瀑布图可打开失败项并查看输入输出，成功时优先首项。公开要求成功时默认最慢调用、显示每行令牌，并从 SDK steps 生成模型与工具 spans；当前固定样本和 HTTP 采集仍缺这一映射。"
+      "remaining": "现有瀑布图可打开失败项并查看输入输出，成功时优先首项。公开要求成功时默认最慢调用、显示每行令牌，并从 SDK steps 生成模型与工具 spans；当前固定样本和 HTTP 采集仍缺这一映射。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-log",
@@ -4545,7 +4868,8 @@
         "run-log"
       ],
       "section": "Logs & traces",
-      "remaining": "有任务/状态搜索、按时长排序和旁侧追踪详情。公开说明中的模型筛选、按费用排序、每行模型/费用、进行中状态以及从 SDK steps 建行仍缺。远端分页与账号同步不是此列表前提。"
+      "remaining": "有任务/状态搜索、按时长排序和旁侧追踪详情。公开说明中的模型筛选、按费用排序、每行模型/费用、进行中状态以及从 SDK steps 建行仍缺。远端分页与账号同步不是此列表前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/request-log",
@@ -4557,7 +4881,8 @@
         "request-log"
       ],
       "section": "Logs & traces",
-      "remaining": "可查看 HTTP 状态与请求/响应正文并筛选。公开说明中的 SDK steps/API 错误输入、行内模型/令牌/时间、复制请求 ID、阅读期间缓冲新到请求仍缺。集中式采集及长期留存不是前提。"
+      "remaining": "可查看 HTTP 状态与请求/响应正文并筛选。公开说明中的 SDK steps/API 错误输入、行内模型/令牌/时间、复制请求 ID、阅读期间缓冲新到请求仍缺。集中式采集及长期留存不是前提。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/rate-limit-status",
@@ -4569,7 +4894,8 @@
         "rate-limit-status"
       ],
       "section": "API",
-      "remaining": "已增补按供应商合并 SDK 步骤响应头、受限者前置、分钟请求/令牌计数和实时倒数。供应商需要在响应中返回配额头，Pages 内有可验证的本地样本。"
+      "remaining": "已增补按供应商合并 SDK 步骤响应头、受限者前置、分钟请求/令牌计数和实时倒数。供应商需要在响应中返回配额头，Pages 内有可验证的本地样本。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/api-key-manager",
@@ -4581,7 +4907,8 @@
         "api-key-manager"
       ],
       "section": "API",
-      "remaining": "可建样例产品密钥、隐藏明文及二次吊销。仍需读回产品密钥的最后使用时间，并提供独立的用户模型供应商密钥模式和 Gateway BYOK 适配。"
+      "remaining": "可建样例产品密钥、隐藏明文及二次吊销。仍需读回产品密钥的最后使用时间，并提供独立的用户模型供应商密钥模式和 Gateway BYOK 适配。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quickstart",
@@ -4593,7 +4920,8 @@
         "quickstart"
       ],
       "section": "API",
-      "remaining": "有三种语言、示例请求和成功响应。待将密钥在画面遮盖而在复制时完整带出、侦测终端首请求，接入 useChat/useCompletion/generateText 的状态、耗时与 token。"
+      "remaining": "有三种语言、示例请求和成功响应。待将密钥在画面遮盖而在复制时完整带出、侦测终端首请求，接入 useChat/useCompletion/generateText 的状态、耗时与 token。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/endpoint-bar",
@@ -4605,7 +4933,8 @@
         "endpoint-bar"
       ],
       "section": "API",
-      "remaining": "能在展开表单中试三个本地端点，参数与响应码会变。待把参数输入直接放在路径槽内，接入 useCompletion 输出与调用错误并流式显示响应及耗时。"
+      "remaining": "能在展开表单中试三个本地端点，参数与响应码会变。待把参数输入直接放在路径槽内，接入 useCompletion 输出与调用错误并流式显示响应及耗时。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/schema-fields",
@@ -4617,7 +4946,8 @@
         "schema-fields"
       ],
       "section": "API",
-      "remaining": "可展开固定的嵌套字段和 one-of 样例。待从 JSON Schema、AI SDK schema 或 tool 输入结构递归生成，保证折叠的字段和未选分支可被浏览器页内搜索定位。"
+      "remaining": "可展开固定的嵌套字段和 one-of 样例。待从 JSON Schema、AI SDK schema 或 tool 输入结构递归生成，保证折叠的字段和未选分支可被浏览器页内搜索定位。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/response-examples",
@@ -4629,7 +4959,8 @@
         "response-examples"
       ],
       "section": "API",
-      "remaining": "有响应码标签、样例成败正文、展开一层及复制完整 JSON。待递归按项数折叠、切换时平滑调节高度、从 JSON Schema 生成样例并读取 SDK APICallError。"
+      "remaining": "有响应码标签、样例成败正文、展开一层及复制完整 JSON。待递归按项数折叠、切换时平滑调节高度、从 JSON Schema 生成样例并读取 SDK APICallError。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/api-reference-nav",
@@ -4641,7 +4972,8 @@
         "api-reference-nav"
       ],
       "section": "API",
-      "remaining": "有按资源分组、端点过滤和上下键导航。待让高亮随选择滑动并保持在滚动视区、仅在列表较长时显示筛选，以及从 AI SDK agent tools 生成工具组。"
+      "remaining": "有按资源分组、端点过滤和上下键导航。待让高亮随选择滑动并保持在滚动视区、仅在列表较长时显示筛选，以及从 AI SDK agent tools 生成工具组。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/copy-page-menu",
@@ -4653,7 +4985,8 @@
         "copy-page-menu"
       ],
       "section": "API",
-      "remaining": "能复制自有 Markdown、读纯文本及下载。待在点击时获取当前页面 Markdown、直达 Claude/ChatGPT，以及把传入的 AI SDK 聊天记录格式化为 Markdown。"
+      "remaining": "能复制自有 Markdown、读纯文本及下载。待在点击时获取当前页面 Markdown、直达 Claude/ChatGPT，以及把传入的 AI SDK 聊天记录格式化为 Markdown。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/spend-breakdown",
@@ -4665,7 +4998,8 @@
         "spend-breakdown"
       ],
       "section": "Usage & billing",
-      "remaining": "已有按模型/功能/用户筛选、累计图和日明细。公开契约还需验证悬停查看当日、点击排名行只追踪该系列，以及直接读取 SDK 用量日志或 Gateway 花费报告。"
+      "remaining": "已有按模型/功能/用户筛选、累计图和日明细。公开契约还需验证悬停查看当日、点击排名行只追踪该系列，以及直接读取 SDK 用量日志或 Gateway 花费报告。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invoice-history",
@@ -4677,7 +5011,8 @@
         "invoice-history"
       ],
       "section": "Usage & billing",
-      "remaining": "失败与到期的样例账单排序在前，每行可展开、下载、标记结清；导入真实 SDK 记录后按月和模型归集，支持金额核对和 PDF/JSON 导出。样例账单状态与实际用量月表分开，供应商应收状态、扣款重试和正式发票链接尚未接入。本地展开的明细和状态条比公开卡片留白更宽。"
+      "remaining": "失败与到期的样例账单排序在前，每行可展开、下载、标记结清；导入真实 SDK 记录后按月和模型归集，支持金额核对和 PDF/JSON 导出。样例账单状态与实际用量月表分开，供应商应收状态、扣款重试和正式发票链接尚未接入。本地展开的明细和状态条比公开卡片留白更宽。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/usage-meter",
@@ -4689,7 +5024,8 @@
         "usage-meter"
       ],
       "section": "Usage & billing",
-      "remaining": "支持从导入 SDK 日志合计真实 token，以比例条、日期和分段颜色显示本期余量；超过计划后切换到信用额度，并能在刷新后恢复月份。演示套餐和额度为本地设定，尚未接通账户的实际账期、实时消耗推送与额度购买。两边都有场景切换、状态色和进度条，本地额外显示导入入口。"
+      "remaining": "支持从导入 SDK 日志合计真实 token，以比例条、日期和分段颜色显示本期余量；超过计划后切换到信用额度，并能在刷新后恢复月份。演示套餐和额度为本地设定，尚未接通账户的实际账期、实时消耗推送与额度购买。两边都有场景切换、状态色和进度条，本地额外显示导入入口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/budget-alerts",
@@ -4701,7 +5037,8 @@
         "budget-alerts"
       ],
       "section": "Usage & billing",
-      "remaining": "可调单个阈值、通知对象与继续/减速/停止。仍需同一轨道上的多个可拖动预警标记，并按实际 AI SDK 使用记录更新支出和跨线判断。"
+      "remaining": "可调单个阈值、通知对象与继续/减速/停止。仍需同一轨道上的多个可拖动预警标记，并按实际 AI SDK 使用记录更新支出和跨线判断。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/spend-limits",
@@ -4713,7 +5050,8 @@
         "spend-limits"
       ],
       "section": "Usage & billing",
-      "remaining": "可更改示例上限，按接近或超额筛选并展开其余对象。待将成员、团队和密钥归因到 AI SDK 用量，并提供路由调用时可执行的限额判断。"
+      "remaining": "可更改示例上限，按接近或超额筛选并展开其余对象。待将成员、团队和密钥归因到 AI SDK 用量，并提供路由调用时可执行的限额判断。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/plan-compare",
@@ -4725,7 +5063,8 @@
         "plan-compare"
       ],
       "section": "Usage & billing",
-      "remaining": "已有两套价格、节省额及交叉点的示例计算。公开说明要求按上月真实使用量计价；待从 AI SDK 用量汇总区间，并随方案价格重新求交叉点。"
+      "remaining": "已有两套价格、节省额及交叉点的示例计算。公开说明要求按上月真实使用量计价；待从 AI SDK 用量汇总区间，并随方案价格重新求交叉点。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/payment-method",
@@ -4737,7 +5076,8 @@
         "payment-method"
       ],
       "section": "Usage & billing",
-      "remaining": "有账单邮箱、拒付和临近到期提示，更换后可重试示例账单。待从 Stripe PaymentMethod、扣款日期及拒付码区分银行卡、银行账户、已过期等情况，更新动作对接 Billing Portal。"
+      "remaining": "有账单邮箱、拒付和临近到期提示，更换后可重试示例账单。待从 Stripe PaymentMethod、扣款日期及拒付码区分银行卡、银行账户、已过期等情况，更新动作对接 Billing Portal。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/credit-top-up",
@@ -4749,7 +5089,8 @@
         "credit-top-up"
       ],
       "section": "Usage & billing",
-      "remaining": "余额、预设与自定义充值、低于阈值自动补充均可试用。待在每个金额上显示可延长的使用时间，并从 AI SDK 用量日志计算余额消耗速度。"
+      "remaining": "余额、预设与自定义充值、低于阈值自动补充均可试用。待在每个金额上显示可延长的使用时间，并从 AI SDK 用量日志计算余额消耗速度。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/top-spenders",
@@ -4761,7 +5102,8 @@
         "top-spenders"
       ],
       "section": "Usage & billing",
-      "remaining": "已按实际导入的 AI SDK 用量、费率或回执成本计算两个相邻七日窗口，支持成员/密钥/模型排名、份额、集中度、最大增长和余项折叠。公开说明内无已知演示交互缺口。"
+      "remaining": "已按实际导入的 AI SDK 用量、费率或回执成本计算两个相邻七日窗口，支持成员/密钥/模型排名、份额、集中度、最大增长和余项折叠。公开说明内无已知演示交互缺口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/seat-usage",
@@ -4773,7 +5115,8 @@
         "seat-usage"
       ],
       "section": "Usage & billing",
-      "remaining": "已按席位名册与导入的 AI SDK 使用记录计算最后活动、闲置天数及未分配席位，逐席显示并支持勾选、确认移除及刷新回读。演示中的移除更新浏览器名册。"
+      "remaining": "已按席位名册与导入的 AI SDK 使用记录计算最后活动、闲置天数及未分配席位，逐席显示并支持勾选、确认移除及刷新回读。演示中的移除更新浏览器名册。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cost-anomaly",
@@ -4785,7 +5128,8 @@
         "cost-anomaly"
       ],
       "section": "Usage & billing",
-      "remaining": "已从导入的 AI SDK 用量日志生成七日支出轨迹、常态中位数及异常日期，可按功能、密钥或成员追溯峰值贡献并确认。公开说明内无已知演示交互缺口。"
+      "remaining": "已从导入的 AI SDK 用量日志生成七日支出轨迹、常态中位数及异常日期，可按功能、密钥或成员追溯峰值贡献并确认。公开说明内无已知演示交互缺口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-retention",
@@ -4797,7 +5141,8 @@
         "data-retention"
       ],
       "section": "Governance",
-      "remaining": "可按类别拟定保留期、预览下次清理及导出到期清单。目前按示例记录年龄计算，待接收 AI SDK 消息时间戳并为清理任务返回到期消息。"
+      "remaining": "可按类别拟定保留期、预览下次清理及导出到期清单。目前按示例记录年龄计算，待接收 AI SDK 消息时间戳并为清理任务返回到期消息。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-access",
@@ -4809,7 +5154,8 @@
         "model-access"
       ],
       "section": "Governance",
-      "remaining": "有模型价格、准入开关、默认模型与最后一个可用模型保护。待使用 Gateway 模型目录，并在收到实际请求时依据保存的工作区策略选择或拒绝模型。"
+      "remaining": "有模型价格、准入开关、默认模型与最后一个可用模型保护。待使用 Gateway 模型目录，并在收到实际请求时依据保存的工作区策略选择或拒绝模型。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/audit-log",
@@ -4821,7 +5167,8 @@
         "audit-log"
       ],
       "section": "Governance",
-      "remaining": "可记录、过滤与导出本机工作区事件。仍缺逐日分组、变更前后值及长文本差异视图，也未从 SDK 工具消息还原操作者与审批人。"
+      "remaining": "可记录、过滤与导出本机工作区事件。仍缺逐日分组、变更前后值及长文本差异视图，也未从 SDK 工具消息还原操作者与审批人。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/moderation-queue",
@@ -4833,7 +5180,8 @@
         "moderation-queue"
       ],
       "section": "Governance",
-      "remaining": "已有按回应计数、处理和重新打开。待按紧急度/举报数排序、标过期、查看原始问答并高亮及模糊片段，增加键盘裁决、撤销、限制用户与加入评测集。"
+      "remaining": "已有按回应计数、处理和重新打开。待按紧急度/举报数排序、标过期、查看原始问答并高亮及模糊片段，增加键盘裁决、撤销、限制用户与加入评测集。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-data-policy",
@@ -4845,7 +5193,8 @@
         "workspace-data-policy"
       ],
       "section": "Governance",
-      "remaining": "有工作区所有者/成员视图、草案统一应用及模型影响说明。仍缺可将两项规则转成 Gateway providerOptions 的适配器及受影响模型的完整计算。"
+      "remaining": "有工作区所有者/成员视图、草案统一应用及模型影响说明。仍缺可将两项规则转成 Gateway providerOptions 的适配器及受影响模型的完整计算。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trust-center",
@@ -4857,7 +5206,8 @@
         "trust-center"
       ],
       "section": "Governance",
-      "remaining": "可选区域、下载公开文档、申请受控文档并签署示例协议。待从实际工作区策略及区域生成数据声明，并让一次 NDA 申请真正解锁可读的私有文件。"
+      "remaining": "可选区域、下载公开文档、申请受控文档并签署示例协议。待从实际工作区策略及区域生成数据声明，并让一次 NDA 申请真正解锁可读的私有文件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subprocessor-list",
@@ -4869,7 +5219,8 @@
         "subprocessor-list"
       ],
       "section": "Governance",
-      "remaining": "有分类、区域过滤、计划日期、CSV 和本地订阅选择。待从 Gateway 模型 ID 生成提供商行，并把变更通知订阅接入可回读的通知渠道。"
+      "remaining": "有分类、区域过滤、计划日期、CSV 和本地订阅选择。待从 Gateway 模型 ID 生成提供商行，并把变更通知订阅接入可回读的通知渠道。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-region",
@@ -4881,7 +5232,8 @@
         "data-region"
       ],
       "section": "Governance",
-      "remaining": "已有迁移影响、工作区名确认和进度状态。待首次设置时建议最近区域，并把所选区域的允许提供商转换为 AI SDK 调用选项。"
+      "remaining": "已有迁移影响、工作区名确认和进度状态。待首次设置时建议最近区域，并把所选区域的允许提供商转换为 AI SDK 调用选项。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/role-editor",
@@ -4893,7 +5245,8 @@
         "role-editor"
       ],
       "section": "Governance",
-      "remaining": "可从内建角色复制可变策略并显示权限变化数与受影响成员。公开合同的逐单元格差异标记、按角色展示可调用模型和同一份规则的 SDK 服务端 roleCheck 还需联通。"
+      "remaining": "可从内建角色复制可变策略并显示权限变化数与受影响成员。公开合同的逐单元格差异标记、按角色展示可调用模型和同一份规则的 SDK 服务端 roleCheck 还需联通。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/domain-verification",
@@ -4905,7 +5258,8 @@
         "domain-verification"
       ],
       "section": "Identity",
-      "remaining": "可复制 TXT、排除常见公共邮箱并在示例 DNS 区确认后允许自助加入。待自动轮询真实 TXT 记录，将域名归属结果供 SSO 设置判定。"
+      "remaining": "可复制 TXT、排除常见公共邮箱并在示例 DNS 区确认后允许自助加入。待自动轮询真实 TXT 记录，将域名归属结果供 SSO 设置判定。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/sso-setup",
@@ -4917,7 +5271,8 @@
         "sso-setup"
       ],
       "section": "Identity",
-      "remaining": "有元数据 URL 格式检查、样例登录测试与启用顺序。仍需针对公开列出的 IdP 配置指引、在浏览器解析元数据 URL/文件、实际登录往返，以及具名管理员密码保留。"
+      "remaining": "有元数据 URL 格式检查、样例登录测试与启用顺序。仍需针对公开列出的 IdP 配置指引、在浏览器解析元数据 URL/文件、实际登录往返，以及具名管理员密码保留。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/scim-provisioning",
@@ -4929,7 +5284,8 @@
         "scim-provisioning"
       ],
       "section": "Identity",
-      "remaining": "已有同步失败原因、重试、组到角色映射与二次轮换样例令牌。待从同一目录同步记录读取端点、一次性密钥、最后同步时间和实际变更结果。"
+      "remaining": "已有同步失败原因、重试、组到角色映射与二次轮换样例令牌。待从同一目录同步记录读取端点、一次性密钥、最后同步时间和实际变更结果。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-feature-code-block",
@@ -4941,7 +5297,8 @@
         "marketing-feature-code-block"
       ],
       "section": "Sections",
-      "remaining": "当前切换三种工作流时主要替换代码内容，仍是相同双栏布局。公开的三种版式、逐步展示动画、token 级语法高亮待补；不需要远端编译服务。"
+      "remaining": "当前切换三种工作流时主要替换代码内容，仍是相同双栏布局。公开的三种版式、逐步展示动画、token 级语法高亮待补；不需要远端编译服务。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-feature-grid-1",
@@ -4953,7 +5310,8 @@
         "marketing-feature-grid-1"
       ],
       "section": "Sections",
-      "remaining": "有三个原创预览卡和关联演示入口，仍缺公开预览中的倾斜卡片、悬停动效，以及窄屏下的对应排列。营销分析或外部投放不是公开职责。"
+      "remaining": "有三个原创预览卡和关联演示入口，仍缺公开预览中的倾斜卡片、悬停动效，以及窄屏下的对应排列。营销分析或外部投放不是公开职责。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-bento-1",
@@ -4965,7 +5323,8 @@
         "marketing-bento-1"
       ],
       "section": "Sections",
-      "remaining": "已有大小不等的安装、代码与功能卡，显示原创内容；公开的动效、安装方式的直观预览及集成信息仍不齐。商业订阅结算不是此展示块要求。"
+      "remaining": "已有大小不等的安装、代码与功能卡，显示原创内容；公开的动效、安装方式的直观预览及集成信息仍不齐。商业订阅结算不是此展示块要求。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-integrations-1",
@@ -4977,7 +5336,8 @@
         "marketing-integrations-1"
       ],
       "section": "Sections",
-      "remaining": "可搜索、分组、展开及本地添加/移除。公开集成卡另有连接状态、可编辑配置控件与显式连接测试反馈；当前没有配置及测试入口。"
+      "remaining": "可搜索、分组、展开及本地添加/移除。公开集成卡另有连接状态、可编辑配置控件与显式连接测试反馈；当前没有配置及测试入口。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-integrations-2",
@@ -4989,7 +5349,8 @@
         "marketing-integrations-2"
       ],
       "section": "Sections",
-      "remaining": "可点选环形节点与中心辐射连线。公开节点采用图标、悬停反馈、tooltip 及动态定位；现为固定百分比文本节点和外部详情卡，需补对应交互并校准窄屏。"
+      "remaining": "可点选环形节点与中心辐射连线。公开节点采用图标、悬停反馈、tooltip 及动态定位；现为固定百分比文本节点和外部详情卡，需补对应交互并校准窄屏。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-model-comparison",
@@ -5001,7 +5362,8 @@
         "marketing-model-comparison"
       ],
       "section": "Comparison",
-      "remaining": "已有按提供方、类型筛选与排序的示例模型卡；公开支持同一批结果的紧凑表格模式及悬停详情，当前仅有选中详情。数据为示例，公开说明不要求联网更新价格。"
+      "remaining": "已有按提供方、类型筛选与排序的示例模型卡；公开支持同一批结果的紧凑表格模式及悬停详情，当前仅有选中详情。数据为示例，公开说明不要求联网更新价格。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-model-comparison-table-1",
@@ -5013,7 +5375,8 @@
         "marketing-model-comparison-table-1"
       ],
       "section": "Comparison",
-      "remaining": "已显示价格、上下文、能力和评分，并可搜索、按分数排序及选择；目前其余列没有排序动作。公开只说明可排序表格，实际付费版可排序的列、指标口径和数据未观察。"
+      "remaining": "已显示价格、上下文、能力和评分，并可搜索、按分数排序及选择；目前其余列没有排序动作。公开只说明可排序表格，实际付费版可排序的列、指标口径和数据未观察。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-calculator-agent-roi",
@@ -5025,7 +5388,8 @@
         "marketing-calculator-agent-roi"
       ],
       "section": "Comparison",
-      "remaining": "已核对带标签的输入、自动化滑块、即时月/年节省和移动成本对比。公开缩略图为较窄单栏估算表，本站信息较宽；未观察原站金额计算的舍入规则或更多字段。"
+      "remaining": "已核对带标签的输入、自动化滑块、即时月/年节省和移动成本对比。公开缩略图为较窄单栏估算表，本站信息较宽；未观察原站金额计算的舍入规则或更多字段。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/templates/ecommerce-sub-agent-template",
@@ -5036,7 +5400,8 @@
       "localIds": [
         "supply-shop"
       ],
-      "remaining": "商品与数量均为独立演示库存，仍需实际商户目录、第三方商品检索与推荐、支付及履约；未公开永续托管购物服务。"
+      "remaining": "supply-shop 已有商品浏览、对话式查询、购物车及可共享库存预留。公开重点为多代理编排、AI SDK 商品/购物车工具、实时 artifact 流；需以真实工具调用驱动这些视图。官方详情并未要求收款或接入履约商。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/templates/sub-agent-starter",
@@ -5048,7 +5413,8 @@
         "dispatch-room",
         "support-desk"
       ],
-      "remaining": "目前持久检查点属于当前浏览器，仍需托管后台队列、分布式重试、工具事件与跨工作机恢复；调用第三方模型需本地 Gateway 密钥。 此处是相邻用途的原创示例。尚无真实工单系统连接、队列分派和远端客服记录。"
+      "remaining": "dispatch-room 有分工、并行来源检查、审阅与可重开的本地检查点；support-desk 是相邻客服例子。公开模板需经由 AI SDK Tools 编排实际子代理并流出 artifact。仍需验证该事件流/工具交接；外部工单和分布式部署不是这个最小模板的先决条件。",
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/templates/ai-agent-platform",
@@ -5059,13 +5425,14 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "组合模板的默认页仍是代理配置，三阶段向导从 Index builder 进入。真实商业嵌入质量、用量/计费需要供应商凭据。另一个 Agent Platform 模板仍需网站入库、pgvector、服务端逐文档权限及代理部署。",
+      "remaining": "knowledge-workbench 已支持代理配置、多格式文件、跨浏览器索引、可恢复 SDK 嵌入、同模型查询和引用。公开模板明确提到网站抓取、pgvector 存储和发布可调用代理；这三个模板级流程仍待实现/部署验收。",
       "localChecks": {
         "knowledge-workbench": {
           "revision": "f6ea961",
           "script": "src/templates/knowledge-index.browser.mjs"
         }
-      }
+      },
+      "scopeReviewedOn": "2026-12-02"
     },
     {
       "url": "https://www.aisdkagents.com/templates/better-auth-postgres",
@@ -5076,7 +5443,8 @@
       "localIds": [
         "team-chat"
       ],
-      "remaining": "自托管 API 已支持多个账号共享空间、可撤销邀请、读者和编辑者权限。仍需托管部署、邮箱验证、SSO、订阅计费及中断后续传模型回复。公开 Pages 支持离线备份迁移。"
+      "remaining": "team-chat 已有持久会话、工作区角色/邀请、逐回复 artifact 管理及自托管账号同步。公开模板的多租户 Better Auth/Postgres 实现与服务端可恢复生成仍缺同一应用的验收；本站账号库使用 SQLite。SSO、收费和邮箱验证不是该摘要的明确要求。",
+      "scopeReviewedOn": "2026-12-02"
     }
   ]
 }
