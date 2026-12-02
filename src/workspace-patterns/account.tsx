@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useEffect, useState } from 'react'
 import type { DemoEntry } from '../catalog-types'
 import { Card, Segments, Switch, useLocal } from './ui'
@@ -26,7 +28,7 @@ function ProfileSettings() {
         if (file.size > 1048576 || !['image/png','image/jpeg','image/webp'].includes(file.type)) {setNotice('Choose PNG, JPEG, or WebP up to 1 MB.');return}
         setPhoto(file);setNotice('Local photo preview updated.')
       }} /></label>
-      {photo ? <button onClick={() => {setPhoto(undefined);setNotice('Photo preview removed.')}}>Remove photo</button> : null}
+      {photo ? <Button variant="outline" onClick={() => {setPhoto(undefined);setNotice('Photo preview removed.')}}>Remove photo</Button> : null}
     </div>
     <form className="fww-stack" onSubmit={(event) => {
       event.preventDefault()
@@ -34,9 +36,9 @@ function ProfileSettings() {
       setSaved({ ...profile, name:profile.name.trim(), alias:profile.alias.trim() })
       setNotice('Profile settings saved.')
     }}>
-      <label>Full name<input required maxLength={60} value={profile.name} onChange={(event) => setProfile({...profile,name:event.target.value})}/></label>
-      <label>Display name<input required maxLength={40} value={profile.alias} onChange={(event) => setProfile({...profile,alias:event.target.value})}/></label>
-      <label>Email address<input type="email" required value={profile.email} onChange={(event) => setProfile({...profile,email:event.target.value})}/></label>
+      <label>Full name<Input required maxLength={60} value={profile.name} onChange={(event) => setProfile({...profile,name:event.target.value})}/></label>
+      <label>Display name<Input required maxLength={40} value={profile.alias} onChange={(event) => setProfile({...profile,alias:event.target.value})}/></label>
+      <label>Email address<Input type="email" required value={profile.email} onChange={(event) => setProfile({...profile,email:event.target.value})}/></label>
       <div className="fww-split">
         <label>Time zone<select aria-label="Time zone" value={profile.zone} onChange={(event) => setProfile({...profile,zone:event.target.value})}>{profileZones.map((zone) => <option key={zone}>{zone}</option>)}</select></label>
         <label>Language<select aria-label="Language" value={profile.language} onChange={(event) => setProfile({...profile,language:event.target.value})}>
@@ -44,7 +46,7 @@ function ProfileSettings() {
         </select></label>
       </div>
       <small>Selected time zone · {localTime}</small>
-      <button className="fww-primary" type="submit" disabled={!profile.name.trim() || !profile.alias.trim()}>Save profile</button>
+      <Button className="fww-primary" type="submit" disabled={!profile.name.trim() || !profile.alias.trim()}>Save profile</Button>
     </form>
     <p className="fww-result">Address replies to {saved.alias}. Use {saved.language} and interpret times in {saved.zone}.</p>
     {notice ? <small role="status">{notice}</small> : null}
@@ -65,11 +67,11 @@ function AccountSecurity() {
     <Segments label="Security scenario" items={securityScenarios} selected={scenario} onSelect={(item) => {setScenario(item);setSetup(false);setNotice('');setBackup(false)}} />
     <Card title="Sample sign-in methods">
       {scenario === 'Required' && !active ? <div className="fww-panel fww-stack"><strong className="fww-error">This sample workspace requires two-step verification.</strong>
-        <button type="button" className="fww-primary" onClick={() => setSetup(true)}>Turn on verification</button></div> : null}
+        <Button variant="outline" type="button" className="fww-primary" onClick={() => setSetup(true)}>Turn on verification</Button></div> : null}
       <ul className="fww-list">{methods.map((method) => <li key={method} className="fww-row fww-between"><strong>{method}</strong>
-        <button aria-label={'Remove ' + method} disabled={methods.length === 1} onClick={() => setMethods(methods.filter((item) => item !== method))}>Remove</button>
+        <Button variant="ghost" aria-label={'Remove ' + method} disabled={methods.length === 1} onClick={() => setMethods(methods.filter((item) => item !== method))}>Remove</Button>
       </li>)}</ul>
-      {!methods.includes('Sample device key') ? <button type="button" onClick={() => {setMethods([...methods,'Sample device key']);setNotice('Device key added to the preview.')}}>Add sample device key</button> : null}
+      {!methods.includes('Sample device key') ? <Button variant="outline" type="button" onClick={() => {setMethods([...methods,'Sample device key']);setNotice('Device key added to the preview.')}}>Add sample device key</Button> : null}
       <Switch label="Two-step verification" enabled={protectedState} disabled={scenario === 'Protected'} onChange={(enabled) => {
         if (enabled) setSetup(true)
         else {setActive(false);setSetup(false);setNotice('Verification disabled in this preview.')}
@@ -79,11 +81,11 @@ function AccountSecurity() {
         if (code !== '942163') {setNotice('The sample confirmation code does not match.');return}
         setActive(true);setSetup(false);setCode('');setNotice('Two-step verification enabled in this preview.')
       }}>
-        <label>Sample confirmation code<input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value)}/></label>
-        <small>Use the displayed sample code · 942163.</small><button className="fww-primary" type="submit">Verify sample code</button>
+        <label>Sample confirmation code<Input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value)}/></label>
+        <small>Use the displayed sample code · 942163.</small><Button className="fww-primary" type="submit">Verify sample code</Button>
       </form> : null}
       {scenario === 'Low recovery codes' || protectedState ? <div className="fww-stack">
-        <button type="button" aria-expanded={backup} onClick={() => setBackup(!backup)}>{backup ? 'Hide sample codes' : 'Show sample recovery codes'}</button>
+        <Button variant="outline" type="button" aria-expanded={backup} onClick={() => setBackup(!backup)}>{backup ? 'Hide sample codes' : 'Show sample recovery codes'}</Button>
         {backup ? <pre className="fww-code">sample-04KF{'\n'}sample-16LT{'\n'}sample-83AZ</pre> : null}
       </div> : null}
       {notice ? <p role="status" className="fww-result">{notice}</p> : null}
@@ -109,15 +111,15 @@ function DeviceSessions() {
     <ul className="fww-list">{shown.map((device) => <li key={device.id} className="fww-row fww-between">
       <span><strong>{device.label}</strong><small className={'fww-subtext '+(!device.known?'fww-error':'')}>{device.place}{!device.known?' · Unrecognized':''}</small></span>
       <div className="fww-row">
-        {!device.known ? <button onClick={() => {setDevices(devices.map((item) => item.id===device.id?{...item,known:true}:item));setNotice('Device marked recognized.')}}>Recognize device</button> : null}
-        {!device.local ? <button onClick={() => {setDevices(devices.filter((item) => item.id!==device.id));setNotice(device.label+' signed out of the preview.')}} aria-label={'Sign out '+device.label}>Sign out</button> : <small>Current device</small>}
+        {!device.known ? <Button variant="outline" onClick={() => {setDevices(devices.map((item) => item.id===device.id?{...item,known:true}:item));setNotice('Device marked recognized.')}}>Recognize device</Button> : null}
+        {!device.local ? <Button variant="ghost" onClick={() => {setDevices(devices.filter((item) => item.id!==device.id));setNotice(device.label+' signed out of the preview.')}} aria-label={'Sign out '+device.label}>Sign out</Button> : <small>Current device</small>}
       </div>
     </li>)}</ul>
     {!shown.length ? <p>No unrecognized devices.</p> : null}
-    <button type="button" disabled={devices.every((device) => device.local)} onClick={() => {
+    <Button variant="outline" type="button" disabled={devices.every((device) => device.local)} onClick={() => {
       setDevices(devices.filter((device) => device.local))
       setNotice('Other sample sessions were signed out.')
-    }}>Sign out other devices</button>
+    }}>Sign out other devices</Button>
     {notice ? <p className="fww-result" role="status">{notice}</p> : null}
   </Card>
 }
@@ -144,15 +146,15 @@ function LeaveWorkspace() {
       <div className="fww-panel fww-stack"><strong>Birch Studio</strong>
         {!eligible ? <p>{scenario === 'Only owner' ? 'Transfer ownership before leaving.' : 'Archive the empty sample workspace before leaving.'}</p> : <p>{current.left ? 'You left the sample workspace.' : 'The workspace is ready for your departure.'}</p>}
         {scenario==='Only owner' && !eligible ? <div className="fww-row"><select aria-label="New owner" value={recipient} onChange={(event) => setRecipient(event.target.value)}><option>Ari</option><option>June</option></select>
-          <button className="fww-primary" onClick={() => modify({handoff:true})}>Transfer to {recipient}</button></div> : null}
-        {scenario==='Only member' && !eligible ? <button onClick={() => modify({handoff:true})}>Archive sample workspace</button> : null}
-        <button disabled={!eligible||current.left} onClick={() => setReview('leave')}>Leave workspace</button>
+          <Button variant="outline" className="fww-primary" onClick={() => modify({handoff:true})}>Transfer to {recipient}</Button></div> : null}
+        {scenario==='Only member' && !eligible ? <Button variant="outline" onClick={() => modify({handoff:true})}>Archive sample workspace</Button> : null}
+        <Button variant="outline" disabled={!eligible||current.left} onClick={() => setReview('leave')}>Leave workspace</Button>
       </div>
-      <div className="fww-row fww-between"><strong>Delete a sample account</strong><button disabled={!current.left||current.deleted} onClick={() => setReview('delete')}>Review deletion</button></div>
+      <div className="fww-row fww-between"><strong>Delete a sample account</strong><Button variant="outline" disabled={!current.left||current.deleted} onClick={() => setReview('delete')}>Review deletion</Button></div>
       {review ? <div className="fww-panel fww-stack"><p>{review==='leave'?'Leave the local workspace preview?':'Delete this sample account?'}</p>
-        <div className="fww-row"><button onClick={() => setReview(undefined)}>Cancel</button><button type="button" className="fww-primary" onClick={() => {
+        <div className="fww-row"><Button variant="outline" onClick={() => setReview(undefined)}>Cancel</Button><Button variant="outline" type="button" className="fww-primary" onClick={() => {
           modify(review==='leave'?{left:true}:{deleted:true});setReview(undefined)
-        }}>{review==='leave'?'Confirm departure':'Confirm sample deletion'}</button></div></div> : null}
+        }}>{review==='leave'?'Confirm departure':'Confirm sample deletion'}</Button></div></div> : null}
       {current.deleted ? <p role="status" className="fww-result">The sample account is deleted.</p> : null}
     </Card>
   </div>

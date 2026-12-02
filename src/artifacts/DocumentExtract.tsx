@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useId, useRef, useState } from 'react'
 import { Field, Workbench, Download } from './ui'
 
@@ -84,13 +85,13 @@ export function DocumentExtract() {
             <ul className="art-matches">
               {results.map((value) => (
                 <li key={value}>
-                  <button
+                  <Button variant="ghost"
                     aria-label={'Inspect ' + value}
                     aria-pressed={selected === value}
                     onClick={() => setSelected(value)}
                   >
                     {value}
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>

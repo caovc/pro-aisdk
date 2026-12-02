@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import {useState} from 'react'
 import './pattern-view.css'
 import type {DemoEntry} from '../catalog-types'
@@ -69,11 +71,11 @@ export function Memory({kind}:{kind:MemoryMode}){
  {eve&&<label>Workspace<select value={tenant} onChange={e=>{setTenant(e.target.value);setFilter(null);setNotice('')}}><option>Studio A</option><option>Studio B</option></select></label>}
  <Prompt label={board?'Candidate statement':'Fact to remember'} value={text} set={setText} action={board?'Propose':'Remember'} onRun={add}/>
  <div className={board?'au-pair':'au-result'}>{board&&<section className="au-record"><h4>Review statements</h4>{local.filter(row=>!row.approved).map(row=><article key={row.id}><p>{row.text}</p>
- <button onClick={()=>{save(facts.map(item=>item.id===row.id?{...item,approved:true}:item));setNotice('Approved memory.')}}>Approve memory</button></article>)}</section>}
+ <Button variant="outline" onClick={()=>{save(facts.map(item=>item.id===row.id?{...item,approved:true}:item));setNotice('Approved memory.')}}>Approve memory</Button></article>)}</section>}
  <section className="au-record"><h4>{board?'Saved memories':'Workspace facts'}</h4>
  <Prompt label="Recall query" value={query} set={setQuery} action="Recall" onRun={()=>setFilter(query.trim())}/>
- <button onClick={()=>setFilter(null)}>Show all</button>
- {visible.filter(row=>row.approved).map(row=><article key={row.id} className="au-hit"><p>{row.text}</p><button onClick={()=>{save(facts.filter(item=>item.id!==row.id));setNotice('Fact forgotten.')}}>Forget</button></article>)}
+ <Button variant="outline" onClick={()=>setFilter(null)}>Show all</Button>
+ {visible.filter(row=>row.approved).map(row=><article key={row.id} className="au-hit"><p>{row.text}</p><Button variant="outline" onClick={()=>{save(facts.filter(item=>item.id!==row.id));setNotice('Fact forgotten.')}}>Forget</Button></article>)}
  {!visible.some(row=>row.approved)&&<small>No matching saved facts.</small>}</section></div>
  <small role="status">{notice}</small></Panel>
 }
@@ -100,10 +102,10 @@ export function Cache({anthropic}:{anthropic:boolean}){
  return <Panel title={anthropic?'Explicit cache breakpoint':'Shared prompt prefix cache'} subtitle="Local cache simulation · whitespace token estimates">
  <div className="au-cache-stages"><div><b>1</b><span><strong>Warm the prefix</strong><small>Record the first context write.</small></span></div>
  <div><b>2</b><span><strong>Repeat the request</strong><small>{anthropic?'Reuse the marked cache boundary.':'Look up the same shared context.'}</small></span></div></div>
- <label>Cacheable system context<textarea rows={2} value={prefix} onChange={e=>setPrefix(e.target.value)}/></label>
+ <label>Cacheable system context<Textarea rows={2} value={prefix} onChange={e=>setPrefix(e.target.value)}/></label>
  {anthropic&&<label className="au-check"><input type="checkbox" checked={enabled} onChange={e=>setEnabled(e.target.checked)}/>Set cache-control breakpoint</label>}
  <Prompt label="Question after the prefix" value={question} set={setQuestion} action={runs.length?'Repeat request':'Warm cache'} onRun={run} disabled={!prefix.trim()}/>
- <button onClick={()=>{setCache([]);setRuns([])}} disabled={!runs.length}>Reset cache</button>
+ <Button variant="outline" onClick={()=>{setCache([]);setRuns([])}} disabled={!runs.length}>Reset cache</Button>
  <section className="au-result"><strong>{runs.length?'Latest run':'Example snapshot'} · {latest.hit?'Cache hit':'Cache miss'}</strong>
  <div className="au-cache-metrics">{measures.map(([label,value])=><div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
  <small>Latest reply</small><p>{latest.answer}</p></section>
@@ -147,7 +149,7 @@ export function Digest(){
  <VerificationWorkbench spec={digestVerification}/>
  <div className="au-pair"><label>Delivery hour<select value={slot} onChange={e=>setSlot(+e.target.value)}>{Array.from({length:24},(_,i)=><option key={i} value={i}>{String(i).padStart(2,'0')}:00</option>)}</select></label>
  <div className="au-record"><small>Studio time</small><strong>Day {Math.floor(clock/24)+1} · {String(clock%24).padStart(2,'0')}:00</strong></div></div>
- <div className="au-presets"><button onClick={()=>setState(previous=>({...previous,items:[...previous.items,feed[(previous.items.length+previous.history.length)%feed.length]]}))}>Add studio event</button><button onClick={()=>setState(previous=>advanceDigest(previous,slot))}>Advance one hour</button></div>
+ <div className="au-presets"><Button variant="outline" onClick={()=>setState(previous=>({...previous,items:[...previous.items,feed[(previous.items.length+previous.history.length)%feed.length]]}))}>Add studio event</Button><Button variant="outline" onClick={()=>setState(previous=>advanceDigest(previous,slot))}>Advance one hour</Button></div>
  <small>Unread events · {items.length}</small>{history.map((digest,i)=><article className="au-result" key={i}><strong>Digest {i+1}</strong><ul>{digest.events.map((e,i)=><li key={i}>{e}</li>)}</ul></article>)}</Panel>
 }
 export const stateEntries:DemoEntry[]=[

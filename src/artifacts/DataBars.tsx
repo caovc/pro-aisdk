@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useEffect, useRef, useState } from 'react'
 import { Download, Workbench } from './ui'
 import { serializeTable } from './data'
@@ -95,15 +97,15 @@ export function DataBars() {
           <small>Studio finance</small>
           <blockquote>How has the print room's monthly burn changed over the past six months?</blockquote>
           <p>Income, operating costs and cash runway are ready to inspect.</p>
-          <button onClick={() => setOpen(true)}>Open chart artifact</button>
+          <Button variant="outline" onClick={() => setOpen(true)}>Open chart artifact</Button>
         </aside>
         {open && (
           <section className="art-finance" aria-label="Chart preview">
             <header className="art-artifact-head">
               <h2>Studio cost analysis</h2>
-              <button aria-label="Close chart" onClick={() => setOpen(false)}>
+              <Button variant="ghost" aria-label="Close chart" onClick={() => setOpen(false)}>
                 ×
-              </button>
+              </Button>
             </header>
             <div className="art-kpis">
               {[
@@ -121,18 +123,18 @@ export function DataBars() {
               <h3>Monthly burn</h3>
               <div className="art-toolbar" aria-label="Chart type">
                 {['Trend', 'Bars'].map((m) => (
-                  <button key={m} aria-pressed={m === mode} onClick={() => setMode(m)}>
+                  <Button variant="ghost" key={m} aria-pressed={m === mode} onClick={() => setMode(m)}>
                     {m}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
             <Trend values={burn} mode={mode} />
             <div className="art-months">
               {rows.map((r) => (
-                <button key={r.id} aria-pressed={active.id === r.id} onClick={() => setMonth(r.id)}>
+                <Button variant="ghost" key={r.id} aria-pressed={active.id === r.id} onClick={() => setMonth(r.id)}>
                   {r.label || 'Untitled'}
-                </button>
+                </Button>
               ))}
             </div>
             <div className="art-kpis">
@@ -153,7 +155,7 @@ export function DataBars() {
               <summary>Chart data · {rows.length} months</summary>
               <label>
                 Cash reserve ($k)
-                <input
+                <Input
                   type="number"
                   min={0}
                   value={cash}
@@ -163,14 +165,14 @@ export function DataBars() {
               <small>Period · Income ($k) · Expense ($k)</small>
               {rows.map((r, i) => (
                 <div className="art-finance-edit" key={r.id}>
-                  <input
+                  <Input
                     aria-label={'Label for row ' + (i + 1)}
                     value={r.label}
                     maxLength={30}
                     onChange={(e) => edit(r.id, 'label', e.target.value)}
                   />
                   {(['income', 'value'] as const).map((k) => (
-                    <input
+                    <Input
                       key={k}
                       aria-label={(k === 'value' ? 'Value' : 'Income') + ' for row ' + (i + 1)}
                       type="number"
@@ -182,16 +184,16 @@ export function DataBars() {
                       }}
                     />
                   ))}
-                  <button
+                  <Button variant="ghost"
                     disabled={rows.length === 1}
                     aria-label={'Remove row ' + (i + 1)}
                     onClick={() => setRows(rows.filter((s) => s.id !== r.id))}
                   >
                     −
-                  </button>
+                  </Button>
                 </div>
               ))}
-              <button
+              <Button variant="outline"
                 disabled={rows.length >= 10}
                 onClick={() =>
                   setRows([
@@ -206,7 +208,7 @@ export function DataBars() {
                 }
               >
                 Add row
-              </button>
+              </Button>
             </details>
             <Download
               label="Export CSV"

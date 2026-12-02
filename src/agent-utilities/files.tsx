@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import {useEffect,useRef,useState} from 'react'
 import type {DemoEntry} from '../catalog-types'
 import {serializeTable} from '../artifacts/data'
@@ -53,11 +56,11 @@ export function DocumentTool({pdf}:{pdf:boolean}){
  const sheet=sheets[chosen]
  return <Panel title={pdf?'PDF passage analysis':'Workbook to CSV'} subtitle={pdf?'Local text extraction · up to 60 text-layer pages':'Local XLSX parsing · worksheet selection and CSV export'}>
  <label>Choose {pdf?'PDF':'XLSX'} file<input type="file" accept={pdf?'.pdf':'.xlsx'} onChange={e=>void load(e.target.files?.[0])}/></label>
- <button onClick={()=>void sample()}>Open sample {pdf?'PDF':'workbook'}</button><small role="status">{name} {status}</small>
+ <Button variant="outline" onClick={()=>void sample()}>Open sample {pdf?'PDF':'workbook'}</Button><small role="status">{name} {status}</small>
  {pdf&&pages.length>0&&<><Prompt label="Question about the PDF" value={query} set={setQuery} action="Find passage" onRun={ask}/>{answer&&<output className="au-result">{answer}</output>}
  <details><summary>Extracted text</summary><pre>{pages.join('\n\n')}</pre></details></>}
  {!pdf&&sheet&&<><label>Worksheet<select value={chosen} onChange={e=>setChosen(+e.target.value)}>{sheets.map((item,i)=><option key={item.name} value={i}>{item.name}</option>)}</select></label>
- <pre>{serializeTable(sheet.rows.slice(0,12),'csv')}</pre><button onClick={()=>download(sheet.name+'.csv',serializeTable(sheet.rows,'csv'),'text/csv')}>Download CSV</button></>}
+ <pre>{serializeTable(sheet.rows.slice(0,12),'csv')}</pre><Button variant="outline" onClick={()=>download(sheet.name+'.csv',serializeTable(sheet.rows,'csv'),'text/csv')}>Download CSV</Button></>}
  </Panel>
 }
 export function Markdown(){
@@ -69,9 +72,9 @@ export function Markdown(){
  const table=[['Section','Content'],...rows.map(row=>[row.title,row.text.join('\n')])]
  const exported=format==='JSON'?JSON.stringify(rows,null,2):format==='Markdown'?raw:format==='CSV'?serializeTable(table,'csv'):rows.map(row=>row.title+'\n'+row.text.join('\n')).join('\n\n')
  const ext=({JSON:'json',CSV:'csv',Markdown:'md',Text:'txt'} as Record<string,string>)[format]
- return <Panel title="Markdown section exporter"><div className="au-pair"><label>Markdown input<textarea rows={8} value={raw} onChange={e=>setRaw(e.target.value)}/></label>
+ return <Panel title="Markdown section exporter"><div className="au-pair"><label>Markdown input<Textarea rows={8} value={raw} onChange={e=>setRaw(e.target.value)}/></label>
  <section className="au-record"><label>Export format<select value={format} onChange={e=>setFormat(e.target.value)}>{['JSON','CSV','Markdown','Text'].map(s=><option key={s}>{s}</option>)}</select></label>
- <strong>{rows.length} parsed sections</strong><pre>{exported}</pre><button onClick={()=>download('edition.'+ext,exported)} disabled={!raw.trim()}>Download export</button></section></div></Panel>
+ <strong>{rows.length} parsed sections</strong><pre>{exported}</pre><Button variant="outline" onClick={()=>download('edition.'+ext,exported)} disabled={!raw.trim()}>Download export</Button></section></div></Panel>
 }
 type ImageRecord={id:string;url:string;name:string;tags:string;size:string}
 const images=import.meta.glob('./samples/*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>
@@ -107,11 +110,11 @@ export function ImageIndex({search}:{search:boolean}){
  const results=records.map(item=>({item,score:terms.filter(w=>(item.name+' '+item.tags).toLowerCase().includes(w)).length})).filter(x=>!search||!terms.length||x.score>0).sort((a,b)=>b.score-a.score)
  const current=records.find(item=>item.id===selected)
  return <Panel title={search?'Local image search':'Local image ingest'} subtitle="Original artwork · browser image catalog">
- {search?<><label>Search captions and tags<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setSelected('')}}/></label>
- <div className="au-presets">{['harbor','hills','blue'].map(term=><button key={term} onClick={()=>setQuery(term)}>{term}</button>)}</div><small>{results.length} matches</small></>:
- <><label>Optional image tags<input value={tags} onChange={e=>setTags(e.target.value)} placeholder="paper, print, studio…"/></label>
+ {search?<><label>Search captions and tags<Input type="search" value={query} onChange={e=>{setQuery(e.target.value);setSelected('')}}/></label>
+ <div className="au-presets">{['harbor','hills','blue'].map(term=><Button variant="outline" key={term} onClick={()=>setQuery(term)}>{term}</Button>)}</div><small>{results.length} matches</small></>:
+ <><label>Optional image tags<Input value={tags} onChange={e=>setTags(e.target.value)} placeholder="paper, print, studio…"/></label>
  <label>Add a local image<input type="file" accept="image/*" onChange={e=>void ingest(e.target.files?.[0])}/></label></>}
- <div className="au-images">{results.map(({item})=><button key={item.id} aria-pressed={selected===item.id} onClick={()=>setSelected(item.id)}><img alt="" src={item.url}/>{item.name}</button>)}</div>
+ <div className="au-images">{results.map(({item})=><Button variant="ghost" key={item.id} aria-pressed={selected===item.id} onClick={()=>setSelected(item.id)}><img alt="" src={item.url}/>{item.name}</Button>)}</div>
  {current&&<aside className="au-result"><strong>{current.name}</strong><small>{current.size} · {current.tags}</small></aside>}<small role="status">{status}</small>
  </Panel>
 }

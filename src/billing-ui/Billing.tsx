@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
 import {useId, useRef, useState} from 'react'
 import type {ReactNode} from 'react'
 import {dateLabel, limits, periodEnd, price} from '../subscriptions/plans'
@@ -8,7 +11,7 @@ import './billing.css'
 
 function Switch<T extends string>({values, current, onChange, label}: {values: readonly T[]; current:T; onChange:(value:T)=>void; label:string}) {
   return <div className="bill-switch" role="group" aria-label={label}>{values.map(value =>
-    <button type="button" key={value} aria-pressed={current === value} onClick={()=>onChange(value)}>{value}</button>)}</div>
+    <Button variant="ghost" type="button" key={value} aria-pressed={current === value} onClick={()=>onChange(value)}>{value}</Button>)}</div>
 }
 function CadenceSwitch({value, onChange}: {value:Cadence; onChange:(value:Cadence)=>void}) {
   return <Switch label="Billing period" values={['monthly','yearly']} current={value} onChange={onChange}/>
@@ -19,11 +22,11 @@ function Row({label,children}: {label:ReactNode;children:ReactNode}) {
 function SeatStepper({seats,setSeats}: {seats:number;setSeats:(n:number)=>void}) {
   const [draft, setDraft] = useState(String(seats))
   function change(n:number) {const value=Math.min(50, Math.max(1, Math.trunc(n)));setDraft(String(value));setSeats(value)}
-  return <span className="bill-seats"><button type="button" aria-label="Remove seat" disabled={seats===1} onClick={()=>change(seats-1)}>−</button>
-    <input aria-label="Seats" type="number" min={1} max={50} value={draft} onChange={e=>{
+  return <span className="bill-seats"><Button variant="ghost" type="button" aria-label="Remove seat" disabled={seats===1} onClick={()=>change(seats-1)}>−</Button>
+    <Input aria-label="Seats" type="number" min={1} max={50} value={draft} onChange={e=>{
       setDraft(e.target.value);const n=e.target.valueAsNumber;if(Number.isInteger(n)&&n>=1&&n<=50)setSeats(n)
     }} onBlur={()=>change(Number(draft)||1)}/><span>seats</span>
-    <button type="button" aria-label="Add seat" disabled={seats===50} onClick={()=>change(seats+1)}>+</button></span>
+    <Button variant="ghost" type="button" aria-label="Add seat" disabled={seats===50} onClick={()=>change(seats+1)}>+</Button></span>
 }
 export function CheckoutSummary() {
   const [scenario,setScenario]=useState<Scenario>('Add seats')
@@ -47,10 +50,10 @@ export function CheckoutSummary() {
       {scenario==='Start trial' && <Row label="Deferred until trial ends">−{price(q.subtotal - q.discount + q.tax)}</Row>}
       <div className="bill-tally"><span>Due today</span><strong>{price(q.due)}</strong></div>
       <p className="bill-muted">From {dateLabel(q.renewal)}, {price(scenario==='Start trial'?q.subtotal-q.discount+q.tax:q.recurring)} per {cadence==='monthly'?'month':'year'}{scenario==='Start trial' && promo ? ' for the first cycle' : ''}. Estimated usage adds {price(q.units * 180)} per month.</p>
-      <div className="bill-row"><span>{method}</span><button onClick={()=>setChooseMethod(v=>!v)}>{chooseMethod?'Close methods':'Change method'}</button></div>
+      <div className="bill-row"><span>{method}</span><Button variant="outline" onClick={()=>setChooseMethod(v=>!v)}>{chooseMethod?'Close methods':'Change method'}</Button></div>
       {chooseMethod && <label>Sample payment method<select value={method} onChange={e=>{edit(setMethod)(e.target.value);setChooseMethod(false)}}><option>Studio credit</option><option>Workshop account</option></select></label>}
-      <details><summary>Promotion code</summary><form className="bill-form" onSubmit={e=>{e.preventDefault(); const valid=code.trim().toUpperCase()==='STUDIO15';edit(setPromo)(valid);setPromoError(valid?'Applied to the first cycle.':'Use STUDIO15 to try a 15% first-cycle discount.')}}><label>Code<input value={code} placeholder="STUDIO15" onChange={e=>setCode(e.target.value)}/></label><button>Apply</button></form><small role="status">{promoError}</small></details>
-      <button className="bill-primary" disabled={confirmed} onClick={()=>setConfirmed(true)}>Review checkout</button>
+      <details><summary>Promotion code</summary><form className="bill-form" onSubmit={e=>{e.preventDefault(); const valid=code.trim().toUpperCase()==='STUDIO15';edit(setPromo)(valid);setPromoError(valid?'Applied to the first cycle.':'Use STUDIO15 to try a 15% first-cycle discount.')}}><label>Code<Input value={code} placeholder="STUDIO15" onChange={e=>setCode(e.target.value)}/></label><Button type="submit">Apply</Button></form><small role="status">{promoError}</small></details>
+      <Button variant="outline" className="bill-primary" disabled={confirmed} onClick={()=>setConfirmed(true)}>Review checkout</Button>
       {confirmed && <output>Local estimate ready · {q.units} {scenario==='Flat rate'?'license':'seat(s)'} · {price(q.due)} due today. No payment collected.</output>}
     </div></section>
 }
@@ -68,19 +71,19 @@ export function UpgradePaywall() {
   function dismiss(){setOpen(false);requestAnimationFrame(()=>launch.current?.focus())}
   function request(){if(enabled){setCompleted(true);return}setOpen(true);requestAnimationFrame(()=>close.current?.focus())}
   return <section className="bill-ui bill-stage" aria-label="Feature access"><div className="bill-background" inert={open}>
-    <label>Research brief<textarea value={question} onChange={e=>{setQuestion(e.target.value);setCompleted(false)}}/></label>
-    <button ref={launch} disabled={!question.trim()} onClick={request}>Run source review</button>
+    <label>Research brief<Textarea value={question} onChange={e=>{setQuestion(e.target.value);setCompleted(false)}}/></label>
+    <Button variant="outline" ref={launch} disabled={!question.trim()} onClick={request}>Run source review</Button>
     {completed && <output>Local review queued for “{question}”.</output>}
-    {enabled && <button onClick={()=>{setEnabled(false);setCompleted(false)}}>Restore feature gate</button>}
+    {enabled && <Button variant="outline" onClick={()=>{setEnabled(false);setCompleted(false)}}>Restore feature gate</Button>}
     </div>{open && <div className="bill-veil"><div className="bill-dialog" role="dialog" aria-labelledby={titleId} onKeyDown={e=>{if(e.key==='Escape')dismiss()}}>
-      <div className="bill-head"><span className="bill-mark" aria-hidden="true">✧</span><button ref={close} aria-label="Close offer" onClick={dismiss}>×</button></div>
+      <div className="bill-head"><span className="bill-mark" aria-hidden="true">✧</span><Button variant="ghost" ref={close} aria-label="Close offer" onClick={dismiss}>×</Button></div>
       <h3 id={titleId}>Source review with Studio</h3><p>Check citations across a shared collection and keep the report with your brief.</p>
       <div className="bill-head"><strong>Studio</strong><CadenceSwitch value={cadence} onChange={setCadence}/></div>
       <div className="bill-price">{price(limits.Studio[cadence]*seats/(cadence==='yearly'?12:1))}<small> / month</small></div>
       <SeatStepper seats={seats} setSeats={setSeats}/>
       <ul><li>Review multi-document citations</li><li>Share source notes with your studio</li><li>Export a reference list</li></ul>
       <label>Last cycle · 18,000 of 80,000 tokens<progress max={80000} value={18000}/></label>
-      <button className="bill-primary" onClick={()=>{setEnabled(true);dismiss()}}>Preview access</button><small>{price(limits.Studio[cadence]*seats)} billed {cadence} · local simulation</small>
+      <Button variant="outline" className="bill-primary" onClick={()=>{setEnabled(true);dismiss()}}>Preview access</Button><small>{price(limits.Studio[cadence]*seats)} billed {cadence} · local simulation</small>
     </div></div>}</section>
 }
 
@@ -113,13 +116,13 @@ export function InvoiceHistory() {
     <p className="bill-muted">{attention.length===0?'November usage includes three studio services.':attention.length+' outstanding · '+price(attention.reduce((sum,invoice)=>sum+invoiceTotal(invoice),0))}</p>
     {displayed.map(invoice=>{const active=open===invoice.number,status=outstanding(invoice),total=invoiceTotal(invoice),gross=total+invoice.credit
       return <div className="bill-invoice" key={invoice.number}>
-        <div className="bill-invoice-bar"><button aria-expanded={active} onClick={()=>setOpen(active?null:invoice.number)}><span aria-hidden="true">{active?'▾':'▸'} </span>{invoice.month} 2026 <b>{price(total)}</b></button>
-          <button aria-label={'Download invoice '+invoice.number} onClick={()=>saveInvoice(invoice,status)}>↓</button></div>
+        <div className="bill-invoice-bar"><Button variant="outline" aria-expanded={active} onClick={()=>setOpen(active?null:invoice.number)}><span aria-hidden="true">{active?'▾':'▸'} </span>{invoice.month} 2026 <b>{price(total)}</b></Button>
+          <Button variant="ghost" aria-label={'Download invoice '+invoice.number} onClick={()=>saveInvoice(invoice,status)}>↓</Button></div>
         {active && <div className="bill-detail"><div className="bill-head"><small>{invoice.number}</small><small>{status}</small></div>
           <div className="bill-composition" aria-hidden="true">{invoice.groups.map((c,j)=><i key={j} style={{flex:c}}/>)}</div>
           {invoice.groups.map((c,j)=><div className="bill-invoice-line" key={j}><span>{invoiceLabels[j]}</span><small>{Math.round(c/gross*100)}%</small><b>{price(c)}</b></div>)}
           <Row label="Gross usage">{price(gross)}</Row><Row label="Included credit">−{price(invoice.credit)}</Row>
-          {status!=='Paid' && <button onClick={()=>setSettled(v=>[...v,invoice.number])}>{status==='Failed'?'Simulate successful retry':'Mark settled locally'}</button>}
+          {status!=='Paid' && <Button variant="outline" onClick={()=>setSettled(v=>[...v,invoice.number])}>{status==='Failed'?'Simulate successful retry':'Mark settled locally'}</Button>}
         </div>}</div>})}</div></section>
 }
 
@@ -136,7 +139,7 @@ export function UsageMeter() {
       <div className="bill-meter-value"><strong>{count(credits?m.credits:total)}</strong><small> / {count(credits?extra:limit)} tokens</small><b>{credits?Math.min(100,Math.round(m.credits/extra*100)):m.percent}%</b></div>
       <progress aria-label={credits?'Credits used':'Plan tokens used'} max={credits?extra:limit} value={credits?m.credits:m.base}/>
       <div className="bill-head"><span><b>{count(m.remaining)} left</b> · Resets {dateLabel(periodEnd)}</span>
-      <button disabled={expanded} onClick={()=>setExpanded(true)}>{expanded?'Plan expanded':'Preview upgrade'}</button></div>
-    </div><div className="bill-footer"><button disabled={m.status==='Credits exhausted'} onClick={()=>setTotal(v=>Math.min(limit+extra,v+10000))}>Simulate 10,000-token run</button><small role="status">{m.status}</small></div>
+      <Button variant="outline" disabled={expanded} onClick={()=>setExpanded(true)}>{expanded?'Plan expanded':'Preview upgrade'}</Button></div>
+    </div><div className="bill-footer"><Button variant="outline" disabled={m.status==='Credits exhausted'} onClick={()=>setTotal(v=>Math.min(limit+extra,v+10000))}>Simulate 10,000-token run</Button><small role="status">{m.status}</small></div>
   </section>
 }

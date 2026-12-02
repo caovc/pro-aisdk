@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { caseSeed, emptyCase, failureGroups, passes, rate, runSeed } from './quality-model'
@@ -14,7 +16,7 @@ const fields: { key: keyof CaseDraft; label: string }[] = [
 function CaseEditor({ draft, onChange }: { draft: CaseDraft; onChange: (value: CaseDraft) => void }) {
   return <div className="fwo-columns">
     {fields.map(field => <label key={field.key}>{field.label}
-      <input required maxLength={90} value={draft[field.key]} onChange={event => onChange({ ...draft, [field.key]: event.target.value })} />
+      <Input required maxLength={90} value={draft[field.key]} onChange={event => onChange({ ...draft, [field.key]: event.target.value })} />
     </label>)}
   </div>
 }
@@ -36,8 +38,8 @@ function Cases({ items, onEdit, onRemove }: {
     <div className="fwo-row-head"><strong>{item.label}</strong><span className={passes(item) ? 'fwo-pass' : 'fwo-fail'}>{passes(item) ? 'Pass' : 'Mismatch'}</span></div>
     <dl className="fwo-case"><dt>Group</dt><dd>{item.group}</dd><dt>Expected</dt><dd>{item.expected}</dd><dt>Observed</dt><dd>{item.actual}</dd></dl>
     {onEdit && onRemove ? <div className="fwo-actions">
-      <button type="button" aria-label={`Edit ${item.label}`} onClick={() => onEdit(item)}>Edit</button>
-      <button type="button" aria-label={`Remove ${item.label}`} onClick={() => onRemove(item)}>Remove</button>
+      <Button variant="ghost" type="button" aria-label={`Edit ${item.label}`} onClick={() => onEdit(item)}>Edit</Button>
+      <Button variant="ghost" type="button" aria-label={`Remove ${item.label}`} onClick={() => onRemove(item)}>Remove</Button>
     </div> : null}
   </li>)}</ul>
 }
@@ -91,20 +93,20 @@ export function EvalDataset() {
     <details className="fwo-details" open={showEditor} onToggle={e=>setShowEditor(e.currentTarget.open)}><summary>Add or edit a case</summary><form ref={editor} onSubmit={save} className="fwo-stack">
       <h4>{editing ? 'Edit test case' : 'Add a test case'}</h4>
       <CaseEditor draft={draft} onChange={setDraft} />
-      <div className="fwo-actions"><button className="fwo-primary">{editing ? 'Update case' : 'Add case'}</button>
-        {editing ? <button type="button" onClick={() => { reset(); setMessage('Edit cancelled.') }}>Cancel edit</button> : null}
+      <div className="fwo-actions"><Button type="submit" className="fwo-primary">{editing ? 'Update case' : 'Add case'}</Button>
+        {editing ? <Button variant="outline" type="button" onClick={() => { reset(); setMessage('Edit cancelled.') }}>Cancel edit</Button> : null}
       </div>
       <p role="status">{message}</p>
     </form></details>
-    <label>Find cases<input type="search" placeholder="Search name or category" value={search} onChange={event => setSearch(event.target.value)} /></label>
+    <label>Find cases<Input type="search" placeholder="Search name or category" value={search} onChange={event => setSearch(event.target.value)} /></label>
     <Cases items={filtered} onEdit={edit} onRemove={remove} />
-    <button type="button" onClick={() => downloadJson('pickup-dataset.json', items)}>Export dataset JSON</button>
+    <Button variant="outline" type="button" onClick={() => downloadJson('pickup-dataset.json', items)}>Export dataset JSON</Button>
   </Notebook>
 }
 
 function ResultTable({ items, onChange }: { items: EvaluationCase[]; onChange: (value: EvaluationCase[]) => void }) {
   return <div className="fwo-stack">{items.map(item => <label key={item.id}>{item.label}
-    <input maxLength={90} value={item.actual} onChange={event => onChange(items.map(candidate => candidate.id === item.id ? { ...candidate, actual: event.target.value } : candidate))} />
+    <Input maxLength={90} value={item.actual} onChange={event => onChange(items.map(candidate => candidate.id === item.id ? { ...candidate, actual: event.target.value } : candidate))} />
     <span className="fwo-meta">Expected {item.expected}</span>
   </label>)}</div>
 }
@@ -121,9 +123,9 @@ function RunControls({ runs, onRun }: { runs: Run[]; onRun: (value: Run) => void
   return <details className="fwo-details">
     <summary>Evaluate a new run</summary>
     <form className="fwo-stack" onSubmit={add}>
-      <label>Run name<input maxLength={90} value={label} onChange={event => setLabel(event.target.value)} placeholder={`Run ${runs.length + 1}`} /></label>
+      <label>Run name<Input maxLength={90} value={label} onChange={event => setLabel(event.target.value)} placeholder={`Run ${runs.length + 1}`} /></label>
       <ResultTable items={cases} onChange={setCases} />
-      <div className="fwo-actions"><button className="fwo-primary">Record run</button></div>
+      <div className="fwo-actions"><Button type="submit" className="fwo-primary">Record run</Button></div>
     </form>
   </details>
 }
@@ -154,7 +156,7 @@ export function FailureClusters() {
   return <Notebook title="Mismatch groups" context={`${groups.length} categories`}>
     <details className="fwo-details"><summary>Edit observed answers</summary><ResultTable items={cases} onChange={setCases} /></details>
     <div className="fwo-actions" aria-label="Mismatch categories">{groups.map(([group, items]) =>
-      <button type="button" key={group} aria-pressed={group === groupName} onClick={() => setSelected(group)}>{group} ({items.length}) <meter aria-label={group+' failure share'} min={0} max={cases.length||1} value={items.length}/></button>
+      <Button variant="ghost" type="button" key={group} aria-pressed={group === groupName} onClick={() => setSelected(group)}>{group} ({items.length}) <meter aria-label={group+' failure share'} min={0} max={cases.length||1} value={items.length}/></Button>
     )}</div>
     {groupName ? <><h4>{groupName} mismatches</h4><Cases items={groups.find(([group]) => group === groupName)?.[1] ?? []} /></> : <p role="status">Every observed answer matches.</p>}
   </Notebook>
@@ -196,7 +198,7 @@ export function QualityAlerts() {
       return <li key={item.id}>
         <div className="fwo-row-head"><strong>{item.label}</strong><span className="fwo-fail">{rate(item).toFixed(1)}% pass</span></div>
         <p>{seen ? 'Acknowledged' : `Below the ${floor}% threshold`}</p>
-        <button type="button" onClick={() => setAcknowledged(seen ? acknowledged.filter(id => id !== item.id) : [...acknowledged, item.id])}>{seen ? 'Reopen alert' : 'Acknowledge alert'}</button>
+        <Button variant="outline" type="button" onClick={() => setAcknowledged(seen ? acknowledged.filter(id => id !== item.id) : [...acknowledged, item.id])}>{seen ? 'Reopen alert' : 'Acknowledge alert'}</Button>
       </li>
     })}</ul> : <p className="fwo-empty">No runs fall below this threshold.</p>}
   </Notebook>

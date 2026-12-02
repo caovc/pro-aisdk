@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useId, useRef, useState, type PointerEvent } from 'react'
 import { centeredRegion, clamp, downloadPhoto, draggedRegion, gradeFromInstruction, gradePhoto, lake, lakeAlt, relativePoint, type Point, type Region } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
@@ -84,28 +86,28 @@ export function EditRegion() {
       {region && <span className="fwi-mask" aria-hidden="true" style={{ left: region.x + '%', top: region.y + '%', width: region.width + '%', height: region.height + '%' }} />}
     </div>
     <Controls label="Selection tools">
-      {brushes.map(brush => <button key={brush.size} type="button" aria-pressed={size === brush.size} onClick={() => setSize(brush.size)}>{brush.name}</button>)}
-      <button type="button" disabled={previousRegion === undefined} onClick={() => { setRegion(previousRegion ?? null); setPreviousRegion(undefined); setStatus('Selection undone.') }}>Undo selection</button>
-      <button type="button" disabled={!region} onClick={() => select(null)}>Clear selection</button>
+      {brushes.map(brush => <Button variant="ghost" key={brush.size} type="button" aria-pressed={size === brush.size} onClick={() => setSize(brush.size)}>{brush.name}</Button>)}
+      <Button variant="outline" type="button" disabled={previousRegion === undefined} onClick={() => { setRegion(previousRegion ?? null); setPreviousRegion(undefined); setStatus('Selection undone.') }}>Undo selection</Button>
+      <Button variant="outline" type="button" disabled={!region} onClick={() => select(null)}>Clear selection</Button>
     </Controls>
     <details className="fwi-details">
       <summary>Region coordinates</summary>
       <p>Set the region as a percentage of the image, or drag directly on the photo.</p>
-      {!region ? <button type="button" onClick={() => select(cabinRegion)}>Select boathouse</button> : <div className="fwi-coordinates">
+      {!region ? <Button variant="outline" type="button" onClick={() => select(cabinRegion)}>Select boathouse</Button> : <div className="fwi-coordinates">
         {Object.entries(coordinateNames).map(([field, label]) => <label key={field}>{label} (%)
-          <input type="number" min="0" max="100" value={Number(region[field as keyof Region].toFixed(1))}
+          <Input type="number" min="0" max="100" value={Number(region[field as keyof Region].toFixed(1))}
             onChange={event => coordinate(field as keyof Region, Number(event.currentTarget.value))} />
         </label>)}
       </div>}
     </details>
     <form className="fwi-form" onSubmit={event => { event.preventDefault(); void apply() }}>
       <label htmlFor={instructionId}>Edit instruction</label>
-      <div className="fwi-controls"><input id={instructionId} value={instruction} maxLength={140} onChange={event => setInstruction(event.currentTarget.value)} />
-        <button type="submit" className="fwi-primary" disabled={!region || pending || !instruction.trim()}>Apply local edit</button></div>
+      <div className="fwi-controls"><Input id={instructionId} value={instruction} maxLength={140} onChange={event => setInstruction(event.currentTarget.value)} />
+        <Button type="submit" className="fwi-primary" disabled={!region || pending || !instruction.trim()}>Apply local edit</Button></div>
     </form>
     {source !== lake && <Controls label="Edited image actions">
-      <button type="button" disabled={!previousImage || pending} onClick={() => { if (previousImage) setSource(previousImage); setPreviousImage(undefined); setStatus('Edit undone.') }}>Undo edit</button>
-      <button type="button" onClick={() => downloadPhoto(source, 'fieldwork-retouch.png')}>Download edit</button>
+      <Button variant="outline" type="button" disabled={!previousImage || pending} onClick={() => { if (previousImage) setSource(previousImage); setPreviousImage(undefined); setStatus('Edit undone.') }}>Undo edit</Button>
+      <Button variant="outline" type="button" onClick={() => downloadPhoto(source, 'fieldwork-retouch.png')}>Download edit</Button>
     </Controls>}
     <Status>{status}</Status>
   </ImageDesk>
@@ -146,7 +148,7 @@ export function PointAndAsk() {
 
   return <ImageDesk title="Ask about a marked detail">
     <div className="fwi-controls fwi-spread"><p>Select up to five positions on the sample dispatch board.</p>
-      <button type="button" disabled={!marks.length} onClick={() => { setMarks([]); setAnswer(undefined) }}>Clear marks</button></div>
+      <Button variant="outline" type="button" disabled={!marks.length} onClick={() => { setMarks([]); setAnswer(undefined) }}>Clear marks</Button></div>
     <div className="fwi-dispatch" ref={board} onClick={event => {
       const target = (event.target as Element).closest<HTMLElement>('[data-fact]')
       add(relativePoint(event, event.currentTarget), target?.dataset.fact as FactId | undefined)
@@ -158,19 +160,19 @@ export function PointAndAsk() {
         style={{ left: clamp(mark.x, 3, 97) + '%', top: clamp(mark.y, 5, 95) + '%' }}>{index + 1}</span>)}
     </div>
     <details className="fwi-details"><summary>Mark a detail by name</summary>
-      <Controls label="Mark locations">{dispatchFacts.map(fact => <button key={fact.id} type="button" disabled={marks.length >= 5} onClick={() => markFact(fact.id)}>Mark {fact.title.toLowerCase()}</button>)}</Controls>
+      <Controls label="Mark locations">{dispatchFacts.map(fact => <Button variant="outline" key={fact.id} type="button" disabled={marks.length >= 5} onClick={() => markFact(fact.id)}>Mark {fact.title.toLowerCase()}</Button>)}</Controls>
     </details>
     {marks.length > 0 && <ol className="fwi-mark-list" aria-label="Selected marks">{marks.map((mark, index) => <li key={mark.id}>
       <span>{dispatchFacts.find(fact => fact.id === mark.fact)?.title || 'Board position'} · {Math.round(mark.x)}%, {Math.round(mark.y)}%</span>
-      <button type="button" aria-label={`Remove mark ${index + 1}`} onClick={() => { setMarks(marks.filter(item => item.id !== mark.id)); setAnswer(undefined) }}>Remove</button>
+      <Button variant="ghost" type="button" aria-label={`Remove mark ${index + 1}`} onClick={() => { setMarks(marks.filter(item => item.id !== mark.id)); setAnswer(undefined) }}>Remove</Button>
     </li>)}</ol>}
     <form className="fwi-form" onSubmit={event => {
       event.preventDefault()
       if (!marks.length || !question.trim()) return
       setAnswer({ question: question.trim(), notes: marks.map((mark, index) => `Mark ${index + 1}: ${dispatchFacts.find(fact => fact.id === mark.fact)?.detail || 'This marker is outside the labeled dispatch facts.'}`) })
     }}><label htmlFor={questionId}>Question about marks</label>
-      <div className="fwi-controls"><input id={questionId} value={question} maxLength={250} onChange={event => setQuestion(event.currentTarget.value)} />
-        <button className="fwi-primary" disabled={!marks.length || !question.trim()} type="submit">Ask about marks</button></div>
+      <div className="fwi-controls"><Input id={questionId} value={question} maxLength={250} onChange={event => setQuestion(event.currentTarget.value)} />
+        <Button className="fwi-primary" disabled={!marks.length || !question.trim()} type="submit">Ask about marks</Button></div>
     </form>
     {answer && <section className="fwi-note" aria-label="Local mark answer"><strong>{answer.question}</strong>
       <ul>{answer.notes.map(note => <li key={note}>{note}</li>)}</ul><small>Answer drawn from the marked fields on this sample board.</small></section>}

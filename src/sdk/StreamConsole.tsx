@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import { useChat } from '@ai-sdk/react'
 import { useEffect, useId, useState } from 'react'
 import { createLocalTransport } from './transport'
@@ -23,9 +25,9 @@ export function StreamConsole() {
   return <section className="sdk-stream sdk-prompt-stage" aria-label="SDK stream console">
     <header className="sdk-prompt-heading">
       <div className="sdk-prompt-tools" aria-label="Sample questions">{suggestions.map((text, index) =>
-        <button key={text} aria-label={text} title={text} type="button" disabled={busy} onClick={() => submit(text)}>
+        <Button variant="ghost" key={text} aria-label={text} title={text} type="button" disabled={busy} onClick={() => submit(text)}>
           <span aria-hidden="true">{['✦', '◌', '⌁'][index]}</span>
-        </button>
+        </Button>
       )}</div>
       <h3>Stream a reply</h3>
       <p>Watch a local SDK response arrive a few words at a time.</p>
@@ -38,13 +40,13 @@ export function StreamConsole() {
     {error && <p role="alert">{error.message}</p>}
     <form onSubmit={event => { event.preventDefault(); submit(draft) }}>
       <label className="sdk-visually-hidden" htmlFor={inputId}>Message</label>
-      <textarea id={inputId} rows={3} value={draft} maxLength={maxPrompt} onChange={event => setDraft(event.target.value)}
+      <Textarea id={inputId} rows={3} value={draft} maxLength={maxPrompt} onChange={event => setDraft(event.target.value)}
         onKeyDown={event=>{if (!event.nativeEvent.isComposing && (event.metaKey || event.ctrlKey) && event.key === 'Enter') {event.preventDefault();submit(draft)}}}
         placeholder="Ask about streaming or retries…" />
       <div className="sdk-submit-row"><small>{draft.length}/{maxPrompt}</small>
-        {busy ? <button key="stop" aria-label="Stop" title="Stop" type="button" onClick={() => void stop()}>■</button>
-          : <button key="send" aria-label="Send" title="Send" type="submit" disabled={!draft.trim()}>↑</button>}</div>
+        {busy ? <Button variant="ghost" key="stop" aria-label="Stop" title="Stop" type="button" onClick={() => void stop()}>■</Button>
+          : <Button key="send" aria-label="Send" title="Send" type="submit" disabled={!draft.trim()}>↑</Button>}</div>
     </form>
-    {!busy && messages.length > 0 && <button className="sdk-stream-retry" type="button" onClick={() => void regenerate()}>Regenerate reply</button>}
+    {!busy && messages.length > 0 && <Button variant="outline" className="sdk-stream-retry" type="button" onClick={() => void regenerate()}>Regenerate reply</Button>}
   </section>
 }

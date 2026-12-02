@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useEffect, useState, type ReactNode } from 'react'
 import { dynamicDefinition, formats, runDynamic, runInputHooks, runPreliminary, runRepair, type Format } from './operations'
 import '../agent-controls/controls.css'
@@ -24,7 +26,7 @@ function ToolLab({title, api, children, run, resultLabel}: {title:string;api:str
       {failed ? <p role="alert">The tool input could not be processed.</p> : rows.length ?
         <ol className="agent-timeline">{rows.map((row,i)=><li key={i}><code>{row.label}</code><span>{row.value}</span></li>)}</ol> :
         <small>Preparing the local tool call…</small>}
-    </div></details><button type="button" onClick={()=>setIteration(n=>n+1)}>Replay run</button>
+    </div></details><Button variant="outline" type="button" onClick={()=>setIteration(n=>n+1)}>Replay run</Button>
   </section>
 }
 
@@ -35,8 +37,8 @@ export function InputHooks() {
     if (!label.trim()) {record({label:'Idle',value:'Enter a label to stream.'});return}
     await runInputHooks(label,size,event=>record({label:event.hook,value:event.detail}),70)
   }}>
-    <label>Label text<input value={label} maxLength={80} onChange={e=>setLabel(e.target.value)}/></label>
-    <div className="agent-presets">{['Proof A','Blue foil','Cover stamp'].map(sample=><button type="button" key={sample} onClick={()=>setLabel(sample)}>{sample}</button>)}</div>
+    <label>Label text<Input value={label} maxLength={80} onChange={e=>setLabel(e.target.value)}/></label>
+    <div className="agent-presets">{['Proof A','Blue foil','Cover stamp'].map(sample=><Button variant="outline" type="button" key={sample} onClick={()=>setLabel(sample)}>{sample}</Button>)}</div>
     <label>Characters per delta<select value={size} onChange={e=>setSize(Number(e.target.value))}>
       {[4,8,16].map(n=><option key={n} value={n}>{n} characters</option>)}</select></label>
   </ToolLab>
@@ -50,7 +52,7 @@ export function PreliminaryResults() {
       value:event.done + ' / ' + event.total + ' · ' + event.label,
     }),180,signal)
   }}>
-    <div className="agent-presets"><button type="button" onClick={()=>setCount(1)}>Inspect trim</button><button type="button" onClick={()=>setCount(4)}>Inspect complete proof</button></div>
+    <div className="agent-presets"><Button variant="outline" type="button" onClick={()=>setCount(1)}>Inspect trim</Button><Button variant="outline" type="button" onClick={()=>setCount(4)}>Inspect complete proof</Button></div>
     <label>Proof checks<select value={count} onChange={e=>setCount(Number(e.target.value))}>
       {[1,2,3,4].map(n=><option key={n}>{n}</option>)}</select></label>
   </ToolLab>
@@ -68,7 +70,7 @@ export function RepairCall() {
     record({label:'Executions',value:String(result.calls)})
     record({label:'Outcome',value:result.accepted ? result.accepted + ' copies reserved' : 'Rejected before execution'})
   }}>
-    <div className="agent-presets"><button type="button" onClick={()=>{setNumeric(true);setRaw('12')}}>Valid number</button><button type="button" onClick={()=>{setNumeric(false);setRaw('12')}}>Numeric string</button><button type="button" onClick={()=>{setNumeric(false);setRaw('many')}}>Invalid text</button></div>
+    <div className="agent-presets"><Button variant="outline" type="button" onClick={()=>{setNumeric(true);setRaw('12')}}>Valid number</Button><Button variant="outline" type="button" onClick={()=>{setNumeric(false);setRaw('12')}}>Numeric string</Button><Button variant="outline" type="button" onClick={()=>{setNumeric(false);setRaw('many')}}>Invalid text</Button></div>
     <label>Copies from model ({numeric ? 'number' : 'string'})<input type={numeric ? 'number' : 'text'} value={raw} maxLength={12} onChange={e=>setRaw(e.target.value)}/></label>
     <label className="agent-check"><input type="checkbox" checked={enabled} onChange={e=>setEnabled(e.target.checked)}/>Repair numeric strings from 1 to 99</label>
   </ToolLab>
@@ -86,7 +88,7 @@ export function DynamicRegistration() {
   }}>
     <div className="agent-inputs"><label>Registered tool<select value={name} onChange={e=>setName(e.target.value as Format)}>
       {formats.map(id=><option key={id} value={id}>{id}</option>)}</select></label>
-      <label>Source label<input value={label} maxLength={100} onChange={e=>setLabel(e.target.value)}/></label></div>
+      <label>Source label<Input value={label} maxLength={100} onChange={e=>setLabel(e.target.value)}/></label></div>
     <details className="agent-inspector" open><summary>Registered input schema</summary><pre>{JSON.stringify(dynamicDefinition(name).schema,null,2)}</pre></details>
   </ToolLab>
 }

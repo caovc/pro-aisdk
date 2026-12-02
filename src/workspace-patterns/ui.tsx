@@ -1,3 +1,5 @@
+import { Card as Surface, CardHeader, CardTitle } from '../ui/card'
+import { Button } from '../ui/button'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
@@ -28,9 +30,9 @@ export function Card({ title, children, tools, wide = false, name, className = '
   name?: string
   className?: string
 }) {
-  return <section className={`fww-card fww-stack ${wide ? 'fww-wide' : ''} ${className}`} aria-label={name ?? title}>
-    <header className="fww-row fww-between"><strong className="fww-card-title">{title}</strong>{tools}</header>{children}
-  </section>
+  return <Surface asChild><section className={`fww-card fww-stack ${wide ? 'fww-wide' : ''} ${className}`} aria-label={name ?? title}>
+    <CardHeader asChild><header className="fww-row fww-between"><CardTitle asChild><strong className="fww-card-title">{title}</strong></CardTitle>{tools}</header></CardHeader>{children}
+  </section></Surface>
 }
 
 export function Switch({ label, enabled, onChange, detail, disabled = false }: {
@@ -50,7 +52,7 @@ export function Segments<T extends string>({ label, items, selected, onSelect }:
   label: string; items: readonly T[]; selected: T; onSelect: (item: T) => void
 }) {
   return <div className="fww-segments fww-row" role="group" aria-label={label}>
-    {items.map((item) => <button type="button" key={item} aria-pressed={selected === item} onClick={() => onSelect(item)}>{item}</button>)}
+    {items.map((item) => <Button variant="ghost" type="button" key={item} aria-pressed={selected === item} onClick={() => onSelect(item)}>{item}</Button>)}
   </div>
 }
 

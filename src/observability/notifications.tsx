@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Notebook } from './surface'
 
@@ -32,18 +34,18 @@ export function NotificationCenter() {
 
   return <Notebook title="Workspace inbox" context={`${unread} unread`}>
     <div className="fwo-actions" aria-label="Inbox folders">
-      <button disabled={!unread} onClick={()=>{setItems(items.map(item=>item.archived?item:{...item,unread:false}));setMessage('Inbox marked as read.')}}>Mark all read</button>
-      {folders.map(view => <button type="button" key={view} aria-pressed={view === folder} onClick={() => { setFolder(view); setSelected(undefined) }}>{view}</button>)}
+      <Button variant="outline" disabled={!unread} onClick={()=>{setItems(items.map(item=>item.archived?item:{...item,unread:false}));setMessage('Inbox marked as read.')}}>Mark all read</Button>
+      {folders.map(view => <Button variant="ghost" type="button" key={view} aria-pressed={view === folder} onClick={() => { setFolder(view); setSelected(undefined) }}>{view}</Button>)}
     </div>
     {notices.length ? <ul className="fwo-rows">{notices.map(item => <li key={item.id}>
       <div className="fwo-row-head">
-        <button type="button" aria-expanded={selected === item.id} onClick={() => setSelected(selected === item.id ? undefined : item.id)}>{item.title}</button>
+        <Button variant="outline" type="button" aria-expanded={selected === item.id} onClick={() => setSelected(selected === item.id ? undefined : item.id)}>{item.title}</Button>
         <span className="fwo-meta">{item.unread ? 'Unread' : 'Read'}</span>
       </div>
       {selected === item.id ? <p>{item.description}</p> : null}
       <div className="fwo-actions">
-        <button type="button" aria-label={`Mark ${item.title} as ${item.unread ? 'read' : 'unread'}`} onClick={() => update(item, { unread: !item.unread }, item.unread ? 'Marked as read.' : 'Marked as unread.')}>{item.unread ? 'Mark read' : 'Mark unread'}</button>
-        <button type="button" aria-label={`${item.archived ? 'Restore' : 'Archive'} ${item.title}`} onClick={() => update(item, { archived: !item.archived }, item.archived ? 'Restored to inbox.' : 'Archived notification.')}>{item.archived ? 'Restore' : 'Archive'}</button>
+        <Button variant="ghost" type="button" aria-label={`Mark ${item.title} as ${item.unread ? 'read' : 'unread'}`} onClick={() => update(item, { unread: !item.unread }, item.unread ? 'Marked as read.' : 'Marked as unread.')}>{item.unread ? 'Mark read' : 'Mark unread'}</Button>
+        <Button variant="ghost" type="button" aria-label={`${item.archived ? 'Restore' : 'Archive'} ${item.title}`} onClick={() => update(item, { archived: !item.archived }, item.archived ? 'Restored to inbox.' : 'Archived notification.')}>{item.archived ? 'Restore' : 'Archive'}</Button>
       </div>
     </li>)}</ul> : <p className="fwo-empty">No notifications in this folder.</p>}
     <p role="status">{message}</p>
@@ -86,7 +88,7 @@ export function NotificationPreferences() {
     <label>Preview an event<select value={topic} onChange={event => { setTopic(event.target.value as Topic); setTest('') }}>
       {topics.map(item => <option key={item}>{item}</option>)}
     </select></label>
-    <div className="fwo-actions"><button type="button" className="fwo-primary" onClick={preview}>Preview delivery</button></div>
+    <div className="fwo-actions"><Button variant="outline" type="button" className="fwo-primary" onClick={preview}>Preview delivery</Button></div>
     <p role="status">{test}</p>
   </Notebook>
 }
@@ -118,10 +120,10 @@ export function QuietHours() {
   return <Notebook title="Quiet hours schedule" context="UTC">
     <p className="fwo-headline">{enabled ? start+' – '+end+' UTC' : 'Delivery unrestricted'}</p><label className="fwo-check"><input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} />Enable quiet hours</label>
     <div className="fwo-columns">
-      <label>Start time<input type="time" disabled={!enabled} value={start} onChange={event => setStart(event.target.value)} /></label>
-      <label>End time<input type="time" disabled={!enabled} value={end} onChange={event => setEnd(event.target.value)} /></label>
+      <label>Start time<Input type="time" disabled={!enabled} value={start} onChange={event => setStart(event.target.value)} /></label>
+      <label>End time<Input type="time" disabled={!enabled} value={end} onChange={event => setEnd(event.target.value)} /></label>
     </div>
-    <label>Preview time<input type="time" value={previewTime} onChange={event => setPreviewTime(event.target.value)} /></label>
+    <label>Preview time<Input type="time" value={previewTime} onChange={event => setPreviewTime(event.target.value)} /></label>
     <p role="status" className="fwo-result">{decision}</p>
   </Notebook>
 }

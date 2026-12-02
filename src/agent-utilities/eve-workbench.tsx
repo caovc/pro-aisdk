@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useEffect, useRef, useState } from 'react'
 import './eve-workbench.css'
 
@@ -67,7 +68,7 @@ export function VerificationWorkbench({ spec }: { spec: VerificationSpec }) {
       <section className="au-terminal" aria-label="Verification terminal">
         <header>
           <h4>Verification</h4>
-          <button type="button" onClick={() => void runSample()} disabled={running}>Run sample</button>
+          <Button variant="outline" type="button" onClick={() => void runSample()} disabled={running}>Run sample</Button>
         </header>
         <div className="au-terminal-display" aria-busy={running}>
           <code className="au-terminal-command">&gt; {spec.command}</code>

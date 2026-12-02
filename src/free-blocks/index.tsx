@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { Button } from '../ui/button'
 import { lazy, Suspense, useState, type ComponentType } from 'react'
 import type { DemoEntry } from '../catalog-types'
 import items from './items.json'
@@ -42,10 +43,10 @@ function FreeBlock({ item, View }: { item: Item; View: BlockPreview }) {
       <div><strong>MIT registry package</strong><a href={download} download={item.slug + '.json'}>Download registry JSON</a></div>
       <details><summary>Installation and server requirements</summary>
         <p>{item.notes}</p><pre>{command}</pre>
-        <button type="button" onClick={async () => {
+        <Button variant="outline" type="button" onClick={async () => {
           try { await navigator.clipboard.writeText(command); setCopied('Copied') }
           catch { setCopied('Select the command above to copy it.') }
-        }}>Copy dry run</button> <small role="status">{copied}</small>
+        }}>Copy dry run</Button> <small role="status">{copied}</small>
         <ul>{item.files.map(file => <li key={file}><code>{file}</code></li>)}</ul>
         <p>{item.environment.length ? 'Upstream configuration: ' + item.environment.join(', ') : 'No provider credential listed for this package.'}</p>
         <small>Registry source copyright © aisdkagents.com. <a href={import.meta.env.BASE_URL + 'free-blocks/LICENSE.txt'}>MIT license</a> · <a href={item.source}>Upstream source ↗</a></small>

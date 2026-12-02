@@ -1,9 +1,14 @@
+import { Card, CardHeader, CardTitle } from '../ui/card'
+import { NativeSelect } from '../ui/native-select'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import { useEffect, useState, type ReactNode } from 'react'
 import { conversation, customers, destinations, rooms, runArray, runChoice, runCustomer, runHistoryWindow, runStopLoop, runToolContext } from './controls'
 import './controls.css'
 
 function Surface({title, api, children}: { title:string; api:string; children:ReactNode }) {
-  return <section className="agent-control"><header><h3>{title}</h3><code>{api}</code></header>{children}</section>
+  return <Card asChild><section className="agent-control"><CardHeader asChild><header><CardTitle asChild><h3>{title}</h3></CardTitle><code>{api}</code></header></CardHeader>{children}</section></Card>
 }
 
 type State<T> = {status:'working'} | {status:'failed'} | {status:'ready'; data:T}
@@ -24,9 +29,9 @@ function Execution<T>({run, children, failure}: {run:()=>Promise<T>; children:(r
 }
 
 function SelectCount({label,value,set}: {label:string;value:number;set:(n:number)=>void}) {
-  return <label>{label}<select value={value} onChange={e=>set(Number(e.target.value))}>
+  return <label>{label}<NativeSelect value={value} onChange={e=>set(Number(e.target.value))}>
     {[1,2,3,4].map(n=><option key={n} value={n}>{n}</option>)}
-  </select></label>
+  </NativeSelect></label>
 }
 
 export function StopRules() {
@@ -50,7 +55,7 @@ export function HistoryWindow() {
   const [step,setStep] = useState(1)
   return <Surface title="Model input inspector" api="prepareStep">
     <div className="agent-inputs"><SelectCount label="Keep recent turns" value={turns} set={setTurns}/>
-      <label>Inspect call<select value={step} onChange={e=>setStep(Number(e.target.value))}><option value={0}>Before the tool</option><option value={1}>After the tool</option></select></label></div>
+      <label>Inspect call<NativeSelect value={step} onChange={e=>setStep(Number(e.target.value))}><option value={0}>Before the tool</option><option value={1}>After the tool</option></NativeSelect></label></div>
     <details className="agent-inspector"><summary>Preview {conversation.length} seeded messages</summary><ol className="agent-timeline">{conversation.map((row,i)=><li key={i}><code>{row.role}</code><span>{String(row.content)}</span></li>)}</ol></details>
     <Execution run={()=>runHistoryWindow(turns)}>{calls=><>
       <small>{conversation.length + step * 2} before trimming · {conversation.length + step * 2 - calls[step].length} removed</small>
@@ -65,10 +70,10 @@ export function CustomerContext() {
   const [request,setRequest] = useState('Confirm the next proof review.')
   const [priority,setPriority] = useState<'routine'|'urgent'>('routine')
   return <Surface title="Account handoff" api="prepareCall">
-    <label>Customer<select value={customer} onChange={e=>setCustomer(e.target.value as keyof typeof customers)}>
-      {Object.entries(customers).map(([id,c])=><option key={id} value={id}>{c.name}</option>)}</select></label>
-    <label>Priority<select value={priority} onChange={e=>setPriority(e.target.value as typeof priority)}><option value="routine">Routine</option><option value="urgent">Urgent</option></select></label>
-    <label>Service request<input value={request} maxLength={240} onChange={e=>setRequest(e.target.value)}/></label>
+    <label>Customer<NativeSelect value={customer} onChange={e=>setCustomer(e.target.value as keyof typeof customers)}>
+      {Object.entries(customers).map(([id,c])=><option key={id} value={id}>{c.name}</option>)}</NativeSelect></label>
+    <label>Priority<NativeSelect value={priority} onChange={e=>setPriority(e.target.value as typeof priority)}><option value="routine">Routine</option><option value="urgent">Urgent</option></NativeSelect></label>
+    <label>Service request<Input value={request} maxLength={240} onChange={e=>setRequest(e.target.value)}/></label>
     {request.trim() ? <Execution run={()=>runCustomer(customer,request,priority)}>{text=><><h4>Request received by the model</h4><pre>{text}</pre></>}</Execution>
       : <small>Enter a service request to run the handoff.</small>}
   </Surface>
@@ -82,8 +87,8 @@ export function ChoiceOutput() {
   const [request,setRequest] = useState('Ship the proofs by Friday.')
   const [invalid,setInvalid] = useState(false)
   return <Surface title="Request routing" api="Output.choice">
-    <label>Intake note<input value={request} maxLength={240} onChange={e=>setRequest(e.target.value)}/></label>
-    <div className="agent-presets">{['Sketch the jacket','Bind the proof','Ship the edition'].map(note=><button key={note} type="button" onClick={()=>setRequest(note)}>{note}</button>)}</div>
+    <label>Intake note<Input value={request} maxLength={240} onChange={e=>setRequest(e.target.value)}/></label>
+    <div className="agent-presets">{['Sketch the jacket','Bind the proof','Ship the edition'].map(note=><Button variant="outline" key={note} type="button" onClick={()=>setRequest(note)}>{note}</Button>)}</div>
     <div className="agent-lanes" aria-label="Allowed destinations">{destinations.map(lane=><span key={lane}>{lane}</span>)}</div>
     <InvalidSample value={invalid} set={setInvalid}/>
     {request.trim() ? <Execution run={()=>runChoice(request,invalid)} failure="The SDK rejected the response because its destination was outside the three allowed choices.">
@@ -96,8 +101,8 @@ export function ArrayOutput() {
   const [brief,setBrief] = useState('Cut the cover stock\nFold the test sheet\nMount the proof')
   const [invalid,setInvalid] = useState(false)
   return <Surface title="Edition checklist" api="Output.array">
-    <label>One work item per line<textarea rows={3} value={brief} maxLength={640} onChange={e=>setBrief(e.target.value)}/></label>
-    <div className="agent-presets"><button type="button" onClick={()=>setBrief('Fold the sheet\nStaple the spine')}>Binding run</button><button type="button" onClick={()=>setBrief('Inspect the print\nSign the proof\nPack the edition')}>Dispatch run</button></div>
+    <label>One work item per line<Textarea rows={3} value={brief} maxLength={640} onChange={e=>setBrief(e.target.value)}/></label>
+    <div className="agent-presets"><Button variant="outline" type="button" onClick={()=>setBrief('Fold the sheet\nStaple the spine')}>Binding run</Button><Button variant="outline" type="button" onClick={()=>setBrief('Inspect the print\nSign the proof\nPack the edition')}>Dispatch run</Button></div>
     <InvalidSample value={invalid} set={setInvalid}/>
     {brief.trim() ? <Execution run={()=>runArray(brief,invalid)} failure="The SDK rejected the array because the first work item contained a numeric task.">
       {jobs=><><h4>{jobs.length} validated {jobs.length === 1 ? 'item' : 'items'}</h4><ol className="agent-timeline">{jobs.map(job=><li key={job.position}>
@@ -109,8 +114,8 @@ export function ArrayOutput() {
 export function ToolContext() {
   const [room,setRoom] = useState<keyof typeof rooms>('press')
   return <Surface title="Workspace schedule" api="experimental_context">
-    <label>Tool execution context<select value={room} onChange={e=>setRoom(e.target.value as keyof typeof rooms)}>
-      {Object.entries(rooms).map(([id,record])=><option key={id} value={id}>{record.name}</option>)}</select></label>
+    <label>Tool execution context<NativeSelect value={room} onChange={e=>setRoom(e.target.value as keyof typeof rooms)}>
+      {Object.entries(rooms).map(([id,record])=><option key={id} value={id}>{record.name}</option>)}</NativeSelect></label>
     <Execution run={()=>runToolContext(room)}>{result=><>
       <details className="agent-inspector" open><summary>readSchedule · completed</summary>
         <dl><dt>Model arguments</dt><dd><code>{JSON.stringify(result.input)}</code></dd>

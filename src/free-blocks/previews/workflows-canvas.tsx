@@ -1,3 +1,4 @@
+import { Button } from '../../ui/button'
 import { useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent, ReactNode } from 'react'
 
@@ -54,13 +55,13 @@ export function WorkflowCanvas({ topology, children }: { topology: 'branch' | 'l
       <div className="fwk-diagram" ref={diagram} style={{ '--fwk-scale': zoom / 100 } as CSSProperties}>{children}</div>
     </div>
     <div className="fwk-canvas-controls" role="group" aria-label="Canvas controls">
-      <button type="button" aria-label="Zoom out" title="Zoom out" disabled={locked || zoom <= minZoom}
-        onClick={() => setZoom(value => Math.max(minZoom, value - zoomStep))}>−</button>
+      <Button variant="ghost" type="button" aria-label="Zoom out" title="Zoom out" disabled={locked || zoom <= minZoom}
+        onClick={() => setZoom(value => Math.max(minZoom, value - zoomStep))}>−</Button>
       <span className="fwk-zoom" aria-live="polite">{zoom}%</span>
-      <button type="button" aria-label="Zoom in" title="Zoom in" disabled={locked || zoom >= maxZoom}
-        onClick={() => setZoom(value => Math.min(maxZoom, value + zoomStep))}>+</button>
-      <button type="button" disabled={locked} onClick={fit}>Fit view</button>
-      <button type="button" aria-pressed={locked} onClick={() => setLocked(value => !value)}>Lock view</button>
+      <Button variant="ghost" type="button" aria-label="Zoom in" title="Zoom in" disabled={locked || zoom >= maxZoom}
+        onClick={() => setZoom(value => Math.min(maxZoom, value + zoomStep))}>+</Button>
+      <Button variant="outline" type="button" disabled={locked} onClick={fit}>Fit view</Button>
+      <Button variant="ghost" type="button" aria-pressed={locked} onClick={() => setLocked(value => !value)}>Lock view</Button>
     </div>
   </section>
 }

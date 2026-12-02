@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Panel, Row, Tabs, entry, money } from './ui'
 
@@ -51,9 +53,9 @@ export function BudgetAlerts() {
         value={action}
         onChange={setAction}
       />
-      <button disabled={spent >= 500 && action === 'Stop'} onClick={run}>
+      <Button variant="outline" disabled={spent >= 500 && action === 'Stop'} onClick={run}>
         Simulate run
-      </button>
+      </Button>
       <output>{sent || money(Math.max(500 - spent, 0)) + ' remaining'}</output>
     </Panel>
   )
@@ -78,14 +80,14 @@ export function SpendLimits() {
               <Row
                 left={x.name}
                 right={
-                  <button
+                  <Button variant="outline"
                     onClick={() => {
                       setActive(i)
                       setDraft(String(caps[i]))
                     }}
                   >
                     {money(x.amount)} / {money(caps[i])}
-                  </button>
+                  </Button>
                 }
               />
               <progress
@@ -97,7 +99,7 @@ export function SpendLimits() {
             </div>
           ),
       )}
-      <button onClick={() => setAll(!all)}>{all ? 'Hide lower usage' : 'Show lower usage'}</button>
+      <Button variant="outline" onClick={() => setAll(!all)}>{all ? 'Hide lower usage' : 'Show lower usage'}</Button>
       {active !== null && (
         <form
           className="adm-box"
@@ -109,7 +111,7 @@ export function SpendLimits() {
         >
           <label>
             New limit for {spendItems[active].name}
-            <input
+            <Input
               type="number"
               min={1}
               required
@@ -117,7 +119,7 @@ export function SpendLimits() {
               onChange={(e) => setDraft(e.target.value)}
             />
           </label>
-          <button>Save limit</button>
+          <Button type="submit">Save limit</Button>
         </form>
       )}
     </Panel>
@@ -131,7 +133,7 @@ export function PlanCompare() {
     <Panel title="Plan comparison" aside={<small>Monthly usage</small>}>
       <label>
         Thousands of tokens
-        <input
+        <Input
           type="number"
           min={0}
           max={2000}
@@ -155,9 +157,9 @@ export function PlanCompare() {
         ))}
       </div>
       <p>Collective breaks even at roughly 146k monthly tokens.</p>
-      <button onClick={() => setCurrent(current === 'Studio' ? 'Collective' : 'Studio')}>
+      <Button variant="outline" onClick={() => setCurrent(current === 'Studio' ? 'Collective' : 'Studio')}>
         Preview switch to {current === 'Studio' ? 'Collective' : 'Studio'}
-      </button>
+      </Button>
     </Panel>
   )
 }
@@ -199,14 +201,14 @@ export function PaymentMethod() {
       <Row
         left={email}
         right={
-          <button
+          <Button variant="outline"
             onClick={() => {
               setDraft(email)
               setEdit(true)
             }}
           >
             Edit email
-          </button>
+          </Button>
         }
       />
       {edit && (
@@ -220,12 +222,12 @@ export function PaymentMethod() {
         >
           <label>
             Billing email
-            <input type="email" required value={draft} onChange={(e) => setDraft(e.target.value)} />
+            <Input type="email" required value={draft} onChange={(e) => setDraft(e.target.value)} />
           </label>
-          <button>Save email</button>
+          <Button type="submit">Save email</Button>
         </form>
       )}
-      <button
+      <Button variant="outline"
         disabled={stored && state === 'On file'}
         onClick={() => {
           if (stored || state !== 'Declined') setState('On file')
@@ -237,7 +239,7 @@ export function PaymentMethod() {
           : stored
             ? 'Method updated'
             : 'Use replacement method'}
-      </button>
+      </Button>
     </Panel>
   )
 }
@@ -258,7 +260,7 @@ export function CreditTopUp() {
       {amount === 'Other' && (
         <label>
           Custom dollars
-          <input
+          <Input
             type="number"
             min={1}
             max={1000}
@@ -272,7 +274,7 @@ export function CreditTopUp() {
         below $10
       </label>
       <div className="adm-line">
-        <button
+        <Button variant="outline"
           disabled={!valid}
           onClick={() => {
             setBalance(balance + quantity)
@@ -280,8 +282,8 @@ export function CreditTopUp() {
           }}
         >
           Add credit
-        </button>
-        <button
+        </Button>
+        <Button variant="outline"
           disabled={balance < 6}
           onClick={() => {
             const next = balance - 6,
@@ -291,7 +293,7 @@ export function CreditTopUp() {
           }}
         >
           Use one day
-        </button>
+        </Button>
       </div>
       {notice && <output>{notice}</output>}
     </Panel>
@@ -355,7 +357,7 @@ export function TopSpenders() {
           }
         />
       ))}
-      <button onClick={() => setAll(!all)}>{all ? 'Collapse remainder' : 'Show 2 others'}</button>
+      <Button variant="outline" onClick={() => setAll(!all)}>{all ? 'Collapse remainder' : 'Show 2 others'}</Button>
     </Panel>
   )
 }
@@ -396,7 +398,7 @@ export function SeatUsage() {
       <Row
         left={'Monthly savings ' + money(removable * 12)}
         right={
-          <button
+          <Button variant="outline"
             disabled={!removable}
             onClick={() => {
               if (!confirm) {
@@ -410,7 +412,7 @@ export function SeatUsage() {
             }}
           >
             {confirm ? 'Confirm seat removal' : 'Review unused seats'}
-          </button>
+          </Button>
         }
       />
     </Panel>
@@ -454,7 +456,7 @@ export function CostAnomaly() {
         left={spike ? 'Largest contributor' : 'Within usual range'}
         right={spike ? caseName + ' job · ' + (max / usual).toFixed(1) + '×' : 'No alert'}
       />
-      <button
+      <Button variant="outline"
         disabled={!spike}
         onClick={() =>
           setExpected(
@@ -463,7 +465,7 @@ export function CostAnomaly() {
         }
       >
         {expected.includes(caseName) ? 'Reopen anomaly' : 'Mark expected'}
-      </button>
+      </Button>
       {expected.includes(caseName) && <output>Spike acknowledged for this sample.</output>}
     </Panel>
   )

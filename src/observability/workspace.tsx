@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { downloadJson, Notebook } from './surface'
@@ -38,13 +40,13 @@ export function AuditLog() {
   return <Notebook title="Workspace event log" context="UTC · Browser session">
     <details className="fwo-details"><summary>Record a workspace event</summary><form className="fwo-stack" onSubmit={record}>
       <div className="fwo-columns">
-        <label>Actor<input required maxLength={60} value={actor} onChange={event => setActor(event.target.value)} /></label>
+        <label>Actor<Input required maxLength={60} value={actor} onChange={event => setActor(event.target.value)} /></label>
         <label>Action<select value={action} onChange={event => setAction(event.target.value as AuditAction)}>
           {eventActions.map(item => <option key={item}>{item}</option>)}
         </select></label>
       </div>
-      <label>Target<input required maxLength={90} value={target} onChange={event => setTarget(event.target.value)} /></label>
-      <div className="fwo-actions"><button className="fwo-primary" disabled={!actor.trim() || !target.trim()}>Record event</button></div>
+      <label>Target<Input required maxLength={90} value={target} onChange={event => setTarget(event.target.value)} /></label>
+      <div className="fwo-actions"><Button type="submit" className="fwo-primary" disabled={!actor.trim() || !target.trim()}>Record event</Button></div>
       <p role="status">{message}</p>
     </form></details>
     <label>Filter actions<select value={filter} onChange={event => setFilter(event.target.value)}>
@@ -54,7 +56,7 @@ export function AuditLog() {
       <div className="fwo-row-head"><strong>{item.action}</strong><time dateTime={item.time} className="fwo-meta">{auditTime.format(new Date(item.time))}</time></div>
       <p>{item.actor} · {item.target}</p>
     </li>)}</ol> : <p className="fwo-empty">No events match that action.</p>}
-    <button type="button" disabled={!matching.length} onClick={() => downloadJson('workspace-events.json', matching)}>Export filtered log</button>
+    <Button variant="outline" type="button" disabled={!matching.length} onClick={() => downloadJson('workspace-events.json', matching)}>Export filtered log</Button>
   </Notebook>
 }
 
@@ -81,7 +83,7 @@ export function RunEstimate() {
     <div className="fwo-headline">{valid?costFormat.format(inputCost+outputCost):'—'}<small>Estimated for {inputs.runs || 0} runs</small></div>
     <div className="fwo-columns">
       {costFields.map(field => <label key={field.key}>{field.label}
-        <input type="number" min="0" step={field.step} value={inputs[field.key]} onChange={event => setInputs({ ...inputs, [field.key]: event.target.value })} />
+        <Input type="number" min="0" step={field.step} value={inputs[field.key]} onChange={event => setInputs({ ...inputs, [field.key]: event.target.value })} />
       </label>)}
     </div>
     {valid ? <dl className="fwo-estimate" aria-live="polite">

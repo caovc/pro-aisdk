@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useEffect, useId, useState } from 'react'
 import { downloadPhoto, gradeFromInstruction, gradePhoto, grades, lake, lakeAlt, type Grade } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
@@ -33,21 +35,21 @@ export function ImageResults() {
   }
 
   return <ImageDesk title="Image contact sheet">
-    <div className="fwi-gallery" role="group" aria-label="Image results">{options.map((option, index) => <button type="button" key={option.id}
+    <div className="fwi-gallery" role="group" aria-label="Image results">{options.map((option, index) => <Button variant="ghost" type="button" key={option.id}
       aria-pressed={picked.id === option.id} onClick={() => { setSelected(option.id); setNotice(`Selected ${option.name}.`) }}>
       <img src={lake} alt="" width="1536" height="1024" style={{ filter: option.filter }} />
       <span><small>{String(index + 1).padStart(2, '0')}</small>{option.name}</span>
-    </button>)}</div>
+    </Button>)}</div>
     <form className="fwi-form" onSubmit={event => {
       event.preventDefault()
       if (!draft.trim()) return
       setPrompt(draft.trim()); setAttempt(value => value + 1); setSelected(undefined); setNotice('Refreshed the local result set.')
     }}><label htmlFor={promptId}>Describe a treatment</label>
-      <div className="fwi-controls"><input id={promptId} maxLength={140} value={draft} onChange={event => setDraft(event.currentTarget.value)} />
-        <button type="submit" disabled={!draft.trim()}>Regenerate set</button></div>
+      <div className="fwi-controls"><Input id={promptId} maxLength={140} value={draft} onChange={event => setDraft(event.currentTarget.value)} />
+        <Button type="submit" disabled={!draft.trim()}>Regenerate set</Button></div>
     </form>
     <div className="fwi-controls fwi-spread"><p>Selected: <strong>{picked.name}</strong></p>
-      <button className="fwi-primary" type="button" disabled={busy} onClick={() => { void exportSelection() }}>Download selected</button></div>
+      <Button variant="outline" className="fwi-primary" type="button" disabled={busy} onClick={() => { void exportSelection() }}>Download selected</Button></div>
     <Status>{notice}</Status>
   </ImageDesk>
 }
@@ -85,16 +87,16 @@ function RevealPanel({ mode, title }: { mode: RevealMode; title: string }) {
     <div role="status" className="fwi-loader-phase">{phase}</div>
     <progress aria-label={title + ' progress'} value={progress} max="100" />
     <Controls label={title + ' controls'}>
-      {mode === 'manual' ? <button type="button" onClick={() => {
+      {mode === 'manual' ? <Button variant="outline" type="button" onClick={() => {
         setProgress(complete ? 0 : 100); setInterruption(null)
-      }}>{complete ? 'Reset reveal' : 'Reveal image'}</button> : mode === 'automatic' ?
-        <button type="button" onClick={() => {
+      }}>{complete ? 'Reset reveal' : 'Reveal image'}</Button> : mode === 'automatic' ?
+        <Button variant="outline" type="button" onClick={() => {
           if (complete) restart()
           else if (running) stop('paused')
           else { setInterruption(null); setRunning(true) }
-        }}>{complete ? 'Replay reveal' : running ? 'Pause reveal' : 'Resume reveal'}</button> :
-        running && !complete ? <button type="button" onClick={() => stop('cancelled')}>Stop simulation</button> :
-          <button type="button" onClick={restart}>{complete ? 'Run again' : 'Start simulation'}</button>}
+        }}>{complete ? 'Replay reveal' : running ? 'Pause reveal' : 'Resume reveal'}</Button> :
+        running && !complete ? <Button variant="outline" type="button" onClick={() => stop('cancelled')}>Stop simulation</Button> :
+          <Button variant="outline" type="button" onClick={restart}>{complete ? 'Run again' : 'Start simulation'}</Button>}
     </Controls>
   </section>
 }

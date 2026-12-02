@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useId, useState } from 'react'
 import { compileInstructions, defaultPreferences, readPreferences, sampleReply, type WritingPreferences } from './text'
 import { ActionRow, TextField, WritingDesk } from './ui'
@@ -47,14 +49,14 @@ export function CustomInstructions() {
               <option>Paragraph</option><option>Checklist</option>
             </select></div>
         </div>
-        <label className="writing-field">Audience<input value={draft.audience} maxLength={80} onChange={event => edit('audience', event.target.value)} /></label>
+        <label className="writing-field">Audience<Input value={draft.audience} maxLength={80} onChange={event => edit('audience', event.target.value)} /></label>
         <TextField label="Additional guidance" maxLength={800} value={draft.guidance} rows={3}
           placeholder="For example, include the location of each route change." onChange={event => edit('guidance', event.target.value)} />
         <div className="writing-presets" aria-label="Guidance suggestions">{['Name the next step.', 'Include route conditions.'].map(line=>
-          <button key={line} type="button" disabled={draft.guidance.includes(line) || (draft.guidance.trimEnd()+' '+line).trim().length>800}
-            onClick={()=>edit('guidance',[draft.guidance.trimEnd(),line].filter(Boolean).join(' '))}>{line}</button>)}</div>
-        <ActionRow><button type="submit" className="writing-primary" disabled={!dirty}>Save instructions</button>
-          <button type="button" onClick={() => { setDraft(defaultPreferences); setNotice('Defaults loaded. Save to apply them.') }}>Load defaults</button></ActionRow>
+          <Button variant="outline" key={line} type="button" disabled={draft.guidance.includes(line) || (draft.guidance.trimEnd()+' '+line).trim().length>800}
+            onClick={()=>edit('guidance',[draft.guidance.trimEnd(),line].filter(Boolean).join(' '))}>{line}</Button>)}</div>
+        <ActionRow><Button type="submit" className="writing-primary" disabled={!dirty}>Save instructions</Button>
+          <Button variant="outline" type="button" onClick={() => { setDraft(defaultPreferences); setNotice('Defaults loaded. Save to apply them.') }}>Load defaults</Button></ActionRow>
       </form>
       <div className="writing-stack">
         <section className="writing-result" aria-label="Saved instruction text">

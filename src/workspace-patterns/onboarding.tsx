@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { DemoEntry } from '../catalog-types'
 import { Card, Segments, Switch, useLocal } from './ui'
@@ -20,15 +22,15 @@ function ConnectorSetup() {
       {sources.map((source) => <li key={source.title} className="fww-stack">
         <div className="fww-row fww-between">
           <span><strong>{source.title}</strong><small className="fww-subtext">{source.tag}</small></span>
-          <button type="button" disabled={!source.answer} onClick={() => {
+          <Button variant="outline" type="button" disabled={!source.answer} onClick={() => {
             const connected = enabled.includes(source.title)
             setEnabled(connected ? enabled.filter((item) => item !== source.title) : [...enabled, source.title])
             setSelected(connected ? '' : source.title)
             setAnswer('')
             setNotice('')
-          }}>{source.answer ? enabled.includes(source.title) ? 'Disconnect ' + source.title : 'Connect ' + source.title : 'Admin required'}</button>
+          }}>{source.answer ? enabled.includes(source.title) ? 'Disconnect ' + source.title : 'Connect ' + source.title : 'Admin required'}</Button>
         </div>
-        {enabled.includes(source.title) ? <button className="fww-list-button" aria-pressed={selected === source.title} onClick={() => { setSelected(source.title); setAnswer('') }}>Try {source.title}</button> : null}
+        {enabled.includes(source.title) ? <Button variant="ghost" className="fww-list-button" aria-pressed={selected === source.title} onClick={() => { setSelected(source.title); setAnswer('') }}>Try {source.title}</Button> : null}
       </li>)}
     </ul>
     {selected && enabled.includes(selected) ? <form className="fww-row fww-input-row" onSubmit={(event) => {
@@ -37,11 +39,11 @@ function ConnectorSetup() {
       const current = sources.find((source) => source.title === selected)
       setAnswer(current ? `${current.title} · ${current.answer}` : '')
     }}>
-      <input value={draft} aria-label="Sample source question" onChange={(event) => setDraft(event.target.value)} />
-      <button type="submit" disabled={!draft.trim()}>Ask locally</button>
+      <Input value={draft} aria-label="Sample source question" onChange={(event) => setDraft(event.target.value)} />
+      <Button type="submit" disabled={!draft.trim()}>Ask locally</Button>
     </form> : null}
     {answer ? <p className="fww-result" role="status">{answer}</p> : null}
-    <div className="fww-row fww-between"><small>{enabled.length} connected</small><button className="fww-primary" disabled={!enabled.length} onClick={() => setNotice('Local connector selection saved.')}>Continue</button></div>
+    <div className="fww-row fww-between"><small>{enabled.length} connected</small><Button variant="outline" className="fww-primary" disabled={!enabled.length} onClick={() => setNotice('Local connector selection saved.')}>Continue</Button></div>
     {notice ? <small role="status">{notice}</small> : null}
   </Card>
 }
@@ -55,15 +57,15 @@ function SignUpCard() {
     {stage === 'email' ? <>
       <p className="fww-panel">Saved draft · What still blocks the release handoff?</p>
       <div className="fww-stack">
-        {['Workspace identity', 'Studio account', 'Team directory'].map((name) => <button key={name} className="fww-list-button" type="button" onClick={() => {
+        {['Workspace identity', 'Studio account', 'Team directory'].map((name) => <Button variant="outline" key={name} className="fww-list-button" type="button" onClick={() => {
           setEmail('lee@fieldwork.example')
           setStage('done')
           setNotice(name + ' selected for this preview.')
-        }}>Continue with {name}</button>)}
+        }}>Continue with {name}</Button>)}
       </div>
       <form className="fww-stack" onSubmit={(event) => { event.preventDefault(); if (email.trim()) setStage('code') }}>
-        <label>Email address<input type="email" value={email} required onChange={(event) => setEmail(event.target.value)} /></label>
-        <button className="fww-primary" type="submit">Continue with email</button>
+        <label>Email address<Input type="email" value={email} required onChange={(event) => setEmail(event.target.value)} /></label>
+        <Button className="fww-primary" type="submit">Continue with email</Button>
       </form>
     </> : stage === 'code' ? <form className="fww-stack" onSubmit={(event) => {
       event.preventDefault()
@@ -71,12 +73,12 @@ function SignUpCard() {
       setStage('done')
       setNotice('Email confirmed in this preview.')
     }}>
-      <label>Confirmation code<input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={code} required onChange={(event) => setCode(event.target.value)} /></label>
+      <label>Confirmation code<Input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={code} required onChange={(event) => setCode(event.target.value)} /></label>
       <small>Sample code · 147258</small>
-      <button className="fww-primary" type="submit">Confirm email</button>
+      <Button className="fww-primary" type="submit">Confirm email</Button>
     </form> : <p className="fww-result">Sample account ready for {email}.</p>}
     {notice ? <p role="status">{notice}</p> : null}
-    {stage !== 'email' ? <button type="button" onClick={() => { setStage('email'); setNotice(''); setCode(''); setEmail('') }}>Start over</button> : null}
+    {stage !== 'email' ? <Button variant="outline" type="button" onClick={() => { setStage('email'); setNotice(''); setCode(''); setEmail('') }}>Start over</Button> : null}
   </Card>
 }
 
@@ -98,9 +100,9 @@ function RoleGoalPicker() {
       {['Prepare a checklist', 'Review source material', 'Send a team update'].map((item) => <label className="fww-row fww-between fww-option" key={item}>{item}<input name="fieldwork-goal" type="radio" checked={goal === item} onChange={() => setGoal(item)} /></label>)}
     </fieldset> : <output className="fww-result">{saved || 'Setup skipped.'}</output>}
     <div className="fww-row">
-      {step === 1 ? <><button type="button" onClick={() => { setSaved(''); setStep(3) }}>Skip setup</button><button className="fww-primary" disabled={!role} onClick={() => setStep(2)}>Continue</button></> : step === 2 ? <>
-        <button onClick={() => setStep(1)}>Back</button><button className="fww-primary" disabled={!goal} onClick={() => { setSaved(role + ' · ' + goal); setStep(3) }}>Save setup</button>
-      </> : <button onClick={() => setStep(1)}>Edit setup</button>}
+      {step === 1 ? <><Button variant="outline" type="button" onClick={() => { setSaved(''); setStep(3) }}>Skip setup</Button><Button variant="outline" className="fww-primary" disabled={!role} onClick={() => setStep(2)}>Continue</Button></> : step === 2 ? <>
+        <Button variant="outline" onClick={() => setStep(1)}>Back</Button><Button variant="outline" className="fww-primary" disabled={!goal} onClick={() => { setSaved(role + ' · ' + goal); setStep(3) }}>Save setup</Button>
+      </> : <Button variant="outline" onClick={() => setStep(1)}>Edit setup</Button>}
     </div>
   </Card>
 }
@@ -122,12 +124,12 @@ function SetupChecklist() {
     <Segments label="Checklist example" items={checklistModes} selected={mode} onSelect={(item) => {
       setMode(item); setCompleted(item === 'Last step' ? [0, 1, 2] : [0]); setOpen(true)
     }} />
-    <Card title="Finish workspace setup" tools={<button aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Collapse' : 'Expand'}</button>}>
+    <Card title="Finish workspace setup" tools={<Button variant="outline" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Collapse' : 'Expand'}</Button>}>
       <div className="fww-row"><progress value={completed.length} max={setupSteps.length} aria-label="Setup progress"/><small>{completed.length} of {setupSteps.length} complete</small></div>
       {open ? <ol className="fww-list">{setupSteps.map(([name, detail], index) => <li key={name} className="fww-stack">
         <div className="fww-row fww-between"><strong>{name}</strong><small>{completed.includes(index) ? 'Complete' : index === active ? 'Current' : 'Upcoming'}</small></div>
         {index === active ? <div className="fww-panel fww-stack"><p>{detail}</p>{mode === 'Retry needed' && index === 1 ? <p className="fww-error">The first sample connection failed.</p> : null}
-          <button className="fww-primary" onClick={() => { setCompleted((previous) => [...previous, index]); if (mode === 'Retry needed') setMode('Getting started') }}>{mode === 'Retry needed' && index === 1 ? 'Retry connection' : 'Complete step'}</button>
+          <Button variant="outline" className="fww-primary" onClick={() => { setCompleted((previous) => [...previous, index]); if (mode === 'Retry needed') setMode('Getting started') }}>{mode === 'Retry needed' && index === 1 ? 'Retry connection' : 'Complete step'}</Button>
         </div> : null}
       </li>)}</ol> : null}
     </Card>
@@ -148,8 +150,8 @@ function TermsConsent() {
       <Switch label="Allow sample training" enabled={!policy && training} onChange={setTraining} disabled={policy} detail={policy ? 'The workspace policy disables this setting.' : 'This preference applies to the example only.'} />
       <label className="fww-row"><input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />I confirm I meet the age requirement</label>
       <details><summary>Read the example terms</summary><p>This local preview stores the consent choice only on this browser.</p></details>
-      <div className="fww-row fww-between"><button onClick={() => { setConfirmed(false); setConsented(false) }}>Reset consent</button>
-        <button type="button" className="fww-primary" disabled={!confirmed || consented} onClick={() => setConsented(true)}>Agree and continue</button></div>
+      <div className="fww-row fww-between"><Button variant="outline" onClick={() => { setConfirmed(false); setConsented(false) }}>Reset consent</Button>
+        <Button variant="outline" type="button" className="fww-primary" disabled={!confirmed || consented} onClick={() => setConsented(true)}>Agree and continue</Button></div>
       {consented ? <p role="status">Consent recorded for this preview.</p> : null}
     </Card>
   </div>
@@ -169,16 +171,16 @@ function WhatsNewDialog() {
   const content = <div className="fww-tour fww-stack">
     <div className="fww-tour-visual" aria-hidden="true">{current.labels.map((label, index) => <div key={label} style={{ opacity: 1 - index * .13 }}>{label}</div>)}</div>
     <small>{slide + 1} / {tour.length}</small><h4>{current.title}</h4><p>{current.text}</p>
-    <div className="fww-row fww-between"><button type="button" disabled={!slide} onClick={() => setSlide(slide - 1)}>Previous</button>
-      <button type="button" className="fww-primary" onClick={() => {
+    <div className="fww-row fww-between"><Button variant="outline" type="button" disabled={!slide} onClick={() => setSlide(slide - 1)}>Previous</Button>
+      <Button variant="outline" type="button" className="fww-primary" onClick={() => {
         if (slide < tour.length - 1) setSlide(slide + 1)
         else if (shown) dialog.current?.close()
         else setSlide(0)
-      }}>{slide < tour.length - 1 ? 'Next update' : shown ? 'Done' : 'Replay updates'}</button></div>
+      }}>{slide < tour.length - 1 ? 'Next update' : shown ? 'Done' : 'Replay updates'}</Button></div>
   </div>
-  return <Card title="Product tour" tools={<button type="button" onClick={() => setShown(true)}>Open as dialog</button>}>
+  return <Card title="Product tour" tools={<Button variant="outline" type="button" onClick={() => setShown(true)}>Open as dialog</Button>}>
     {shown ? <dialog ref={dialog} className="fww-dialog fww-stack" aria-label="Product tour" onClose={() => setShown(false)}>
-      <div className="fww-row fww-between"><strong>What’s changed</strong><button type="button" onClick={() => dialog.current?.close()}>Close</button></div>{content}
+      <div className="fww-row fww-between"><strong>What’s changed</strong><Button variant="outline" type="button" onClick={() => dialog.current?.close()}>Close</Button></div>{content}
     </dialog> : content}
   </Card>
 }
@@ -213,12 +215,12 @@ function WorkspaceCreate() {
           else if (file) setNotice('Choose PNG, JPEG, or WebP up to 1 MB.')
         }} /></label>
       </div>
-      <label>Workspace name<input value={name} maxLength={70} onChange={(event) => setName(event.target.value)} /></label>
-      <label>Workspace address<input value={address} maxLength={40} onChange={(event) => setAddress(event.target.value.toLowerCase())} /></label>
+      <label>Workspace name<Input value={name} maxLength={70} onChange={(event) => setName(event.target.value)} /></label>
+      <label>Workspace address<Input value={address} maxLength={40} onChange={(event) => setAddress(event.target.value.toLowerCase())} /></label>
       <small className={valid ? '' : 'fww-error'}>{valid ? 'Address available in this sample' : 'Choose a name that starts with a letter and uses a–z, digits or hyphens.'}</small>
       <Segments label="Data region" items={['Europe','North America','Asia Pacific']} selected={region} onSelect={setRegion} />
       <Switch label="Allow teammates to join" enabled={open} onChange={setOpen} />
-      <button className="fww-primary" type="submit" disabled={!name.trim() || !valid}>Create workspace</button>
+      <Button className="fww-primary" type="submit" disabled={!name.trim() || !valid}>Create workspace</Button>
     </form>
     {notice ? <small role="status">{notice}</small> : null}
     {created ? <p className="fww-result" role="status">Workspace saved · {created}</p> : null}
@@ -233,10 +235,10 @@ function WhatsNew() {
     ['Share a local transcript', 'Choose which messages to include before copying a transcript.'],
     ['Review a scheduled run', 'Preview a run interval and pause the sample from task settings.'],
   ]
-  return <Card title="Release notes" tools={<button onClick={() => setHidden(!hidden)}>{hidden ? 'Show updates' : 'Dismiss updates'}</button>}>
+  return <Card title="Release notes" tools={<Button variant="outline" onClick={() => setHidden(!hidden)}>{hidden ? 'Show updates' : 'Dismiss updates'}</Button>}>
     {hidden ? <p>Updates dismissed in this browser.</p> : <>
       <ul className="fww-list">{releases.map(([title, detail], index) => <li key={title} className="fww-stack">
-        <button className="fww-list-button" aria-expanded={selected === index} onClick={() => setSelected(index === selected ? undefined : index)}><strong>{title}</strong><span aria-hidden="true">›</span></button>
+        <Button variant="outline" className="fww-list-button" aria-expanded={selected === index} onClick={() => setSelected(index === selected ? undefined : index)}><strong>{title}</strong><span aria-hidden="true">›</span></Button>
         {selected === index ? <p>{detail}</p> : null}
       </li>)}</ul>
       <a className="fww-link" href="#scheduled-tasks">Open scheduled tasks</a>

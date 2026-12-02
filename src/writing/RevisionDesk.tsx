@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useId, useState } from 'react'
 import { ActionRow, DiffReadout, TextField, useDraft, WritingDesk } from './ui'
 import { diffProse, draftLimit, replaceRange, reviewChanges } from './text'
@@ -43,24 +45,24 @@ export function DocumentHistory() {
       <div className="writing-stack">
         <TextField label="Working draft" value={draft} onChange={event => { type(event.target.value); setNotice('') }} />
         <form className="writing-stack" onSubmit={event => { event.preventDefault(); save() }}>
-          <label className="writing-field">Revision name<input value={label} maxLength={64} onChange={event => setLabel(event.target.value)} placeholder="Optional" /></label>
-          <ActionRow><button className="writing-primary" type="submit" disabled={alreadySaved}>Save revision</button>
-            <button type="button" disabled={!canUndo} onClick={() => { undo(); setNotice('Restore undone.') }}>Undo restore</button></ActionRow>
+          <label className="writing-field">Revision name<Input value={label} maxLength={64} onChange={event => setLabel(event.target.value)} placeholder="Optional" /></label>
+          <ActionRow><Button className="writing-primary" type="submit" disabled={alreadySaved}>Save revision</Button>
+            <Button variant="outline" type="button" disabled={!canUndo} onClick={() => { undo(); setNotice('Restore undone.') }}>Undo restore</Button></ActionRow>
         </form>
       </div>
       <div className="writing-stack">
         <h4>Saved revisions</h4>
         <ul className="writing-revisions" aria-label="Saved revisions">{revisions.map(item => <li key={item.id}>
-          <button type="button" aria-label={item.label+' r'+item.id} aria-describedby={metaId+'-'+item.id} aria-pressed={selected === item.id} onClick={() => setSelected(item.id)}>
+          <Button variant="ghost" type="button" aria-label={item.label+' r'+item.id} aria-describedby={metaId+'-'+item.id} aria-pressed={selected === item.id} onClick={() => setSelected(item.id)}>
             <span>{item.label}<small className="writing-credit" id={metaId+'-'+item.id}>{item.author} · <time dateTime={item.savedAt}>{new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}).format(new Date(item.savedAt))} UTC</time></small></span><small>r{item.id}</small>
-          </button>
+          </Button>
         </li>)}</ul>
         <p className="writing-note">Compare with working draft</p>
         <DiffReadout before={revision.text} after={draft} />
-        <ActionRow><button type="button" disabled={revision.text === draft} onClick={() => {
+        <ActionRow><Button variant="outline" type="button" disabled={revision.text === draft} onClick={() => {
           commit(revision.text)
           setNotice(`Restored ${revision.label} to the working draft.`)
-        }}>Restore selected revision</button></ActionRow>
+        }}>Restore selected revision</Button></ActionRow>
       </div>
     </div>
     <p className="writing-note" role="status">{notice}</p>
@@ -115,22 +117,22 @@ export function ProseDiff() {
     </div>
     {change && <div className="writing-review" aria-label="Review individual changes" role="group">
       <div className="writing-actions">
-        <button type="button" aria-label="Previous change" disabled={focused === 0} onClick={() => setPosition(focused - 1)}>←</button>
+        <Button variant="ghost" type="button" aria-label="Previous change" disabled={focused === 0} onClick={() => setPosition(focused - 1)}>←</Button>
         <span className="writing-note" role="status">Change {focused + 1} of {changes.length}</span>
-        <button type="button" aria-label="Next change" disabled={focused + 1 >= changes.length} onClick={() => setPosition(focused + 1)}>→</button>
+        <Button variant="ghost" type="button" aria-label="Next change" disabled={focused + 1 >= changes.length} onClick={() => setPosition(focused + 1)}>→</Button>
       </div>
-      <ActionRow><button type="button" onClick={() => resolveOne(true)}>Accept selected</button>
-        <button type="button" onClick={() => resolveOne(false)}>Reject selected</button></ActionRow>
+      <ActionRow><Button variant="outline" type="button" onClick={() => resolveOne(true)}>Accept selected</Button>
+        <Button variant="outline" type="button" onClick={() => resolveOne(false)}>Reject selected</Button></ActionRow>
     </div>}
     <ActionRow>
-      <button className="writing-primary" type="button" disabled={before === after} onClick={() => resolve(true)}>Accept changes</button>
-      <button type="button" disabled={before === after} onClick={() => resolve(false)}>Reject changes</button>
-      <button type="button" disabled={!prior} onClick={() => {
+      <Button variant="outline" className="writing-primary" type="button" disabled={before === after} onClick={() => resolve(true)}>Accept changes</Button>
+      <Button variant="outline" type="button" disabled={before === after} onClick={() => resolve(false)}>Reject changes</Button>
+      <Button variant="outline" type="button" disabled={!prior} onClick={() => {
         if (prior) update(prior)
         setNotice('Decision undone.')
-      }}>Undo decision</button>
-      <button type="button" disabled={before === after} onClick={() => update({ before: after, after: before })}>Swap passages</button>
-      <button type="button" disabled={before === opening && after === reviewed} onClick={() => update({ before: opening, after: reviewed })}>Reset example</button>
+      }}>Undo decision</Button>
+      <Button variant="outline" type="button" disabled={before === after} onClick={() => update({ before: after, after: before })}>Swap passages</Button>
+      <Button variant="outline" type="button" disabled={before === opening && after === reviewed} onClick={() => update({ before: opening, after: reviewed })}>Reset example</Button>
     </ActionRow>
     <p className="writing-note" role="status">{notice}</p>
   </WritingDesk>

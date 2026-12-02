@@ -1,10 +1,12 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import type { ReactNode } from 'react'
 import { useId } from 'react'
 import './artifacts.css'
 
 export function Field({title, value, onChange, rows = 4}: {title: string, value: string, onChange: (next: string) => void, rows?: number}) {
   const id = useId()
-  return <div className="art-field"><label htmlFor={id}>{title}</label><textarea id={id} maxLength={12000} rows={rows} value={value} onChange={event => onChange(event.target.value)} /></div>
+  return <div className="art-field"><label htmlFor={id}>{title}</label><Textarea id={id} maxLength={12000} rows={rows} value={value} onChange={event => onChange(event.target.value)} /></div>
 }
 export function Workbench({children}: {children: ReactNode}) {
   return <section className="art-workbench">{children}</section>
@@ -21,5 +23,5 @@ export function Download({name,text,mime = 'text/plain',label}: {name: string, t
     link.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-  return <button type="button" onClick={download} disabled={!text}>{label}</button>
+  return <Button variant="outline" type="button" onClick={download} disabled={!text}>{label}</Button>
 }

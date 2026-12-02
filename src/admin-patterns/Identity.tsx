@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Panel, Row, Tabs, Copy, entry } from './ui'
 
@@ -36,14 +38,14 @@ export function DomainVerification() {
             <input type="checkbox" checked={record} onChange={(e) => setRecord(e.target.checked)} /> Add
             record to sample DNS zone
           </label>
-          <button
+          <Button variant="outline"
             onClick={() => {
               setVerified(record)
               setNote(record ? 'Sample record matched.' : 'Record has not appeared in the sample zone.')
             }}
           >
             Check record
-          </button>
+          </Button>
         </>
       ) : (
         <label>
@@ -59,9 +61,9 @@ export function DomainVerification() {
       >
         <label>
           Another organization domain
-          <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="atelier.example" />
+          <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="atelier.example" />
         </label>
-        <button disabled={!draft.trim()}>Use domain</button>
+        <Button type="submit" disabled={!draft.trim()}>Use domain</Button>
       </form>
       {note && <output>{note}</output>}
     </Panel>
@@ -100,7 +102,7 @@ export function SsoSetup() {
             value={provider}
             onChange={setProvider}
           />
-          <button onClick={() => setStep(1)}>Configure provider</button>
+          <Button variant="outline" onClick={() => setStep(1)}>Configure provider</Button>
         </>
       ) : step === 1 ? (
         <>
@@ -110,19 +112,19 @@ export function SsoSetup() {
           />
           <label>
             {provider} metadata URL
-            <input
+            <Input
               type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://identity.example/metadata"
             />
           </label>
-          <button onClick={validate}>Check metadata</button>
+          <Button variant="outline" onClick={validate}>Check metadata</Button>
         </>
       ) : step === 2 ? (
         <>
           <p>Metadata URL accepted. Run the local sign-in fixture before enforcing SSO.</p>
-          <button onClick={() => setStep(3)}>Test sample sign-in</button>
+          <Button variant="outline" onClick={() => setStep(3)}>Test sample sign-in</Button>
         </>
       ) : (
         <>
@@ -136,7 +138,7 @@ export function SsoSetup() {
       )}
       {error && <p role="alert">{error}</p>}
       {step > 0 && (
-        <button
+        <Button variant="outline"
           onClick={() => {
             setStep(0)
             setRequired(false)
@@ -144,7 +146,7 @@ export function SsoSetup() {
           }}
         >
           Restart setup
-        </button>
+        </Button>
       )}
     </Panel>
   )
@@ -165,7 +167,7 @@ export function ScimProvisioning() {
           key={n}
           left={n + ' · seat required'}
           right={
-            <button
+            <Button variant="outline"
               onClick={() => {
                 if (!seats) {
                   setNote('Allocate a sample seat before retrying.')
@@ -177,18 +179,18 @@ export function ScimProvisioning() {
               }}
             >
               Retry {n}
-            </button>
+            </Button>
           }
         />
       ))}
-      <button
+      <Button variant="outline"
         onClick={() => {
           setSeats(seats + 1)
           setNote('One sample seat allocated.')
         }}
       >
         Allocate sample seat
-      </button>
+      </Button>
       <h4>Directory groups</h4>
       {['Editors', 'Operators'].map((g, i) => (
         <Row
@@ -211,7 +213,7 @@ export function ScimProvisioning() {
         left="Directory endpoint"
         right={<Copy text="https://studio.example/directory/v2" label="Copy endpoint" />}
       />
-      <button
+      <Button variant="outline"
         onClick={() => {
           if (!rotating) {
             setRotating(true)
@@ -224,11 +226,11 @@ export function ScimProvisioning() {
         }}
       >
         {rotating ? 'Confirm token rotation' : 'Rotate sample token'}
-      </button>
+      </Button>
       {shown && (
         <div className="adm-box">
           <code>{shown}</code>
-          <button onClick={() => setShown('')}>Hide token</button>
+          <Button variant="outline" onClick={() => setShown('')}>Hide token</Button>
         </div>
       )}
       {note && <output>{note}</output>}

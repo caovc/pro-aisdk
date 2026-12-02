@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Panel, Row, Tabs, entry, download } from './ui'
 
@@ -41,15 +43,15 @@ export function DataRetention() {
         />
       ))}
       <div className="adm-line">
-        <button disabled={!changed} onClick={() => setRules(draft)}>
+        <Button variant="outline" disabled={!changed} onClick={() => setRules(draft)}>
           Apply schedule
-        </button>
-        <button disabled={!changed} onClick={() => setDraft(rules)}>
+        </Button>
+        <Button variant="outline" disabled={!changed} onClick={() => setDraft(rules)}>
           Discard
-        </button>
-        <button onClick={() => download('retention-preview.txt', expired.join('\n') || 'No records due')}>
+        </Button>
+        <Button variant="outline" onClick={() => download('retention-preview.txt', expired.join('\n') || 'No records due')}>
           Export due records
-        </button>
+        </Button>
       </div>
       <output>{changed ? 'Draft schedule · review before applying' : 'Current local schedule'}</output>
     </Panel>
@@ -140,20 +142,20 @@ export function ModerationQueue() {
       />
       {items.map((r) => (
         <div key={r.id}>
-          <button
+          <Button variant="outline"
             className="adm-list-button"
             aria-expanded={open === r.id}
             onClick={() => setOpen(open === r.id ? 0 : r.id)}
           >
             {r.title} · {r.flags} reports
-          </button>
+          </Button>
           {open === r.id && (
             <div className="adm-box">
               <p>{r.excerpt}</p>
               {tab === 'Open' ? (
                 <div className="adm-line">
                   {['Keep response', 'Hide response'].map((d) => (
-                    <button
+                    <Button variant="outline"
                       key={d}
                       onClick={() => {
                         setDecisions({ ...decisions, [r.id]: d })
@@ -161,13 +163,13 @@ export function ModerationQueue() {
                       }}
                     >
                       {d}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               ) : (
                 <>
                   <small>{decisions[r.id]}</small>
-                  <button
+                  <Button variant="outline"
                     onClick={() => {
                       const next = { ...decisions }
                       delete next[r.id]
@@ -176,7 +178,7 @@ export function ModerationQueue() {
                     }}
                   >
                     Reopen report
-                  </button>
+                  </Button>
                 </>
               )}
             </div>
@@ -224,7 +226,7 @@ export function WorkspaceDataPolicy() {
           ? 'The preview model is unavailable with zero retention.'
           : 'All three catalog models qualify.'}
       </p>
-      <button
+      <Button variant="outline"
         disabled={role !== 'Owner' || !dirty}
         onClick={() => {
           setPolicy(draft)
@@ -232,7 +234,7 @@ export function WorkspaceDataPolicy() {
         }}
       >
         Apply rules
-      </button>
+      </Button>
       <output>
         {notice ||
           (role === 'Member'
@@ -266,7 +268,7 @@ export function TrustCenter() {
       <Row
         left="Studio data practices"
         right={
-          <button
+          <Button variant="outline"
             onClick={() =>
               download(
                 'studio-data-practices.txt',
@@ -275,23 +277,23 @@ export function TrustCenter() {
             }
           >
             Download
-          </button>
+          </Button>
         }
       />
       <Row
         left="Controls review · restricted"
         right={
-          <button disabled={requested} onClick={() => setRequested(true)}>
+          <Button variant="outline" disabled={requested} onClick={() => setRequested(true)}>
             {requested ? 'Request recorded' : 'Request access'}
-          </button>
+          </Button>
         }
       />
       <Row
         left="Sample data agreement"
         right={
-          <button disabled={!!signed} onClick={() => setSigning(true)}>
+          <Button variant="outline" disabled={!!signed} onClick={() => setSigning(true)}>
             {signed ? 'Recorded' : 'Review agreement'}
-          </button>
+          </Button>
         }
       />
       {signing && (
@@ -308,9 +310,9 @@ export function TrustCenter() {
           <p>This sample records an acknowledgement for this browser session.</p>
           <label>
             Display name
-            <input value={name} onChange={(e) => setName(e.target.value)} />
+            <Input value={name} onChange={(e) => setName(e.target.value)} />
           </label>
-          <button disabled={!name.trim()}>Record acknowledgement</button>
+          <Button type="submit" disabled={!name.trim()}>Record acknowledgement</Button>
         </form>
       )}
       {signed && <output>Acknowledged locally by {signed}.</output>}
@@ -373,7 +375,7 @@ export function SubprocessorList() {
             ))}
         </section>
       ))}
-      <button
+      <Button variant="outline"
         onClick={() =>
           download(
             'studio-subprocessors.csv',
@@ -385,7 +387,7 @@ export function SubprocessorList() {
         }
       >
         Download filtered CSV
-      </button>
+      </Button>
       <form
         className="adm-line"
         onSubmit={(e) => {
@@ -395,9 +397,9 @@ export function SubprocessorList() {
       >
         <label>
           Change notices
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
-        <button>Save local subscription</button>
+        <Button type="submit">Save local subscription</Button>
       </form>
       {sub && <output>Local preference saved for {sub}.</output>}
     </Panel>
@@ -412,7 +414,7 @@ export function DataRegion() {
   return (
     <Panel title="Data region" aside={<small>{home} · current</small>}>
       {regions.map((r) => (
-        <button
+        <Button variant="ghost"
           key={r}
           className="adm-list-button"
           aria-pressed={r === target}
@@ -425,7 +427,7 @@ export function DataRegion() {
         >
           {r}
           {r === home ? ' · stored here' : ''}
-        </button>
+        </Button>
       ))}
       {target !== home && (
         <div className="adm-box">
@@ -435,29 +437,29 @@ export function DataRegion() {
               ? 'Rowan is unavailable in this region.'
               : 'Both studio models are available.'}
           </p>
-          {phase === 'Current' && <button onClick={() => setPhase('Confirm')}>Review move</button>}
+          {phase === 'Current' && <Button variant="outline" onClick={() => setPhase('Confirm')}>Review move</Button>}
           {phase === 'Confirm' && (
             <>
               <label>
                 Type Studio to confirm
-                <input value={workspace} onChange={(e) => setWorkspace(e.target.value)} />
+                <Input value={workspace} onChange={(e) => setWorkspace(e.target.value)} />
               </label>
-              <button disabled={workspace !== 'Studio'} onClick={() => setPhase('Moving')}>
+              <Button variant="outline" disabled={workspace !== 'Studio'} onClick={() => setPhase('Moving')}>
                 Start local move
-              </button>
+              </Button>
             </>
           )}
           {phase === 'Moving' && (
             <>
               <progress aria-label="Migration progress" value={1} max={2} />
-              <button
+              <Button variant="outline"
                 onClick={() => {
                   setHome(target)
                   setPhase('Finished')
                 }}
               >
                 Finish sample migration
-              </button>
+              </Button>
             </>
           )}
         </div>

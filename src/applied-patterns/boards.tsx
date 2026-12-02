@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Artifact } from '../artifact-patterns/surface'
@@ -98,19 +100,19 @@ export function BrandImage({ mode }: { mode: Mode }) {
   }
   return <Artifact title={config.title}><div className="fwt-split">
     <form className="fwt-form" onSubmit={render}>
-      <label>{config.label}<input value={name} maxLength={70} onChange={event => setName(event.target.value)} /></label>
+      <label>{config.label}<Input value={name} maxLength={70} onChange={event => setName(event.target.value)} /></label>
       <label>Sample brand<select value={selected.name} onChange={event => setSelected(brands.find(item => item.name === event.target.value) ?? brands[0])}>
         {brands.map(item => <option key={item.name}>{item.name}</option>)}
       </select></label>
       <div className="fwt-actions" role="group" aria-label="Composition presets">{config.presets.map(preset =>
-        <button type="button" key={preset} aria-pressed={preset === style} onClick={() => setStyle(preset)}>{preset}</button>)}</div>
-      <button type="submit" className="fwt-primary" disabled={!name.trim()}>Render artwork</button>
+        <Button variant="ghost" type="button" key={preset} aria-pressed={preset === style} onClick={() => setStyle(preset)}>{preset}</Button>)}</div>
+      <Button type="submit" className="fwt-primary" disabled={!name.trim()}>Render artwork</Button>
     </form>
     <section className="fwt-box" aria-label="Artwork preview">
       {image ? <canvas className="fwt-raster" ref={canvas} width={650} height={360} aria-label={image.title} />
         : <p>Render a composition using the selected palette and preset.</p>}
       <p role="status">{status}</p>
-      {image ? <button type="button" onClick={() => canvas.current?.toBlob(blob => { if (blob) saveFile('brand-' + mode + '.png', blob) })}>Download artwork PNG</button> : null}
+      {image ? <Button variant="outline" type="button" onClick={() => canvas.current?.toBlob(blob => { if (blob) saveFile('brand-' + mode + '.png', blob) })}>Download artwork PNG</Button> : null}
     </section>
   </div></Artifact>
 }

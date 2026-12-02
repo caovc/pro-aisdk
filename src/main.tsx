@@ -1,3 +1,5 @@
+import { Input } from './ui/input'
+import { Button } from './ui/button'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { catalog, groups } from './gallery-index'
@@ -26,7 +28,7 @@ function LibraryIndex({ route, open, close }: { route: string; open: boolean; cl
     ...group, entries: group.entries.filter(entry => entry.title.toLowerCase().includes(search)),
   }))
   return <aside ref={pane} id="detail-index" className={'index ' + (open ? 'shown' : '')} aria-label="Library index">
-    <label className="query-field"><i className="search-icon" aria-hidden="true"/><input type="search" aria-label="Filter library"
+    <label className="query-field"><i className="search-icon" aria-hidden="true"/><Input type="search" aria-label="Filter library"
       placeholder="Filter library…" value={query} onChange={event => setQuery(event.target.value)} /></label>
     {visible.filter(group => group.entries.length).map(group => <section key={group.title}>
       <h2>{group.title} <small>{group.entries.length}</small></h2>
@@ -68,9 +70,9 @@ function App() {
     {isNotes ? <Suspense fallback={<p className="loading">Loading coverage…</p>}><ProjectNotes /></Suspense> :
       route === 'library' ? <Gallery category={category} query={query} topic={topic} setTopic={setTopic}
         setCategory={value => { setCategory(value); setTopic('') }} setQuery={setQuery}/> : <>
-        <button className="browse" aria-controls="detail-index" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Button variant="outline" className="browse" aria-controls="detail-index" aria-expanded={open} onClick={() => setOpen(!open)}>
           Browse library <span aria-hidden="true">{open ? '−' : '+'}</span>
-        </button>
+        </Button>
         <div className="detail-layout"><LibraryIndex route={route} open={open} close={() => setOpen(false)}/>
           {entry ? <Suspense fallback={<main className="detail-main loading">Loading example…</main>}>
             <Example key={entry.id} id={entry.id} repo={repo} />

@@ -1,3 +1,6 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import { useId, useState } from 'react'
 import { Download } from '../artifacts/ui'
 import { normalizeHeader, operations, promptOperation, sampleSheet, transformCell } from './import-data'
@@ -60,19 +63,19 @@ export function CellInspector({ row, source, input, operation, trace, onRegenera
           setEditing(false)
         }}>
           <label htmlFor={id}>Edit cell value</label>
-          <input id={id} type="text" value={value} onChange={(event) => setValue(event.currentTarget.value)} />
+          <Input id={id} type="text" value={value} onChange={(event) => setValue(event.currentTarget.value)} />
           <div className="imp-row">
-            <button type="submit" className="imp-primary">Save cell edit</button>
-            <button type="button" onClick={() => setEditing(false)}>Cancel edit</button>
+            <Button type="submit" className="imp-primary">Save cell edit</Button>
+            <Button variant="outline" type="button" onClick={() => setEditing(false)}>Cancel edit</Button>
           </div>
         </form>
       ) : (
         <div className="imp-row">
-          <button type="button" onClick={onRegenerate}>{trace ? 'Re-run cell' : 'Run cell'}</button>
-          <button type="button" onClick={() => {
+          <Button variant="outline" type="button" onClick={onRegenerate}>{trace ? 'Re-run cell' : 'Run cell'}</Button>
+          <Button variant="outline" type="button" onClick={() => {
             setValue(trace?.result.value ?? '')
             setEditing(true)
-          }}>Edit output</button>
+          }}>Edit output</Button>
         </div>
       )}
     </section>
@@ -130,9 +133,9 @@ export function EnrichmentGrid({
       {standaloneInspector ? inspector : null}
       <div className="imp-row imp-between">
         <div><strong>{definition.title}</strong><p className="imp-muted">{operations[definition.operation].label}</p></div>
-        <button type="button" className="imp-primary" onClick={() => setRows((previous) => previous.map((item) => (
+        <Button variant="outline" type="button" className="imp-primary" onClick={() => setRows((previous) => previous.map((item) => (
           item.trace?.result.status === 'edited' ? item : { ...item, trace: derive(item.input, definition.operation) }
-        )))}>Run column</button>
+        )))}>Run column</Button>
       </div>
       <div className="imp-grid-progress">
         <progress aria-label="Column progress" value={completeCount} max={Math.max(1, rows.length)} />
@@ -146,7 +149,7 @@ export function EnrichmentGrid({
             {rows.map((item) => (
               <tr key={item.row} data-selected={item.row === selected}>
                 <th scope="row">{item.row}</th>
-                <td><input value={item.input} aria-label={`Source for row ${item.row}`} onChange={(event) => {
+                <td><Input value={item.input} aria-label={`Source for row ${item.row}`} onChange={(event) => {
                   const input = event.currentTarget.value
                   updateRow(item.row, (previous) => ({ ...previous, input }))
                 }} /></td>
@@ -154,9 +157,9 @@ export function EnrichmentGrid({
                   {item.trace?.result.value || <span className="imp-muted">{item.trace?.result.status === 'error' ? 'Failed' : item.trace ? 'Empty' : 'Pending'}</span>}
                   {item.trace && item.trace.input !== item.input ? <small className="imp-error">Source changed</small> : null}
                 </td>
-                <td><button type="button" aria-pressed={item.row === selected} onClick={() => setSelected(item.row)}>
+                <td><Button variant="ghost" type="button" aria-pressed={item.row === selected} onClick={() => setSelected(item.row)}>
                   Inspect row {item.row}
-                </button></td>
+                </Button></td>
               </tr>
             ))}
           </tbody>
@@ -214,7 +217,7 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
       <div className="imp-columns">
         <div className="imp-field">
           <label htmlFor={`${id}-title`}>New column name</label>
-          <input type="text" id={`${id}-title`} value={title} onChange={(event) => setTitle(event.currentTarget.value)} />
+          <Input type="text" id={`${id}-title`} value={title} onChange={(event) => setTitle(event.currentTarget.value)} />
         </div>
         <div className="imp-field">
           <label htmlFor={`${id}-source`}>Source column</label>
@@ -225,13 +228,13 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
       </div>
       <div className="imp-stack imp-section">
         <label htmlFor={`${id}-prompt`}>Column instruction</label>
-        <textarea id={`${id}-prompt`} rows={2} value={prompt} onChange={(event) => setPrompt(event.currentTarget.value)} />
+        <Textarea id={`${id}-prompt`} rows={2} value={prompt} onChange={(event) => setPrompt(event.currentTarget.value)} />
         <small>This preview matches an instruction to one local rule.</small>
       </div>
       <details>
         <summary>Try a supported instruction</summary>
         <div className="imp-row imp-examples">
-          {Object.values(operations).map((item) => <button key={item.label} type="button" onClick={() => setPrompt(item.sample)}>{item.label}</button>)}
+          {Object.values(operations).map((item) => <Button variant="outline" key={item.label} type="button" onClick={() => setPrompt(item.sample)}>{item.label}</Button>)}
         </div>
       </details>
       {error ? <p role="status" className="imp-error">{error}</p> : null}
@@ -244,7 +247,7 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
           })),
         }} />
       ) : null}
-      <button type="submit" className="imp-primary" disabled={!definition}>Create column</button>
+      <Button type="submit" className="imp-primary" disabled={!definition}>Create column</Button>
     </form>
   )
 }

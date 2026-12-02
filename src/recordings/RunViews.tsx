@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Notebook, downloadJson } from '../observability/surface'
@@ -32,7 +34,7 @@ export function RunReceipt({runs = exampleRuns}: {runs?: RunRecord[]}) {
         <div className="rec-cost-lines">{run.spans.filter(span => span.request).map(span => <div className="rec-line" key={span.id}>
           <span>{span.label} <small>{span.request!.provider}</small></span><meter aria-label={span.label+' cost fraction'} min={0} max={receipt.cost||1} value={spanCost(span)}/><strong>{usd.format(spanCost(span))}</strong>
         </div>)}</div>
-        <button onClick={() => downloadJson(run.id + '-receipt.json', {run, receipt, currency:'USD'})}>Export receipt</button>
+        <Button variant="outline" onClick={() => downloadJson(run.id + '-receipt.json', {run, receipt, currency:'USD'})}>Export receipt</Button>
       </>
     }}</RunSelection>
   </Notebook>
@@ -45,10 +47,10 @@ function Timeline({run}: {run: RunRecord}) {
   const duration = summarize(run).durationMs || 1
   return <>
     <ol className="rec-timeline">{run.spans.map(span=><li key={span.id}>
-      <button type="button" aria-pressed={span.id === selected.id} onClick={()=>setId(span.id)}>
+      <Button variant="ghost" type="button" aria-pressed={span.id === selected.id} onClick={()=>setId(span.id)}>
         <strong>{span.label}</strong><small>{span.durationMs} ms</small>
         <span className="rec-track" aria-hidden="true"><i style={{left:(100*span.startMs/duration)+'%',width:(100*span.durationMs/duration)+'%'}} data-error={hasFailure(span)}/></span>
-      </button>
+      </Button>
     </li>)}</ol>
     <div className="fwo-details rec-inspector" aria-live="polite"><strong>{selected.label} · {hasFailure(selected)?'Failed':'Completed'}</strong>
       <p>{selected.detail}</p><small>Start +{selected.startMs} ms · End +{selected.startMs + selected.durationMs} ms</small></div>
@@ -68,7 +70,7 @@ export function RunLog({runs = exampleRuns}: {runs?: RunRecord[]}) {
     (status === 'All' || status === summary.status) && (run.id+' '+run.task).toLowerCase().includes(query.trim().toLowerCase()))
   if (sort === 'Longest first') rows.sort((a,b)=>b.summary.durationMs-a.summary.durationMs)
   return <Notebook title="Run ledger" context="Local recordings">
-    <label>Search runs<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Task name or run ID"/></label>
+    <label>Search runs<Input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Task name or run ID"/></label>
     <div className="fwo-columns">
       <label>Run status<select value={status} onChange={e=>setStatus(e.target.value)}>{['All','Failed','Completed'].map(s=><option key={s}>{s}</option>)}</select></label>
       <label>Sort runs<select value={sort} onChange={e=>setSort(e.target.value)}>{['Recorded order','Longest first'].map(s=><option key={s}>{s}</option>)}</select></label>
@@ -95,6 +97,6 @@ export function RequestLog({runs = exampleRuns}: {runs?: RunRecord[]}) {
       <p>{span.detail}</p><small>{run.id} · {span.request.input} input / {span.request.output} output tokens · {span.durationMs} ms</small>
     </details>)}</div>
     <p role="status">{rows.length} matching {rows.length === 1 ? 'request' : 'requests'}</p>
-    <button disabled={!rows.length} onClick={()=>downloadJson('provider-requests.json',rows.map(({run,span})=>({runId:run.id,...span})))}>Export matching requests</button>
+    <Button variant="outline" disabled={!rows.length} onClick={()=>downloadJson('provider-requests.json',rows.map(({run,span})=>({runId:run.id,...span})))}>Export matching requests</Button>
   </Notebook>
 }

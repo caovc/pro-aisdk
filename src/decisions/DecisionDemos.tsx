@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useId, useState, type ReactNode } from 'react'
 import { routeRequest, scorecard, assessReleaseNote, judgeCandidates, verifyOutput, detectLoop, tagEmail, matchEntities, queryTable } from './rules'
 import './decision.css'
@@ -39,12 +42,12 @@ export function ConfidenceRouter() {
         if (!request.trim()) return
         setSubmitted((items) => [...items, { id: items.length, message: request.trim(), desk: result.desk, score: result.score }])
       }}>
-        <label>Incoming request<textarea value={request} onChange={(event) => setRequest(event.currentTarget.value)} /></label>
+        <label>Incoming request<Textarea value={request} onChange={(event) => setRequest(event.currentTarget.value)} /></label>
         <div className="decision-actions" role="group" aria-label="Example requests">
-          {routeSamples.map(([title, sample]) => <button key={title} type="button" aria-pressed={request === sample} onClick={() => setRequest(sample)}>{title}</button>)}
+          {routeSamples.map(([title, sample]) => <Button variant="ghost" key={title} type="button" aria-pressed={request === sample} onClick={() => setRequest(sample)}>{title}</Button>)}
         </div>
         <Scale label="Minimum routing score" value={threshold} set={setThreshold} />
-        <button className="decision-primary" disabled={!request.trim()}>Route request</button>
+        <Button type="submit" className="decision-primary" disabled={!request.trim()}>Route request</Button>
       </form>
     </Panel>
     <Panel title="Routing decision" tone={result.desk === 'Manual review' ? 'caution' : 'success'}>
@@ -92,11 +95,11 @@ export function CompositeScorecard() {
           event.preventDefault()
           setScores(assessReleaseNote(note))
         }}>
-          <label>Draft release note<textarea rows={4} value={note} onChange={(event) => setNote(event.currentTarget.value)} /></label>
+          <label>Draft release note<Textarea rows={4} value={note} onChange={(event) => setNote(event.currentTarget.value)} /></label>
           <div className="decision-actions" role="group" aria-label="Example release notes">
-            {noteSamples.map(([title, sample]) => <button key={title} type="button" aria-pressed={note === sample} onClick={() => setNote(sample)}>{title}</button>)}
+            {noteSamples.map(([title, sample]) => <Button variant="ghost" key={title} type="button" aria-pressed={note === sample} onClick={() => setNote(sample)}>{title}</Button>)}
           </div>
-          <button className="decision-primary" disabled={!note.trim()}>Assess note</button>
+          <Button type="submit" className="decision-primary" disabled={!note.trim()}>Assess note</Button>
         </form>
         <details className="decision-details">
           <summary>Adjust criteria</summary>
@@ -136,19 +139,19 @@ export function CandidateJudge() {
 
   return <Sheet>
     <Panel title="Evaluation inputs">
-      <label>User question<input value={question} onChange={(event) => setQuestion(event.currentTarget.value)} /></label>
+      <label>User question<Input value={question} onChange={(event) => setQuestion(event.currentTarget.value)} /></label>
       <div className="decision-actions" role="group" aria-label="Example questions">
-        {judgeSamples.map((sample) => <button key={sample.name} type="button" aria-pressed={question === sample.question} onClick={() => {
+        {judgeSamples.map((sample) => <Button variant="ghost" key={sample.name} type="button" aria-pressed={question === sample.question} onClick={() => {
           setQuestion(sample.question)
           setBrief(sample.terms)
           setDrafts(sample.drafts)
-        }}>{sample.name}</button>)}
+        }}>{sample.name}</Button>)}
       </div>
       <details className="decision-details">
         <summary>Edit rubric and candidate responses</summary>
         <div>
-          <label>Required terms<input value={brief} onChange={(event) => setBrief(event.currentTarget.value)} /></label>
-          <label>Candidate responses · one per line<textarea rows={3} value={drafts} onChange={(event) => setDrafts(event.currentTarget.value)} /></label>
+          <label>Required terms<Input value={brief} onChange={(event) => setBrief(event.currentTarget.value)} /></label>
+          <label>Candidate responses · one per line<Textarea rows={3} value={drafts} onChange={(event) => setDrafts(event.currentTarget.value)} /></label>
         </div>
       </details>
     </Panel>
@@ -195,17 +198,17 @@ export function OutputVerifier() {
 
   return <Sheet>
     <Panel title="Response to check">
-      <label>User question<input value={question} onChange={(event) => { setQuestion(event.currentTarget.value); setRetried(false) }} /></label>
+      <label>User question<Input value={question} onChange={(event) => { setQuestion(event.currentTarget.value); setRetried(false) }} /></label>
       <div className="decision-actions" role="group" aria-label="Example responses">
-        <button type="button" onClick={() => selectSample(verifierSamples[0], false)}>Missing source</button>
-        <button type="button" onClick={() => selectSample(verifierSamples[1], true)}>Booking cutoff</button>
-        <button type="button" onClick={() => { setJson(answerJSON(verifierSamples[0].answer, 0.62, 'R1')); setQuestion(verifierSamples[0].question); setRetried(false) }}>Low confidence</button>
+        <Button variant="outline" type="button" onClick={() => selectSample(verifierSamples[0], false)}>Missing source</Button>
+        <Button variant="outline" type="button" onClick={() => selectSample(verifierSamples[1], true)}>Booking cutoff</Button>
+        <Button variant="outline" type="button" onClick={() => { setJson(answerJSON(verifierSamples[0].answer, 0.62, 'R1')); setQuestion(verifierSamples[0].question); setRetried(false) }}>Low confidence</Button>
       </div>
       <details className="decision-details">
         <summary>Edit response JSON and source IDs</summary>
         <div>
-          <label>Available source IDs<input value={allowed} onChange={(event) => { setAllowed(event.currentTarget.value); setRetried(false) }} /></label>
-          <label>Assistant response JSON<textarea className="decision-json" rows={6} value={json} onChange={(event) => { setJson(event.currentTarget.value); setRetried(false) }} /></label>
+          <label>Available source IDs<Input value={allowed} onChange={(event) => { setAllowed(event.currentTarget.value); setRetried(false) }} /></label>
+          <label>Assistant response JSON<Textarea className="decision-json" rows={6} value={json} onChange={(event) => { setJson(event.currentTarget.value); setRetried(false) }} /></label>
         </div>
       </details>
     </Panel>
@@ -217,10 +220,10 @@ export function OutputVerifier() {
         <meter min={0} max={1} low={0.9} high={1} optimum={1} value={confidence} aria-label="Declared confidence" />
       </div> : null}
       {issues.length ? <ul className="decision-issues">{issues.map((issue) => <li key={issue}>{issue}</li>)}</ul> : null}
-      {canRetry && sample ? <button type="button" className="decision-primary" onClick={() => {
+      {canRetry && sample ? <Button variant="outline" type="button" className="decision-primary" onClick={() => {
         setJson(answerJSON(sample.answer, 0.96, sample.source))
         setRetried(true)
-      }}>Try source-backed draft</button> : null}
+      }}>Try source-backed draft</Button> : null}
       <small>Checks output structure, source IDs and the confidence declared in the response.</small>
     </Panel>
   </Sheet>
@@ -261,23 +264,23 @@ export function LoopBreaker() {
     <Panel title="Run trace">
       <p className="decision-context">{traceSamples[sample].task}</p>
       <div className="decision-actions" role="group" aria-label="Trace examples">
-        {traceSamples.map((item, index) => <button key={item.name} type="button" aria-pressed={sample === index} onClick={() => selectTrace(index)}>{item.name}</button>)}
+        {traceSamples.map((item, index) => <Button variant="ghost" key={item.name} type="button" aria-pressed={sample === index} onClick={() => selectTrace(index)}>{item.name}</Button>)}
       </div>
       <Scale label="Step budget" min={1} max={20} value={budget} set={setBudget} />
       <div className="decision-actions">
-        <button type="button" className="decision-primary" onClick={runTrace}>Run example trace</button>
-        <button type="button" disabled={!log} onClick={() => selectTrace(sample)}>Clear trace</button>
+        <Button variant="outline" type="button" className="decision-primary" onClick={runTrace}>Run example trace</Button>
+        <Button variant="outline" type="button" disabled={!log} onClick={() => selectTrace(sample)}>Clear trace</Button>
       </div>
       <details className="decision-details">
         <summary>Edit or append tool calls</summary>
         <div>
-          <label>Tool call trace · one invocation per line<textarea rows={3} value={log} onChange={(event) => setLog(event.currentTarget.value)} /></label>
+          <label>Tool call trace · one invocation per line<Textarea rows={3} value={log} onChange={(event) => setLog(event.currentTarget.value)} /></label>
           <form onSubmit={(event) => {
             event.preventDefault()
             if (!stopped && next.trim()) setLog((previous) => [previous.trim(), next.trim()].filter(Boolean).join('\n'))
           }}>
-            <label>Next tool and arguments<input value={next} onChange={(event) => setNext(event.currentTarget.value)} /></label>
-            <button disabled={stopped || !next.trim()}>Append call</button>
+            <label>Next tool and arguments<Input value={next} onChange={(event) => setNext(event.currentTarget.value)} /></label>
+            <Button type="submit" disabled={stopped || !next.trim()}>Append call</Button>
           </form>
         </div>
       </details>
@@ -325,26 +328,26 @@ export function EmailTags() {
     <div className="decision-split">
       <Panel title="Sample inbox">
         <div className="decision-actions" role="group" aria-label="Inbox tag filters">
-          {['All', ...tagFilters].map((tag) => <button key={tag} type="button" disabled={!tagged && tag !== 'All'} aria-pressed={filter === tag} onClick={() => setFilter(tag)}>{tag}</button>)}
+          {['All', ...tagFilters].map((tag) => <Button variant="ghost" key={tag} type="button" disabled={!tagged && tag !== 'All'} aria-pressed={filter === tag} onClick={() => setFilter(tag)}>{tag}</Button>)}
         </div>
-        <button type="button" className="decision-primary" disabled={tagged} onClick={() => setTagged(true)}>Tag inbox</button>
+        <Button variant="outline" type="button" className="decision-primary" disabled={tagged} onClick={() => setTagged(true)}>Tag inbox</Button>
         {tagged ? <small role="status">{matches.length} of {messages.length} messages</small> : null}
         <div className="decision-inbox">
-          {matches.map((message) => <button type="button" className="decision-mail" key={message.index} aria-pressed={selected === message.index} onClick={() => setSelected(message.index)}>
+          {matches.map((message) => <Button variant="ghost" type="button" className="decision-mail" key={message.index} aria-pressed={selected === message.index} onClick={() => setSelected(message.index)}>
             <span aria-hidden className="decision-avatar">{message.sender.split(' ').map((part) => part[0]).join('')}</span>
             <span className="decision-mail-content">
               <span className="decision-mail-meta"><b>{message.sender}</b><small>{message.time}</small></span>
               <strong>{message.subject || '(No subject)'}</strong><small>{message.body}</small>
               {tagged ? <span className="decision-chips">{message.tags.length ? message.tags.map((tag) => <span key={tag.tag}>{tag.tag}</span>) : <span>Unclassified</span>}</span> : null}
             </span>
-          </button>)}
+          </Button>)}
           {!matches.length ? <p className="decision-empty">No messages carry this tag.</p> : null}
         </div>
       </Panel>
       <Panel title="Message and tags">
         <p className="decision-context">From {current.sender} <small>{current.time}</small></p>
-        <label>Subject<input value={current.subject} onChange={(event) => setMessage('subject', event.currentTarget.value)} /></label>
-        <label>Email body<textarea rows={3} value={current.body} onChange={(event) => setMessage('body', event.currentTarget.value)} /></label>
+        <label>Subject<Input value={current.subject} onChange={(event) => setMessage('subject', event.currentTarget.value)} /></label>
+        <label>Email body<Textarea rows={3} value={current.body} onChange={(event) => setMessage('body', event.currentTarget.value)} /></label>
         <output>{tags.length ? tags.map((item) => item.tag).join(' · ') : 'Unclassified'}</output>
         <ul className="decision-rows">{tags.map((item) => <li key={item.tag}><b>{item.tag}</b><small>Matched {item.evidence.join(', ')} · weight {item.weight}</small></li>)}</ul>
       </Panel>
@@ -380,19 +383,19 @@ export function EntityResolution() {
         <ol className="decision-rows decision-records">{rows.map((row) => <li key={row}>{row}</li>)}</ol>
         <details className="decision-details">
           <summary>Edit source records</summary>
-          <div><label>Organization names · one per line<textarea rows={5} value={records} onChange={(event) => { setRecords(event.currentTarget.value); reset() }} /></label></div>
+          <div><label>Organization names · one per line<Textarea rows={5} value={records} onChange={(event) => { setRecords(event.currentTarget.value); reset() }} /></label></div>
         </details>
         <Scale label="Minimum similarity" min={1} value={threshold} set={(value) => { setThreshold(value); reset() }} />
         <div className="decision-actions">
-          <button type="button" aria-pressed={sourceOnly} onClick={() => { setSourceOnly((value) => !value); reset() }}>Compare source duplicates</button>
-          <button type="button" className="decision-primary" disabled={sourceOnly ? rows.length < 2 : !rows.length || !reference.length} onClick={compare}>Find matches</button>
+          <Button variant="ghost" type="button" aria-pressed={sourceOnly} onClick={() => { setSourceOnly((value) => !value); reset() }}>Compare source duplicates</Button>
+          <Button variant="outline" type="button" className="decision-primary" disabled={sourceOnly ? rows.length < 2 : !rows.length || !reference.length} onClick={compare}>Find matches</Button>
         </div>
       </Panel>
       <Panel title="Organization directory">
         <ul className="decision-rows decision-records">{reference.map((row) => <li key={row}>{row}</li>)}</ul>
         <details className="decision-details">
           <summary>Edit organization directory</summary>
-          <div><label>Directory names · one per line<textarea rows={4} value={directory} onChange={(event) => { setDirectory(event.currentTarget.value); reset() }} /></label></div>
+          <div><label>Directory names · one per line<Textarea rows={4} value={directory} onChange={(event) => { setDirectory(event.currentTarget.value); reset() }} /></label></div>
         </details>
         <small>Compare incoming spellings with the directory before linking a record.</small>
       </Panel>
@@ -406,9 +409,9 @@ export function EntityResolution() {
         return <li key={key}>
           <div><strong>{pair.left} ↔ {pair.right}</strong><small className="decision-label">{pair.similarity}% similarity{state ? ` · ${state}` : ''}</small></div>
           <div className="decision-actions">
-            {state ? <button type="button" onClick={() => setReviewed(({ [key]: _, ...remaining }) => remaining)}>Undo</button> : <>
-              <button type="button" disabled={existingLink} onClick={() => setReviewed((items) => ({...items, [key]: 'Linked'}))}>Link</button>
-              <button type="button" onClick={() => setReviewed((items) => ({...items, [key]: 'Skipped'}))}>Skip</button>
+            {state ? <Button variant="outline" type="button" onClick={() => setReviewed(({ [key]: _, ...remaining }) => remaining)}>Undo</Button> : <>
+              <Button variant="outline" type="button" disabled={existingLink} onClick={() => setReviewed((items) => ({...items, [key]: 'Linked'}))}>Link</Button>
+              <Button variant="outline" type="button" onClick={() => setReviewed((items) => ({...items, [key]: 'Skipped'}))}>Skip</Button>
             </>}
           </div>
         </li>
@@ -432,9 +435,9 @@ export function TableQuery() {
 
   return <Sheet>
     <Panel title="Stock query">
-      <label>Item or site phrase<input value={phrase} onChange={(event) => setPhrase(event.currentTarget.value)} placeholder="Try paper or north" /></label>
+      <label>Item or site phrase<Input value={phrase} onChange={(event) => setPhrase(event.currentTarget.value)} placeholder="Try paper or north" /></label>
       <div className="decision-actions" role="group" aria-label="Example phrases">
-        {['Paper', 'South', 'West notebook'].map((sample) => <button key={sample} type="button" aria-pressed={phrase === sample} onClick={() => setPhrase(sample)}>{sample}</button>)}
+        {['Paper', 'South', 'West notebook'].map((sample) => <Button variant="ghost" key={sample} type="button" aria-pressed={phrase === sample} onClick={() => setPhrase(sample)}>{sample}</Button>)}
       </div>
       <div className="decision-split">
         <div className="decision-field"><label htmlFor={`${id}-site`}>Site</label>
@@ -450,8 +453,8 @@ export function TableQuery() {
       </div>
       <Scale label="Minimum units" max={40} value={minimum} set={setMinimum} />
       <div className="decision-actions">
-        <button type="button" aria-pressed={showOtherRows} onClick={() => setShowOtherRows((show) => !show)}>Show nonmatches</button>
-        <button type="button" disabled={!phrase && site === 'All' && minimum === 0 && order === 'value' && !showOtherRows} onClick={() => { setPhrase(''); setSite('All'); setMinimum(0); setOrder('value'); setShowOtherRows(false) }}>Reset query</button>
+        <Button variant="ghost" type="button" aria-pressed={showOtherRows} onClick={() => setShowOtherRows((show) => !show)}>Show nonmatches</Button>
+        <Button variant="outline" type="button" disabled={!phrase && site === 'All' && minimum === 0 && order === 'value' && !showOtherRows} onClick={() => { setPhrase(''); setSite('All'); setMinimum(0); setOrder('value'); setShowOtherRows(false) }}>Reset query</Button>
       </div>
     </Panel>
     <Panel title="Inventory results">

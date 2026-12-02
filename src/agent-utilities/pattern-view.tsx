@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Panel, Prompt } from './shared'
 import type { Note } from '../free-blocks/previews/web-corpus'
@@ -207,9 +208,9 @@ export function PatternView({
         <div className="au-pattern-compose">
           <div className="au-presets" aria-label="Suggested prompts">
             {spec.examples.map((value) => (
-              <button key={value} type="button" disabled={busy} onClick={() => setInput(value)}>
+              <Button variant="outline" key={value} type="button" disabled={busy} onClick={() => setInput(value)}>
                 {value}
-              </button>
+              </Button>
             ))}
           </div>
           <Prompt
@@ -223,7 +224,7 @@ export function PatternView({
               run()
             }}
           />
-          {busy && <button onClick={stop}>Stop agents</button>}
+          {busy && <Button variant="outline" onClick={stop}>Stop agents</Button>}
         </div>
       </div>
     </Panel>

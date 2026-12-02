@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
 import {useState} from 'react'
 import type {DemoEntry} from '../catalog-types'
 import {Panel,Prompt} from './shared'
@@ -44,7 +47,7 @@ export function Permissions(){
  function run(){setAllow(permissions.filter(([,terms])=>terms.split(' ').some(term=>text.toLowerCase().includes(term))).map(([name])=>name));setChecked(true)}
  return <Panel title="Task tool permissions" subtitle="Propose a scoped tool list for the current request"><Prompt label="Agent task" value={text} set={setText} action="Check tools" onRun={run}/>
  {checked&&<small role="status">{allow.length} of {permissions.length} tools included</small>}
- <div className="au-presets">{permissions.map(([name])=><button key={name} aria-pressed={allow.includes(name)} onClick={()=>{setAllow(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name]);setChecked(true)}}>{name}</button>)}</div>
+ <div className="au-presets">{permissions.map(([name])=><Button variant="ghost" key={name} aria-pressed={allow.includes(name)} onClick={()=>{setAllow(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name]);setChecked(true)}}>{name}</Button>)}</div>
  {checked&&<pre>{JSON.stringify({allowedTools:allow},null,2)}</pre>}</Panel>
 }
 const ledger=[{sku:'Folio',units:17,price:4},{sku:'Card',units:11,price:2},{sku:'Proof',units:5,price:8}]
@@ -58,7 +61,7 @@ export function CodeCompare(){
   setResult([{answer:String(value),calls:direct.length,bytes:new Blob(direct).size},{answer:String(value),calls:1,bytes:new Blob([aggregated]).size}])
  }
  return <Panel title="Compare execution modes" subtitle="Identical local ledger · measured message payloads"><label>Operation<select value={method} onChange={e=>setMethod(e.target.value)}><option>Revenue</option><option>Units</option></select></label>
- <button onClick={run}>Compare runs</button>{result&&<div className="au-pair">{result.map((row,i)=><article className="au-record" key={i}><strong>{i?'Aggregated operation':'Item-by-item tools'}</strong><p>Result · {row.answer}</p><small>{row.calls} calls · {row.bytes} payload bytes</small></article>)}</div>}</Panel>
+ <Button variant="outline" onClick={run}>Compare runs</Button>{result&&<div className="au-pair">{result.map((row,i)=><article className="au-record" key={i}><strong>{i?'Aggregated operation':'Item-by-item tools'}</strong><p>Result · {row.answer}</p><small>{row.calls} calls · {row.bytes} payload bytes</small></article>)}</div>}</Panel>
 }
 export function Audit(){
  const [question,setQuestion]=useState('Which paper is suitable for a folded proof?')
@@ -66,8 +69,8 @@ export function Audit(){
  const [rows,setRows]=useState<{name:string;ok:boolean}[]>([])
  function analyze(){const words=question.toLowerCase().match(/[a-z]{4,}/g)??[]
  setRows([{name:'Answers the query',ok:words.some(w=>passage.toLowerCase().includes(w))},{name:'Contains a concrete quantity',ok:/\b\d+\b/.test(passage)},{name:'Has an attributable source',ok:/https?:\/\/|according to|source:/i.test(passage)},{name:'States the answer early',ok:words.some(w=>passage.split(/[.!?]/)[0].toLowerCase().includes(w))}])}
- return <Panel title="Answer-engine passage audit"><label>Search question<input value={question} onChange={e=>setQuestion(e.target.value)}/></label><label>Passage<textarea rows={3} value={passage} onChange={e=>setPassage(e.target.value)}/></label>
- <button disabled={!question.trim()||!passage.trim()} onClick={analyze}>Audit passage</button>{!!rows.length&&<div className="au-result"><strong>{rows.filter(x=>x.ok).length} of {rows.length} checks met</strong>{rows.map(row=><div key={row.name}>{row.ok?'✓':'○'} {row.name}</div>)}</div>}</Panel>
+ return <Panel title="Answer-engine passage audit"><label>Search question<Input value={question} onChange={e=>setQuestion(e.target.value)}/></label><label>Passage<Textarea rows={3} value={passage} onChange={e=>setPassage(e.target.value)}/></label>
+ <Button variant="outline" disabled={!question.trim()||!passage.trim()} onClick={analyze}>Audit passage</Button>{!!rows.length&&<div className="au-result"><strong>{rows.filter(x=>x.ok).length} of {rows.length} checks met</strong>{rows.map(row=><div key={row.name}>{row.ok?'✓':'○'} {row.name}</div>)}</div>}</Panel>
 }
 const replies=['Your proof has been approved. Next, contact the delivery desk.','We received the note.','Please send the edition number to the print desk by Friday.']
 export function Evals(){
@@ -78,7 +81,7 @@ export function Evals(){
  function evaluate(text:string,criterion:string){if(/owner|team/.test(criterion))return /desk|team|owner/i.test(text);if(/action|next/.test(criterion))return /next|contact|send|please/i.test(text)
  return criterion.split(/\s+/).some(term=>term.length>3&&text.toLowerCase().includes(term))}
  return <Panel title="Response evaluation rubric"><div className="au-pair"><section className="au-record"><Prompt label="Rubric goal" value={goal} set={setGoal} action="Create rubric" onRun={build}/>
- {criteria.map((c,i)=><small key={i}>{i+1}. {c}</small>)}<button disabled={!criteria.length} onClick={()=>setScores(replies.map(text=>criteria.filter(c=>evaluate(text,c)).length))}>Evaluate replies</button></section>
+ {criteria.map((c,i)=><small key={i}>{i+1}. {c}</small>)}<Button variant="outline" disabled={!criteria.length} onClick={()=>setScores(replies.map(text=>criteria.filter(c=>evaluate(text,c)).length))}>Evaluate replies</Button></section>
  <section className="au-record"><h4>Candidate replies</h4>{replies.map((r,i)=><article className="au-hit" key={r}><p>{r}</p>{scores&&<strong>{scores[i]}/{criteria.length} criteria met</strong>}</article>)}</section></div></Panel>
 }
 const themes={Shipping:['delivery','parcel','ship','tracking','carrier'],Print:['ink','proof','stock','paper','print'],Design:['layout','cover','font','typeset','design']}
@@ -90,9 +93,9 @@ export function Cluster(){
   const [name,score]=Object.entries(themes).map(([name,words])=>[name,words.filter(word=>item.toLowerCase().includes(word)).length] as const).sort((a,b)=>b[1]-a[1])[0]
   const key=score?name:'Other';(output[key]??=[]).push(item)
  }setGroups(output)}
- return <Panel title="Cluster studio feedback" subtitle="Local theme dictionary · one observation per line"><div className="au-pair"><label>Observations<textarea rows={8} value={draft} onChange={e=>setDraft(e.target.value)}/></label>
+ return <Panel title="Cluster studio feedback" subtitle="Local theme dictionary · one observation per line"><div className="au-pair"><label>Observations<Textarea rows={8} value={draft} onChange={e=>setDraft(e.target.value)}/></label>
  <div>{Object.entries(groups).map(([theme,items])=><details className="au-record" key={theme} open><summary>{theme} · {items.length}</summary><ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul></details>)}</div></div>
- <button disabled={!draft.trim()} onClick={run}>Find themes</button></Panel>
+ <Button variant="outline" disabled={!draft.trim()} onClick={run}>Find themes</Button></Panel>
 }
 export const jevEntries:DemoEntry[]=[
  {id:'jev-sub-agent-delegation',title:'Sub-agent delegation',description:'Rank local specialists against a task and inspect the assignment.',Demo:Delegate,usage:'<Delegate />'},

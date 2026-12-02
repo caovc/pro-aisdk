@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import { useId, useState } from 'react'
 import type { DemoEntry } from '../catalog-types'
 import { Card, Segments, Switch, copyText, downloadText, useLocal } from './ui'
@@ -38,10 +41,10 @@ function ShareThread() {
     <Switch label="Allow a follow-up" enabled={continueChat} onChange={setContinueChat} />
     <Switch label="Include tool results" enabled={results} onChange={setResults} />
     <Switch label="Include file names" enabled={files} onChange={setFiles} />
-    <button className="fww-primary" type="button" onClick={create}>Create snapshot</button>
-    {snapshot ? <div className="fww-panel fww-stack"><label>Snapshot JSON<textarea readOnly rows={6} value={snapshot} /></label>
-      <div className="fww-row"><button onClick={async () => setNotice(await copyText(snapshot))}>Copy snapshot</button>
-        <button onClick={() => downloadText('thread-snapshot.json', snapshot)}>Download snapshot</button><button onClick={() => {setSnapshot('');setNotice('Snapshot removed.')}}>Revoke local snapshot</button></div>
+    <Button variant="outline" className="fww-primary" type="button" onClick={create}>Create snapshot</Button>
+    {snapshot ? <div className="fww-panel fww-stack"><label>Snapshot JSON<Textarea readOnly rows={6} value={snapshot} /></label>
+      <div className="fww-row"><Button variant="outline" onClick={async () => setNotice(await copyText(snapshot))}>Copy snapshot</Button>
+        <Button variant="outline" onClick={() => downloadText('thread-snapshot.json', snapshot)}>Download snapshot</Button><Button variant="outline" onClick={() => {setSnapshot('');setNotice('Snapshot removed.')}}>Revoke local snapshot</Button></div>
     </div> : null}
     {notice ? <p role="status">{notice}</p> : null}
   </Card>
@@ -69,9 +72,9 @@ function MultiplayerThread() {
   return <Card title="Shared proof discussion" tools={<small>June and Ari · Local participants</small>}>
     <ol className="fww-list" aria-label="Shared conversation">{messages.map((item) => <li key={item.id}><b>{item.actor}</b><p>{item.text}</p></li>)}</ol>
     <div className="fww-panel fww-stack">
-      <div className="fww-row fww-between"><strong>{queue.length} queued</strong><button type="button" className="fww-primary" disabled={!queue.length} onClick={sendNext}>Post next</button></div>
+      <div className="fww-row fww-between"><strong>{queue.length} queued</strong><Button variant="outline" type="button" className="fww-primary" disabled={!queue.length} onClick={sendNext}>Post next</Button></div>
       <ol className="fww-list" aria-label="Queued messages">{queue.map((item, index) => <li key={item.id} className="fww-row fww-between">
-        <span><b>{item.actor}:</b> {item.text}</span><button type="button" aria-label={'Remove ' + item.text} onClick={() => setQueue(queue.filter((entry) => entry.id !== item.id))}>Remove</button>{index === 0 ? <small>Next</small> : null}
+        <span><b>{item.actor}:</b> {item.text}</span><Button variant="ghost" type="button" aria-label={'Remove ' + item.text} onClick={() => setQueue(queue.filter((entry) => entry.id !== item.id))}>Remove</Button>{index === 0 ? <small>Next</small> : null}
       </li>)}</ol>
       <form className="fww-stack" onSubmit={(event) => {
         event.preventDefault()
@@ -80,7 +83,7 @@ function MultiplayerThread() {
         setDraft('')
       }}>
         <label>Post as<select aria-label="Post as" value={actor} onChange={(event) => setActor(event.target.value)}><option>June</option><option>Ari</option></select></label>
-        <div className="fww-row fww-input-row"><input aria-label="Queued message" value={draft} onChange={(event) => setDraft(event.target.value)} /><button disabled={!draft.trim()} type="submit">Queue message</button></div>
+        <div className="fww-row fww-input-row"><Input aria-label="Queued message" value={draft} onChange={(event) => setDraft(event.target.value)} /><Button disabled={!draft.trim()} type="submit">Queue message</Button></div>
       </form>
     </div>
   </Card>
@@ -101,11 +104,11 @@ function HandoffCard() {
         <ul className="fww-list"><li>Complete · Verify keyboard navigation</li><li>Complete · Review field mapping</li><li>Blocked · Validate duplicate rows</li></ul>
       </section>
       {view === 'Receive handoff' ? <div className="fww-row">
-        <button onClick={() => setStatus('Handoff deferred.')}>Not now</button><button className="fww-primary" onClick={() => {setOwner('You');setStatus('You took over this local review.')}}>Take over</button>
+        <Button variant="outline" onClick={() => setStatus('Handoff deferred.')}>Not now</Button><Button variant="outline" className="fww-primary" onClick={() => {setOwner('You');setStatus('You took over this local review.')}}>Take over</Button>
       </div> : <form className="fww-stack" onSubmit={(event) => { event.preventDefault(); if (note.trim()) {setOwner(recipient);setStatus('Handoff assigned to ' + recipient + '.')} }}>
-        <label>Handoff note<textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2}/></label>
+        <label>Handoff note<Textarea value={note} onChange={(event) => setNote(event.target.value)} rows={2}/></label>
         <label>Assign to<select aria-label="Assign to" value={recipient} onChange={(event) => setRecipient(event.target.value)}><option>Ari</option><option>June</option><option>Lee</option></select></label>
-        <button className="fww-primary" type="submit" disabled={!note.trim()}>Assign handoff</button>
+        <Button className="fww-primary" type="submit" disabled={!note.trim()}>Assign handoff</Button>
       </form>}
       {status ? <p role="status" className="fww-result">{status}</p> : null}
     </Card>
@@ -125,9 +128,9 @@ function ActorByline() {
   return <Card title="Conversation participants">
     <Segments label="Byline view" items={bylineViews} selected={view} onSelect={setView} />
     <ol className="fww-list">{bylines.map((item,index) => <li key={item.name} className="fww-stack">
-      <button type="button" className="fww-list-button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+      <Button variant="ghost" type="button" className="fww-list-button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
         <span className="fww-row"><span className="fww-avatar">{item.badge}</span><b>{item.name}</b></span><small>{item.kind}</small>
-      </button>
+      </Button>
       {view !== 'Compact' ? <p>{item.message}</p> : null}
       {view === 'Expanded' && selected === index ? <p className="fww-result">{item.detail}</p> : null}
     </li>)}</ol>
@@ -148,14 +151,14 @@ function ThreadSync() {
     <Segments label="Mirror scenario" items={mirrorScenarios} selected={scenario} onSelect={(item) => {setScenario(item);setRecovered(false)}} />
     <p className="fww-result"><strong>{count}</strong> reported members across destinations</p>
     {scenario === 'Public destination' ? <p className="fww-error">A public destination can be read outside the workspace.</p> : null}
-    {scenario === 'Sync failed' && !recovered ? <div className="fww-row"><p className="fww-error">The last sample mirror failed.</p><button onClick={() => setRecovered(true)}>Retry sync</button></div> : null}
+    {scenario === 'Sync failed' && !recovered ? <div className="fww-row"><p className="fww-error">The last sample mirror failed.</p><Button variant="outline" onClick={() => setRecovered(true)}>Retry sync</Button></div> : null}
     {recovered ? <p role="status">Local sync recovered.</p> : null}
     <ul className="fww-list">{current.map((item) => <li key={item.title} className="fww-row fww-between">
-      <span><b>{item.title}</b><small className="fww-subtext">{item.count} members · {scenario === 'Sync failed' && !recovered ? 'Sync pending' : recovered ? 'Synced just now' : 'Synced ' + item.last}</small></span><button type="button" aria-label={'Remove ' + item.title} onClick={() => setMirrors(mirrors.filter((title) => title !== item.title))}>Remove</button>
+      <span><b>{item.title}</b><small className="fww-subtext">{item.count} members · {scenario === 'Sync failed' && !recovered ? 'Sync pending' : recovered ? 'Synced just now' : 'Synced ' + item.last}</small></span><Button variant="ghost" type="button" aria-label={'Remove ' + item.title} onClick={() => setMirrors(mirrors.filter((title) => title !== item.title))}>Remove</Button>
     </li>)}</ul>
     <div className="fww-row"><select aria-label="Mirror destination" value={pending} onChange={(event) => setPending(event.target.value)}>
       <option value="">Choose a destination</option>{mirrorOptions.filter((item) => !mirrors.includes(item.title)).map((item) => <option key={item.title}>{item.title}</option>)}
-    </select><button className="fww-primary" disabled={!pending} onClick={() => {setMirrors([...mirrors,pending]);setPending('');setScenario('Mirrored')}}>Add mirror</button></div>
+    </select><Button variant="outline" className="fww-primary" disabled={!pending} onClick={() => {setMirrors([...mirrors,pending]);setPending('');setScenario('Mirrored')}}>Add mirror</Button></div>
   </Card>
 }
 
@@ -174,17 +177,17 @@ function AnswerComments() {
     </div>
     <ul className="fww-list">{comments.map((item) => <li className="fww-row fww-between" key={item.id}>
       <span>{item.body}{item.resolved ? ' · Resolved' : ''}</span>
-      <button onClick={() => setComments((previous) => previous.map((entry) => entry.id === item.id ? {...entry,resolved:!entry.resolved}:entry))}>{item.resolved ? 'Reopen' : 'Resolve'}</button>
+      <Button variant="outline" onClick={() => setComments((previous) => previous.map((entry) => entry.id === item.id ? {...entry,resolved:!entry.resolved}:entry))}>{item.resolved ? 'Reopen' : 'Resolve'}</Button>
     </li>)}</ul>
     <form className="fww-row fww-input-row" onSubmit={(event) => {
       event.preventDefault()
       if (!draft.trim()) return
       setComments((previous) => [...previous,{id:Math.max(0,...previous.map((item)=>item.id))+1,body:draft.trim(),resolved:false}]);setDraft('')
-    }}><input aria-label="New comment" value={draft} onChange={(event) => setDraft(event.target.value)}/><button type="submit" disabled={!draft.trim()}>Add comment</button></form>
-    <button className="fww-primary" type="button" disabled={!open.length} onClick={() => {
+    }}><Input aria-label="New comment" value={draft} onChange={(event) => setDraft(event.target.value)}/><Button type="submit" disabled={!draft.trim()}>Add comment</Button></form>
+    <Button variant="outline" className="fww-primary" type="button" disabled={!open.length} onClick={() => {
       setAnswer((previous) => [previous,'Revision requests:\n'+open.map((item)=>'• '+item.body).join('\n')].filter(Boolean).join('\n\n'))
       setComments((previous) => previous.map((item) => ({...item,resolved:true})))
-    }}>Collect {open.length} open comments</button>
+    }}>Collect {open.length} open comments</Button>
   </Card>
 }
 
@@ -208,16 +211,16 @@ function PromptLibrary() {
     setOutput(text);setNotice('')
   }
   return <Card title="Prompt library" tools={<small>{matches.length} templates</small>}>
-    <input type="search" aria-label="Search prompt templates" placeholder="Search prompt templates…" value={query} onChange={(event) => setQuery(event.target.value)} />
-    <ul className="fww-list">{matches.map((entry) => <li key={entry.title}><button className="fww-list-button" aria-pressed={entry===item} onClick={() => {setSelected(promptTemplates.indexOf(entry));setValues({});setOutput('');setNotice('')}}>{entry.title}</button></li>)}</ul>
+    <Input type="search" aria-label="Search prompt templates" placeholder="Search prompt templates…" value={query} onChange={(event) => setQuery(event.target.value)} />
+    <ul className="fww-list">{matches.map((entry) => <li key={entry.title}><Button variant="ghost" className="fww-list-button" aria-pressed={entry===item} onClick={() => {setSelected(promptTemplates.indexOf(entry));setValues({});setOutput('');setNotice('')}}>{entry.title}</Button></li>)}</ul>
     <article className="fww-panel fww-stack">
       <strong>{item.title}</strong><p>{item.template}</p>
       <form className="fww-stack" onSubmit={(event) => {event.preventDefault();compile()}}>
-        {item.fields.map((field) => <label key={field}>{field.charAt(0).toUpperCase()+field.slice(1)}<input required value={values[field]??''} onChange={(event) => setValues({...values,[field]:event.target.value})}/></label>)}
-        <button className="fww-primary" type="submit" disabled={item.fields.some((field) => !values[field]?.trim())}>Use prompt</button>
+        {item.fields.map((field) => <label key={field}>{field.charAt(0).toUpperCase()+field.slice(1)}<Input required value={values[field]??''} onChange={(event) => setValues({...values,[field]:event.target.value})}/></label>)}
+        <Button className="fww-primary" type="submit" disabled={item.fields.some((field) => !values[field]?.trim())}>Use prompt</Button>
       </form>
     </article>
-    {output ? <div className="fww-stack"><label htmlFor={draftId}>Prompt draft</label><textarea id={draftId} rows={3} value={output} onChange={(event) => setOutput(event.target.value)}/><button onClick={async()=>setNotice(await copyText(output))}>Copy prompt</button></div> : null}
+    {output ? <div className="fww-stack"><label htmlFor={draftId}>Prompt draft</label><Textarea id={draftId} rows={3} value={output} onChange={(event) => setOutput(event.target.value)}/><Button variant="outline" onClick={async()=>setNotice(await copyText(output))}>Copy prompt</Button></div> : null}
     {notice ? <small role="status">{notice}</small> : null}
   </Card>
 }

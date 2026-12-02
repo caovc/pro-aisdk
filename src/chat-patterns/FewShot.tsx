@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import {useEffect, useRef, useState} from 'react'
 import {generateText, type ModelMessage} from 'ai'
 import {fixtureModel, latestUserText} from '../agent-controls/model'
@@ -75,24 +78,24 @@ export function FewShot(){
    setExamples(rows=>[...rows.filter(row=>row.input!==corrected.input),corrected]);setNote('Correction added to the prompt examples.')
  }
  const options=JSON.stringify({system,messages:[...pairs,{role:'user',content:question}]},null,2)
- return <section className="cp-wizard"><nav aria-label="Prompt editor stages">{stages.map((title,i)=><button key={title} disabled={working} aria-current={step===i?'step':undefined} onClick={()=>{setStep(i);setNote('')}}>{i+1} {title}</button>)}</nav>
+ return <section className="cp-wizard"><nav aria-label="Prompt editor stages">{stages.map((title,i)=><Button variant="outline" key={title} disabled={working} aria-current={step===i?'step':undefined} onClick={()=>{setStep(i);setNote('')}}>{i+1} {title}</Button>)}</nav>
  <h3>{stages[step]}</h3>
- {step===0&&<><div className="cp-presets">{(Object.keys(presets) as Mode[]).map(item=><button key={item} aria-pressed={mode===item} onClick={()=>selectMode(item)}>{item}</button>)}</div>
- <label>System prompt<textarea rows={2} value={system} onChange={e=>{setSystem(e.target.value);resetResult()}}/></label>
- {examples.map((example,i)=><div className="cp-example" key={i}><label>Example {i+1} input<input value={example.input} onChange={e=>edit(i,'input',e.target.value)}/></label>
- <label>Example {i+1} output<input value={example.output} onChange={e=>edit(i,'output',e.target.value)}/></label><button aria-label={'Remove example '+(i+1)} onClick={()=>{setExamples(rows=>rows.filter((_,n)=>n!==i));resetResult()}}>×</button></div>)}
- <button onClick={()=>{setExamples(rows=>[...rows,{input:'',output:''}]);resetResult()}}>Add example</button></>}
- {step===1&&<><label>Test input<textarea rows={2} value={question} disabled={working} onChange={e=>{setQuestion(e.target.value);resetResult()}}/></label>
- {working?<button onClick={abort}>Stop test</button>:<button disabled={!ready||!question.trim()} onClick={()=>void test()}>Run test</button>}
+ {step===0&&<><div className="cp-presets">{(Object.keys(presets) as Mode[]).map(item=><Button variant="ghost" key={item} aria-pressed={mode===item} onClick={()=>selectMode(item)}>{item}</Button>)}</div>
+ <label>System prompt<Textarea rows={2} value={system} onChange={e=>{setSystem(e.target.value);resetResult()}}/></label>
+ {examples.map((example,i)=><div className="cp-example" key={i}><label>Example {i+1} input<Input value={example.input} onChange={e=>edit(i,'input',e.target.value)}/></label>
+ <label>Example {i+1} output<Input value={example.output} onChange={e=>edit(i,'output',e.target.value)}/></label><Button variant="ghost" aria-label={'Remove example '+(i+1)} onClick={()=>{setExamples(rows=>rows.filter((_,n)=>n!==i));resetResult()}}>×</Button></div>)}
+ <Button variant="outline" onClick={()=>{setExamples(rows=>[...rows,{input:'',output:''}]);resetResult()}}>Add example</Button></>}
+ {step===1&&<><label>Test input<Textarea rows={2} value={question} disabled={working} onChange={e=>{setQuestion(e.target.value);resetResult()}}/></label>
+ {working?<Button variant="outline" onClick={abort}>Stop test</Button>:<Button variant="outline" disabled={!ready||!question.trim()} onClick={()=>void test()}>Run test</Button>}
  <small>Local SDK fixture · {mode}</small>{response&&<output>{response}</output>}</>}
  {step===2&&<><p>Compare the test response with a reference answer.</p><output>{response||'Run the test to obtain a response.'}</output>
- <label>Expected output<input value={expected} onChange={e=>{setExpected(e.target.value);setEvaluated(false)}}/></label>
- <button disabled={!response||!expected.trim()} onClick={()=>setEvaluated(true)}>Compare outputs</button>{evaluated&&<strong>{response.trim()===expected.trim()?'Exact match':'Outputs differ'}</strong>}</>}
- {step===3&&<><p>Save a corrected input and output as another example, then rerun the test.</p><label>Correction for “{question}”<input value={expected} onChange={e=>setExpected(e.target.value)}/></label>
- <button disabled={!question.trim()||!expected.trim()} onClick={improve}>Add corrected example</button></>}
+ <label>Expected output<Input value={expected} onChange={e=>{setExpected(e.target.value);setEvaluated(false)}}/></label>
+ <Button variant="outline" disabled={!response||!expected.trim()} onClick={()=>setEvaluated(true)}>Compare outputs</Button>{evaluated&&<strong>{response.trim()===expected.trim()?'Exact match':'Outputs differ'}</strong>}</>}
+ {step===3&&<><p>Save a corrected input and output as another example, then rerun the test.</p><label>Correction for “{question}”<Input value={expected} onChange={e=>setExpected(e.target.value)}/></label>
+ <Button variant="outline" disabled={!question.trim()||!expected.trim()} onClick={improve}>Add corrected example</Button></>}
  {step===4&&<><p>Use these system instructions and role-tagged messages with generateText.</p><pre>{options}</pre>
- <button onClick={async()=>{try{await navigator.clipboard.writeText(options);setNote('Prompt JSON copied.')}catch{setNote('Select the JSON above to copy it.')}}}>Copy prompt JSON</button></>}
+ <Button variant="outline" onClick={async()=>{try{await navigator.clipboard.writeText(options);setNote('Prompt JSON copied.')}catch{setNote('Select the JSON above to copy it.')}}}>Copy prompt JSON</Button></>}
  <small role="status">{working?'Running local model…':note}</small>
- <footer><button disabled={working||step===0} onClick={()=>{setStep(step-1);setNote('')}}>Back</button><small>Step {step+1} of {stages.length}</small>
- <button disabled={working||step===4||(step===0&&!ready)} onClick={()=>{setStep(step+1);setNote('')}}>Next</button></footer></section>
+ <footer><Button variant="outline" disabled={working||step===0} onClick={()=>{setStep(step-1);setNote('')}}>Back</Button><small>Step {step+1} of {stages.length}</small>
+ <Button variant="outline" disabled={working||step===4||(step===0&&!ready)} onClick={()=>{setStep(step+1);setNote('')}}>Next</Button></footer></section>
 }

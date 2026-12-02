@@ -1,3 +1,4 @@
+import { Textarea } from '../ui/textarea'
 import { useId, useState, type ReactNode, type ComponentPropsWithRef } from 'react'
 import { diffProse, draftLimit, type ProseChange, type DiffPart } from './text'
 import './writing.css'
@@ -15,7 +16,7 @@ export function TextField({ label, children, ...props }: ComponentPropsWithRef<'
     <label htmlFor={id}>{label}</label>
     <div className="writing-textbox">
       {children}
-      <textarea id={id} maxLength={draftLimit} rows={5} spellCheck={false} {...props} />
+      <Textarea id={id} maxLength={draftLimit} rows={5} spellCheck={false} {...props} />
     </div>
   </div>
 }

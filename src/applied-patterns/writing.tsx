@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Artifact } from '../artifact-patterns/surface'
@@ -13,12 +16,12 @@ export function PromptImprover() {
       event.preventDefault()
       if (prompt.trim()) setOutput(`# Design brief\n\n## Goal\n${prompt.trim()}\n\n## Surface\n${platform}\n\n## Interaction\n- Show the primary action before optional details.\n- Keep focus visible and associate labels with inputs.\n- Design empty, pending, error and success states.\n\n## Acceptance\nVerify the entire primary path with a keyboard and at 390 px.`)
     }}>
-      <label>Original prompt<textarea rows={5} value={prompt} onChange={event => setPrompt(event.target.value)} /></label>
+      <label>Original prompt<Textarea rows={5} value={prompt} onChange={event => setPrompt(event.target.value)} /></label>
       <label>Target platform<select value={platform} onChange={event => setPlatform(event.target.value)}><option>Responsive web</option><option>Mobile app</option><option>Desktop tool</option></select></label>
-      <button className="fwt-primary" type="submit" disabled={!prompt.trim()}>Expand design prompt</button>
+      <Button className="fwt-primary" type="submit" disabled={!prompt.trim()}>Expand design prompt</Button>
     </form>
     <section className="fwt-paper" aria-label="Expanded prompt"><h4>Design brief</h4><p className="fwt-prose">{output || 'Expand the prompt to create a brief.'}</p>
-      {output ? <button type="button" onClick={() => saveFile('design-brief.md', output, 'text/markdown')}>Download brief</button> : null}
+      {output ? <Button variant="outline" type="button" onClick={() => saveFile('design-brief.md', output, 'text/markdown')}>Download brief</Button> : null}
     </section>
   </div></Artifact>
 }
@@ -37,15 +40,15 @@ export function ProfileEnrichment() {
       setSummary({ heading: name.trim() + ' · ' + role.trim(), intro: bio.trim().replaceAll(/\s+/g, ' '),
         skills: glossary.filter(skill => words.includes(skill.toLowerCase()) || (skill === 'Accessibility' && words.includes('accessible'))) })
     }}>
-      <label>Full name<input required value={name} onChange={event => setName(event.target.value)} /></label>
-      <label>Professional title<input required value={role} onChange={event => setRole(event.target.value)} /></label>
-      <label>Professional biography<textarea required rows={4} value={bio} onChange={event => setBio(event.target.value)} /></label>
-      <button type="submit" className="fwt-primary" disabled={!name.trim() || !role.trim() || !bio.trim()}>Enrich profile</button>
+      <label>Full name<Input required value={name} onChange={event => setName(event.target.value)} /></label>
+      <label>Professional title<Input required value={role} onChange={event => setRole(event.target.value)} /></label>
+      <label>Professional biography<Textarea required rows={4} value={bio} onChange={event => setBio(event.target.value)} /></label>
+      <Button type="submit" className="fwt-primary" disabled={!name.trim() || !role.trim() || !bio.trim()}>Enrich profile</Button>
     </form>
     <section className="fwt-paper" aria-label="Enriched profile">{summary ? <>
       <h4>{summary.heading}</h4><p>{summary.intro}</p>
       <p>Suggested skills · {summary.skills.join(', ') || 'No glossary terms found'}</p>
-      <button type="button" onClick={() => saveFile('profile.json', JSON.stringify(summary, null, 2), 'application/json')}>Export profile JSON</button>
+      <Button variant="outline" type="button" onClick={() => saveFile('profile.json', JSON.stringify(summary, null, 2), 'application/json')}>Export profile JSON</Button>
     </> : <p>Generate a profile to inspect its heading and suggested skills.</p>}</section>
   </div></Artifact>
 }
@@ -72,11 +75,11 @@ export function FormGenerator() {
   }
   return <Artifact title="Form generator"><div className="fwt-split">
     <form className="fwt-form" onSubmit={generate}>
-      <label>Form name<input value={title} onChange={event => setTitle(event.target.value)} /></label>
-      <label>Field names, one per line<textarea rows={5} value={lines} onChange={event => setLines(event.target.value)} /></label>
+      <label>Form name<Input value={title} onChange={event => setTitle(event.target.value)} /></label>
+      <label>Field names, one per line<Textarea rows={5} value={lines} onChange={event => setLines(event.target.value)} /></label>
       <div className="fwt-actions">{Object.entries(formPatterns).map(([name, fields]) =>
-        <button type="button" key={name} onClick={() => { setTitle(name); setLines(fields) }}>{name}</button>)}</div>
-      {error ? <p role="alert">{error}</p> : null}<button type="submit" className="fwt-primary">Generate form</button>
+        <Button variant="outline" type="button" key={name} onClick={() => { setTitle(name); setLines(fields) }}>{name}</Button>)}</div>
+      {error ? <p role="alert">{error}</p> : null}<Button type="submit" className="fwt-primary">Generate form</Button>
     </form>
     <section className="fwt-box" aria-label="Generated form">{schema ? <form className="fwt-form" onSubmit={event => {
       event.preventDefault()
@@ -85,9 +88,9 @@ export function FormGenerator() {
       <h4>{schema.title}</h4>{schema.fields.map((field, index) => <label key={field}>{field}
         <input type={/mail/i.test(field) ? 'email' : 'text'} required={index === 0} value={Object.hasOwn(values, field) ? values[field] : ''}
           onChange={event => setValues(current => ({ ...current, [field]: event.target.value }))} /></label>)}
-      <button type="submit">Save form response</button>
+      <Button type="submit">Save form response</Button>
     </form> : <p>Generate a form to fill it here.</p>}
-    {response ? <><p role="status">Response saved locally.</p><button type="button" onClick={() => saveFile('form-response.json', JSON.stringify(response, null, 2), 'application/json')}>Download response</button></> : null}</section>
+    {response ? <><p role="status">Response saved locally.</p><Button variant="outline" type="button" onClick={() => saveFile('form-response.json', JSON.stringify(response, null, 2), 'application/json')}>Download response</Button></> : null}</section>
   </div></Artifact>
 }
 
@@ -101,21 +104,21 @@ export function CampaignPlan() {
     <form className="fwt-form" onSubmit={event => {
       event.preventDefault(); setPlan({ goal: goal.trim(), channel }); flow.setPhase('idle')
     }}>
-      <div className="fwt-split"><label>Campaign objective<input value={goal} disabled={running} onChange={event => setGoal(event.target.value)} /></label>
+      <div className="fwt-split"><label>Campaign objective<Input value={goal} disabled={running} onChange={event => setGoal(event.target.value)} /></label>
         <label>Outreach channel<select value={channel} disabled={running} onChange={event => setChannel(event.target.value)}><option>Community newsletter</option><option>Flyer</option><option>Volunteer email</option></select></label></div>
-      <button type="submit" className="fwt-primary" disabled={running || !goal.trim()}>Draft campaign plan</button>
+      <Button type="submit" className="fwt-primary" disabled={running || !goal.trim()}>Draft campaign plan</Button>
     </form>
     {plan ? <section className="fwt-box" aria-label="Campaign plan"><h4>{plan.goal}</h4><p>Channel · {plan.channel}</p>
       <ol><li>Choose an audience and one outcome.</li><li>Write a concise invitation.</li><li>Prepare the review handoff.</li></ol>
-      {flow.phase === 'idle' || flow.phase === 'cancelled' ? <button type="button" onClick={() => flow.begin([
+      {flow.phase === 'idle' || flow.phase === 'cancelled' ? <Button variant="outline" type="button" onClick={() => flow.begin([
         { title: 'Define the outcome', summary: plan.goal },
         { title: 'Draft the invitation', summary: `Prepare a ${plan.channel.toLowerCase()} invitation with the registration location.` },
         { title: 'Package review handoff', summary: 'Send the draft to the coordinator for review.' },
-      ])}>Approve and prepare</button> : null}
-      {running ? <button type="button" onClick={() => flow.setPhase('cancelled')}>Cancel preparation</button> : null}
+      ])}>Approve and prepare</Button> : null}
+      {running ? <Button variant="outline" type="button" onClick={() => flow.setPhase('cancelled')}>Cancel preparation</Button> : null}
       {flow.phase !== 'idle' ? <p role="status">{flow.phase === 'complete' ? 'Campaign handoff ready.' : flow.phase === 'cancelled' ? 'Preparation cancelled.' : `${flow.completed} of 3 steps complete`}</p> : null}
       {flow.phase === 'complete' ? <><ul>{flow.stages.map(stage => <li key={stage.title}>{stage.summary}</li>)}</ul>
-        <button type="button" onClick={() => saveFile('campaign-plan.md', `# ${plan.goal}\n\n${flow.stages.map(stage => '- ' + stage.summary).join('\n')}`, 'text/markdown')}>Download campaign plan</button></> : null}
+        <Button variant="outline" type="button" onClick={() => saveFile('campaign-plan.md', `# ${plan.goal}\n\n${flow.stages.map(stage => '- ' + stage.summary).join('\n')}`, 'text/markdown')}>Download campaign plan</Button></> : null}
     </section> : null}
   </Artifact>
 }
@@ -139,13 +142,13 @@ export function MarketingWorkspace() {
   }
   return <Artifact title="Marketing notes workspace">
     <p>Read the bundled audience, channels and schedule notes.</p>
-    <form className="fwt-form" onSubmit={apply}><label>Workspace command<input value={command} onChange={event => setCommand(event.target.value)} /></label>
-      <div className="fwt-actions"><button type="submit" className="fwt-primary">Run local command</button>
-        {Object.keys(files).map(path => <button key={path} type="button" onClick={() => setCommand('readfile ' + path)}>{path}</button>)}</div></form>
+    <form className="fwt-form" onSubmit={apply}><label>Workspace command<Input value={command} onChange={event => setCommand(event.target.value)} /></label>
+      <div className="fwt-actions"><Button type="submit" className="fwt-primary">Run local command</Button>
+        {Object.keys(files).map(path => <Button variant="outline" key={path} type="button" onClick={() => setCommand('readfile ' + path)}>{path}</Button>)}</div></form>
     <ol className="fwp-ra-console" aria-label="Command history">{history.map((item, index) => <li key={index}>
       <strong>{item.command}</strong><p className="fwt-prose">{item.text}</p>
     </li>)}</ol>
-    <button type="button" disabled={!history.length} onClick={() => saveFile('workspace-notes.md', history.map(item => `## ${item.command}\n\n${item.text}`).join('\n\n'), 'text/markdown')}>Download notes</button>
+    <Button variant="outline" type="button" disabled={!history.length} onClick={() => saveFile('workspace-notes.md', history.map(item => `## ${item.command}\n\n${item.text}`).join('\n\n'), 'text/markdown')}>Download notes</Button>
   </Artifact>
 }
 
@@ -175,15 +178,15 @@ export function PlanningWizard({ mode }: { mode: Wizard }) {
   const output = stages.map((item, index) => `## ${item.title}\n\n- ${item.first}: ${answers[index][0]}\n- ${item.second}: ${answers[index][1]}`).join('\n\n')
   return <Artifact title={title}><div className="fwt-split fwp-ra-wizard">
     <ol aria-label="Plan sections">{stages.map((section, index) => <li key={section.title}>
-      <button type="button" disabled={index > active} aria-current={index === active ? 'step' : undefined} onClick={() => setActive(index)}>{section.title}</button>
+      <Button variant="outline" type="button" disabled={index > active} aria-current={index === active ? 'step' : undefined} onClick={() => setActive(index)}>{section.title}</Button>
     </li>)}</ol>
     {stage ? <form className="fwt-form" onSubmit={event => { event.preventDefault(); if (answers[active].every(value => value.trim())) setActive(active + 1) }}>
       <h4>{stage.title}</h4>
-      <label>{stage.first}<input value={answers[active][0]} required onChange={event => update(0, event.target.value)} /></label>
-      <label>{stage.second}<textarea rows={3} value={answers[active][1]} required onChange={event => update(1, event.target.value)} /></label>
-      <div className="fwt-actions">{active > 0 ? <button type="button" onClick={() => setActive(active - 1)}>Back</button> : null}
-        <button type="submit" className="fwt-primary">{active === stages.length - 1 ? 'Build the plan' : 'Continue'}</button></div>
+      <label>{stage.first}<Input value={answers[active][0]} required onChange={event => update(0, event.target.value)} /></label>
+      <label>{stage.second}<Textarea rows={3} value={answers[active][1]} required onChange={event => update(1, event.target.value)} /></label>
+      <div className="fwt-actions">{active > 0 ? <Button variant="outline" type="button" onClick={() => setActive(active - 1)}>Back</Button> : null}
+        <Button type="submit" className="fwt-primary">{active === stages.length - 1 ? 'Build the plan' : 'Continue'}</Button></div>
     </form> : <section className="fwt-box" aria-label="Plan result"><h4>Plan ready</h4><p className="fwt-prose">{output}</p>
-      <button type="button" onClick={() => saveFile(mode + '-plan.md', `# ${title}\n\n${output}`, 'text/markdown')}>Download plan</button></section>}
+      <Button variant="outline" type="button" onClick={() => saveFile(mode + '-plan.md', `# ${title}\n\n${output}`, 'text/markdown')}>Download plan</Button></section>}
   </div></Artifact>
 }

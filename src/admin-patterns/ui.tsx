@@ -1,3 +1,5 @@
+import { Card, CardHeader, CardTitle } from '../ui/card'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { ReactNode, ComponentType } from 'react'
 import type { DemoEntry } from '../catalog-types'
@@ -13,13 +15,13 @@ export function Panel({
   children: ReactNode
 }) {
   return (
-    <section className="adm" aria-label={title}>
-      <header>
-        <h3>{title}</h3>
+    <Card asChild><section className="adm" aria-label={title}>
+      <CardHeader asChild><header>
+        <CardTitle asChild><h3>{title}</h3></CardTitle>
         {aside}
-      </header>
+      </header></CardHeader>
       {children}
-    </section>
+    </section></Card>
   )
 }
 export function Tabs({
@@ -36,9 +38,9 @@ export function Tabs({
   return (
     <div className="adm-tabs" role="group" aria-label={label}>
       {values.map((v) => (
-        <button key={v} aria-pressed={v === value} onClick={() => onChange(v)}>
+        <Button variant="ghost" key={v} aria-pressed={v === value} onClick={() => onChange(v)}>
           {v}
-        </button>
+        </Button>
       ))}
     </div>
   )
@@ -55,7 +57,7 @@ export function Copy({ text, label = 'Copy' }: { text: string; label?: string })
   const [done, setDone] = useState('')
   return (
     <>
-      <button
+      <Button variant="outline"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(text)
@@ -66,7 +68,7 @@ export function Copy({ text, label = 'Copy' }: { text: string; label?: string })
         }}
       >
         {label}
-      </button>
+      </Button>
       {done && <small role="status">{done}</small>}
     </>
   )

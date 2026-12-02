@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useId, useMemo, useRef, useState } from 'react'
 import type { Format } from '../artifacts/data'
 import { Download } from '../artifacts/ui'
@@ -165,7 +168,7 @@ export function FileImport({ onImport, initialValue = '', initialFormat = 'csv' 
             {formats.map((item) => <option key={item} value={item}>{item.toUpperCase()}</option>)}
           </select>
           <label htmlFor={`${id}-text`}>{fileName ? `Table text from ${fileName}` : 'Paste table text'}</label>
-          <textarea
+          <Textarea
             id={`${id}-text`}
             value={text}
             rows={5}
@@ -177,7 +180,7 @@ export function FileImport({ onImport, initialValue = '', initialFormat = 'csv' 
         </div>
       </details>
       {error ? <p role="alert" className="imp-error">{error}</p> : null}
-      <button type="submit" className="imp-primary" disabled={!sheet || reading}>Use these rows</button>
+      <Button type="submit" className="imp-primary" disabled={!sheet || reading}>Use these rows</Button>
     </form>
   )
 }
@@ -199,7 +202,7 @@ export function ColumnMapper({ sheet, onMap }: {
     }}>
       <div className="imp-row imp-between">
         <strong>Match source columns</strong>
-        <button type="button" onClick={() => setMapping(suggestMapping(sheet.headers))}>Use suggestions</button>
+        <Button variant="outline" type="button" onClick={() => setMapping(suggestMapping(sheet.headers))}>Use suggestions</Button>
       </div>
       <p className="imp-muted">Suggestions use source headers. Review required fields before applying.</p>
       <div className="imp-mapping-list">
@@ -231,7 +234,7 @@ export function ColumnMapper({ sheet, onMap }: {
           }}
         />
       ) : null}
-      <button type="submit" className="imp-primary" disabled={!preview}>Apply mapping</button>
+      <Button type="submit" className="imp-primary" disabled={!preview}>Apply mapping</Button>
     </form>
   )
 }
@@ -286,7 +289,7 @@ export function ImportReview({ initialRows, onAccept }: {
                 <td className={`imp-review-status ${issues.length ? 'imp-error' : 'imp-muted'}`}>{issues.length ? issues.join(' ') : contact.included ? 'Ready' : 'Excluded'}</td>
                 {contactFields.map((field) => (
                   <td key={field.id}>
-                    <input
+                    <Input
                       type="text"
                       aria-label={`${field.label} for row ${contact.row}`}
                       value={contact[field.id]}
@@ -300,12 +303,12 @@ export function ImportReview({ initialRows, onAccept }: {
         </table>
       </div>
       {shown.length ? null : <p>No rows match the filter.</p>}
-      <button
+      <Button variant="outline"
         className="imp-primary"
         type="button"
         disabled={errorCount > 0 || includedCount === 0}
         onClick={() => onAccept(acceptContacts(contacts))}
-      >Accept included rows</button>
+      >Accept included rows</Button>
     </div>
   )
 }

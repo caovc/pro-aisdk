@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useEffect, useState } from 'react'
 import type { DemoEntry } from '../catalog-types'
 import { Card, Segments, Switch, useLocal } from './ui'
@@ -12,13 +13,13 @@ function NotificationChannels() {
     <dl className="fww-list fww-channel-values">
       <div><dt>In this app</dt><dd>Inbox and activity panel</dd></div>
       <div><dt>Email</dt><dd className="fww-row fww-between"><span>lee@fieldwork.example · {delivery.email ? 'Verified in this example' : 'Unverified'}</span>
-        <button onClick={() => { change('email', !delivery.email); setNotice(delivery.email ? 'Local verification cleared.' : 'Local email marked verified.') }}>{delivery.email ? 'Clear verification' : 'Verify sample address'}</button></dd></div>
-      <div><dt>Team relay</dt><dd className="fww-row fww-between"><span>{delivery.relay ? 'Connected to a local delivery channel' : 'Connect a sample team channel'}</span><button onClick={() => change('relay', !delivery.relay)}>{delivery.relay ? 'Disconnect relay' : 'Connect relay'}</button></dd></div>
+        <Button variant="outline" onClick={() => { change('email', !delivery.email); setNotice(delivery.email ? 'Local verification cleared.' : 'Local email marked verified.') }}>{delivery.email ? 'Clear verification' : 'Verify sample address'}</Button></dd></div>
+      <div><dt>Team relay</dt><dd className="fww-row fww-between"><span>{delivery.relay ? 'Connected to a local delivery channel' : 'Connect a sample team channel'}</span><Button variant="outline" onClick={() => change('relay', !delivery.relay)}>{delivery.relay ? 'Disconnect relay' : 'Connect relay'}</Button></dd></div>
     </dl>
     <div className="fww-panel fww-stack">
-      <div className="fww-row fww-between"><strong>Devices</strong><button type="button" disabled={!delivery.browser && !delivery.mobile} onClick={() => setNotice('A test notification appeared in this preview.')}>Send test</button></div>
+      <div className="fww-row fww-between"><strong>Devices</strong><Button variant="outline" type="button" disabled={!delivery.browser && !delivery.mobile} onClick={() => setNotice('A test notification appeared in this preview.')}>Send test</Button></div>
       <Switch label="This browser" detail="Local preview setting" enabled={delivery.browser} onChange={(value) => change('browser', value)} />
-      {delivery.mobile ? <div className="fww-row fww-between"><span>Studio tablet</span><button type="button" onClick={() => change('mobile', false)}>Remove tablet</button></div> : null}
+      {delivery.mobile ? <div className="fww-row fww-between"><span>Studio tablet</span><Button variant="outline" type="button" onClick={() => change('mobile', false)}>Remove tablet</Button></div> : null}
     </div>
     {notice ? <p className="fww-result" role="status">{notice}</p> : null}
   </Card>
@@ -44,13 +45,13 @@ function EmailUnsubscribe() {
       {valid ? <>
         <p className="fww-result" role="status">{message}</p><small>Recipient · lee@fieldwork.example</small>
         <div className="fww-row">
-          <button type="button" onClick={() => setChoice('monthly')}>Monthly instead</button>
-          <button type="button" onClick={() => setChoice(choice === 'none' ? 'weekly' : 'none')}>{choice === 'none' ? 'Undo unsubscribe' : 'Unsubscribe from weekly'}</button>
-          <button type="button" onClick={() => setChoice('all-off')}>Stop all email</button>
+          <Button variant="outline" type="button" onClick={() => setChoice('monthly')}>Monthly instead</Button>
+          <Button variant="outline" type="button" onClick={() => setChoice(choice === 'none' ? 'weekly' : 'none')}>{choice === 'none' ? 'Undo unsubscribe' : 'Unsubscribe from weekly'}</Button>
+          <Button variant="outline" type="button" onClick={() => setChoice('all-off')}>Stop all email</Button>
         </div>
       </> : <>
         <p className="fww-error">The sample link has expired.</p>
-        <button type="button" onClick={() => setRenewed(true)}>Restore local link</button>
+        <Button variant="outline" type="button" onClick={() => setRenewed(true)}>Restore local link</Button>
       </>}
       <a href="#notification-channels">Delivery settings</a>
     </Card>
@@ -67,13 +68,13 @@ function AwayDigest() {
   const [active, setActive] = useState(0)
   const [all, setAll] = useState(false)
   const item = awayRows[active]
-  return <Card title="Since your last visit" tools={<button type="button" onClick={() => setDismissed(!dismissed)}>{dismissed ? 'Restore digest' : 'Dismiss digest'}</button>}>
+  return <Card title="Since your last visit" tools={<Button variant="outline" type="button" onClick={() => setDismissed(!dismissed)}>{dismissed ? 'Restore digest' : 'Dismiss digest'}</Button>}>
     {dismissed ? <p role="status">Digest dismissed.</p> : <>
       <ul className="fww-list">{awayRows.map((row, index) => <li key={row.title}>
-        <button className="fww-list-button" type="button" aria-pressed={index === active} onClick={() => setActive(index)}><strong>{row.title}</strong><small>{row.type}</small></button>
+        <Button variant="ghost" className="fww-list-button" type="button" aria-pressed={index === active} onClick={() => setActive(index)}><strong>{row.title}</strong><small>{row.type}</small></Button>
       </li>)}</ul>
       <article className="fww-panel fww-stack" aria-label="Selected activity"><strong>{item.title}</strong><p>{item.note}</p><a href={'#' + item.action}>Open related demo</a></article>
-      <button type="button" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Hide completed runs' : 'Show completed runs'}</button>
+      <Button variant="outline" type="button" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Hide completed runs' : 'Show completed runs'}</Button>
       {all ? <ul className="fww-list" aria-label="Completed runs"><li>Accessibility scan · Complete</li><li>Front matter check · Complete</li></ul> : null}
     </>}
   </Card>
@@ -98,10 +99,10 @@ function NotifyWhenDone() {
     <p>{done ? 'All 12 notes reviewed.' : seconds ? `Reading sample notes · ${seconds}s remaining` : 'The preview can run this check in 5 seconds.'}</p>
     <div className="fww-row">
       <progress aria-label="Run progress" value={seconds === null ? 0 : 5 - seconds} max={5} />
-      <button type="button" aria-pressed={enabled} onClick={() => setEnabled(!enabled)}>{enabled ? 'Notification on' : 'Notify me'}</button>
+      <Button variant="ghost" type="button" aria-pressed={enabled} onClick={() => setEnabled(!enabled)}>{enabled ? 'Notification on' : 'Notify me'}</Button>
     </div>
-    <div className="fww-row"><button type="button" className="fww-primary" disabled={seconds !== null && !done} onClick={() => setSeconds(5)}>Finish in 5 seconds</button>
-      <button type="button" disabled={seconds === null} onClick={() => setSeconds(null)}>Reset run</button></div>
+    <div className="fww-row"><Button variant="outline" type="button" className="fww-primary" disabled={seconds !== null && !done} onClick={() => setSeconds(5)}>Finish in 5 seconds</Button>
+      <Button variant="outline" type="button" disabled={seconds === null} onClick={() => setSeconds(null)}>Reset run</Button></div>
     {done ? <p className="fww-result" role="status">{enabled ? 'Review finished. The browser tab title has been updated.' : 'Review finished.'}</p> : null}
   </Card>
 }
@@ -123,17 +124,17 @@ function RunFinishedToast() {
   }
   return <Card title="Run notifications">
     <div className="fww-row">
-      <button onClick={() => add(['Complete'])}>Finish a run</button><button onClick={() => add(['Failed'])}>Fail a run</button>
-      <button onClick={() => add(['Approval'])}>Request review</button><button onClick={() => add(['Complete', 'Failed', 'Approval'])}>Add three results</button>
+      <Button variant="outline" onClick={() => add(['Complete'])}>Finish a run</Button><Button variant="outline" onClick={() => add(['Failed'])}>Fail a run</Button>
+      <Button variant="outline" onClick={() => add(['Approval'])}>Request review</Button><Button variant="outline" onClick={() => add(['Complete', 'Failed', 'Approval'])}>Add three results</Button>
     </div>
     <div className="fww-stack fww-toast-stack" aria-label="Notification stack" aria-live="polite">
       {stack.map(({ kind, id }) => <article key={id} className="fww-panel fww-stack" data-error={kind === 'Failed'}>
-        <div className="fww-row fww-between"><span><strong>{toastSamples[kind].title}</strong> <small>{kind}</small></span><button type="button" aria-label={'Dismiss ' + toastSamples[kind].title} onClick={() => {
+        <div className="fww-row fww-between"><span><strong>{toastSamples[kind].title}</strong> <small>{kind}</small></span><Button variant="ghost" type="button" aria-label={'Dismiss ' + toastSamples[kind].title} onClick={() => {
           setStack((previous) => previous.filter((row) => row.id !== id))
           if (selected === id) setSelected(undefined)
-        }}>×</button></div>
+        }}>×</Button></div>
         <small>{toastSamples[kind].note}</small>
-        <div><button type="button" aria-expanded={id === selected} onClick={() => setSelected(id === selected ? undefined : id)}>{id === selected ? 'Hide details' : 'Open result'}</button></div>
+        <div><Button variant="outline" type="button" aria-expanded={id === selected} onClick={() => setSelected(id === selected ? undefined : id)}>{id === selected ? 'Hide details' : 'Open result'}</Button></div>
         {id === selected ? <a href={'#' + toastSamples[kind].route}>Open related demo</a> : null}
       </article>)}
       {!stack.length ? <p className="fww-muted">No run notifications.</p> : null}
@@ -145,14 +146,14 @@ function EmailLayout() {
   const [expanded, setExpanded] = useState(false)
   const [open, setOpen] = useState(true)
   return <Card title="Notification email">
-    <button type="button" className="fww-list-button" aria-expanded={open} onClick={() => setOpen(!open)}>
+    <Button variant="outline" type="button" className="fww-list-button" aria-expanded={open} onClick={() => setOpen(!open)}>
       <span><strong>Fieldwork updates</strong><small> · The proof audit is ready</small></span><small>09:41</small>
-    </button>
+    </Button>
     {open ? <article className="fww-email fww-stack" aria-label="Email content">
       <header><strong>Proof audit complete</strong><p>The local audit checked 18 sample panels against the release sheet.</p></header>
       <p className="fww-result">Two annotations need a second review before the next press run.</p>
       <dl className="fww-email-details"><div><dt>Run duration</dt><dd>3 min 12 sec</dd></div><div><dt>Panels checked</dt><dd>18</dd></div><div><dt>Started by</dt><dd>June</dd></div></dl>
-      <button type="button" className="fww-primary" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>Open the result</button>
+      <Button variant="outline" type="button" className="fww-primary" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>Open the result</Button>
       {expanded ? <p role="status">Panel 7 is missing a label. Panel 11 has two items marked with the same number.</p> : null}
       <footer className="fww-row"><a href="#notification-channels">Notification settings</a><a href="#email-unsubscribe">Unsubscribe</a></footer>
     </article> : null}

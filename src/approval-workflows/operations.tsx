@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { WorkflowPanel } from './pipeline'
@@ -112,8 +115,8 @@ export function OperationsReview() {
           {state.pending.kind === 'deposit' ? <div><dt>Deposit</dt><dd>{depositFormat.format(state.pending.amount)}</dd></div> : null}
         </dl>
         <div className="fwa-actions">
-          <button type="button" className="fwa-primary" onClick={() => decide('approved')}>Approve operation</button>
-          <button type="button" onClick={() => decide('denied')}>Decline operation</button>
+          <Button variant="outline" type="button" className="fwa-primary" onClick={() => decide('approved')}>Approve operation</Button>
+          <Button variant="outline" type="button" onClick={() => decide('denied')}>Decline operation</Button>
         </div>
       </section> : <form className="fwa-form fwa-form-panel" onSubmit={request}>
         <label>Operation<select value={kind} onChange={event => { setKind(event.target.value as Kind); setError('') }}>
@@ -122,10 +125,10 @@ export function OperationsReview() {
         <label>Target workspace<select value={target} onChange={event => { setTarget(event.target.value); setError('') }}>
           <option>Library</option><option>Garden</option>
         </select></label>
-        {kind === 'deposit' ? <label>Deposit amount<input type="number" value={amount} min="0" step="0.01" onChange={event => setAmount(event.target.value)} /></label> : null}
-        <label>Request note<textarea rows={2} value={note} maxLength={140} onChange={event => { setNote(event.target.value); setError('') }} /></label>
+        {kind === 'deposit' ? <label>Deposit amount<Input type="number" value={amount} min="0" step="0.01" onChange={event => setAmount(event.target.value)} /></label> : null}
+        <label>Request note<Textarea rows={2} value={note} maxLength={140} onChange={event => { setNote(event.target.value); setError('') }} /></label>
         {error ? <p role="alert" className="fwa-error">{error}</p> : null}
-        <button type="submit" className="fwa-primary">Submit operation</button>
+        <Button type="submit" className="fwa-primary">Submit operation</Button>
       </form>}
     </div>
     {state.records.length ? <section className="fwa-result" aria-label="Operation decisions">

@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Workbench, Field, Download } from './ui'
 
@@ -53,7 +55,7 @@ export function MarkdownBrief() {
         <aside className="art-paper-context">
           <small>Studio conversation</small>
           <p>Prepare a field brief for the incoming print shift.</p>
-          <button onClick={start}>Open brief</button>
+          <Button variant="outline" onClick={start}>Open brief</Button>
         </aside>
         {open && (
           <section className="art-artifact" aria-label="Document preview">
@@ -62,7 +64,7 @@ export function MarkdownBrief() {
                 <strong>Text artifact</strong>
                 <small>Revision {history.length} · Markdown</small>
               </div>
-              <button
+              <Button variant="ghost"
                 onClick={() => {
                   setOpen(false)
                   setEdit(false)
@@ -70,14 +72,14 @@ export function MarkdownBrief() {
                 aria-label="Close brief"
               >
                 ×
-              </button>
+              </Button>
             </header>
             {edit ? (
               <section className="art-brief-editor">
                 <h2>Edit brief</h2>
                 <label>
                   Document title
-                  <input
+                  <Input
                     value={draft.title}
                     maxLength={160}
                     onChange={(e) => setDraft({ ...draft, title: e.target.value })}
@@ -94,10 +96,10 @@ export function MarkdownBrief() {
                   onChange={(actions) => setDraft({ ...draft, actions })}
                 />
                 <div className="art-actions">
-                  <button className="art-primary" disabled={!draft.title.trim()} onClick={save}>
+                  <Button variant="outline" className="art-primary" disabled={!draft.title.trim()} onClick={save}>
                     Save revision
-                  </button>
-                  <button onClick={() => setEdit(false)}>Cancel edits</button>
+                  </Button>
+                  <Button variant="outline" onClick={() => setEdit(false)}>Cancel edits</Button>
                 </div>
               </section>
             ) : (
@@ -118,7 +120,7 @@ export function MarkdownBrief() {
             {!edit && (
               <div className="art-paper-tools">
                 <div className="art-actions">
-                  <button
+                  <Button variant="outline"
                     onClick={() => {
                       setDraft(brief)
                       setEdit(true)
@@ -126,7 +128,7 @@ export function MarkdownBrief() {
                     }}
                   >
                     Edit brief
-                  </button>
+                  </Button>
                   <Download
                     label="Download Markdown"
                     name="field-notes.md"
@@ -134,7 +136,7 @@ export function MarkdownBrief() {
                     mime="text/markdown"
                   />
                   {history.length > 1 && (
-                    <button
+                    <Button variant="outline"
                       onClick={() => {
                         const next = history.slice(0, -1)
                         setHistory(next)
@@ -143,7 +145,7 @@ export function MarkdownBrief() {
                       }}
                     >
                       Restore previous
-                    </button>
+                    </Button>
                   )}
                 </div>
                 <details>

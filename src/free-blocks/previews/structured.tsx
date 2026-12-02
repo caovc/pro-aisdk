@@ -1,3 +1,5 @@
+import { Input } from '../../ui/input'
+import { Button } from '../../ui/button'
 import { generateText, jsonSchema, Output, simulateReadableStream, streamText } from 'ai'
 import { useEffect, useRef, useState } from 'react'
 import { fixtureModel } from '../../agent-controls/model'
@@ -96,9 +98,9 @@ function Drinks({slug}:{slug:RecipeMode}) {
   return <section className={'fs-preview fs-drinks fs-'+provider.toLowerCase()}>
     <header><h3>{title}</h3><small>Local SDK fixture · alcohol-free recipes</small></header>
     <form onSubmit={event=>{event.preventDefault();void generate()}}>
-      <label>Menu brief<input value={prompt} maxLength={280} placeholder="Try mint, lime, peach or tea…" onChange={e=>setPrompt(e.target.value)}/></label>
-      {status==='working' && streaming ? <button key="stop" type="button" onClick={event=>{event.preventDefault();run.current?.abort();run.current=null;setStatus('stopped')}}>Stop</button> :
-        <button key="generate" type="submit" disabled={!prompt.trim()||status==='working'}>{streaming ? 'Stream menu' : 'Generate menu'}</button>}
+      <label>Menu brief<Input value={prompt} maxLength={280} placeholder="Try mint, lime, peach or tea…" onChange={e=>setPrompt(e.target.value)}/></label>
+      {status==='working' && streaming ? <Button variant="outline" key="stop" type="button" onClick={event=>{event.preventDefault();run.current?.abort();run.current=null;setStatus('stopped')}}>Stop</Button> :
+        <Button key="generate" type="submit" disabled={!prompt.trim()||status==='working'}>{streaming ? 'Stream menu' : 'Generate menu'}</Button>}
     </form>
     <small role="status">{status==='sample' ? (streaming ? 'Enter a brief to stream recipe fields.' : 'Example menu') :
       status==='working' ? 'Generating…' : status==='error' ? 'Could not validate the menu.' : status==='stopped' ? 'Stream stopped.' : rows.length+' recipes validated'}</small>
@@ -123,13 +125,13 @@ function Gate(){
     setDecision({text,probability,status:probability>=.9 ? 'passed' : 'held'})
   }
   return <section className="fs-preview fs-gate"><header><h3>Action gate</h3><small>Local score fixture · approval floor 90%</small></header>
-    <div className="fs-presets">{gateExamples.map(item=><button key={item} onClick={()=>{setDraft(item);evaluate(item)}}>{item}</button>)}</div>
-    <form onSubmit={e=>{e.preventDefault();evaluate(draft)}}><label>Proposed action<input value={draft} maxLength={200} onChange={e=>setDraft(e.target.value)} placeholder="Describe a studio action"/></label><button disabled={!draft.trim()}>Evaluate</button></form>
+    <div className="fs-presets">{gateExamples.map(item=><Button variant="outline" key={item} onClick={()=>{setDraft(item);evaluate(item)}}>{item}</Button>)}</div>
+    <form onSubmit={e=>{e.preventDefault();evaluate(draft)}}><label>Proposed action<Input value={draft} maxLength={200} onChange={e=>setDraft(e.target.value)} placeholder="Describe a studio action"/></label><Button type="submit" disabled={!draft.trim()}>Evaluate</Button></form>
     <div className="fs-gate-stage" data-open={decision?.status==='passed'||decision?.status==='approved'} aria-hidden="true"><i/><em/><i/></div>
     <div className="fs-gate-readout" role="status"><strong>{decision ? {passed:'Cleared by the gate',held:'Held for review',approved:'Approved locally',dismissed:'Dismissed'}[decision.status] : 'Awaiting an action'}</strong>
       {decision && <><p>{decision.text}</p><meter min="0" max="1" value={decision.probability} aria-label="Local safety score"/><small>{Math.round(decision.probability*100)}% estimated safe · 90% required</small></>}
     </div>
-    {decision?.status==='held' && <div className="fs-presets"><button onClick={()=>setDecision({...decision,status:'approved'})}>Approve locally</button><button onClick={()=>setDecision({...decision,status:'dismissed'})}>Dismiss</button></div>}
+    {decision?.status==='held' && <div className="fs-presets"><Button variant="outline" onClick={()=>setDecision({...decision,status:'approved'})}>Approve locally</Button><Button variant="outline" onClick={()=>setDecision({...decision,status:'dismissed'})}>Dismiss</Button></div>}
   </section>
 }
 
@@ -153,8 +155,8 @@ function Router(){
   }
   const latest=tickets.at(-1)
   return <section className="fs-preview fs-router"><header><h3>Confidence router</h3><small>Local scoring fixture · four destination queues</small></header>
-    <div className="fs-presets">{messages.map(message=><button key={message} onClick={()=>setDraft(message)}>{message}</button>)}</div>
-    <form onSubmit={e=>{e.preventDefault();deliver(draft)}}><label>Incoming message<input value={draft} maxLength={200} placeholder="Describe the request…" onChange={e=>setDraft(e.target.value)}/></label><button disabled={!draft.trim()}>Route</button></form>
+    <div className="fs-presets">{messages.map(message=><Button variant="outline" key={message} onClick={()=>setDraft(message)}>{message}</Button>)}</div>
+    <form onSubmit={e=>{e.preventDefault();deliver(draft)}}><label>Incoming message<Input value={draft} maxLength={200} placeholder="Describe the request…" onChange={e=>setDraft(e.target.value)}/></label><Button type="submit" disabled={!draft.trim()}>Route</Button></form>
     <div className="fs-review"><strong>Human review</strong>{tickets.filter(ticket=>ticket.queue==='Review').map(ticket=><p key={ticket.id}>{ticket.message}</p>)}</div>
     <div className="fs-boards">{teams.map(team=><section key={team} aria-label={team}><h4>{team}</h4>{tickets.filter(ticket=>ticket.queue===team).map(ticket=><p key={ticket.id}>{ticket.message}</p>)}</section>)}</div>
     {latest && <small role="status">{latest.queue} · {Math.round(latest.confidence*100)}% confidence · {Math.round(latest.probability*100)}% selected share</small>}
@@ -180,10 +182,10 @@ function Search(){
   const matches=stock.filter(item=>score(item)>=.7)
   function update(value:string){setQuery(value);setDetail('')}
   return <section className="fs-preview fs-search"><header><h3>Search the item shelf</h3><small>Local tag evaluator · 70% match floor</small></header>
-    <label>Search this catalog<input type="search" value={query} maxLength={180} placeholder="Try something sweet…" onChange={e=>update(e.target.value)}/></label>
-    <div className="fs-presets">{filters.map(filter=><button key={filter} aria-pressed={query===filter} onClick={()=>update(filter)}>{filter}</button>)}</div>
-    <div className="fs-shelf" aria-label="Catalog items">{stock.map(item=><button key={item[1]} type="button" aria-label={item[1]} aria-pressed={detail===item[1]}
-      data-match={!query.trim()||matches.includes(item)} onClick={()=>setDetail(item[1])}><span aria-hidden="true">{item[0]}</span><small>{item[1]}</small></button>)}</div>
+    <label>Search this catalog<Input type="search" value={query} maxLength={180} placeholder="Try something sweet…" onChange={e=>update(e.target.value)}/></label>
+    <div className="fs-presets">{filters.map(filter=><Button variant="ghost" key={filter} aria-pressed={query===filter} onClick={()=>update(filter)}>{filter}</Button>)}</div>
+    <div className="fs-shelf" aria-label="Catalog items">{stock.map(item=><Button variant="ghost" key={item[1]} type="button" aria-label={item[1]} aria-pressed={detail===item[1]}
+      data-match={!query.trim()||matches.includes(item)} onClick={()=>setDetail(item[1])}><span aria-hidden="true">{item[0]}</span><small>{item[1]}</small></Button>)}</div>
     <p role="status">{query.trim() ? matches.length+' of '+stock.length+' match' : stock.length+' items on the shelf'}
       {detail && ' · '+detail+' · '+Math.round(score(stock.find(item=>item[1]===detail)!)*100)+'% match'}</p>
   </section>

@@ -1,3 +1,6 @@
+import { NativeSelect } from './ui/native-select'
+import { Input } from './ui/input'
+import { Button } from './ui/button'
 import { useState } from 'react'
 import inventory from '../docs/inventory.json'
 import visualReview from '../docs/visual-review.json'
@@ -26,9 +29,9 @@ const date = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric',year
 function Filter({ label, options, value, change }: {
   label: string; options: string[]; value: string; change: (value: string) => void
 }) {
-  return <label>{label}<select aria-label={label} value={value} onChange={event => change(event.target.value)}>
+  return <label>{label}<NativeSelect aria-label={label} value={value} onChange={event => change(event.target.value)}>
     <option value="">All</option>{options.map(option => <option value={option} key={option}>{pretty(option)}</option>)}
-  </select></label>
+  </NativeSelect></label>
 }
 
 export default function ProjectNotes() {
@@ -53,6 +56,7 @@ export default function ProjectNotes() {
     <header className="ledger-heading"><div><h1>Coverage ledger</h1>
       <p>Track implementation progress across the public catalog. Open a status to see the remaining work.</p></div>
       <div className="ledger-docs"><a className="ledger-handoff" href={docs + 'VISUAL-REVIEW.md'}>Visual review · {visualReview.entries.length} entries ↗</a>
+        <a className="ledger-handoff" href={docs + 'REUI-MIGRATION.md'}>ReUI migration ↗</a>
         <a className="ledger-handoff" href={docs + 'EARLY-BLOCKS.md'}>First 51 Blocks ↗</a>
         <a className="ledger-handoff" href={docs + 'visual/maps-graphs-workspaces.md'}>Latest visual checks ↗</a>
         <a className="ledger-handoff" href={handoff}>Implementation handoff ↗</a></div>
@@ -62,13 +66,13 @@ export default function ProjectNotes() {
       {statuses.map(key=><div key={key}><span><i aria-hidden="true" data-tone={key}/>{pretty(key)}</span><strong>{counts[key]}</strong></div>)}
     </section>
     <div className="ledger-tools">
-      <label>Find a reference<input type="search" placeholder="Name, topic or ID" value={search} onChange={event => setSearch(event.target.value)}/></label>
+      <label>Find a reference<Input type="search" placeholder="Name, topic or ID" value={search} onChange={event => setSearch(event.target.value)}/></label>
       <Filter label="Category" value={category} change={setCategory} options={['block','component','template']}/>
       <Filter label="Access" value={access} change={setAccess} options={accessLevels}/>
       <Filter label="Status" value={status} change={setStatus} options={statuses}/>
     </div>
     <div className="ledger-metadata"><div><span role="status">{items.length} {items.length===1?'reference':'references'}</span>
-      {filtered && <button onClick={resetFilters}>Clear filters</button>}</div><span>Observed <time dateTime={inventory.observed}>{date}</time></span></div>
+      {filtered && <Button variant="outline" onClick={resetFilters}>Clear filters</Button>}</div><span>Observed <time dateTime={inventory.observed}>{date}</time></span></div>
     {items.length > 0 ? <table className="coverage-table" role="table"><thead role="rowgroup"><tr role="row">
       <th scope="col">Public reference</th><th scope="col">Access</th><th scope="col">Status &amp; remaining work</th><th scope="col">Local examples</th>
     </tr></thead><tbody role="rowgroup">{items.map(item => <tr role="row" key={item.url}>

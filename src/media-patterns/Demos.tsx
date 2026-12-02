@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useId, useRef, useState } from 'react'
 import { synthesizeLandscape } from '../free-blocks/previews/images'
 import { downloadPhoto, gradeFromInstruction, gradePhoto, lake, lakeAlt } from '../image-interactions/photo'
@@ -12,8 +14,8 @@ function PromptForm({ label, value, onChange, action, disabled, onRun }: { label
   const id = useId()
   return <form className="fwi-form" onSubmit={event => { event.preventDefault(); if (!disabled && value.trim()) onRun() }}>
     <label htmlFor={id}>{label}</label><div className="fwi-controls">
-      <input id={id} value={value} maxLength={240} onChange={event => onChange(event.currentTarget.value)} />
-      <button className="fwi-primary" type="submit" disabled={disabled || !value.trim()}>{action}</button>
+      <Input id={id} value={value} maxLength={240} onChange={event => onChange(event.currentTarget.value)} />
+      <Button className="fwi-primary" type="submit" disabled={disabled || !value.trim()}>{action}</Button>
     </div>
   </form>
 }
@@ -33,10 +35,10 @@ export function GenerateScene({ workbench = 'preset' }: { workbench?: 'preset' |
     {!guided && <p className="fwm-instruction">Choose an example or write a landscape prompt. The browser draws a procedural illustration.</p>}
     {guided || image ? <figure className="fwm-figure">
       <img src={image?.source ?? lake} alt={image ? `Local illustration for ${image.prompt}` : lakeAlt} width={image ? 1024 : 1536} height="1024" />
-      {image && <figcaption>{image.prompt}<button type="button" onClick={() => downloadPhoto(image.source, 'fieldwork-landscape.png')}>Download illustration</button></figcaption>}
+      {image && <figcaption>{image.prompt}<Button variant="outline" type="button" onClick={() => downloadPhoto(image.source, 'fieldwork-landscape.png')}>Download illustration</Button></figcaption>}
     </figure> : null}
-    <Controls label="Prompt ideas">{sceneIdeas.map(idea => <button type="button" key={idea} aria-pressed={prompt === idea}
-      onClick={() => setPrompt(idea)}>{idea}</button>)}</Controls>
+    <Controls label="Prompt ideas">{sceneIdeas.map(idea => <Button variant="ghost" type="button" key={idea} aria-pressed={prompt === idea}
+      onClick={() => setPrompt(idea)}>{idea}</Button>)}</Controls>
     <PromptForm label="Image prompt" value={prompt} onChange={setPrompt} action="Create illustration" onRun={generate} />
     {guided && <p className="fwm-instruction">Presets and your own prompts generate local landscape variations.</p>}
     <Status>{status}</Status>
@@ -63,7 +65,7 @@ export function EditScene() {
       <figure key={image.name} className="fwm-figure"><figcaption>{image.name}</figcaption><img src={image.source}
         alt={`${image.name} photo`} width="1536" height="1024" /></figure>)}</div>
     <Controls label="Image treatment ideas">{['Warm sunrise', 'Cool light', 'Clear and brighter', 'Soft mist', 'Grayscale'].map(idea =>
-      <button key={idea} type="button" aria-pressed={idea === instruction} onClick={() => setInstruction(idea)}>{idea}</button>)}</Controls>
+      <Button variant="ghost" key={idea} type="button" aria-pressed={idea === instruction} onClick={() => setInstruction(idea)}>{idea}</Button>)}</Controls>
     <PromptForm label="Describe a local edit" value={instruction} onChange={setInstruction} action="Apply treatment" disabled={busy} onRun={() => { void edit() }} />
     <Controls label="Image controls">
       <label className="fwm-file">Replace original<input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={async event => {
@@ -75,8 +77,8 @@ export function EditScene() {
         catch (error) { setStatus((error as Error).message) }
         finally { setBusy(false) }
       }} /></label>
-      <button type="button" disabled={busy || current === original} onClick={() => { setCurrent(original); setStatus('Restored the original.') }}>Revert</button>
-      <button type="button" disabled={busy || current === original} onClick={() => downloadPhoto(current, 'fieldwork-treatment.png')}>Download current</button>
+      <Button variant="outline" type="button" disabled={busy || current === original} onClick={() => { setCurrent(original); setStatus('Restored the original.') }}>Revert</Button>
+      <Button variant="outline" type="button" disabled={busy || current === original} onClick={() => downloadPhoto(current, 'fieldwork-treatment.png')}>Download current</Button>
     </Controls>
     <Status>{status}</Status>
   </ImageDesk>
@@ -117,21 +119,21 @@ export function MergeScenes() {
             catch (error) { setStatus((error as Error).message) }
             finally { setLoading(false) }
           }} /></label>
-        <button type="button" disabled={loading} onClick={() => {
+        <Button variant="outline" type="button" disabled={loading} onClick={() => {
           try { setSource(index, synthesizeLandscape(sceneIdeas[(index + sequence.current[index] * 2) % sceneIdeas.length], index ? 'natural' : 'graphic')); sequence.current[index]++; setStatus(`Image ${index + 1} generated locally.`) }
           catch { setStatus('The source could not be rendered.') }
-        }}>Generate image {index + 1}</button>
-        {sources[index] && <button type="button" disabled={loading} onClick={() => setSource(index)}>Clear image {index + 1}</button>}
+        }}>Generate image {index + 1}</Button>
+        {sources[index] && <Button variant="outline" type="button" disabled={loading} onClick={() => setSource(index)}>Clear image {index + 1}</Button>}
       </Controls>
     </section>)}</div>
     {sources[0] && sources[1] && <Controls label="Merge controls">
-      {mergeModes.map(item => <button key={item} type="button" disabled={loading} aria-pressed={mode === item}
-        onClick={() => { setMode(item); setResult('') }}>{item}</button>)}
-      <button type="button" disabled={loading} onClick={() => { setSources([sources[1], sources[0]]); setResult('') }}>Swap images</button>
-      <button type="button" className="fwi-primary" disabled={loading} onClick={() => { void merge() }}>Merge images</button>
+      {mergeModes.map(item => <Button variant="ghost" key={item} type="button" disabled={loading} aria-pressed={mode === item}
+        onClick={() => { setMode(item); setResult('') }}>{item}</Button>)}
+      <Button variant="outline" type="button" disabled={loading} onClick={() => { setSources([sources[1], sources[0]]); setResult('') }}>Swap images</Button>
+      <Button variant="outline" type="button" className="fwi-primary" disabled={loading} onClick={() => { void merge() }}>Merge images</Button>
     </Controls>}
     {result && <figure className="fwm-figure"><img src={result} alt={`${mode} composition of the two sources`} width="1200" height="800" />
-      <figcaption>{mode} · 1200 × 800 PNG<button type="button" onClick={() => downloadPhoto(result, 'fieldwork-merge.png')}>Download merge</button></figcaption></figure>}
+      <figcaption>{mode} · 1200 × 800 PNG<Button variant="outline" type="button" onClick={() => downloadPhoto(result, 'fieldwork-merge.png')}>Download merge</Button></figcaption></figure>}
     <Status>{status}</Status>
   </ImageDesk>
 }

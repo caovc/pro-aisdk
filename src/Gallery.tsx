@@ -1,3 +1,5 @@
+import { Button } from './ui/button'
+import { Input } from './ui/input'
 import { useRef } from 'react'
 import { catalog, groups, type GalleryEntry } from './gallery-index'
 import { GalleryTopics, entryMatchesTopic } from './GalleryTopics'
@@ -32,13 +34,13 @@ export default function Gallery({ category, query, topic, setTopic, setCategory,
     </header>
     <div className="gallery-controls">
       <div className="category-tabs" role="group" aria-label="Pattern category">
-        {[{title:'All',entries:catalog}, ...groups].map(group => <button key={group.title}
+        {[{title:'All',entries:catalog}, ...groups].map(group => <Button variant="ghost" key={group.title}
           aria-label={group.title} aria-pressed={category === group.title}
-          onClick={() => setCategory(group.title)}>{group.title}<small aria-hidden="true">{group.entries.length}</small></button>)}
+          onClick={() => setCategory(group.title)}>{group.title}<small aria-hidden="true">{group.entries.length}</small></Button>)}
       </div>
       <GalleryTopics entryIds={categoryEntries.map(entry => entry.id)} value={topic} onChange={setTopic}/>
       <label className="query-field"><i className="search-icon" aria-hidden="true"/>
-        <input ref={search} type="search" aria-label="Search patterns" placeholder="Search patterns…"
+        <Input ref={search} type="search" aria-label="Search patterns" placeholder="Search patterns…"
           value={query} onChange={event => setQuery(event.target.value)}/>
       </label>
     </div>
@@ -53,8 +55,8 @@ export default function Gallery({ category, query, topic, setTopic, setCategory,
       </a>
     )}</div>
     {!matches.length && <div className="empty-results"><h2>No matching patterns</h2>
-      <p>Try a different name or category.</p><button onClick={() => {
+      <p>Try a different name or category.</p><Button variant="outline" onClick={() => {
         setQuery(''); setCategory('All'); search.current?.focus()
-      }}>Clear filters</button></div>}
+      }}>Clear filters</Button></div>}
   </main>
 }

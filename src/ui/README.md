@@ -6,7 +6,7 @@
 
 - `button.tsx` 支持 default、outline、secondary、ghost、destructive、link 六种外观，原生禁用与键盘行为按各入口测试。
 - `badge.tsx` 表达运行、审核及来源状态。动态播报使用业务容器的 live region。
-- `card.tsx` 包含 CardHeader、CardTitle、CardDescription、CardAction、CardContent 和 CardFooter。
+- `card.tsx` 包含 CardHeader、CardTitle、CardDescription、CardAction、CardContent 和 CardFooter。使用 asChild 可保留 section、header、h3 等原生语义。
 - `input.tsx` 和 `textarea.tsx` 接收原生标签、值、事件及 ref；各业务组件保留关联的名称、校验和错误提示。
 - `tabs.tsx` 提供 Tabs、TabsList、TabsTrigger 和 TabsContent，支持方向键、Home 和 End。文档入口在切到 Usage 后保留 Preview 内的编辑状态。
 

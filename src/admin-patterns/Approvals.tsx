@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
 import { useEffect, useState } from 'react'
 import { Panel, Row, Tabs, entry } from './ui'
 
@@ -53,20 +56,20 @@ export function AgentGate() {
       <small>{mode}</small>
       <h4>{gates[mode].prompt}</h4>
       {gates[mode].options.map((x) => (
-        <button
+        <Button variant="ghost"
           key={x}
           className="adm-list-button"
           aria-pressed={choice === x}
           onClick={() => setChoice(x)}
         >
           {x}
-        </button>
+        </Button>
       ))}
       <div className="adm-line">
-        <button disabled={!choice} onClick={() => setLog({ ...log, [mode]: choice })}>
+        <Button variant="outline" disabled={!choice} onClick={() => setLog({ ...log, [mode]: choice })}>
           Record decision
-        </button>
-        <button onClick={() => setLog({ ...log, [mode]: 'Skipped' })}>Skip gate</button>
+        </Button>
+        <Button variant="outline" onClick={() => setLog({ ...log, [mode]: 'Skipped' })}>Skip gate</Button>
       </div>
       {log[mode] && (
         <output>
@@ -135,7 +138,7 @@ export function GenerativeForm() {
         <div className="adm-columns">
           <label>
             Contact
-            <input
+            <Input
               disabled={filling}
               required
               value={customer}
@@ -147,7 +150,7 @@ export function GenerativeForm() {
           </label>
           <label>
             Reference
-            <input
+            <Input
               disabled={filling}
               required
               value={ref}
@@ -160,7 +163,7 @@ export function GenerativeForm() {
         </div>
         <label>
           Items
-          <input
+          <Input
             type="number"
             min={1}
             max={20}
@@ -175,7 +178,7 @@ export function GenerativeForm() {
         </label>
         <label>
           Request note
-          <textarea
+          <Textarea
             disabled={filling}
             required
             value={reason}
@@ -196,11 +199,11 @@ export function GenerativeForm() {
           />{' '}
           Include a reply request
         </label>
-        <button
+        <Button type="submit"
           disabled={filling || !customer.trim() || !ref.trim() || !reason.trim() || items < 1 || items > 20}
         >
           Record request
-        </button>
+        </Button>
       </form>
       {receipt && <output>{receipt}</output>}
     </Panel>
@@ -244,15 +247,15 @@ export function GuardrailNotice() {
       </details>
       {status === 'Held' ? (
         <div className="adm-line">
-          <button onClick={() => setStatus('Review requested')}>Request local review</button>
-          <button onClick={() => setStatus('Confirm override')}>Review exception</button>
+          <Button variant="outline" onClick={() => setStatus('Review requested')}>Request local review</Button>
+          <Button variant="outline" onClick={() => setStatus('Confirm override')}>Review exception</Button>
         </div>
       ) : status === 'Confirm override' ? (
         <>
           <p>Record an exception for this fixture?</p>
           <div className="adm-line">
-            <button onClick={() => setStatus('Exception recorded')}>Confirm exception</button>
-            <button onClick={() => setStatus('Held')}>Keep held</button>
+            <Button variant="outline" onClick={() => setStatus('Exception recorded')}>Confirm exception</Button>
+            <Button variant="outline" onClick={() => setStatus('Held')}>Keep held</Button>
           </div>
         </>
       ) : (
@@ -298,7 +301,7 @@ export function AgentPlan() {
           key={i}
           left={
             editable ? (
-              <input
+              <Input
                 aria-label={'Step ' + (i + 1)}
                 value={s}
                 onChange={(e) => setSteps(steps.map((x, j) => (i === j ? e.target.value : x)))}
@@ -335,25 +338,25 @@ export function AgentPlan() {
           >
             <label>
               Add a step
-              <input value={add} onChange={(e) => setAdd(e.target.value)} />
+              <Input value={add} onChange={(e) => setAdd(e.target.value)} />
             </label>
-            <button disabled={!add.trim()}>Add step</button>
+            <Button type="submit" disabled={!add.trim()}>Add step</Button>
           </form>
-          <button disabled={steps.some((s) => !s.trim())} onClick={() => setPhase('Running')}>
+          <Button variant="outline" disabled={steps.some((s) => !s.trim())} onClick={() => setPhase('Running')}>
             Approve plan
-          </button>
+          </Button>
         </>
       ) : phase === 'Running' ? (
-        <button onClick={advance}>Run next step</button>
+        <Button variant="outline" onClick={advance}>Run next step</Button>
       ) : phase === 'Paused' ? (
         <>
           <p>Sample interruption while preparing the proof sheet.</p>
-          <button onClick={() => setPhase('Running')}>Resume failed step</button>
+          <Button variant="outline" onClick={() => setPhase('Running')}>Resume failed step</Button>
         </>
       ) : (
         <>
           <output>All {steps.length} steps completed.</output>
-          <button
+          <Button variant="outline"
             onClick={() => {
               setPhase('Review')
               setIndex(0)
@@ -361,7 +364,7 @@ export function AgentPlan() {
             }}
           >
             Edit again
-          </button>
+          </Button>
         </>
       )}
     </Panel>
@@ -412,29 +415,29 @@ export function CursorQuestionsPanel() {
         >
           <h4>{q.prompt}</h4>
           {q.options.map((o, i) => (
-            <button
+            <Button variant="ghost"
               key={o}
               className="adm-list-button"
               aria-pressed={answers[index].includes(o)}
               onClick={() => select(o)}
             >
               {i + 1} · {o}
-            </button>
+            </Button>
           ))}
           {!q.options.length && (
             <label>
               Handoff note
-              <textarea value={answers[index][0] || ''} onChange={(e) => select(e.target.value)} />
+              <Textarea value={answers[index][0] || ''} onChange={(e) => select(e.target.value)} />
             </label>
           )}
           <div className="adm-line">
-            <button onClick={() => setIndex(questions.length)}>Skip remaining</button>
-            <button disabled={!index} onClick={() => setIndex(index - 1)}>
+            <Button variant="outline" onClick={() => setIndex(questions.length)}>Skip remaining</Button>
+            <Button variant="outline" disabled={!index} onClick={() => setIndex(index - 1)}>
               Back
-            </button>
-            <button disabled={!answers[index].some((s) => s.trim())} onClick={() => setIndex(index + 1)}>
+            </Button>
+            <Button variant="outline" disabled={!answers[index].some((s) => s.trim())} onClick={() => setIndex(index + 1)}>
               {index === 2 ? 'Finish' : 'Next'}
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
@@ -443,7 +446,7 @@ export function CursorQuestionsPanel() {
           {questions.map((x, i) => (
             <Row key={x.prompt} left={x.prompt} right={answers[i].join(', ') || 'Skipped'} />
           ))}
-          <button onClick={() => setIndex(0)}>Review answers</button>
+          <Button variant="outline" onClick={() => setIndex(0)}>Review answers</Button>
         </>
       )}
     </Panel>

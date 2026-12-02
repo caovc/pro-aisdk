@@ -1,3 +1,6 @@
+import { Input } from '../../ui/input'
+import { Button } from '../../ui/button'
+import { Textarea } from '../../ui/textarea'
 import { useEffect, useState } from 'react'
 import { extractNote, files, searchNotes, type Note } from './web-corpus'
 import './web.css'
@@ -9,10 +12,10 @@ function SearchResults({notes, digests}: {notes: Note[]; digests: boolean}) {
   const results = searchNotes(notes, query).filter(note => scope === 'All notes' || note.file === scope)
   return <>
     <form className="web-query" onSubmit={event => { event.preventDefault(); setQuery(draft.trim()) }}>
-      <label>Search studio notes<input type="search" value={draft} onChange={event => setDraft(event.target.value)}/></label>
+      <label>Search studio notes<Input type="search" value={draft} onChange={event => setDraft(event.target.value)}/></label>
       {digests && <label>Source<select value={scope} onChange={event => setScope(event.target.value)}>
         <option>All notes</option>{notes.map(note => <option value={note.file} key={note.file}>{note.title}</option>)}</select></label>}
-      <button>Search</button>
+      <Button type="submit">Search</Button>
     </form>
     <article className="web-report" aria-live="polite">
       <h3>{digests ? 'Research digest' : 'Search results'}</h3>
@@ -56,9 +59,9 @@ function Extraction({notes, format}: {notes: Note[]; format: 'links' | 'outline'
         setCustom(extractNote(original.file, original.url, input))
         setNotice('Extracted from the pasted HTML.')
       }}>
-        <label>HTML source<textarea maxLength={120000} value={input} onChange={event => setInput(event.target.value)} rows={4}/></label>
-        <button disabled={!input.trim()}>Extract</button>
-        {custom && <button type="button" onClick={() => {setCustom(null);setNotice('Showing the sample document.')}}>Restore sample</button>}
+        <label>HTML source<Textarea maxLength={120000} value={input} onChange={event => setInput(event.target.value)} rows={4}/></label>
+        <Button type="submit" disabled={!input.trim()}>Extract</Button>
+        {custom && <Button variant="outline" type="button" onClick={() => {setCustom(null);setNotice('Showing the sample document.')}}>Restore sample</Button>}
       </form>
     </details>
     <article className="web-report"><h3>{note.title}</h3>
@@ -67,11 +70,11 @@ function Extraction({notes, format}: {notes: Note[]; format: 'links' | 'outline'
       {format === 'outline' && <><p>{note.summary}</p><ul>{note.sections.map((section,index) => <li key={index}><strong>{section.heading}</strong>
         <ul>{section.lines.map((line,i) => <li key={i}>{line}</li>)}</ul></li>)}</ul><h4>Source links</h4><Links links={note.links}/></>}
       {format === 'markdown' && <><div className="web-markdown-controls">
-        <button aria-pressed={showRaw} onClick={() => setShowRaw(value => !value)}>{showRaw ? 'Read document' : 'View Markdown'}</button>
-        <button onClick={async () => {
+        <Button variant="ghost" aria-pressed={showRaw} onClick={() => setShowRaw(value => !value)}>{showRaw ? 'Read document' : 'View Markdown'}</Button>
+        <Button variant="outline" onClick={async () => {
           try { await navigator.clipboard.writeText(note.markdown); setNotice('Markdown copied.') }
           catch { setShowRaw(true); setNotice('Select the Markdown to copy it.') }
-        }}>Copy Markdown</button></div>
+        }}>Copy Markdown</Button></div>
         {showRaw ? <pre>{note.markdown}</pre> : <><p>{note.summary}</p>
           {note.sections.map((section,index) => <section key={index}><h4>{section.heading}</h4>
             <ul>{section.lines.map((line,i) => <li key={i}>{line}</li>)}</ul></section>)}
@@ -96,7 +99,7 @@ export default function WebPreview({slug}: {slug: string}) {
       .catch(() => { if (!controller.signal.aborted) setError(true) })
     return () => controller.abort()
   }, [attempt])
-  if (error) return <section role="alert">Could not load studio notes. <button onClick={() => setAttempt(n => n+1)}>Retry</button></section>
+  if (error) return <section role="alert">Could not load studio notes. <Button variant="outline" onClick={() => setAttempt(n => n+1)}>Retry</Button></section>
   if (!notes.length) return <p data-preview-loading>Reading sample documents…</p>
   return <section className="web-tool" aria-label="Studio document tools">
     {slug.includes('-search-') ? <SearchResults notes={notes} digests={slug.endsWith('firecrawl')}/> :

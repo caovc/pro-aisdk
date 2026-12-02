@@ -1,3 +1,5 @@
+import { Textarea } from '../../ui/textarea'
+import { Button } from '../../ui/button'
 import { useChat } from '@ai-sdk/react'
 import { DirectChatTransport, ToolLoopAgent, generateText } from 'ai'
 import type { UIMessage } from 'ai'
@@ -183,7 +185,7 @@ function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, a
 
   return <form className="fw-free-compose" onSubmit={(event) => { event.preventDefault(); send() }}>
     <label className="fw-free-sr" htmlFor={id}>Prompt</label>
-    <textarea id={id} value={draft} onChange={(event) => setDraft(event.currentTarget.value)}
+    <Textarea id={id} value={draft} onChange={(event) => setDraft(event.currentTarget.value)}
       onKeyDown={(event) => {
         if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.nativeEvent.isComposing) {
           event.preventDefault()
@@ -195,8 +197,8 @@ function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, a
       <div className="fw-free-tools">{tools}</div>
       <div className="fw-free-actions">
         <span className="fw-free-count">{draft.length}/{maxPromptLength}</span>
-        {busy ? <button key="stop" type="button" onClick={onStop}>Stop</button> :
-          <button key="send" type="submit" className="fw-free-primary" disabled={blocked || !draft.trim()}>{action}</button>}
+        {busy ? <Button variant="outline" key="stop" type="button" onClick={onStop}>Stop</Button> :
+          <Button key="send" type="submit" className="fw-free-primary" disabled={blocked || !draft.trim()}>{action}</Button>}
       </div>
     </div>
   </form>
@@ -276,7 +278,7 @@ function LocalConversation({ slug }: { slug: ChatSlug }) {
   return <section className="fw-free-chat" data-chat-style={profile.style} aria-label={profile.name}>
     <header className="fw-free-chat-header">
       <div><strong>{profile.name}</strong><small role="status">{busy ? 'Streaming local reply' : 'Browser fixture'}</small></div>
-      <button type="button" disabled={busy || readingFiles} onClick={reset}>New conversation</button>
+      <Button variant="outline" type="button" disabled={busy || readingFiles} onClick={reset}>New conversation</Button>
     </header>
     <ol ref={transcript} className="fw-free-transcript" aria-label="Conversation" aria-live="polite">
       {messages.length === 0 ? <li className="fw-free-empty">Start with a question about the sample release.</li> : messages.map((message) => (
@@ -296,13 +298,13 @@ function LocalConversation({ slug }: { slug: ChatSlug }) {
           <small role="status">{readingFiles ? 'Reading local files…' : attachmentNotice}</small>
         </div>
       </details>
-      {slug !== 'chat-claude' ? <button type="button" aria-pressed={references} onClick={() => setReferences(!references)}>Sample sources</button> : null}
-      {slug !== 'chat-gpt' ? <button type="button" aria-pressed={detailed} onClick={() => setDetailed(!detailed)}>
+      {slug !== 'chat-claude' ? <Button variant="ghost" type="button" aria-pressed={references} onClick={() => setReferences(!references)}>Sample sources</Button> : null}
+      {slug !== 'chat-gpt' ? <Button variant="ghost" type="button" aria-pressed={detailed} onClick={() => setDetailed(!detailed)}>
         {slug === 'chat-claude' ? 'Detailed notes' : 'Review steps'}
-      </button> : null}
+      </Button> : null}
     </>} />
     {slug === 'chat-gpt' ? <div className="fw-free-starters" role="group" aria-label="Sample prompts">
-      {starters.map((starter) => <button key={starter} type="button" onClick={() => setDraft(starter)}>{starter}</button>)}
+      {starters.map((starter) => <Button variant="outline" key={starter} type="button" onClick={() => setDraft(starter)}>{starter}</Button>)}
     </div> : null}
   </section>
 }
@@ -364,10 +366,10 @@ export function BasicText({ stream, examplePrompts }: { stream: boolean; example
   return <section className="fw-free-basic" aria-label={stream ? 'Text streaming example' : 'Text generation example'}>
     <header>
       {examplePrompts && <div className="sdk-prompt-tools" aria-label="Example prompts">
-        {examplePrompts.map((prompt, i) => <button key={prompt} type="button" title={prompt}
+        {examplePrompts.map((prompt, i) => <Button variant="ghost" key={prompt} type="button" title={prompt}
           aria-label={'Use prompt: ' + prompt} disabled={busy} onClick={() => setDraft(prompt)}>
           <span aria-hidden="true">{['✦', '◌', '⌁'][i]}</span>
-        </button>)}
+        </Button>)}
       </div>}
       <h3>{stream ? 'Stream a reply' : 'Generate a reply'}</h3>
       <p>{stream ? 'Read each piece of the response as it arrives.' : 'Receive the complete response after generation finishes.'}</p>

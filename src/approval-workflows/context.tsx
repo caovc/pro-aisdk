@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { locateSite, siteSamples } from './analysis'
@@ -60,12 +63,12 @@ export function ContextBuilder() {
   return <WorkflowPanel title="Outreach context builder" status={phase === 'start' ? 'Ready for a project' : phase === 'waiting'
     ? 'Waiting for context' : phase === 'cancelled' ? 'Questions paused' : 'Profile complete'}>
     {phase === 'start' ? <form className="fwa-form" onSubmit={begin}>
-      <label>Project request<textarea rows={3} maxLength={280} value={prompt} onChange={event => { setPrompt(event.target.value); setError('') }} /></label>
+      <label>Project request<Textarea rows={3} maxLength={280} value={prompt} onChange={event => { setPrompt(event.target.value); setError('') }} /></label>
       <div className="fwa-actions" role="group" aria-label="Example projects">{suggestions.map((text, index) =>
-        <button type="button" key={text} onClick={() => { setPrompt(text); setError('') }}>{index ? 'Volunteer outreach' : 'Workshop website'}</button>
+        <Button variant="outline" type="button" key={text} onClick={() => { setPrompt(text); setError('') }}>{index ? 'Volunteer outreach' : 'Workshop website'}</Button>
       )}</div>
       {error ? <p role="alert" className="fwa-error">{error}</p> : null}
-      <div className="fwa-actions"><button type="submit" className="fwa-primary">Start context draft</button></div>
+      <div className="fwa-actions"><Button type="submit" className="fwa-primary">Start context draft</Button></div>
     </form> : <>
       <div className="fwa-request"><strong>Project request</strong><p>{request}</p></div>
       <details className="fwa-details" open>
@@ -75,22 +78,22 @@ export function ContextBuilder() {
       </details>
       {phase === 'waiting' ? <form className="fwa-form fwa-form-panel" onSubmit={generate}>
         <div className="fwa-split">
-          <label>Organization<input maxLength={100} value={company} onChange={event => setCompany(event.target.value)} /></label>
-          <label>Target audience<input maxLength={100} value={audience} onChange={event => setAudience(event.target.value)} /></label>
-          <label>Primary action<input maxLength={100} value={objective} onChange={event => setObjective(event.target.value)} /></label>
+          <label>Organization<Input maxLength={100} value={company} onChange={event => setCompany(event.target.value)} /></label>
+          <label>Target audience<Input maxLength={100} value={audience} onChange={event => setAudience(event.target.value)} /></label>
+          <label>Primary action<Input maxLength={100} value={objective} onChange={event => setObjective(event.target.value)} /></label>
           <label>Outreach channel<select value={channel} onChange={event => setChannel(event.target.value)}>
             <option>Event notice</option><option>Newsletter</option><option>Welcome email</option>
           </select></label>
         </div>
         {error ? <p role="alert" className="fwa-error">{error}</p> : null}
         <div className="fwa-actions">
-          <button type="submit" className="fwa-primary">Continue with this context</button>
-          <button type="button" onClick={() => { setPhase('cancelled'); setError('') }}>Pause questions</button>
+          <Button type="submit" className="fwa-primary">Continue with this context</Button>
+          <Button variant="outline" type="button" onClick={() => { setPhase('cancelled'); setError('') }}>Pause questions</Button>
         </div>
       </form> : null}
       {phase === 'cancelled' ? <div className="fwa-actions">
-        <button type="button" className="fwa-primary" onClick={() => setPhase('waiting')}>Resume questions</button>
-        <button type="button" onClick={editRequest}>Change project</button>
+        <Button variant="outline" type="button" className="fwa-primary" onClick={() => setPhase('waiting')}>Resume questions</Button>
+        <Button variant="outline" type="button" onClick={editRequest}>Change project</Button>
       </div> : null}
       {brief && phase === 'complete' ? <section className="fwa-result" aria-label="Outreach profile result">
         <h4>Outreach profile</h4>
@@ -100,8 +103,8 @@ export function ContextBuilder() {
         </dl>
         <p>{brief.channel} for {brief.audience} from {brief.company}. Ask readers to {brief.objective.toLowerCase()}.</p>
         <div className="fwa-actions">
-          <button type="button" onClick={() => setPhase('waiting')}>Revise the context</button>
-          <button type="button" onClick={editRequest}>Change project</button>
+          <Button variant="outline" type="button" onClick={() => setPhase('waiting')}>Revise the context</Button>
+          <Button variant="outline" type="button" onClick={editRequest}>Change project</Button>
         </div>
       </section> : null}
     </>}

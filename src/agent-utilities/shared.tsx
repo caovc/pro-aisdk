@@ -1,9 +1,12 @@
+import { Card, CardHeader, CardTitle } from '../ui/card'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import {useEffect, useState, type ReactNode} from 'react'
 import {extractNote, files, type Note} from '../free-blocks/previews/web-corpus'
 import './utilities.css'
 
 export function Panel({title,children,subtitle}:{title:string;children:ReactNode;subtitle?:string}){
- return <section className="au-panel"><header><h3>{title}</h3>{subtitle&&<small>{subtitle}</small>}</header>{children}</section>
+ return <Card asChild><section className="au-panel"><CardHeader asChild><header><CardTitle asChild><h3>{title}</h3></CardTitle>{subtitle&&<small>{subtitle}</small>}</header></CardHeader>{children}</section></Card>
 }
 export function useNotes(){
  const [notes,setNotes]=useState<Note[]>([])
@@ -20,11 +23,11 @@ export function useNotes(){
    })).then(records=>{if(!controller.signal.aborted)setNotes(records)}).catch(()=>{if(!controller.signal.aborted)setFailed(true)})
    return ()=>controller.abort()
  },[attempt])
- return {notes,notice:failed?<p role="alert">The local notes could not be loaded. <button onClick={()=>setAttempt(n=>n+1)}>Retry</button></p>:notes.length?null:<small role="status">Opening local notes…</small>}
+ return {notes,notice:failed?<p role="alert">The local notes could not be loaded. <Button variant="outline" onClick={()=>setAttempt(n=>n+1)}>Retry</Button></p>:notes.length?null:<small role="status">Opening local notes…</small>}
 }
 export function Prompt({label,value,set,onRun,action='Run',disabled=false}:{label:string;value:string;set:(s:string)=>void;onRun:()=>void;action?:string;disabled?:boolean}){
  return <form className="au-prompt" onSubmit={event=>{event.preventDefault();if(value.trim()&&!disabled)onRun()}}>
-   <label>{label}<input value={value} maxLength={1500} onChange={event=>set(event.target.value)}/></label><button disabled={!value.trim()||disabled}>{action}</button>
+   <label>{label}<Input value={value} maxLength={1500} onChange={event=>set(event.target.value)}/></label><Button type="submit" disabled={!value.trim()||disabled}>{action}</Button>
  </form>
 }
 export function download(name:string,data:string,type='text/plain'){

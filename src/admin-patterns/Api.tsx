@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import { Copy, Panel, Row, Tabs, download, entry } from './ui'
 const paths = [
@@ -30,7 +32,7 @@ export function ApiKeyManager() {
             </>
           }
           right={
-            <button
+            <Button variant="outline"
               onClick={() => {
                 if (pending === k.id) {
                   setKeys(keys.filter((v) => v.id !== k.id))
@@ -40,7 +42,7 @@ export function ApiKeyManager() {
               }}
             >
               {pending === k.id ? 'Confirm revoke' : 'Revoke ' + k.name}
-            </button>
+            </Button>
           }
         />
       ))}
@@ -57,7 +59,7 @@ export function ApiKeyManager() {
       >
         <label>
           Key name
-          <input value={name} onChange={(e) => setName(e.target.value)} />
+          <Input value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <label>
           Scope
@@ -66,13 +68,13 @@ export function ApiKeyManager() {
             <option>Read and write</option>
           </select>
         </label>
-        <button disabled={!name.trim()}>Create sample key</button>
+        <Button type="submit" disabled={!name.trim()}>Create sample key</Button>
       </form>
       {once && (
         <div className="adm-box">
           <code>{once}</code>
           <Copy text={once} />
-          <button onClick={() => setOnce('')}>Hide value</button>
+          <Button variant="outline" onClick={() => setOnce('')}>Hide value</Button>
         </div>
       )}
     </Panel>
@@ -105,7 +107,7 @@ export function Quickstart() {
       />
       <pre>{snippets[language]}</pre>
       <Copy text={snippets[language]} label="Copy snippet" />
-      <button
+      <Button variant="outline"
         onClick={() => {
           if (mode === 'No key') {
             setMode('On this page')
@@ -120,7 +122,7 @@ export function Quickstart() {
           : mode === 'Terminal'
             ? 'Replay sample response'
             : 'Send local request'}
-      </button>
+      </Button>
       {status && <output>{status}</output>}
     </Panel>
   )
@@ -152,7 +154,7 @@ export function EndpointBar() {
     <Panel title="Endpoint explorer">
       {paths.slice(0, 3).map((p, i) => (
         <div key={p.name}>
-          <button
+          <Button variant="ghost"
             className="adm-list-button"
             aria-pressed={i === index}
             onClick={() => {
@@ -161,12 +163,12 @@ export function EndpointBar() {
             }}
           >
             <b>{p.method}</b> <code>{p.path}</code>
-          </button>
+          </Button>
           {i === index && (
             <div className="adm-box">
               <label>
                 Run ID
-                <input
+                <Input
                   value={key}
                   onChange={(e) => {
                     setKey(e.target.value)
@@ -175,9 +177,9 @@ export function EndpointBar() {
                 />
               </label>
               <small>{p.path.replace('{id}', key)}</small>
-              <button disabled={!key.trim()} onClick={send}>
+              <Button variant="outline" disabled={!key.trim()} onClick={send}>
                 Send local request
-              </button>
+              </Button>
               {result && <output>{result}</output>}
             </div>
           )}
@@ -269,7 +271,7 @@ export function ResponseExamples() {
             <code>{k} · </code>
             {typeof v === 'object' ? (
               <>
-                <button onClick={() => setNested(!nested)}>{nested ? 'Fold usage' : '2 fields'}</button>
+                <Button variant="outline" onClick={() => setNested(!nested)}>{nested ? 'Fold usage' : '2 fields'}</Button>
                 {nested && <pre>{JSON.stringify(v, null, 2)}</pre>}
               </>
             ) : (
@@ -292,7 +294,7 @@ export function ApiReferenceNav() {
     <Panel title="API reference">
       <label>
         Filter endpoints
-        <input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <Input type="search" value={filter} onChange={(e) => setFilter(e.target.value)} />
       </label>
       <div className="adm-columns">
         <nav aria-label="Endpoint navigation">
@@ -304,7 +306,7 @@ export function ApiReferenceNav() {
                   {items
                     .filter((p) => p.group === g)
                     .map((p) => (
-                      <button
+                      <Button variant="ghost"
                         key={p.name}
                         aria-pressed={p === selected}
                         className="adm-list-button"
@@ -323,7 +325,7 @@ export function ApiReferenceNav() {
                         }}
                       >
                         {p.method} · {p.name}
-                      </button>
+                      </Button>
                     ))}
                 </div>
               ),
@@ -350,32 +352,32 @@ export function CopyPageMenu() {
     <Panel
       title="Create a review"
       aside={
-        <button aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Button variant="outline" aria-expanded={open} onClick={() => setOpen(!open)}>
           Page options
-        </button>
+        </Button>
       }
     >
       <p>Submit a brief with its source documents, then check the report.</p>
       {open && (
         <div className="adm-box">
           <Copy text={article} label="Copy page as Markdown" />
-          <button
+          <Button variant="outline"
             onClick={() => {
               setView('Markdown')
               setOpen(false)
             }}
           >
             Read as Markdown
-          </button>
-          <button
+          </Button>
+          <Button variant="outline"
             onClick={() => {
               setView('Assistant context')
               setOpen(false)
             }}
           >
             Prepare assistant context
-          </button>
-          <button onClick={() => download('studio-reference.txt', article)}>Download reference text</button>
+          </Button>
+          <Button variant="outline" onClick={() => download('studio-reference.txt', article)}>Download reference text</Button>
         </div>
       )}
       {view !== 'Article' && (
@@ -385,7 +387,7 @@ export function CopyPageMenu() {
               ? article
               : 'Use this reference to answer questions about the studio review API.\n\n' + article}
           </pre>
-          <button onClick={() => setView('Article')}>Return to article</button>
+          <Button variant="outline" onClick={() => setView('Article')}>Return to article</Button>
         </>
       )}
     </Panel>

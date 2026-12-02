@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { clamp, downloadPhoto, gradePhoto, grades, lake, lakeAlt, relativePoint, type Grade } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
@@ -32,8 +33,8 @@ export function RegionOverlay() {
 
   return <ImageDesk title="Receipt review">
     <Controls label="Receipt view">
-      <button type="button" aria-pressed={view === 'read'} onClick={() => setView('read')}>Read receipt</button>
-      <button type="button" aria-pressed={view === 'fields'} onClick={() => setView('fields')}>Review fields</button>
+      <Button variant="ghost" type="button" aria-pressed={view === 'read'} onClick={() => setView('read')}>Read receipt</Button>
+      <Button variant="ghost" type="button" aria-pressed={view === 'fields'} onClick={() => setView('fields')}>Review fields</Button>
     </Controls>
     <div className="fwi-receipt-layout" data-view={view}>
       <section className="fwi-receipt" aria-label="Sample receipt" data-review={view === 'fields'}>
@@ -44,12 +45,12 @@ export function RegionOverlay() {
         <small className="fwi-receipt-end">Thank you for supporting the field team.</small>
       </section>
       {view === 'fields' && <div className="fwi-review-fields">
-        <ul aria-label="Extracted receipt fields">{fields.map(field => <li key={field.id}><button type="button" aria-pressed={field.id === selected}
+        <ul aria-label="Extracted receipt fields">{fields.map(field => <li key={field.id}><Button variant="ghost" type="button" aria-pressed={field.id === selected}
           onClick={() => { setSelected(field.id); setNotice(`${field.name} highlighted on the receipt.`) }}>
           <span>{field.name}</span><strong>{field.text}</strong>{field.id === 'number' && !reviewed ? <small>Check</small> : null}
-        </button></li>)}</ul>
+        </Button></li>)}</ul>
         <p>{reviewed ? 'All fields checked.' : '1 field to check.'}</p>
-        {active.id === 'number' && !reviewed && <button className="fwi-primary" type="button" onClick={() => { setReviewed(true); setNotice('Receipt number verified.') }}>Confirm receipt number</button>}
+        {active.id === 'number' && !reviewed && <Button variant="outline" className="fwi-primary" type="button" onClick={() => { setReviewed(true); setNotice('Receipt number verified.') }}>Confirm receipt number</Button>}
       </div>}
     </div>
     <Status>{notice}</Status>
@@ -92,11 +93,11 @@ export function BeforeAfter() {
         onChange={event => setSplit(Number(event.currentTarget.value))} />
       <span>{split}% original</span>
     </label>
-    <div className="fwi-grade-grid" role="group" aria-label="Compare treatments">{grades.slice(1, 5).map(grade => <button type="button"
+    <div className="fwi-grade-grid" role="group" aria-label="Compare treatments">{grades.slice(1, 5).map(grade => <Button variant="ghost" type="button"
       key={grade.id} aria-pressed={selected.id === grade.id} onClick={() => { setSelected(grade); setNotice('') }}>
       <img src={lake} alt="" width="1536" height="1024" style={{ filter: grade.filter }} /><span>{grade.name}</span>
-    </button>)}</div>
-    <Controls label="Grade export"><button className="fwi-primary" type="button" disabled={busy} onClick={() => { void useGrade() }}>Use this grade</button></Controls>
+    </Button>)}</div>
+    <Controls label="Grade export"><Button variant="outline" className="fwi-primary" type="button" disabled={busy} onClick={() => { void useGrade() }}>Use this grade</Button></Controls>
     <Status>{notice}</Status>
   </ImageDesk>
 }

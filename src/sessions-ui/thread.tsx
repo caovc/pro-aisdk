@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import { useId, useRef, useState } from 'react'
 import { SessionSidebar } from './collection'
 import { releaseId, sessionModels, sessionTranscript, updateSession, useSessionsStore } from './store'
@@ -15,18 +18,18 @@ function ThreadHeading({ session, update }: { session: Session; update: Update }
     <header className="fws-row fws-between fws-thread-header">
       <div><h3>{session.title}</h3><small className="fws-meta">{session.model} · {session.workspace}</small></div>
       <div className="fws-row">
-        <button type="button" aria-expanded={sharing} aria-controls={`${id}-share`} onClick={() => { setSharing(!sharing); setCopyStatus('') }}>Share</button>
-        <button type="button" aria-expanded={details} aria-controls={`${id}-details`} onClick={() => setDetails(!details)}>Details</button>
+        <Button variant="outline" type="button" aria-expanded={sharing} aria-controls={`${id}-share`} onClick={() => { setSharing(!sharing); setCopyStatus('') }}>Share</Button>
+        <Button variant="outline" type="button" aria-expanded={details} aria-controls={`${id}-details`} onClick={() => setDetails(!details)}>Details</Button>
       </div>
     </header>
     {sharing ? <section id={`${id}-share`} className="fws-panel fws-stack" aria-label="Share transcript">
       <label htmlFor={`${id}-transcript`}>Shareable transcript</label>
-      <textarea id={`${id}-transcript`} rows={3} readOnly value={sessionTranscript(session)} />
+      <Textarea id={`${id}-transcript`} rows={3} readOnly value={sessionTranscript(session)} />
       <div className="fws-row">
-        <button type="button" onClick={async () => {
+        <Button variant="outline" type="button" onClick={async () => {
           try { await navigator.clipboard.writeText(sessionTranscript(session)); setCopyStatus('Transcript copied.') }
           catch { setCopyStatus('Clipboard unavailable. Select the transcript to copy it.') }
-        }}>Copy transcript</button><small role="status">{copyStatus}</small>
+        }}>Copy transcript</Button><small role="status">{copyStatus}</small>
       </div>
     </section> : null}
     {details ? <section id={`${id}-details`} className="fws-panel fws-stack" aria-label="Thread details">
@@ -122,7 +125,7 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
           <strong>Mark the release handoff reviewed</strong>
           <p>This local approval records your decision for the current sample.</p>
           {session.approval ? <p className="fws-decision" role="status">{session.approval === 'approved' ? 'Review approved' : 'Review declined'}</p> :
-            <div className="fws-row"><button type="button" onClick={() => decide('declined')}>Decline</button><button className="fws-primary" type="button" onClick={() => decide('approved')}>Approve review</button></div>}
+            <div className="fws-row"><Button variant="outline" type="button" onClick={() => decide('declined')}>Decline</Button><Button variant="outline" className="fws-primary" type="button" onClick={() => decide('approved')}>Approve review</Button></div>}
         </section>
       </> : null}
       <ol className="fws-message-list fws-live-messages" aria-label="Conversation turns" aria-live="polite">
@@ -135,8 +138,8 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
     <form className="fws-chat-composer fws-stack" onSubmit={(event) => { event.preventDefault(); send() }}>
       <div className="fws-row">
         <label htmlFor={input} className="fws-sr">Prompt</label>
-        <input id={input} value={draft} maxLength={4000} placeholder="Ask a follow-up…" onChange={(event) => setDraft(event.currentTarget.value)} />
-        <button className="fws-primary" type="submit" disabled={!draft.trim()}>Send</button>
+        <Input id={input} value={draft} maxLength={4000} placeholder="Ask a follow-up…" onChange={(event) => setDraft(event.currentTarget.value)} />
+        <Button className="fws-primary" type="submit" disabled={!draft.trim()}>Send</Button>
       </div>
       <label className="fws-checkbox"><input type="checkbox" checked={useNotes} onChange={(event) => setUseNotes(event.currentTarget.checked)} /> Include local thread notes</label>
     </form>
@@ -148,7 +151,7 @@ export function ChatScreen() {
   const [sidebar, setSidebar] = useState(false)
   const session = state.sessions.find((item) => item.id === state.active) ?? state.sessions[0]
   return <section className="fws-chat-screen fws-surface" aria-label="Chat workspace" data-sidebar={sidebar}>
-    <button className="fws-sidebar-toggle" type="button" aria-expanded={sidebar} onClick={() => setSidebar(!sidebar)}>Sessions</button>
+    <Button variant="outline" className="fws-sidebar-toggle" type="button" aria-expanded={sidebar} onClick={() => setSidebar(!sidebar)}>Sessions</Button>
     <SessionSidebar state={state} update={(transform) => {
       update(transform)
       setSidebar(false)

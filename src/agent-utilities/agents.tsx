@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import {useEffect,useRef,useState} from 'react'
 import {jsonSchema,stepCountIs,tool,ToolLoopAgent} from 'ai'
 import {fixtureModel,requestTool} from '../agent-controls/model'
@@ -147,7 +148,7 @@ export function AgentFlow({kind}:{kind:Flow}){
  return <Panel title={title}>
  <VerificationWorkbench spec={eveVerification[kind]}/>
  <Prompt label={label} value={input} set={setInput} onRun={()=>void run()} action={action} disabled={busy}/>
- {busy&&<button onClick={()=>{work.current?.abort();work.current=null;setBusy(false);setOutput('Run stopped.')}}>Stop agents</button>}
+ {busy&&<Button variant="outline" onClick={()=>{work.current?.abort();work.current=null;setBusy(false);setOutput('Run stopped.')}}>Stop agents</Button>}
  {rows.length>0&&<div className="au-result" aria-label="Worker trace">{rows.map((row,i)=><details key={i} open><summary>{row.label} · completed</summary><pre>{row.value}</pre></details>)}</div>}
  {output&&<output className="au-result"><strong>Run result</strong><pre>{output}</pre></output>}
  </Panel>
@@ -158,8 +159,8 @@ export function ScopedTool(){
  const [context,setContext]=useState('')
  async function read(){const result=await runToolContext(room);setContext(room);setAnswer(result.output.slots.join('\n'))}
  return <Panel title="Scoped schedule tool" subtitle="Experimental context is supplied to the SDK at execution time">
- <div className="au-presets">{(Object.keys(rooms) as (keyof typeof rooms)[]).map(key=><button key={key} aria-pressed={room===key} onClick={()=>setRoom(key)}>{rooms[key].name}</button>)}</div>
- <button onClick={()=>void read()}>Read workspace schedule</button>{answer&&<output className="au-result"><strong>{rooms[context as keyof typeof rooms].name}</strong><small>Model input · {'{}'}</small><pre>{answer}</pre></output>}
+ <div className="au-presets">{(Object.keys(rooms) as (keyof typeof rooms)[]).map(key=><Button variant="ghost" key={key} aria-pressed={room===key} onClick={()=>setRoom(key)}>{rooms[key].name}</Button>)}</div>
+ <Button variant="outline" onClick={()=>void read()}>Read workspace schedule</Button>{answer&&<output className="au-result"><strong>{rooms[context as keyof typeof rooms].name}</strong><small>Model input · {'{}'}</small><pre>{answer}</pre></output>}
  </Panel>
 }
 export function Scratch(){
@@ -174,7 +175,7 @@ export function Scratch(){
  return <Panel title="Studio skill notebook" subtitle="Three local read-only actions over bundled files">
  <div className="au-pattern-history"><div className="au-pattern-request"><small>{history.length?'Latest action':'Example action'}</small><p>{records.at(-1)?.label||'list'}</p></div>
  {records.map((row,i)=><details className="au-skill-record" key={i} open={i===records.length-1}><summary>Notebook · {row.label}</summary><pre>{row.value}</pre></details>)}</div>
- <div className="au-pattern-compose"><div className="au-presets">{['list','read binding.html','count edition.html'].map(s=><button key={s} onClick={()=>setCmd(s)}>{s}</button>)}</div>
+ <div className="au-pattern-compose"><div className="au-presets">{['list','read binding.html','count edition.html'].map(s=><Button variant="outline" key={s} onClick={()=>setCmd(s)}>{s}</Button>)}</div>
  <Prompt label="Notebook action" value={cmd} set={setCmd} onRun={run} disabled={!notes.length}/>{notice}</div>
  </Panel>
 }

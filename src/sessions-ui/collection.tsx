@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useEffect, useId, useRef, useState } from 'react'
 import {
   closeSessionTab, createSession, openSession, reorderSessionTab, selectSession,
@@ -42,7 +44,7 @@ export function ThreadSearch() {
   return <section className="fws-surface fws-stack" aria-label="Conversation search">
     <div className="fws-search-head fws-row">
       <label className="fws-sr" htmlFor={header}>Search threads</label>
-      <input id={header} type="search" value={query} placeholder="Search messages, topics, or artifacts…" onChange={(event) => {
+      <Input id={header} type="search" value={query} placeholder="Search messages, topics, or artifacts…" onChange={(event) => {
         setQuery(event.currentTarget.value)
         setNotice('')
       }} onKeyDown={(event) => {
@@ -57,7 +59,7 @@ export function ThreadSearch() {
     </div>
     <div className="fws-row fws-filters">
       <div className="fws-row" role="group" aria-label="Model filter">
-        {sessionModels.map((entry) => <button key={entry} type="button" aria-pressed={model === entry} onClick={() => setModel(model === entry ? '' : entry)}>{entry}</button>)}
+        {sessionModels.map((entry) => <Button variant="ghost" key={entry} type="button" aria-pressed={model === entry} onClick={() => setModel(model === entry ? '' : entry)}>{entry}</Button>)}
       </div>
       <label>Updated <select aria-label="Updated" value={since} onChange={(event) => setSince(event.currentTarget.value)}>
         <option value="">Any time</option><option value="1">Past day</option><option value="7">Past week</option>
@@ -65,18 +67,18 @@ export function ThreadSearch() {
       <label>Workspace <select aria-label="Workspace" value={workspace} onChange={(event) => setWorkspace(event.currentTarget.value)}>
         <option value="">All</option>{spaces.map((entry) => <option key={entry}>{entry}</option>)}
       </select></label>
-      <button type="button" aria-pressed={artifacts} onClick={() => setArtifacts(!artifacts)}>Artifacts only</button>
+      <Button variant="ghost" type="button" aria-pressed={artifacts} onClick={() => setArtifacts(!artifacts)}>Artifacts only</Button>
     </div>
     <div className="fws-split fws-search-results">
       <ul className="fws-row-list" aria-label="Matching threads">
-        {matches.map((session) => <li key={session.id}><button type="button" aria-pressed={preview?.id === session.id} onClick={() => {
+        {matches.map((session) => <li key={session.id}><Button variant="ghost" type="button" aria-pressed={preview?.id === session.id} onClick={() => {
           setSelected(session.id)
           setNotice('')
         }}>
           <span className="fws-row fws-between"><strong>{session.title}</strong><small>{sessionAge(session.updatedAt)}</small></span>
           <span className="fws-ellipsis">{session.messages.at(-1)?.text || 'Empty conversation'}</span>
           <small>{session.workspace}{session.artifacts[0] ? ' · ' + session.artifacts[0] : ''}</small>
-        </button></li>)}
+        </Button></li>)}
         {!matches.length ? <li className="fws-empty">No threads match these filters.</li> : null}
       </ul>
       {preview ? <article className="fws-thread-preview fws-stack" aria-label="Thread preview">
@@ -87,18 +89,18 @@ export function ThreadSearch() {
         </div>
         {preview.artifacts.length ? <ul className="fws-file-tags" aria-label="Artifacts">{preview.artifacts.map((artifact) => <li key={artifact}>{artifact}</li>)}</ul> : null}
         <div className="fws-row fws-between">
-          <button type="button" onClick={async () => {
+          <Button variant="outline" type="button" onClick={async () => {
             try { await navigator.clipboard.writeText(sessionTranscript(preview)); setNotice('Transcript copied.') }
             catch { setNotice('Clipboard unavailable.') }
-          }}>Copy transcript</button>
-          <button type="button" className="fws-primary" onClick={open}>Open thread</button>
+          }}>Copy transcript</Button>
+          <Button variant="outline" type="button" className="fws-primary" onClick={open}>Open thread</Button>
         </div>
         {notice ? <small role="status">{notice}</small> : null}
       </article> : null}
     </div>
     <footer className="fws-row fws-between">
       <div className="fws-row" role="group" aria-label="Example searches">{options.map((topic) => (
-        <button key={topic} type="button" onClick={() => setQuery(topic)}>{topic}</button>
+        <Button variant="outline" key={topic} type="button" onClick={() => setQuery(topic)}>{topic}</Button>
       ))}</div>
       <small id={`${header}-keys`}>Use ↑ and ↓ to browse, Enter to open.</small>
     </footer>
@@ -121,12 +123,12 @@ export function SessionSidebar({ state, update }: {
   return <aside className="fws-session-sidebar fws-stack" aria-label="Sessions">
     <div className="fws-row fws-sidebar-search">
       <label htmlFor={search} className="fws-sr">Search sessions</label>
-      <input id={search} type="search" placeholder="Search sessions" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
-      <button type="button" className="fws-primary" onClick={() => {
+      <Input id={search} type="search" placeholder="Search sessions" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
+      <Button variant="outline" type="button" className="fws-primary" onClick={() => {
         setQuery('')
         setEditing(false)
         update(createSession)
-      }}>New thread</button>
+      }}>New thread</Button>
     </div>
     <div className="fws-groups">
       {groups.map((group) => {
@@ -134,10 +136,10 @@ export function SessionSidebar({ state, update }: {
         if (!rows.length) return null
         return <section key={group} className="fws-group" aria-label={group}>
           <h4>{group}</h4>
-          {rows.map((session) => <button key={session.id} type="button" aria-pressed={session.id === state.active} onClick={() => {
+          {rows.map((session) => <Button variant="ghost" key={session.id} type="button" aria-pressed={session.id === state.active} onClick={() => {
             setEditing(false)
             update((previous) => selectSession(previous, session.id))
-          }}><span>{session.title}</span>{session.unread ? <i aria-label="Unread" /> : null}</button>)}
+          }}><span>{session.title}</span>{session.unread ? <i aria-label="Unread" /> : null}</Button>)}
         </section>
       })}
       {!entries.length ? <p className="fws-empty">No matching sessions.</p> : null}
@@ -149,13 +151,13 @@ export function SessionSidebar({ state, update }: {
         update((previous) => updateSession(previous, selected.id, (session) => ({ ...session, title: title.trim() })))
         setEditing(false)
       }}>
-        <label htmlFor={edit}>Thread title</label><input id={edit} value={title} maxLength={80} onChange={(event) => setTitle(event.currentTarget.value)} />
-        <div className="fws-row"><button type="submit" className="fws-primary" disabled={!title.trim()}>Save title</button><button type="button" onClick={() => setEditing(false)}>Cancel</button></div>
+        <label htmlFor={edit}>Thread title</label><Input id={edit} value={title} maxLength={80} onChange={(event) => setTitle(event.currentTarget.value)} />
+        <div className="fws-row"><Button type="submit" className="fws-primary" disabled={!title.trim()}>Save title</Button><Button variant="outline" type="button" onClick={() => setEditing(false)}>Cancel</Button></div>
       </form> : <div className="fws-row">
-        <button type="button" onClick={() => update((previous) => updateSession(previous, selected.id, (session) => ({ ...session, pinned: !session.pinned })))}>
+        <Button variant="outline" type="button" onClick={() => update((previous) => updateSession(previous, selected.id, (session) => ({ ...session, pinned: !session.pinned })))}>
           {selected.pinned ? 'Unpin' : 'Pin'} selected
-        </button>
-        <button type="button" onClick={() => { setTitle(selected.title); setEditing(true) }}>Rename</button>
+        </Button>
+        <Button variant="outline" type="button" onClick={() => { setTitle(selected.title); setEditing(true) }}>Rename</Button>
       </div>}
     </div> : null}
   </aside>
@@ -217,7 +219,7 @@ export function SessionTabs() {
               event.dataTransfer.effectAllowed = 'move'
               setDragged(id)
             }} onDragEnd={() => setDragged('')}>⋮</span>
-            <button
+            <Button variant="outline"
               id={`${label}-${id}`} type="button" role="tab" aria-selected={id === selected?.id}
               aria-controls={`${label}-panel`} tabIndex={id === selected?.id ? 0 : -1}
               ref={(element) => { if (element) tabRefs.current.set(id, element); else tabRefs.current.delete(id) }}
@@ -231,19 +233,19 @@ export function SessionTabs() {
                 update((previous) => selectSession(previous, next))
                 tabRefs.current.get(next)?.focus()
               }}
-            >{session.title}</button>
-            <button type="button" className="fws-close" aria-label={`Close ${session.title}`} onClick={() => update((previous) => closeSessionTab(previous, id))}>×</button>
+            >{session.title}</Button>
+            <Button variant="ghost" type="button" className="fws-close" aria-label={`Close ${session.title}`} onClick={() => update((previous) => closeSessionTab(previous, id))}>×</Button>
           </div>
         })}
       </div>
-      <button type="button" className="fws-primary" onClick={() => update(createSession)}>New tab</button>
+      <Button variant="outline" type="button" className="fws-primary" onClick={() => update(createSession)}>New tab</Button>
     </div>
     {selected ? <div className="fws-tab-content fws-stack" role="tabpanel" id={`${label}-panel`} aria-labelledby={`${label}-${selected.id}`}>
       <div><h3>{selected.title}</h3><SessionMeta session={selected} /></div>
       <p>{selected.messages.at(-1)?.text || 'Ready for the first message.'}</p>
       <div className="fws-row">
-        <button type="button" disabled={selectedIndex === 0} onClick={() => shift(selectedIndex - 1)}>Move left</button>
-        <button type="button" disabled={selectedIndex === state.tabs.length - 1} onClick={() => shift(selectedIndex + 1)}>Move right</button>
+        <Button variant="outline" type="button" disabled={selectedIndex === 0} onClick={() => shift(selectedIndex - 1)}>Move left</Button>
+        <Button variant="outline" type="button" disabled={selectedIndex === state.tabs.length - 1} onClick={() => shift(selectedIndex + 1)}>Move right</Button>
       </div>
     </div> : <p className="fws-empty">All tabs are closed.</p>}
   </section>

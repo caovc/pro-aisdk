@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import type { DemoEntry } from '../catalog-types'
 import { Card, Segments, Switch, downloadText, useLocal } from './ui'
@@ -20,15 +22,15 @@ function DataControls() {
     <Switch label="Allow training" detail="Controls the training field in the example request." enabled={preferences.training} onChange={(training) => setPreferences({ ...preferences, training })} />
     <Switch label="Keep new history" detail="Controls whether the example records new conversations." enabled={preferences.history} onChange={(history) => setPreferences({ ...preferences, history })} />
     <div className="fww-row fww-between"><span><strong>Export sample data</strong><small className="fww-subtext">{chats.length} sample conversations</small></span>
-      <button type="button" onClick={() => {
+      <Button variant="outline" type="button" onClick={() => {
         downloadText('fieldwork-sample-preferences.json', JSON.stringify({ ...preferences, chats }, null, 2))
         setNotice('Sample preferences exported.')
-      }}>Export JSON</button></div>
-    <div className="fww-row fww-between"><strong>Delete sample conversations</strong><button type="button" disabled={!chats.length} onClick={() => setConfirm(true)}>Review deletion</button></div>
+      }}>Export JSON</Button></div>
+    <div className="fww-row fww-between"><strong>Delete sample conversations</strong><Button variant="outline" type="button" disabled={!chats.length} onClick={() => setConfirm(true)}>Review deletion</Button></div>
     {confirm ? <div className="fww-panel fww-stack" aria-label="Confirm sample deletion"><p>Remove all {chats.length} sample conversations from this data view?</p>
-      <div className="fww-row"><button onClick={() => setConfirm(false)}>Cancel</button><button className="fww-primary" onClick={() => {
+      <div className="fww-row"><Button variant="outline" onClick={() => setConfirm(false)}>Cancel</Button><Button variant="outline" className="fww-primary" onClick={() => {
         setPreferences({ ...preferences, chats: [] }); setConfirm(false); setNotice('Sample conversations deleted.')
-      }}>Delete sample data</button></div>
+      }}>Delete sample data</Button></div>
     </div> : null}
     <pre className="fww-code">{JSON.stringify({ allowTraining: preferences.training, saveHistory: preferences.history }, null, 2)}</pre>
     {notice ? <small role="status">{notice}</small> : null}
@@ -56,8 +58,8 @@ function MemoryManager() {
       return <section className="fww-stack" key={category} aria-label={category}><h4>{category}</h4>
         <ul className="fww-list">{rows.map((item) => <li key={item.id} className="fww-row fww-between">
           <span>{item.text}</span><div className="fww-row">
-            <button aria-label={'Edit ' + item.text} onClick={() => { setEdit(item.id); setText(item.text); setGroup(item.group) }}>Edit</button>
-            <button aria-label={'Forget ' + item.text} onClick={() => setMemory((previous) => previous.filter((entry) => entry.id !== item.id))}>Forget</button>
+            <Button variant="ghost" aria-label={'Edit ' + item.text} onClick={() => { setEdit(item.id); setText(item.text); setGroup(item.group) }}>Edit</Button>
+            <Button variant="ghost" aria-label={'Forget ' + item.text} onClick={() => setMemory((previous) => previous.filter((entry) => entry.id !== item.id))}>Forget</Button>
           </div>
         </li>)}</ul>
       </section>
@@ -71,12 +73,12 @@ function MemoryManager() {
       setEdit(undefined); setText('')
     }}>
       <label>Category<select aria-label="Memory category" value={group} onChange={(event) => setGroup(event.target.value as MemoryGroup)}>{memoryGroups.map((item) => <option key={item}>{item}</option>)}</select></label>
-      <label>Memory text<input value={text} maxLength={160} onChange={(event) => setText(event.target.value)} /></label>
-      <button className="fww-primary" type="submit" disabled={!text.trim()}>{edit === undefined ? 'Add memory' : 'Save memory'}</button>
+      <label>Memory text<Input value={text} maxLength={160} onChange={(event) => setText(event.target.value)} /></label>
+      <Button className="fww-primary" type="submit" disabled={!text.trim()}>{edit === undefined ? 'Add memory' : 'Save memory'}</Button>
     </form>
-    {confirm ? <div className="fww-row"><span>Forget every saved entry?</span><button onClick={() => setConfirm(false)}>Cancel</button><button className="fww-primary" onClick={() => {
+    {confirm ? <div className="fww-row"><span>Forget every saved entry?</span><Button variant="outline" onClick={() => setConfirm(false)}>Cancel</Button><Button variant="outline" className="fww-primary" onClick={() => {
       setMemory([]); setConfirm(false); setText(''); setEdit(undefined)
-    }}>Confirm forget all</button></div> : <button type="button" disabled={!memory.length} onClick={() => setConfirm(true)}>Forget all</button>}
+    }}>Confirm forget all</Button></div> : <Button variant="outline" type="button" disabled={!memory.length} onClick={() => setConfirm(true)}>Forget all</Button>}
   </Card>
 }
 
@@ -96,7 +98,7 @@ function ScheduledTasks() {
   const [cadence, setCadence] = useState('Every weekday')
   const shown = tasks.filter((task) => filter === 'All' || task.enabled === (filter === 'Active'))
   function modify(id: number, patch: Partial<LocalTask>) { setTasks((previous) => previous.map((task) => task.id === id ? { ...task, ...patch } : task)) }
-  return <Card title="Scheduled tasks" tools={<button aria-expanded={add} onClick={() => setAdd(!add)}>{add ? 'Close form' : 'Add task'}</button>}>
+  return <Card title="Scheduled tasks" tools={<Button variant="outline" aria-expanded={add} onClick={() => setAdd(!add)}>{add ? 'Close form' : 'Add task'}</Button>}>
     <Segments label="Task filter" items={taskViews} selected={filter} onSelect={setFilter} />
     <p>{tasks.filter((task) => task.enabled).length} active · {tasks.filter((task) => task.status === 'failed').length} failed</p>
     {add ? <form className="fww-panel fww-stack" onSubmit={(event) => {
@@ -105,15 +107,15 @@ function ScheduledTasks() {
       setTasks((previous) => [...previous, { id: Math.max(0, ...previous.map((item) => item.id)) + 1, title: title.trim(), cadence, enabled: true }])
       setTitle(''); setFilter('All'); setAdd(false)
     }}>
-      <label>Task name<input value={title} onChange={(event) => setTitle(event.target.value)} /></label>
+      <label>Task name<Input value={title} onChange={(event) => setTitle(event.target.value)} /></label>
       <label>Repeat<select aria-label="Repeat" value={cadence} onChange={(event) => setCadence(event.target.value)}>{['Every weekday','Every hour','Every Monday'].map((item) => <option key={item}>{item}</option>)}</select></label>
-      <button type="submit" className="fww-primary" disabled={!title.trim()}>Save task</button>
+      <Button type="submit" className="fww-primary" disabled={!title.trim()}>Save task</Button>
     </form> : null}
     <ul className="fww-list">{shown.map((task) => <li key={task.id} className="fww-stack">
       <Switch label={task.title} enabled={task.enabled} onChange={(enabled) => modify(task.id, {enabled})}
         detail={task.cadence + (task.enabled ? '' : ' · Paused')} />
       {task.status ? <small className={task.status === 'failed' ? 'fww-error' : ''}>{task.status === 'failed' ? 'Last sample run failed' : 'Last sample run completed'}</small> : null}
-      {task.enabled ? <div><button onClick={() => modify(task.id, {status:'finished'})}>{task.status === 'failed' ? 'Retry ' + task.title : 'Run ' + task.title}</button></div> : null}
+      {task.enabled ? <div><Button variant="outline" onClick={() => modify(task.id, {status:'finished'})}>{task.status === 'failed' ? 'Retry ' + task.title : 'Run ' + task.title}</Button></div> : null}
     </li>)}</ul>
     {!shown.length ? <p>No tasks in this view.</p> : null}
   </Card>
@@ -135,12 +137,12 @@ function SkillLibrary() {
     && skill.title.toLowerCase().includes(query.trim().toLowerCase()))
   return <Card title="Skills library">
     <Segments label="Skill library view" items={skillFilters} selected={list} onSelect={setList}/>
-    <input type="search" aria-label="Search skills" value={query} placeholder="Search skills…" onChange={(event) => setQuery(event.target.value)}/>
+    <Input type="search" aria-label="Search skills" value={query} placeholder="Search skills…" onChange={(event) => setQuery(event.target.value)}/>
     <ul className="fww-list">{visible.map((skill) => <li key={skill.title} className="fww-stack">
       {list === 'Your skills' ? <Switch label={skill.title} detail={skill.description} enabled={enabled.includes(skill.title)}
         onChange={(checked) => setEnabled(checked ? [...enabled, skill.title] : enabled.filter((item) => item !== skill.title))} />
         : <div className="fww-row fww-between"><span><strong>{skill.title}</strong><small className="fww-subtext">{skill.description}</small></span>
-          <button disabled={added.includes(skill.title)} onClick={() => setAdded([...added, skill.title])}>{added.includes(skill.title) ? 'Added' : 'Add ' + skill.title}</button></div>}
+          <Button variant="outline" disabled={added.includes(skill.title)} onClick={() => setAdded([...added, skill.title])}>{added.includes(skill.title) ? 'Added' : 'Add ' + skill.title}</Button></div>}
       <a href="#skill-detail" onClick={() => {
         try { localStorage.setItem('fieldwork:workspace:v1:active-skill', JSON.stringify(skill.title)) } catch { /* Open the default sample. */ }
       }}>Open skill detail</a>
@@ -165,10 +167,10 @@ function SkillDetail() {
       {mode === 'Sensitive action' ? <p className="fww-error">This sample requires review before any external action.</p> : null}
       <div><strong>Available resource</strong><p>{mode === 'Instructions' ? 'Instructions only' : current.tool}</p></div>
       <ul className="fww-list">{current.files.map((file) => <li key={file} className="fww-stack">
-        <button className="fww-list-button" aria-expanded={file === open} onClick={() => setOpen(file === open ? '' : file)}>{file}</button>
+        <Button variant="outline" className="fww-list-button" aria-expanded={file === open} onClick={() => setOpen(file === open ? '' : file)}>{file}</Button>
         {file === open ? <pre className="fww-code">{file.endsWith('.md') ? '# ' + current.title + '\n\n' + current.description : 'Include the result, evidence and next action.'}</pre> : null}
       </li>)}</ul>
-      {mode === 'Tools and files' ? <button type="button" className="fww-primary" disabled={version === '1.5'} onClick={() => setVersion('1.5')}>{version === '1.5' ? 'Updated to 1.5' : 'Update sample skill'}</button> : null}
+      {mode === 'Tools and files' ? <Button variant="outline" type="button" className="fww-primary" disabled={version === '1.5'} onClick={() => setVersion('1.5')}>{version === '1.5' ? 'Updated to 1.5' : 'Update sample skill'}</Button> : null}
     </Card>
   </div>
 }
@@ -187,13 +189,13 @@ function ExtensionDirectory() {
   const [enabled, setEnabled] = useLocal<string[]>('extensions', ['Work tracker'])
   const shown = extensions.filter((item) => (filter === 'All' || filter === item.kind) && item.title.toLowerCase().includes(query.trim().toLowerCase()))
   return <Card title="Connector directory" wide tools={<small>{enabled.length} added</small>}>
-    <input type="search" placeholder="Find a connector…" aria-label="Search connectors" value={query} onChange={(event) => setQuery(event.target.value)}/>
+    <Input type="search" placeholder="Find a connector…" aria-label="Search connectors" value={query} onChange={(event) => setQuery(event.target.value)}/>
     <Segments label="Connector category" items={extensionFilters} selected={filter} onSelect={setFilter} />
     <div className="fww-split">{shown.map((item) => <article key={item.title} className="fww-panel fww-stack">
       <div className="fww-row fww-between"><strong>{item.title}</strong><small>{item.kind}</small></div><p>{item.info}</p>
-      <button aria-pressed={enabled.includes(item.title)} onClick={() => setEnabled((previous) => (
+      <Button variant="ghost" aria-pressed={enabled.includes(item.title)} onClick={() => setEnabled((previous) => (
         previous.includes(item.title) ? previous.filter((title) => title !== item.title) : [...previous, item.title]
-      ))}>{enabled.includes(item.title) ? 'Remove ' + item.title : 'Add ' + item.title}</button>
+      ))}>{enabled.includes(item.title) ? 'Remove ' + item.title : 'Add ' + item.title}</Button>
     </article>)}</div>
     {!shown.length ? <p>No connectors match.</p> : null}
   </Card>

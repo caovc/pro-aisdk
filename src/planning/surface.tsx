@@ -1,10 +1,11 @@
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import type { ReactNode } from 'react'
 
 export function PlanningPanel({ title, meta, children }: { title: string; meta: string; children: ReactNode }) {
-  return <section className="fwp-panel" aria-label={title}>
-    <header className="fwp-header"><h3>{title}</h3><span>{meta}</span></header>
-    <div className="fwp-content">{children}</div>
-  </section>
+  return <Card asChild><section className="fwp-panel" aria-label={title}>
+    <CardHeader asChild><header className="fwp-header"><CardTitle asChild><h3>{title}</h3></CardTitle><span>{meta}</span></header></CardHeader>
+    <CardContent className="fwp-content">{children}</CardContent>
+  </section></Card>
 }
 
 export function savePlanMarkdown(title: string, steps: { title: string; done: boolean }[]) {

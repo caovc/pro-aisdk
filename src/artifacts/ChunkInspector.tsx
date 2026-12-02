@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Field, Workbench } from './ui'
 import { chunkText, rankChunks } from './data'
@@ -44,17 +46,17 @@ export function ChunkInspector() {
         >
           <label>
             Search terms
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} />
+            <Input value={draft} onChange={(e) => setDraft(e.target.value)} />
           </label>
-          <button className="art-primary" disabled={!draft.trim() || !text.trim()}>
+          <Button type="submit" className="art-primary" disabled={!draft.trim() || !text.trim()}>
             Compare chunks
-          </button>
+          </Button>
         </form>
         <div className="art-actions" aria-label="Example searches">
           {samples.map((s) => (
-            <button key={s} onClick={() => run(s)} aria-pressed={query === s}>
+            <Button variant="ghost" key={s} onClick={() => run(s)} aria-pressed={query === s}>
               {s}
-            </button>
+            </Button>
           ))}
         </div>
       </section>
@@ -76,9 +78,9 @@ export function ChunkInspector() {
         <>
           <div className="art-pane-head">
             <h3>Retrieval results</h3>
-            <button onClick={() => setShowAll(!showAll)}>
+            <Button variant="outline" onClick={() => setShowAll(!showAll)}>
               {showAll ? 'Show top matches' : 'Show all chunks'}
-            </button>
+            </Button>
           </div>
           <div className="art-compare art-compare-chunks">
             {groups.map((group) => {

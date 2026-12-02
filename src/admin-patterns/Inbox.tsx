@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
 import { useEffect, useState } from 'react'
 import { Panel, Row, entry } from './ui'
 
@@ -63,7 +66,7 @@ function ThreadBody({
         left={thread.stage}
         right={
           thread.stage === 'Running' ? (
-            <button onClick={() => setStage('Done')}>Stop run</button>
+            <Button variant="outline" onClick={() => setStage('Done')}>Stop run</Button>
           ) : (
             <span>#{thread.id}</span>
           )
@@ -78,8 +81,8 @@ function ThreadBody({
         <div className="adm-box">
           <p>Continue with the proposed studio note?</p>
           <div className="adm-line">
-            <button onClick={() => setStage('Done')}>Approve note</button>
-            <button onClick={() => setStage('Archived')}>Decline note</button>
+            <Button variant="outline" onClick={() => setStage('Done')}>Approve note</Button>
+            <Button variant="outline" onClick={() => setStage('Archived')}>Decline note</Button>
           </div>
         </div>
       )}
@@ -97,9 +100,9 @@ function ThreadBody({
       >
         <label>
           Reply
-          <input value={reply} onChange={(e) => setReply(e.target.value)} />
+          <Input value={reply} onChange={(e) => setReply(e.target.value)} />
         </label>
-        <button disabled={!reply.trim()}>Add reply</button>
+        <Button type="submit" disabled={!reply.trim()}>Add reply</Button>
       </form>
     </article>
   )
@@ -127,9 +130,9 @@ function Workspace({ variant }: { variant: 'list' | 'views' | 'screen' }) {
   const nav = (
     <nav aria-label="Inbox views" className="adm-stack">
       {[...views, ...new Set(seed.map((t) => t.agent))].map((v) => (
-        <button key={v} aria-pressed={view === v} onClick={() => choose(v)}>
+        <Button variant="ghost" key={v} aria-pressed={view === v} onClick={() => choose(v)}>
           {v} · {threads.filter((t) => matches(t, v)).length}
-        </button>
+        </Button>
       ))}
     </nav>
   )
@@ -147,7 +150,7 @@ function Workspace({ variant }: { variant: 'list' | 'views' | 'screen' }) {
               )
             }
           />
-          <button
+          <Button variant="ghost"
             className="adm-list-button"
             aria-pressed={t.id === open}
             onClick={() => {
@@ -161,15 +164,15 @@ function Workspace({ variant }: { variant: 'list' | 'views' | 'screen' }) {
             </small>
             <b>{t.subject}</b>
             <small>{t.line}</small>
-          </button>
+          </Button>
         </div>
       ))}
       {!visible.length && <p>No conversations in this view.</p>}
       {selected.length > 0 && (
         <div className="adm-line">
-          <button onClick={() => mutate('Archived')}>Archive {selected.length}</button>
-          <button onClick={() => mutate('Snoozed')}>Snooze {selected.length}</button>
-          <button onClick={() => mutate('Running')}>Resume {selected.length}</button>
+          <Button variant="outline" onClick={() => mutate('Archived')}>Archive {selected.length}</Button>
+          <Button variant="outline" onClick={() => mutate('Snoozed')}>Snooze {selected.length}</Button>
+          <Button variant="outline" onClick={() => mutate('Running')}>Resume {selected.length}</Button>
         </div>
       )}
     </div>
@@ -240,7 +243,7 @@ export function AgentThread() {
         addReply={(text) => setLog([...log, text])}
         setStage={setStage}
       />
-      {stage !== 'Needs you' && <button onClick={() => setStage('Needs you')}>Reopen review</button>}
+      {stage !== 'Needs you' && <Button variant="outline" onClick={() => setStage('Needs you')}>Reopen review</Button>}
     </Panel>
   )
 }
@@ -280,7 +283,7 @@ export function WaitingOn() {
     >
       {stops.map((a) => (
         <div className="adm-box" key={a.name}>
-          <button
+          <Button variant="outline"
             className="adm-list-button"
             onClick={() => {
               setOpen(a.name)
@@ -293,14 +296,14 @@ export function WaitingOn() {
               : elapsed >= a.left
                 ? 'Expired'
                 : Math.max(0, a.left - elapsed) + 's left'}
-          </button>
+          </Button>
           {open === a.name && (
             <>
               <p>{a.q}</p>
               {answers[a.name] ? (
                 <>
                   <output>{answers[a.name]}</output>
-                  <button
+                  <Button variant="outline"
                     onClick={() => {
                       const n = { ...answers }
                       delete n[a.name]
@@ -308,15 +311,15 @@ export function WaitingOn() {
                     }}
                   >
                     Undo answer
-                  </button>
+                  </Button>
                 </>
               ) : elapsed < a.left ? (
                 <>
                   <div className="adm-line">
                     {a.options.map((x) => (
-                      <button key={x} onClick={() => setAnswers({ ...answers, [a.name]: x })}>
+                      <Button variant="outline" key={x} onClick={() => setAnswers({ ...answers, [a.name]: x })}>
                         {x}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                   <form
@@ -330,9 +333,9 @@ export function WaitingOn() {
                   >
                     <label>
                       Your answer
-                      <input value={typed} onChange={(e) => setTyped(e.target.value)} />
+                      <Input value={typed} onChange={(e) => setTyped(e.target.value)} />
                     </label>
-                    <button disabled={!typed.trim()}>Answer agent</button>
+                    <Button type="submit" disabled={!typed.trim()}>Answer agent</Button>
                   </form>
                 </>
               ) : (
@@ -342,7 +345,7 @@ export function WaitingOn() {
           )}
         </div>
       ))}
-      <button onClick={() => setElapsed(elapsed + 150)}>Advance 150 seconds</button>
+      <Button variant="outline" onClick={() => setElapsed(elapsed + 150)}>Advance 150 seconds</Button>
     </Panel>
   )
 }
@@ -378,15 +381,15 @@ export function AskAndWait() {
           </label>
           <label>
             Question
-            <textarea
+            <Textarea
               aria-label="Question"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
             />
           </label>
-          <button disabled={!question.trim()} onClick={() => setPhase('Waiting')}>
+          <Button variant="outline" disabled={!question.trim()} onClick={() => setPhase('Waiting')}>
             Send sample question
-          </button>
+          </Button>
         </>
       ) : (
         <>
@@ -396,21 +399,21 @@ export function AskAndWait() {
             <>
               <label>
                 Sample answer
-                <input value={answer} onChange={(e) => setAnswer(e.target.value)} />
+                <Input value={answer} onChange={(e) => setAnswer(e.target.value)} />
               </label>
               <div className="adm-line">
-                <button disabled={!answer.trim()} onClick={() => setPhase('Answered')}>
+                <Button variant="outline" disabled={!answer.trim()} onClick={() => setPhase('Answered')}>
                   Deliver answer
-                </button>
-                <button onClick={() => setNudges(nudges + 1)}>Nudge {nudges || ''}</button>
-                <button onClick={() => setElapsed(90)}>Reach deadline</button>
-                <button onClick={compose}>Cancel question</button>
+                </Button>
+                <Button variant="outline" onClick={() => setNudges(nudges + 1)}>Nudge {nudges || ''}</Button>
+                <Button variant="outline" onClick={() => setElapsed(90)}>Reach deadline</Button>
+                <Button variant="outline" onClick={compose}>Cancel question</Button>
               </div>
             </>
           ) : (
             <>
               <output>{expired ? 'No answer before the deadline.' : answer}</output>
-              <button onClick={compose}>Ask another question</button>
+              <Button variant="outline" onClick={compose}>Ask another question</Button>
             </>
           )}
         </>

@@ -1,3 +1,5 @@
+import { Button } from '../../ui/button'
+import { Textarea } from '../../ui/textarea'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { patterns, translationExamples } from './workflow-model'
@@ -31,11 +33,11 @@ function Stage({ node, state, selected, onSelect }: {
   selected: boolean
   onSelect: (id: string) => void
 }) {
-  return <button type="button" className="fwk-node" data-state={state} aria-pressed={selected} onClick={() => onSelect(node.id)}>
+  return <Button variant="ghost" type="button" className="fwk-node" data-state={state} aria-pressed={selected} onClick={() => onSelect(node.id)}>
     <strong>{node.title}</strong>
     <span>{node.description}</span>
     <small>{state ? labels[state] : 'Waiting'}</small>
-  </button>
+  </Button>
 }
 
 function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) {
@@ -135,7 +137,7 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
           <option value="es">Spanish</option><option value="fr">French</option>
         </select>
       </div> : <label>{pattern.inputLabel}
-        <textarea rows={3} maxLength={1600} value={input} disabled={phase === 'running'} onChange={event => setInput(event.target.value)} />
+        <Textarea rows={3} maxLength={1600} value={input} disabled={phase === 'running'} onChange={event => setInput(event.target.value)} />
       </label>}
       {isEvaluator && <label className="fwk-checkbox">
         <input type="checkbox" checked={completeGlossary} disabled={phase === 'running'} onChange={event => setCompleteGlossary(event.target.checked)} />
@@ -146,8 +148,8 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
         Include a registration instruction in the first draft
       </label> : null}
       <div className="fwk-actions">
-        {phase === 'running' ? <button key="stop" type="button" onClick={stop}>Stop workflow</button>
-          : <button key="start" type="submit" className="fwk-primary" disabled={!input.trim()}>{phase === 'idle' ? 'Run workflow' : 'Run again'}</button>}
+        {phase === 'running' ? <Button variant="outline" key="stop" type="button" onClick={stop}>Stop workflow</Button>
+          : <Button key="start" type="submit" className="fwk-primary" disabled={!input.trim()}>{phase === 'idle' ? 'Run workflow' : 'Run again'}</Button>}
       </div>
     </form>
 

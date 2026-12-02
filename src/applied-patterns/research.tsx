@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Artifact } from '../artifact-patterns/surface'
@@ -19,11 +22,11 @@ export function BrandReport() {
       {brands.map(item => <option key={item.name}>{item.name}</option>)}</select></label><strong>{site.claim}</strong><p>{site.purpose}</p><small>{site.url}</small></aside>
     <section className="fwt-paper">
       <div className="fwt-actions">{['Overview', 'Palette', 'Type and voice'].map(view =>
-        <button type="button" key={view} aria-pressed={tab === view} onClick={() => setTab(view)}>{view}</button>)}</div>
+        <Button variant="ghost" type="button" key={view} aria-pressed={tab === view} onClick={() => setTab(view)}>{view}</Button>)}</div>
       {tab === 'Overview' ? <><h4>{site.name} overview</h4><p>Audience · {site.audience}</p><p>{site.strength}</p></>
         : tab === 'Palette' ? <ul className="fwp-ra-palette">{site.colors.map(color => <li key={color}><span style={{ backgroundColor: color }} />{color}</li>)}</ul>
           : <><p>Typography · {site.font}</p><p>Voice · {site.tone}</p></>}
-      <button type="button" onClick={() => saveFile('brand-notes.md', `# ${site.name}\n\n${site.claim}\n\nAudience: ${site.audience}\n\nColors: ${site.colors.join(', ')}\n\nVoice: ${site.tone}`, 'text/markdown')}>Download brand notes</button>
+      <Button variant="outline" type="button" onClick={() => saveFile('brand-notes.md', `# ${site.name}\n\n${site.claim}\n\nAudience: ${site.audience}\n\nColors: ${site.colors.join(', ')}\n\nVoice: ${site.tone}`, 'text/markdown')}>Download brand notes</Button>
     </section>
   </div></Artifact>
 }
@@ -37,10 +40,10 @@ export function CompetitorReport() {
     <label>Compare Seedworks with<select value={selected.name} onChange={event => setSelected(brands.find(item => item.name === event.target.value) ?? brands[1])}>
       {brands.slice(1).map(item => <option key={item.name}>{item.name}</option>)}</select></label>
     <div className="fwt-actions">{['Positioning', 'Offer', 'Opportunities'].map(tab =>
-      <button type="button" key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>)}</div>
+      <Button variant="ghost" type="button" key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</Button>)}</div>
     <div className="fwt-split" aria-label="Compared brands">{[baseline, selected].map((item, index) =>
       <article className="fwt-box" key={item.name}><h4>{item.name}</h4><p>{lines[index]}</p><small>{item.audience}</small></article>)}</div>
-    <button type="button" onClick={() => saveFile('competitor-review.md', `# ${baseline.name} and ${selected.name}\n\n## ${view}\n\n- ${baseline.name}: ${lines[0]}\n- ${selected.name}: ${lines[1]}`, 'text/markdown')}>Download comparison</button>
+    <Button variant="outline" type="button" onClick={() => saveFile('competitor-review.md', `# ${baseline.name} and ${selected.name}\n\n## ${view}\n\n- ${baseline.name}: ${lines[0]}\n- ${selected.name}: ${lines[1]}`, 'text/markdown')}>Download comparison</Button>
   </Artifact>
 }
 
@@ -63,12 +66,12 @@ export function DataAnalysis() {
       try { setData(parseTable(source, 'csv')); setError(''); setMessage('') }
       catch (error) { setError(error instanceof Error ? error.message : 'Check the CSV.') }
     }}>
-      <label>Dataset CSV<textarea rows={5} value={source} onChange={event => setSource(event.target.value)} /></label>
+      <label>Dataset CSV<Textarea rows={5} value={source} onChange={event => setSource(event.target.value)} /></label>
       <label>Upload a CSV<input type="file" accept=".csv,text/csv" onChange={async event => {
         const file = event.target.files?.[0]
         if (file) setSource(await file.text())
       }} /></label>
-      {error ? <p role="alert">{error}</p> : null}<button type="submit" className="fwt-primary">Load dataset</button>
+      {error ? <p role="alert">{error}</p> : null}<Button type="submit" className="fwt-primary">Load dataset</Button>
     </form>
     <section className="fwt-box" aria-label="Dataset analysis">
       <h4>{data.length - 1} observations · {data[0].length} columns</h4>
@@ -79,8 +82,8 @@ export function DataAnalysis() {
           <span>{data[index + 1][0]} · {value}</span><span aria-hidden="true"><i style={{ width: `${100 * Math.abs(value) / max}%` }} /></span>
         </li>)}</ul>
         <div className="fwt-actions">
-          <button type="button" onClick={() => setMessage(`Sum: ${total}`)}>Compute sum</button>
-          <button type="button" onClick={() => setMessage(`Mean: ${(total / values.length).toFixed(2)}`)}>Compute mean</button>
+          <Button variant="outline" type="button" onClick={() => setMessage(`Sum: ${total}`)}>Compute sum</Button>
+          <Button variant="outline" type="button" onClick={() => setMessage(`Mean: ${(total / values.length).toFixed(2)}`)}>Compute mean</Button>
         </div><p role="status">{message}</p>
       </>}
     </section>
@@ -120,9 +123,9 @@ export function PageAudit({ mode }: { mode: Audit }) {
   const score = findings && Math.round(100 * findings.filter(item => item.passed).length / findings.length)
   return <Artifact title={mode + ' page audit'}><div className="fwt-split">
     <form className="fwt-form" onSubmit={event => { event.preventDefault(); setFindings(checkMarkup(markup, mode)) }}>
-      <label>Sample HTML<textarea rows={7} value={markup} onChange={event => setMarkup(event.target.value)} /></label>
-      <div className="fwt-actions"><button type="button" onClick={() => setMarkup(completeMarkup)}>Load improved sample</button>
-        <button type="submit" className="fwt-primary" disabled={!markup.trim()}>Run local audit</button></div>
+      <label>Sample HTML<Textarea rows={7} value={markup} onChange={event => setMarkup(event.target.value)} /></label>
+      <div className="fwt-actions"><Button variant="outline" type="button" onClick={() => setMarkup(completeMarkup)}>Load improved sample</Button>
+        <Button type="submit" className="fwt-primary" disabled={!markup.trim()}>Run local audit</Button></div>
     </form>
     <section className="fwt-box" aria-label="Audit findings">{findings ? <>
       <output role="status">{score} / 100</output>
@@ -130,7 +133,7 @@ export function PageAudit({ mode }: { mode: Audit }) {
         <strong>{item.name}</strong> · {item.passed ? 'Pass' : 'Needs attention'}
         {!item.passed ? <p>{item.detail}</p> : null}
       </li>)}</ul>
-      <button type="button" onClick={() => saveFile(mode.toLowerCase() + '-audit.md', `# ${mode} audit\n\n${findings.map(item => `- ${item.name}: ${item.passed ? 'Pass' : item.detail}`).join('\n')}`, 'text/markdown')}>Download findings</button>
+      <Button variant="outline" type="button" onClick={() => saveFile(mode.toLowerCase() + '-audit.md', `# ${mode} audit\n\n${findings.map(item => `- ${item.name}: ${item.passed ? 'Pass' : item.detail}`).join('\n')}`, 'text/markdown')}>Download findings</Button>
     </> : <p>Run the audit to inspect individual checks.</p>}</section>
   </div></Artifact>
 }
@@ -157,8 +160,8 @@ export function CommunityValidation() {
           const next = event.target.checked
           setSelected(items => next ? [...items, group.name] : items.filter(item => item !== group.name))
         }} />{group.name}</label>)}
-      <label>Idea keywords<input value={query} onChange={event => setQuery(event.target.value)} /></label>
-      <button type="submit" className="fwt-primary" disabled={!query.trim() || !selected.length}>Compare discussions</button>
+      <label>Idea keywords<Input value={query} onChange={event => setQuery(event.target.value)} /></label>
+      <Button type="submit" className="fwt-primary" disabled={!query.trim() || !selected.length}>Compare discussions</Button>
     </form>
     <section className="fwt-box" aria-label="Discussion matches">{matches ? <>
       <h4>{matches.reduce((sum, item) => sum + item.topics.length, 0)} matching discussions</h4>
@@ -186,12 +189,12 @@ export function ReportPdf({ teardown = false }: { teardown?: boolean }) {
   return <Artifact title={teardown ? 'Landing-page report' : 'Brand kit report'}><div className="fwt-split fwp-ra-report">
     <form className="fwt-form" onSubmit={prepare}><label>Sample site<select value={site.name} onChange={event => setSite(brands.find(item => item.name === event.target.value) ?? brands[0])}>
       {brands.map(item => <option key={item.name}>{item.name}</option>)}</select></label>
-      {teardown ? <label>Reviewer focus<textarea rows={3} value={focus} onChange={event => setFocus(event.target.value)} /></label> : <p>{site.url}</p>}
-      <button type="submit" className="fwt-primary">Build PDF preview</button>
+      {teardown ? <label>Reviewer focus<Textarea rows={3} value={focus} onChange={event => setFocus(event.target.value)} /></label> : <p>{site.url}</p>}
+      <Button type="submit" className="fwt-primary">Build PDF preview</Button>
     </form>
     <section className="fwt-paper" aria-label="Report preview">{result ? <>
       <h4>{result.title}</h4>{result.sections.map(section => <div key={section.label}><strong>{section.label}</strong><p>{section.value}</p></div>)}
-      <button type="button" onClick={() => saveFile('fieldwork-report.pdf', pdf(result.title, result.sections.map(section => section.label + '\n' + section.value).join('\n\n')))}>Download PDF</button>
+      <Button variant="outline" type="button" onClick={() => saveFile('fieldwork-report.pdf', pdf(result.title, result.sections.map(section => section.label + '\n' + section.value).join('\n\n')))}>Download PDF</Button>
     </> : <p>Build the report to inspect its printable pages.</p>}</section>
   </div></Artifact>
 }

@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { applyEdit, completionFor, interpretInstruction, rewrites, rewriteText, type TextEdit, type TextRange } from './text'
 import { ActionRow, DiffReadout, TextField, useDraft, WritingDesk } from './ui'
@@ -120,30 +121,30 @@ function EditWorkbench({ inline }: { inline: boolean }) {
         <form className="writing-inline-form" onSubmit={event => { event.preventDefault(); if (prompt.trim()) proposeInstruction() }}>
           <TextField label="Edit instruction" rows={1} value={prompt}
             onChange={event => { setPrompt(event.target.value); setEdit(null); setNotice('') }} placeholder="Insert: Bring a headlamp."/>
-          {selection.trim() && <ActionRow>{rewrites.map(action => <button type="button" key={action} onClick={() => {
+          {selection.trim() && <ActionRow>{rewrites.map(action => <Button variant="outline" type="button" key={action} onClick={() => {
             setPrompt(action); showEdit(rewriteText(selection, action))
-          }}>{action}</button>)}</ActionRow>}
-          <button className="writing-primary" disabled={!prompt.trim()}>Preview edit</button>
+          }}>{action}</Button>)}</ActionRow>}
+          <Button type="submit" className="writing-primary" disabled={!prompt.trim()}>Preview edit</Button>
         </form> : <div role="toolbar" aria-label="Selection actions"><ActionRow>
-          {rewrites.map(action => <button type="button" key={action} disabled={!selection.trim()}
-            onMouseDown={e=>e.preventDefault()} onClick={() => showEdit(rewriteText(selection, action))}>{action}</button>)}
+          {rewrites.map(action => <Button variant="outline" type="button" key={action} disabled={!selection.trim()}
+            onMouseDown={e=>e.preventDefault()} onClick={() => showEdit(rewriteText(selection, action))}>{action}</Button>)}
         </ActionRow></div>}
       </div>
     </div>
     <p className="writing-note" id={hint}>{selection ? selection.length+' characters selected.' :
       inline ? 'Place the cursor to insert text or select a passage to replace.' : 'Select a passage to see editing actions.'}</p>
-    {!inline && <ActionRow><button type="button" onClick={selectOpening} disabled={!draft}>Select opening sentence</button></ActionRow>}
+    {!inline && <ActionRow><Button variant="outline" type="button" onClick={selectOpening} disabled={!draft}>Select opening sentence</Button></ActionRow>}
     {edit ? <div className="writing-stack">
       <DiffReadout before={edit.source} after={edit.replacement} />
-      <ActionRow><button className="writing-primary" type="button" onClick={apply}>Apply edit</button>
-        <button type="button" onClick={() => { setEdit(null); setNotice('Edit discarded.') }}>Discard edit</button></ActionRow>
+      <ActionRow><Button variant="outline" className="writing-primary" type="button" onClick={apply}>Apply edit</Button>
+        <Button variant="outline" type="button" onClick={() => { setEdit(null); setNotice('Edit discarded.') }}>Discard edit</Button></ActionRow>
     </div> : null}
-    <ActionRow><button type="button" disabled={!canUndo} onClick={() => {
+    <ActionRow><Button variant="outline" type="button" disabled={!canUndo} onClick={() => {
       undo()
       setRange(emptyRange)
       setEdit(null)
       setNotice('Edit undone.')
-    }}>Undo edit</button></ActionRow>
+    }}>Undo edit</Button></ActionRow>
     <p className="writing-note" role="status">{notice}</p>
   </WritingDesk>
 }
@@ -206,15 +207,15 @@ export function GhostCompletion() {
     </TextField>
     <p id={hint} className="writing-note">{suggestion ? `Suggested text: ${suggestion} Press Tab for all, Alt + Right for one word, or Escape to dismiss.` :
       'End the line with “We will ”, “Next steps: ” or “because ” to show a local completion.'}</p>
-    <ActionRow><button className="writing-primary" type="button" onClick={()=>accept()} disabled={!suggestion}>Accept suggestion</button>
-      <button type="button" onClick={()=>accept(true)} disabled={!suggestion}>Accept next word</button>
-      <button type="button" onClick={dismiss} disabled={!suggestion}>Dismiss suggestion</button>
-      <button type="button" disabled={!canUndo} onClick={() => {
+    <ActionRow><Button variant="outline" className="writing-primary" type="button" onClick={()=>accept()} disabled={!suggestion}>Accept suggestion</Button>
+      <Button variant="outline" type="button" onClick={()=>accept(true)} disabled={!suggestion}>Accept next word</Button>
+      <Button variant="outline" type="button" onClick={dismiss} disabled={!suggestion}>Dismiss suggestion</Button>
+      <Button variant="outline" type="button" disabled={!canUndo} onClick={() => {
         undo()
         setDismissed(false)
         setAtEnd(true)
         setNotice('Completion undone.')
-      }}>Undo completion</button></ActionRow>
+      }}>Undo completion</Button></ActionRow>
     <p className="writing-note" role="status">{notice}</p>
   </WritingDesk>
 }

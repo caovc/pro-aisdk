@@ -1,3 +1,6 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
 import { useEffect, useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { resolveInquiry, updateRun } from './model'
@@ -43,15 +46,15 @@ export function ChoiceInquiry() {
       </fieldset>
       {error ? <p role="alert" className="fwp-error">{error}</p> : null}
       <div className="fwp-actions">
-        <button type="submit" className="fwp-primary">Confirm location</button>
-        <button type="button" onClick={() => setInquiry(current => resolveInquiry(current, 'skip'))}>Cancel inquiry</button>
+        <Button type="submit" className="fwp-primary">Confirm location</Button>
+        <Button variant="outline" type="button" onClick={() => setInquiry(current => resolveInquiry(current, 'skip'))}>Cancel inquiry</Button>
       </div>
     </form> : <>
       <div className="fwp-result" role="status"><h4>{selected.length === 1 ? `Selected: ${selected[0].label}` : selected.length ? 'Locations to compare' : 'Inquiry cancelled'}</h4>
         {selected.length === 1 ? <p>{selected[0].next}</p> : selected.length ? <ul>{selected.map(option => <li key={option.id}><strong>{option.label}</strong> {option.next}</li>)}</ul>
           : <p>The plan is paused until someone chooses a location.</p>}
       </div>
-      <div className="fwp-actions"><button type="button" onClick={() => { setInquiry({ phase: 'waiting' }); setChoices([]); setError('') }}>Ask again</button></div>
+      <div className="fwp-actions"><Button variant="outline" type="button" onClick={() => { setInquiry({ phase: 'waiting' }); setChoices([]); setError('') }}>Ask again</Button></div>
     </>}
   </PlanningPanel>
 }
@@ -75,21 +78,21 @@ export function TextInquiry() {
     <details className="fwp-context"><summary>Why this question came up</summary><p>The draft notice needs pickup information that only the event organizers can confirm.</p></details>
     {inquiry.phase === 'waiting' ? <form className="fwp-stack" onSubmit={resume}>
       <label>What should visitors know before pickup?
-        <textarea value={response} rows={3} maxLength={220} aria-invalid={error} aria-describedby={hintId} onChange={event => { setResponse(event.target.value); setError(false) }} />
+        <Textarea value={response} rows={3} maxLength={220} aria-invalid={error} aria-describedby={hintId} onChange={event => { setResponse(event.target.value); setError(false) }} />
       </label>
       <p id={hintId} className="fwp-meta">Use 8–220 characters. Include any directions, accessibility details, or pickup limits.</p>
       {error ? <p role="alert" className="fwp-error">Enter at least 8 characters to continue.</p> : null}
-      <div className="fwp-actions"><button type="submit" className="fwp-primary">Use instructions</button>
-        <button type="button" onClick={() => setInquiry(current => resolveInquiry(current, 'skip'))}>Skip for now</button></div>
+      <div className="fwp-actions"><Button type="submit" className="fwp-primary">Use instructions</Button>
+        <Button variant="outline" type="button" onClick={() => setInquiry(current => resolveInquiry(current, 'skip'))}>Skip for now</Button></div>
     </form> : <>
       <div className="fwp-result" role="status"><h4>Pickup notice</h4>
         <p>Bring a labeled envelope to the seed exchange.</p>
         <p>{inquiry.phase === 'answered' ? inquiry.response : 'Ask a volunteer for pickup directions when you arrive.'}</p>
       </div>
-      <div className="fwp-actions"><button type="button" onClick={() => {
+      <div className="fwp-actions"><Button variant="outline" type="button" onClick={() => {
         setError(false)
         setInquiry({ phase: 'waiting' })
-      }}>{inquiry.phase === 'answered' ? 'Revise instructions' : 'Add instructions'}</button></div>
+      }}>{inquiry.phase === 'answered' ? 'Revise instructions' : 'Add instructions'}</Button></div>
     </>}
   </PlanningPanel>
 }
@@ -143,33 +146,33 @@ export function ReviewPlan() {
   return <PlanningPanel title="Plan review station" meta={run.phase === 'running' ? 'Executing locally' : 'Human approval'}>
     {steps.length === 0 ? <form className="fwp-stack" onSubmit={draft}>
       <div className="fwp-actions" role="group" aria-label="Starter prompts">{goalExamples.map(example =>
-        <button type="button" key={example} onClick={() => setGoal(example)}>{example}</button>
+        <Button variant="outline" type="button" key={example} onClick={() => setGoal(example)}>{example}</Button>
       )}</div>
-      <label>Objective<input value={goal} maxLength={95} onChange={event => setGoal(event.target.value)} /></label>
+      <label>Objective<Input value={goal} maxLength={95} onChange={event => setGoal(event.target.value)} /></label>
       <label>Constraint <span className="fwp-meta">Optional</span>
-        <input value={constraint} maxLength={85} placeholder="e.g. Finish setup before 10 am" onChange={event => setConstraint(event.target.value)} />
+        <Input value={constraint} maxLength={85} placeholder="e.g. Finish setup before 10 am" onChange={event => setConstraint(event.target.value)} />
       </label>
-      <div className="fwp-actions"><button type="submit" className="fwp-primary">Draft plan</button></div>
+      <div className="fwp-actions"><Button type="submit" className="fwp-primary">Draft plan</Button></div>
     </form> : <>
       <h4>{draftGoal}</h4>
       <ol className="fwp-list">{steps.map((step, index) => <li key={index}>
         {inReview ? <label>Review step {index + 1}
-          <textarea rows={2} maxLength={240} value={step} onChange={event => setSteps(items => items.map((item, position) => position === index ? event.target.value : item))} />
+          <Textarea rows={2} maxLength={240} value={step} onChange={event => setSteps(items => items.map((item, position) => position === index ? event.target.value : item))} />
         </label> : <div className="fwp-row"><span>{step}</span><span className="fwp-phase" data-phase={index < run.finished ? 'Done' : index === run.finished && run.phase === 'running' ? 'Running' : 'Queued'}>
           {index < run.finished ? 'Done' : index === run.finished && run.phase === 'running' ? 'Running' : 'Waiting'}
         </span></div>}
       </li>)}</ol>
       {inReview ? <div className="fwp-actions">
-        <button type="button" className="fwp-primary" onClick={approve}>Approve and run</button>
-        <button type="button" onClick={() => { setSteps([]); setMessage('Draft discarded.') }}>Discard draft</button>
+        <Button variant="outline" type="button" className="fwp-primary" onClick={approve}>Approve and run</Button>
+        <Button variant="outline" type="button" onClick={() => { setSteps([]); setMessage('Draft discarded.') }}>Discard draft</Button>
       </div> : <div className="fwp-stack">
         <progress aria-label="Approved plan progress" max={steps.length} value={run.finished} />
         <p>{run.finished} of {steps.length} steps processed</p>
         <div className="fwp-actions">
-          {run.phase === 'running' ? <button type="button" onClick={() => { setRun(current => updateRun(current, 'cancel', steps)); setMessage('Run cancelled. Completed steps are retained.') }}>Cancel run</button> : null}
-          {run.phase === 'cancelled' ? <button type="button" className="fwp-primary" onClick={() => { setRun(current => updateRun(current, 'retry', steps)); setMessage('Run resumed.') }}>Resume run</button> : null}
-          {run.phase !== 'running' ? <button type="button" onClick={() => { setRun(initialRun); setMessage('Edit the plan and approve it again to start a new run.') }}>Revise plan</button> : null}
-          {run.phase === 'complete' ? <button type="button" onClick={() => savePlanMarkdown(draftGoal, steps.map(title => ({ title, done: true })))}>Download handoff</button> : null}
+          {run.phase === 'running' ? <Button variant="outline" type="button" onClick={() => { setRun(current => updateRun(current, 'cancel', steps)); setMessage('Run cancelled. Completed steps are retained.') }}>Cancel run</Button> : null}
+          {run.phase === 'cancelled' ? <Button variant="outline" type="button" className="fwp-primary" onClick={() => { setRun(current => updateRun(current, 'retry', steps)); setMessage('Run resumed.') }}>Resume run</Button> : null}
+          {run.phase !== 'running' ? <Button variant="outline" type="button" onClick={() => { setRun(initialRun); setMessage('Edit the plan and approve it again to start a new run.') }}>Revise plan</Button> : null}
+          {run.phase === 'complete' ? <Button variant="outline" type="button" onClick={() => savePlanMarkdown(draftGoal, steps.map(title => ({ title, done: true })))}>Download handoff</Button> : null}
         </div>
       </div>}
     </>}

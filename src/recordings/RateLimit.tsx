@@ -1,3 +1,5 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Notebook } from '../observability/surface'
 import { consume, providerLimits, quotaAt, type Provider, type UsageEvent } from './records'
@@ -17,10 +19,10 @@ export function RateLimit() {
       const limit=providerLimits[name]
       return <tr key={name}><th>{name}</th>{(['requests','tokens'] as const).map(k=><td key={k}>{used[k]} / {limit[k]}<progress aria-label={name+' '+k} max={limit[k]} value={used[k]}/></td>)}</tr>
     })}</tbody></table>
-    <label>Tokens per request<input type="number" min="1" step="1" value={tokens} onChange={e=>setTokens(e.target.value)}/></label>
-    <div className="fwo-actions"><button onClick={()=>{
+    <label>Tokens per request<Input type="number" min="1" step="1" value={tokens} onChange={e=>setTokens(e.target.value)}/></label>
+    <div className="fwo-actions"><Button variant="outline" onClick={()=>{
       const next = consume(events,provider,now,Number(tokens));setEvents(next.events);setMessage(next.message)
-    }}>Send sample request</button><button onClick={()=>{setNow(n=>n+30);setMessage('Advanced the quota clock by 30 seconds.')}}>Advance 30 seconds</button></div>
+    }}>Send sample request</Button><Button variant="outline" onClick={()=>{setNow(n=>n+30);setMessage('Advanced the quota clock by 30 seconds.')}}>Advance 30 seconds</Button></div>
     <p role="status">{message || 'Each provider has its own rolling 60-second window.'}</p>
   </Notebook>
 }

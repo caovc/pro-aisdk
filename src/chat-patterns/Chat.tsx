@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import {useChat} from '@ai-sdk/react'
 import {isToolUIPart, type UIMessage} from 'ai'
 import {useEffect, useState} from 'react'
@@ -18,8 +20,8 @@ function CitedText({value,links}:{value:string;links:Source[]}){
  const excerpt=Object.values(sources).find(ref=>ref.url===source?.url)?.excerpt
  return <div className="cp-citation"><p>{value.split(/(\[\d+\])/g).map((segment,i)=>{
    const id=segment.match(/^\[(\d+)\]$/)?.[1]
-   return id && links.some(link=>link.id===id) ? <button key={i} aria-label={'Open citation '+id} aria-pressed={selected===id}
-     onClick={()=>setSelected(selected===id ? '' : id)}>{id}</button> : segment
+   return id && links.some(link=>link.id===id) ? <Button variant="ghost" key={i} aria-label={'Open citation '+id} aria-pressed={selected===id}
+     onClick={()=>setSelected(selected===id ? '' : id)}>{id}</Button> : segment
  })}</p>{source && <aside aria-label="Source excerpt"><strong>{source.title}</strong><p>{excerpt}</p>
  <a href={source.url} target="_blank" rel="noreferrer">Read source ↗</a></aside>}</div>
 }
@@ -59,24 +61,24 @@ export function PatternChat({profile}:{profile:Profile}){
   setDraft('')
   void sendMessage({text:text.trim()})
  }
- if(profile==='widget'&&collapsed)return <div className="cp-widget-launch"><button onClick={()=>setCollapsed(false)}>Open studio support</button></div>
+ if(profile==='widget'&&collapsed)return <div className="cp-widget-launch"><Button variant="outline" onClick={()=>setCollapsed(false)}>Open studio support</Button></div>
  return <section className={'cp-shell cp-view-'+profile}>
   <header><div><h3>{config.title}</h3><small>{profile==='market'?'Local SDK fixture · illustrative figures':'Local SDK fixture'}</small></div>
-    {profile==='widget'&&<button type="button" onClick={()=>setCollapsed(true)} aria-label="Minimize support chat">−</button>}
+    {profile==='widget'&&<Button variant="ghost" type="button" onClick={()=>setCollapsed(true)} aria-label="Minimize support chat">−</Button>}
   </header>
   {!messages.length&&<div className="cp-welcome"><p>{config.description}</p></div>}
-  <div className="cp-presets">{config.presets.map(text=><button key={text} disabled={busy} onClick={()=>submit(text)}>{text}</button>)}</div>
+  <div className="cp-presets">{config.presets.map(text=><Button variant="outline" key={text} disabled={busy} onClick={()=>submit(text)}>{text}</Button>)}</div>
   {!!messages.length&&<div className="cp-log" aria-label="Conversation">{messages.map((item,i)=><Message key={item.id} item={item} profile={profile}
     prompt={messages[i-1]?.parts.flatMap(part=>part.type==='text'?[part.text]:[]).join(' ')||''}/>)}</div>}
   {error&&<p role="alert">{error.message}</p>}
   <form className="cp-compose" onSubmit={event=>{event.preventDefault();submit(draft)}}>
-    <label><span className="cp-visually-hidden">Message</span><textarea value={draft} maxLength={1500} rows={2} onChange={e=>setDraft(e.target.value)} placeholder={
+    <label><span className="cp-visually-hidden">Message</span><Textarea value={draft} maxLength={1500} rows={2} onChange={e=>setDraft(e.target.value)} placeholder={
       profile==='market'?'Name a market to analyze…':profile==='tool'?'Request a station reading…':'Write a question…'}
       onKeyDown={e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.nativeEvent.isComposing){e.preventDefault();submit(draft)}}}/></label>
     <div><small role="status">{busy?'Streaming…':messages.length?'Ready':'Ready for a request'}</small>
-      {busy?<button key="stop" type="button" onClick={e=>{e.preventDefault();void stop()}}>Stop</button>
-       :<button key="send" type="submit" disabled={!draft.trim()}>Send</button>}</div>
+      {busy?<Button variant="outline" key="stop" type="button" onClick={e=>{e.preventDefault();void stop()}}>Stop</Button>
+       :<Button key="send" type="submit" disabled={!draft.trim()}>Send</Button>}</div>
   </form>
-  {profile==='widget'&&messages.length>0&&!busy&&<button className="cp-clear" type="button" onClick={()=>setMessages([])}>Start a new conversation</button>}
+  {profile==='widget'&&messages.length>0&&!busy&&<Button variant="outline" className="cp-clear" type="button" onClick={()=>setMessages([])}>Start a new conversation</Button>}
  </section>
 }

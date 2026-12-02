@@ -1,3 +1,5 @@
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
+import { Button } from '../ui/button'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
@@ -31,17 +33,17 @@ export function usePipeline(planned: StageResult[] = []) {
 }
 
 export function WorkflowPanel({ title, status, children }: { title: string; status: string; children: ReactNode }) {
-  return <section className="fwa-panel" aria-label={title}>
-    <header className="fwa-head"><h3>{title}</h3><p role="status">{status}</p></header>
-    <div className="fwa-content">{children}</div>
-  </section>
+  return <Card asChild><section className="fwa-panel" aria-label={title}>
+    <CardHeader asChild><header className="fwa-head"><CardTitle asChild><h3>{title}</h3></CardTitle><p role="status">{status}</p></header></CardHeader>
+    <CardContent className="fwa-content">{children}</CardContent>
+  </section></Card>
 }
 
 export function PipelineControls({ flow }: { flow: ReturnType<typeof usePipeline> }) {
   return <div className="fwa-actions">
-    {flow.phase === 'running' ? <button type="button" onClick={() => flow.setPhase('paused')}>Pause</button> : null}
-    {flow.phase === 'paused' ? <button type="button" className="fwa-primary" onClick={() => flow.setPhase('running')}>Resume</button> : null}
-    {flow.phase === 'running' || flow.phase === 'paused' ? <button type="button" onClick={() => flow.setPhase('cancelled')}>Cancel</button> : null}
+    {flow.phase === 'running' ? <Button variant="outline" type="button" onClick={() => flow.setPhase('paused')}>Pause</Button> : null}
+    {flow.phase === 'paused' ? <Button variant="outline" type="button" className="fwa-primary" onClick={() => flow.setPhase('running')}>Resume</Button> : null}
+    {flow.phase === 'running' || flow.phase === 'paused' ? <Button variant="outline" type="button" onClick={() => flow.setPhase('cancelled')}>Cancel</Button> : null}
   </div>
 }
 

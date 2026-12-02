@@ -1,3 +1,6 @@
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { PipelineControls, StageTimeline, usePipeline, WorkflowPanel } from './pipeline'
@@ -40,12 +43,12 @@ export function UrlAnalysis() {
 
   return <WorkflowPanel title="Website brief" status={flow.phase === 'idle' ? 'Ready for a URL' : `Analysis ${flow.phase}`}>
     <form className="fwa-form" onSubmit={analyze}>
-      <label>Website URL<input value={input} maxLength={260} inputMode="url" disabled={busy} onChange={event => setInput(event.target.value)} /></label>
+      <label>Website URL<Input value={input} maxLength={260} inputMode="url" disabled={busy} onChange={event => setInput(event.target.value)} /></label>
       <div className="fwa-actions" role="group" aria-label="Bundled sites">{siteSamples.map(site =>
-        <button key={site.url} type="button" disabled={busy} onClick={() => setInput(site.url)}>{site.title}</button>
+        <Button variant="outline" key={site.url} type="button" disabled={busy} onClick={() => setInput(site.url)}>{site.title}</Button>
       )}</div>
       {error ? <p role="alert" className="fwa-error">{error}</p> : null}
-      <div className="fwa-actions"><button className="fwa-primary" disabled={busy || !input.trim()}>Start analysis</button></div>
+      <div className="fwa-actions"><Button type="submit" className="fwa-primary" disabled={busy || !input.trim()}>Start analysis</Button></div>
     </form>
     {flow.stages.length ? <StageTimeline flow={flow} label="Website analysis stages" /> : null}
     <PipelineControls flow={flow} />
@@ -99,16 +102,16 @@ export function ResearchChain() {
 
   return <WorkflowPanel title="Notebook research chain" status={flow.phase === 'idle' ? 'Ready for a question' : `Research ${flow.phase}`}>
     <form className="fwa-form" onSubmit={run}>
-      <label>Research question<textarea rows={2} value={query} maxLength={250} disabled={busy} onChange={event => setQuery(event.target.value)} /></label>
+      <label>Research question<Textarea rows={2} value={query} maxLength={250} disabled={busy} onChange={event => setQuery(event.target.value)} /></label>
       <div className="fwa-actions" role="group" aria-label="Research prompts">{suggestedQueries.map(prompt =>
-        <button type="button" key={prompt} disabled={busy} onClick={() => setQuery(prompt)}>{prompt}</button>
+        <Button variant="outline" type="button" key={prompt} disabled={busy} onClick={() => setQuery(prompt)}>{prompt}</Button>
       )}</div>
       <details className="fwa-details"><summary>Research settings</summary>
         <label>Maximum sources<select value={sourceLimit} disabled={busy} onChange={event => setSourceLimit(Number(event.target.value))}>
           {[1, 2, 3].map(value => <option key={value}>{value}</option>)}
         </select></label>
       </details>
-      <div className="fwa-actions"><button className="fwa-primary" disabled={busy || !query.trim()}>Start research</button></div>
+      <div className="fwa-actions"><Button type="submit" className="fwa-primary" disabled={busy || !query.trim()}>Start research</Button></div>
     </form>
     {flow.stages.length ? <StageTimeline flow={flow} label="Research chain" /> : null}
     <PipelineControls flow={flow} />

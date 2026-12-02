@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import {
   detectDelimiter,
@@ -79,7 +80,7 @@ export function FormatWorkbench() {
           <h2>Input</h2>
           <div className="art-toolbar" role="group" aria-label="Source mode">
             {['Tabular', 'JSON'].map((v, i) => (
-              <button
+              <Button variant="ghost"
                 key={v}
                 aria-pressed={i === Number(json)}
                 onClick={() => {
@@ -90,7 +91,7 @@ export function FormatWorkbench() {
                 }}
               >
                 {v}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="art-format-controls">
@@ -126,9 +127,9 @@ export function FormatWorkbench() {
           </small>
           <div className="art-toolbar" role="group" aria-label="Write as">
             {formats.map((format) => (
-              <button key={format} aria-pressed={format === target} onClick={() => setTarget(format)}>
+              <Button variant="ghost" key={format} aria-pressed={format === target} onClick={() => setTarget(format)}>
                 {format.toUpperCase()}
-              </button>
+              </Button>
             ))}
           </div>
           {error ? (
