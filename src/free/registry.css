@@ -1,5 +1,5 @@
 .registry-example {min-width:0;overflow-wrap:anywhere;font-family:inherit;}
-.registry-example pre {overflow:auto;max-width:100%;max-height:24rem;background:var(--surface-subtle,#f7f7f9);color:var(--ink,#17181b);border:1px solid var(--line,#e4e5e7);padding:1rem;border-radius:8px;font: .8rem/1.55 ui-monospace,monospace;white-space:pre;overflow-wrap:normal;}
+.registry-files pre {overflow:auto;max-width:100%;max-height:24rem;background:var(--surface-subtle,#f7f7f9);color:var(--ink,#17181b);border:1px solid var(--line,#e4e5e7);padding:1rem;border-radius:8px;font: .8rem/1.55 ui-monospace,monospace;white-space:pre;overflow-wrap:normal;}
 .registry-example summary {cursor:pointer;font-weight:600;}
 .reg-links {display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0;}
 .registry-example small {display:block;color:var(--muted,#5f6269);}

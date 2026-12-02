@@ -17,6 +17,7 @@
   --free-background: #fff; --free-foreground: #202123; --free-muted-ink: #68696d; --free-soft: #f1f1f2; --free-line: #dedee0;
   --background: var(--free-background); --foreground: var(--free-foreground); --card: white; --muted: var(--free-soft);
   --muted-foreground: var(--free-muted-ink); --border: var(--free-line);
+  background: #f7f7f8; border-radius: 12px; padding: 22px clamp(8px, 2vw, 24px);
   color: var(--free-foreground); min-height: 310px; display: grid; justify-items: center; align-content: center; gap: 15px;
 }
 .registry-stage button { color: inherit; }
@@ -32,8 +33,15 @@
 .registry-suggestions ul { list-style: none; padding-inline-start: 0; }
 .registry-stage [data-slot] button { border: 0; }
 .registry-chat { display: flex; flex-direction: column; gap: 12px; }
-.registry-chat [data-slot="chat-thread"] { height: 320px; }
+.registry-chat [data-slot="chat-thread"] { flex: none; height: clamp(300px, 42vh, 440px); }
 .registry-chat form { display: flex; gap: 8px; background: #f3f3f4; border-radius: 18px; padding: 5px; }
 .registry-chat form input { width: 0; flex: 1; border: 0; background: none; padding-inline: 10px; font-size: 13px; }
 .registry-chat form button { border: 0; border-radius: 15px; background: white; padding: 5px 12px; }
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+.registry-options { width: min(100%,550px); color: var(--free-muted-ink); font-size: 12px; }
+.registry-options summary { width: fit-content; }
+.registry-options[open] summary { margin-bottom: 10px; }
+.registry-options textarea { display: block; width: 100%; min-height: 9rem; margin-bottom: 8px; font: 13px/1.5 ui-monospace, monospace; }
+.registry-options label { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; }
+.registry-tool { border: 0; background: transparent; padding: 0; }
+.registry-chat .registry-copy { width: 28px; height: 28px; color: var(--free-muted-ink); background: transparent; border: 0; padding: 6px; }

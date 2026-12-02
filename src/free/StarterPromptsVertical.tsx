@@ -28,7 +28,7 @@ Adapted for Fieldwork. Source: https://www.aisdkagents.com/r/styles/new-york-v4/
 import { useState } from "react";
 import type { CSSProperties } from "react";
 
-const cn = (...classes: (string | undefined)[]) => classes.filter(Boolean).join(" ");
+import { cn } from "./licensed/classes";
 
 export interface StarterPrompt {
   id: string;
