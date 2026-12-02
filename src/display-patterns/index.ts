@@ -1,8 +1,11 @@
 import type { DemoEntry } from '../catalog-types'
-import { KnowledgeGraph, PdfViewer, ReadAloud, ResearchReport } from './Answers'
+import { ReadAloud, ResearchReport } from './Answers'
+import { PdfViewer } from './PdfViewer'
+import { KnowledgeGraph } from './KnowledgeGraph'
 import { ImageComposer, StudioComposer, VoiceDictation, VoiceSession } from './Composer'
 import { LineItems, ArtifactPanel, LivePreview, DataTableResult, ChartResult } from './Results'
-import { MapItinerary, RecipeTool, TextTool, EmailTool, ImageSearchTool } from './Tools'
+import { RecipeTool, TextTool, EmailTool, ImageSearchTool } from './Tools'
+import { MapItinerary } from './MapItinerary'
 import { CommitHistory, TerminalResult } from './Code'
 import { Bento, FeatureCode, FeatureGrid, IntegrationCircle, IntegrationList, ModelCards, ModelTable, RoiCalculator } from './Marketing'
 

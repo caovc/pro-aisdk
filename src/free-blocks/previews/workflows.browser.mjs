@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { setTimeout } from 'node:timers/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
@@ -29,6 +30,76 @@ try {
   const trace = panel => panel.locator('.fwk-trace li').evaluateAll(rows => rows.map(row =>
     [row.querySelector('strong')?.textContent, row.querySelector('span')?.textContent].join(':'),
   ))
+
+  async function checkCanvas(page, slug, mobile = false) {
+    const panel = await open(slug, page)
+    const canvas = panel.getByRole('region', { name: 'Workflow topology' })
+    const controls = canvas.getByRole('group', { name: 'Canvas controls' })
+    const action = name => controls.getByRole('button', { name, exact: true })
+    const viewport = canvas.locator('.fwk-canvas-viewport')
+    const diagram = canvas.locator('.fwk-diagram')
+    const activate = name => mobile ? action(name).tap() : action(name).click()
+    const width = () => diagram.evaluate(element => element.getBoundingClientRect().width)
+    await canvas.getByText('100%', { exact: true }).waitFor()
+    const initialWidth = await width()
+    await activate('Zoom in')
+    await canvas.getByText('125%', { exact: true }).waitFor()
+    assert.ok(await width() > initialWidth * 1.2, slug + ' zoom increases visible diagram size')
+    assert.ok(await viewport.evaluate(element => element.scrollWidth > element.clientWidth))
+
+    await viewport.scrollIntoViewIfNeeded()
+    const box = await viewport.boundingBox()
+    const x = box.x + 100
+    const y = box.y + (mobile ? Math.min(box.height / 2, 100) : 5)
+    if (mobile) {
+      const session = await page.context().newCDPSession(page)
+      try {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+        for (const delta of [15, 30, 55, 75]) {
+          await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - delta, y }] })
+          await setTimeout(35)
+        }
+        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await page.waitForFunction(() => document.querySelector('.fwk-canvas-viewport').scrollLeft > 20)
+      } finally {
+        await session.detach()
+      }
+    } else {
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x - 55, y, { steps: 4 })
+      await page.mouse.up()
+      assert.ok(await viewport.evaluate(element => element.scrollLeft > 30), slug + ' background drag pans')
+      await viewport.focus()
+      await page.keyboard.press('ArrowLeft')
+      await page.waitForFunction(() => document.querySelector('.fwk-canvas-viewport').scrollLeft < 50)
+    }
+
+    await activate('Lock view')
+    assert.equal(await action('Lock view').getAttribute('aria-pressed'), 'true')
+    for (const name of ['Zoom in', 'Zoom out', 'Fit view']) assert.ok(await action(name).isDisabled(), slug + ' locks ' + name)
+    assert.ok(await viewport.evaluate(element => element.inert && getComputedStyle(element).overflow === 'hidden'))
+    assert.ok(await viewport.locator('.fwk-node').first().evaluate(node => {
+      node.focus()
+      return document.activeElement !== node
+    }), slug + ' lock keeps the diagram out of the focus order')
+    assert.ok(await actions(panel, 'Run workflow').isEnabled())
+    await activate('Lock view')
+    assert.equal(await action('Lock view').getAttribute('aria-pressed'), 'false')
+    await activate('Zoom out')
+    await canvas.getByText('100%', { exact: true }).waitFor()
+    await activate('Zoom in')
+    await activate('Fit view')
+    const fitted = await viewport.evaluate(element => ({
+      fits: element.scrollWidth <= element.clientWidth + 1 && element.scrollHeight <= element.clientHeight + 1,
+      x: element.scrollLeft, y: element.scrollTop,
+    }))
+    assert.deepEqual(fitted, { fits: true, x: 0, y: 0 }, slug + ' fits and resets the viewport')
+    assert.ok(await width() <= initialWidth + 1)
+    assert.ok(await canvas.getByRole('button', { name: /^Accept input/ }).isEnabled())
+  }
+
+  for (const slug of slugs) await checkCanvas(desktop, slug)
 
   let sample = await open('evaluator-workflow')
   await sample.getByLabel('Target language').selectOption('fr')
@@ -83,10 +154,12 @@ try {
   assert.match(await result(sample).innerText(), /Include when it happened and what you already tried/)
 
   sample = await open('sequential-worfklow')
+  await actions(sample, 'Lock view').click()
   await run(sample)
   await sample.getByRole('status').getByText('Workflow running', { exact: true }).waitFor()
   await actions(sample, 'Stop workflow').click()
   await message(sample, 'Workflow stopped').waitFor()
+  await actions(sample, 'Lock view').click()
   assert.equal(await stage(sample, 'Accept input').getAttribute('data-state'), 'stopped')
   assert.equal(await result(sample).count(), 0)
   await rerun(sample)
@@ -99,9 +172,10 @@ try {
   assert.equal(await stage(sample, 'Revise the notice').getAttribute('data-state'), 'skipped')
 
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  mobile.setDefaultTimeout(8000)
   mobile.on('pageerror', error => errors.push(error.message))
   for (const slug of slugs) {
-    await open(slug, mobile)
+    await checkCanvas(mobile, slug, true)
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), slug + ' fits on mobile')
   }
   assert.deepEqual(errors, [])

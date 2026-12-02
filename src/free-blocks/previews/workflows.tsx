@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { patterns, translationExamples } from './workflow-model'
 import type { Pattern, StageEvent, WorkflowNode } from './workflow-model'
+import { WorkflowCanvas } from './workflows-canvas'
 import './workflows.css'
 
 const labels = { running: 'Running', done: 'Complete', skipped: 'Skipped', stopped: 'Stopped' }
@@ -54,9 +55,7 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
   const inspectedEvents = events.filter(item => item.node === selected && item.detail)
   const output = latest.get('finish')?.detail
   const isEvaluator = slug === 'wdk-workflows-evaluator-workflow'
-  const isOrchestrator = slug === 'wdk-workflows-orchestrator-worfklow'
   const isSequential = slug === 'wdk-workflows-sequential-worfklow'
-  const diagramFirst = isEvaluator || isOrchestrator
 
   useEffect(() => () => controller.current?.abort(), [])
 
@@ -98,27 +97,7 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
     setPhase('stopped')
   }
 
-  const diagram = <div className="fwk-canvas" aria-label="Workflow topology"
-    data-topology={isEvaluator ? 'evaluator' : isOrchestrator ? 'orchestrator' : undefined}>
-    {pattern.loop ? <div className="fwk-loop">
-      <span>{pattern.loop.title}</span>
-      <Stage node={pattern.loop.node} state={latest.get(pattern.loop.node.id)?.state} selected={selected === pattern.loop.node.id} onSelect={setSelected} />
-      {isEvaluator && <span className="fwk-loop-direction">From quality gate · back to evaluation</span>}
-    </div> : null}
-    <ol className="fwk-graph" style={{ '--lanes': pattern.lanes.length } as React.CSSProperties}>
-      {pattern.lanes.map((lane, index) => <li key={lane.title} className="fwk-lane" data-grouped={lane.nodes.length > 1}>
-        {lane.nodes.length > 1 ? <h4>{lane.title}</h4> : null}
-        <div className="fwk-nodes">
-          {isOrchestrator && lane.nodes.length > 1 && <span className="fwk-worker-links" aria-hidden="true" />}
-          {lane.nodes.map(node => <Stage key={node.id}
-            node={node} state={latest.get(node.id)?.state} selected={selected === node.id} onSelect={setSelected} />)}
-        </div>
-        {index + 1 < pattern.lanes.length ? <span className="fwk-edge" aria-hidden="true">→</span> : null}
-      </li>)}
-    </ol>
-  </div>
-
-  return <section className="fwk-preview" aria-labelledby={id + '-title'} data-diagram-first={diagramFirst}>
+  return <section className="fwk-preview" aria-labelledby={id + '-title'}>
     <header className="fwk-title">
       <div><h3 id={id + '-title'}>{pattern.title}</h3><p>{pattern.description}</p></div>
       <p className="fwk-run-state" role="status">
@@ -126,7 +105,24 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
       </p>
     </header>
 
-    {diagramFirst && diagram}
+    <WorkflowCanvas topology={pattern.loop ? 'loop' : 'branch'}>
+      {pattern.loop && <div className="fwk-loop">
+        <span>{pattern.loop.title}</span>
+        <Stage node={pattern.loop.node} state={latest.get(pattern.loop.node.id)?.state} selected={selected === pattern.loop.node.id} onSelect={setSelected} />
+        <span className="fwk-loop-direction">{isEvaluator ? 'From quality gate · back to evaluation' : 'From quality gate · back to inspection'}</span>
+      </div>}
+      <ol className="fwk-graph" style={{ '--lanes': pattern.lanes.length } as React.CSSProperties}>
+        {pattern.lanes.map((lane, index) => <li key={lane.title} className="fwk-lane" data-grouped={lane.nodes.length > 1}>
+          {lane.nodes.length > 1 && <h4>{lane.title}</h4>}
+          <div className="fwk-nodes">
+            {lane.nodes.length > 1 && <span className="fwk-worker-links" aria-hidden="true" />}
+            {lane.nodes.map(node => <Stage key={node.id}
+              node={node} state={latest.get(node.id)?.state} selected={selected === node.id} onSelect={setSelected} />)}
+          </div>
+          {index + 1 < pattern.lanes.length && <span className="fwk-edge" aria-hidden="true">→</span>}
+        </li>)}
+      </ol>
+    </WorkflowCanvas>
     <form className="fwk-input" onSubmit={run}>
       {isEvaluator ? <div className="fwk-form-row">
         <label htmlFor={id + '-input'}>{pattern.inputLabel}</label>
@@ -154,7 +150,6 @@ function WorkflowSurface({ pattern, slug }: { pattern: Pattern; slug: string }) 
           : <button key="start" type="submit" className="fwk-primary" disabled={!input.trim()}>{phase === 'idle' ? 'Run workflow' : 'Run again'}</button>}
       </div>
     </form>
-    {!diagramFirst && diagram}
 
     {inspection ? <section className="fwk-inspector" aria-label="Step details">
       <h4>{inspection.title}</h4>

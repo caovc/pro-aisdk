@@ -1,0 +1,64 @@
+.fwd-real-pdf .fwd-pdf-file { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.fwd-real-pdf .fwd-pdf-file > strong { font-size: 14px; }
+.fwd-real-pdf .fwd-pdf-layout { grid-template-columns: minmax(72px,90px) minmax(0,1fr); }
+.fwd-real-pdf .fwd-pdf-pages { display: grid; justify-items: start; align-content: start; }
+.fwd-real-pdf .fwd-pdf-pages button { width: 100%; text-align: center; justify-items: center; padding: 5px; font-size: 11px; }
+.fwd-real-pdf .fwd-pdf-pages canvas { display: block; max-width: 100%; height: auto !important; border: 1px solid var(--fwi-line); }
+.fwd-pdf-viewport { background: #eaeaf0; border: 1px solid var(--fwi-line); border-radius: 8px; min-width: 0; min-height: 200px; max-height: 495px; overflow: auto; padding: 10px; }
+.fwd-pdf-sheet { position: relative; width: max-content; max-width: none; margin-inline: auto; box-shadow: 0 1px 5px #20233732; }
+.fwd-pdf-sheet canvas { display: block; background: white; }
+.fwd-pdf-highlight { position: absolute; background: #ffd26753; border: 1px solid #b57318b0; z-index: 1; transform-origin: left top; pointer-events: none; }
+.fwd-pdf-text { font-size: 13px; margin-top: 10px; }
+.fwd-pdf-text > summary { cursor: pointer; font-weight: 650; }
+.fwd-pdf-text p { margin: .35rem 0; }
+.fwd-pdf-text mark { background: #fff0bc; }
+@media (max-width: 540px) {
+  .fwd-real-pdf .fwd-pdf-layout { grid-template-columns: minmax(0,1fr); }
+  .fwd-real-pdf .fwd-pdf-pages { grid-template-columns: repeat(auto-fit,minmax(66px,1fr)); }
+  .fwd-real-pdf .fwd-pdf-pages button { gap: 4px; }
+  .fwd-pdf-viewport { max-height: 400px; }
+}
+.fwd-linked-graph [data-kind=Route] { --node-color: #35649a; }
+.fwd-linked-graph [data-kind=Equipment] { --node-color: #8e548e; }
+.fwd-linked-graph [data-kind=Place] { --node-color: #277956; }
+.fwd-linked-graph [data-kind=Team] { --node-color: #b45533; }
+.fwd-linked-graph [data-kind=Document] { --node-color: #94651b; }
+.fwd-linked-graph .fwd-graph-canvas { background: radial-gradient(circle at 32% 18%, #edf2fc, #ebedf4 65%); }
+.fwd-linked-graph .fwd-graph-map .fwd-node {
+  --dot: var(--node-color,#486195);
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+}
+.fwd-linked-graph .fwd-node::before { content: ''; width: 13px; height: 13px; border-radius: 50%; background: var(--dot); border: 1px solid white; }
+.fwd-linked-graph .fwd-graph-map .fwd-node[aria-pressed=true] { border-color: var(--dot); background: #f7faf8; z-index: 2; }
+.fwd-linked-graph .fwd-node:hover,.fwd-linked-graph .fwd-node:focus-visible { z-index: 3; }
+.fwd-linked-graph .fwd-node span { position: absolute; top: calc(100% - 3px); padding: 2px 5px; border-radius: 4px; background: #fcfcff; color: #282c40; opacity: 0; pointer-events: none; }
+.fwd-linked-graph .fwd-node:is(:hover,:focus-visible,[aria-pressed=true]) span { opacity: 1; }
+.fwd-linked-graph .fwd-edge[data-related=true] { background: #5e709a; height: 1.5px; }
+.fwd-linked-graph [aria-label="Entity types"] button::before { display: inline-block; content: ''; width: 8px; height: 8px; margin-inline-end: .35rem; border-radius: 50%; background: var(--node-color); }
+.fwd-entity-facts { margin: 0; display: grid; gap: 6px; }
+.fwd-entity-facts dt { color: var(--fwi-muted); font-size: 12px; }
+.fwd-entity-facts dd { margin: 0; font-size: 13px; }
+.fwd-linked-note { padding: 7px; background: #eef1fb; }
+.fwd-entity-index { padding: .4rem .55rem; border: 1px solid var(--fwi-line); border-radius: 7px; }
+.fwd-entity-index summary { cursor: pointer; font-size: 13px; }
+.fwd-entity-index ul { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.fwd-terrain-itinerary .fwd-map { background: #e9eee3; cursor: grab; touch-action: pan-y; align-self: start; }
+.fwd-terrain-itinerary .fwd-map:active { cursor: grabbing; }
+.fwd-terrain-itinerary .fwd-map-plot { aspect-ratio: 720 / 530; }
+.fwd-terrain-itinerary .fwd-map-plot canvas { display: block; width: 100%; height: 100%; }
+.fwd-terrain-itinerary .fwd-map-plot button[aria-pressed=true] { background: #286568; color: white; border-color: #1b484a; }
+.fwd-terrain-itinerary .fwd-itinerary-layout { grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); }
+.fwd-stop-detail { display: grid; grid-template-columns: 55px minmax(0,1fr); gap: 7px; align-items: start; border-top: 1px solid var(--fwi-line); padding-top: 7px; }
+.fwd-stop-detail img { width: 55px; height: 48px; object-fit: cover; border-radius: 5px; }
+.fwd-stop-detail small,.fwd-stop-detail p { font-size: 12px; }
+.fwd-route-legs { margin: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px; padding: 0; }
+@media (max-width: 560px) { .fwd-terrain-itinerary .fwd-itinerary-layout { grid-template-columns: minmax(0,1fr); } }

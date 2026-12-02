@@ -1,50 +1,8 @@
 import { useId, useState } from 'react'
 import { synthesizeLandscape } from '../free-blocks/previews/images'
-import { clamp, lake } from '../image-interactions/photo'
+import { lake } from '../image-interactions/photo'
 import { Controls, Display, Download, Status, copyText } from './common'
 import lunch from './chickpea-lunch.webp'
-
-const itinerary = [
-  { title: 'Field station circuit', stops: [
-    { title: 'North gate', time: '08:30', note: 'Pick up radios at the welcome table.', x: 23, y: 69 },
-    { title: 'Survey ridge', time: '09:15', note: 'Mark the switchback log and check sight lines.', x: 51, y: 36 },
-    { title: 'Boathouse', time: '10:45', note: 'Leave the briefing notes in the dry cabinet.', x: 77, y: 55 },
-  ] },
-  { title: 'Lakeside check', stops: [
-    { title: 'West dock', time: '09:00', note: 'Check the dock ramp before unloading.', x: 25, y: 40 },
-    { title: 'Pine shelter', time: '10:00', note: 'Pause under cover and compare route notes.', x: 56, y: 61 },
-    { title: 'Return gate', time: '11:15', note: 'Sign out at the station and return radios.', x: 77, y: 22 },
-  ] },
-]
-
-export function MapItinerary() {
-  const [day, setDay] = useState(0)
-  const [selected, setSelected] = useState(0)
-  const [zoom, setZoom] = useState(100)
-  const [notice, setNotice] = useState('')
-  const agenda = itinerary[day]
-  const text = agenda.title + '\n' + agenda.stops.map(stop => `${stop.time} — ${stop.title}: ${stop.note}`).join('\n')
-  return <Display title="Field route itinerary" className="fwd-itinerary">
-    <Controls label="Itinerary day">{itinerary.map((item, index) => <button type="button" key={item.title} aria-pressed={day === index}
-      onClick={() => { setDay(index); setSelected(0) }}>Day {index + 1}</button>)}</Controls>
-    <div className="fwd-itinerary-layout"><div className="fwd-map" aria-label="Schematic field map"><div className="fwd-map-plot" style={{ transform: `scale(${zoom / 100})` }}>
-      {agenda.stops.slice(1).map((stop, index) => {
-        const previous = agenda.stops[index]
-        return <i className="fwd-edge" aria-hidden="true" key={stop.title} style={{ left: previous.x + '%', top: previous.y + '%',
-          width: Math.hypot(stop.x - previous.x, stop.y - previous.y) + '%', transform: `rotate(${Math.atan2(stop.y - previous.y, stop.x - previous.x)}rad)` }} />
-      })}
-      {agenda.stops.map((stop, index) => <button type="button" style={{ left: stop.x + '%', top: stop.y + '%' }} key={stop.title}
-        aria-label={`Map stop ${index + 1}: ${stop.title}`} aria-pressed={selected === index} onClick={() => setSelected(index)}>{index + 1}</button>)}
-    </div></div><div className="fwd-card"><h4>{agenda.title}</h4>
-      <ul className="fwd-stop-list" aria-label="Stops">{agenda.stops.map((stop, index) => <li key={stop.title}>
-        <button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{stop.time} · {stop.title}</button></li>)}</ul>
-      <p>{agenda.stops[selected].note}</p></div></div>
-    <Controls label="Map actions"><button type="button" aria-label="Zoom out map" disabled={zoom === 85} onClick={() => setZoom(clamp(zoom - 15, 85, 130))}>−</button>
-      <span className="fwd-small">{zoom}%</span><button type="button" aria-label="Zoom in map" disabled={zoom === 130} onClick={() => setZoom(clamp(zoom + 15, 85, 130))}>+</button>
-      <button type="button" onClick={async () => setNotice(await copyText(text))}>Copy itinerary</button>
-      <Download file="field-route.txt" content={text} label="Download itinerary" /></Controls><Status>{notice}</Status>
-  </Display>
-}
 
 const ingredients = [
   { amount: 1.5, unit: 'cups', name: 'cooked chickpeas' }, { amount: 0.5, unit: 'cup', name: 'chopped cucumber' },

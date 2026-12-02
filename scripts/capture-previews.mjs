@@ -132,6 +132,11 @@ try {
       await document.fonts.ready
       node.scrollIntoView({ block: 'center', behavior: 'instant' })
     }, previewWidth)
+    if (entry.id === 'pdf-viewer') {
+      await view.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      await view.locator('.fwd-pdf-sheet canvas[data-rendered="true"]').first().waitFor()
+      await view.locator('.fwd-pdf-pages canvas[data-rendered="true"]').first().waitFor()
+    }
     const clip = await view.evaluate((node, width) => {
       const target = node.querySelector('.registry-stage, .free-block-canvas') ?? (node.children.length === 1 ? node.firstElementChild : node)
       const box = target.getBoundingClientRect()
