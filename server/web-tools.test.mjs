@@ -10,7 +10,7 @@ const options=(service,operation,changes={})=>({service,operation,source:'editio
 
 test('controlled HTTP corpus and provider responses exercise the five tool packages', async t=>{
   const log=[]
-  let wording='Original paper edition',deny=0
+  let wording='Original paper edition',deny=0,rejectEncoded=false
   const server=createServer(async(req,res)=>{
     const path=new URL(req.url,'http://fixture.invalid'),body=[]
     for await(const chunk of req)body.push(chunk)
@@ -26,6 +26,7 @@ test('controlled HTTP corpus and provider responses exercise the five tool packa
         '<a href="delivery.html">dispatch</a><a href="https://outside.example/path">external</a><a href="#top">top</a><img src="cover.webp">'+
         '<script>privateScriptText</script><noscript>not page content</noscript></main></body></html>')
     }
+    if(rejectEncoded && path.pathname.startsWith('/markdown/') && path.pathname.includes('%2F')){res.writeHead(400);return res.end('Invalid URL')}
     if(path.pathname.startsWith('/reader/')||path.pathname.startsWith('/markdown/'))
       return res.end('Title: Paper archive\nURL Source: '+base+'\nMarkdown Content:\n# New edition\n[Guide](binding.html) [Guide](binding.html) ![Cover](cover.webp)')
     if(path.pathname==='/exa/search')return json({results:[{title:'Paper',url:'https://example.com/',publishedDate:'2026-10-01',text:'Public source'}]})
@@ -61,6 +62,9 @@ test('controlled HTTP corpus and provider responses exercise the five tool packa
   const md=await run('markdown-new','scrapeUrl',{mode:'provider'})
   assert.equal(md.url,base);assert.equal(md.title,'Paper archive');assert.match(md.markdown,/^# New edition/)
   assert.ok(log.some(row=>row.path==='/markdown/'+encodeURIComponent(base.replace(/^https?:\/\//,''))))
+  rejectEncoded=true
+  assert.equal((await run('markdown-new','scrapeUrl',{mode:'provider'})).title,'Paper archive')
+  assert.equal(log.at(-1).path,'/markdown/'+base.replace(/^https?:\/\//,''))
   const hits=await run('exa','searchWeb')
   assert.equal(hits.length,3);assert.equal((await run('exa','searchWeb',{query:'none-of-these-xyz'})).length,0)
   const exa=await run('exa','searchWeb',{mode:'provider'})

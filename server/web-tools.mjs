@@ -62,7 +62,7 @@ async function readResponse(response,signal) {
   if (!response.ok) {
     const status=[403,404,429].includes(response.status)?response.status:502
     await response.body?.cancel()
-    throw fail(status, status===429?'The upstream service is rate limited. Try again later.':status===403?'The upstream service denied access.':status===404?'The source page was not found.':'The upstream service failed.')
+    throw Object.assign(fail(status, status===429?'The upstream service is rate limited. Try again later.':status===403?'The upstream service denied access.':status===404?'The source page was not found.':'The upstream service failed.'),{upstreamStatus:response.status})
   }
   const reader=response.body?.getReader()
   if(!reader) throw fail(502,'The source returned no response body.')
@@ -107,7 +107,15 @@ export function createWebTools({request=fetch,keys=process.env,readSource}={}) {
   async function scrape(service,url,remote,signal) {
     if(remote && (service==='jina' || service==='markdown-new')){
       const target=service==='jina'?'https://r.jina.ai/'+encodeURIComponent(url):'https://markdown.new/'+encodeURIComponent(url.replace(/^https?:\/\//,''))
-      const data=reader(await get(target,signal),url)
+      let text
+      try {text=await get(target,signal)}
+      catch(error) {
+        // The registry encodes the entire path. The hosted markdown.new
+        // service also accepts a literal public path when it rejects that encoding.
+        if(service!=='markdown-new' || error.upstreamStatus!==400)throw error
+        text=await get('https://markdown.new/'+url.replace(/^https?:\/\//,''),signal)
+      }
+      const data=reader(text,url)
       return service==='jina'?jinaFields(data,url):data
     }
     const {title,content,metaDescription,markdown,links,images}=await sourcePage(url,signal)
