@@ -4,8 +4,10 @@ import { Button } from './ui/button'
 import { useState } from 'react'
 import inventory from '../docs/inventory.json'
 import visualReview from '../docs/visual-review.json'
+import composition from '../docs/reui-composition.json'
 import './ledger.css'
 
+const primitivesById = new Map(composition.entries.map(row => [row.id, row]))
 const reviewsById = new Map(visualReview.entries.map(row => [row.localId, row]))
 const docs = 'https://github.com/caovc/pro-aisdk/blob/main/docs/'
 const entries = inventory.entries
@@ -81,6 +83,12 @@ export default function ProjectNotes() {
       <td><span className="ledger-column-label" aria-hidden="true">Access</span>{pretty(item.access)}</td>
       <td><span className="ledger-column-label" aria-hidden="true">Status</span><details><summary><i data-tone={item.status} aria-hidden="true"/>{pretty(item.status)}</summary>
         <p>{meanings[item.status]} {item.remaining && <span lang="zh-CN">{item.remaining}</span>}</p>
+        {item.localIds.map(id => {
+          const observed = primitivesById.get(id)
+          return observed && <section key={'reui-' + id} className="ledger-review"><strong>ReUI · {id}</strong>
+            <p>Desktop · {observed.slots.join(', ')}</p>
+            <p>390px · {observed.mobileSlots.join(', ')}</p></section>
+        })}
         {item.localIds.map(id => {
           const review = reviewsById.get(id)
           if (!review?.publicReferences.some(ref => ref.detail === item.url && ref.relation === 'primary')) return null

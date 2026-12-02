@@ -1,0 +1,5583 @@
+{
+  "viewports": {
+    "desktop": [
+      1360,
+      920
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "entries": [
+    {
+      "id": "access-request",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "account-security",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "actor-byline",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "agent-agent-workflow",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-api-call-options-customer-context",
+      "slots": [
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "agent-api-experimental-context-tools",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "agent-api-loop-control-stop-when",
+      "slots": [
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "agent-api-prepare-step-trim-messages",
+      "slots": [
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "agent-api-structured-agent-output-array",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-api-structured-agent-output-choice",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-canvas-draw-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ]
+    },
+    {
+      "id": "agent-code-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-create",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-document-editor",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-docx-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-gate",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "agent-gateway-cache-anthropic",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-gateway-cache-openai",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-hil-plan",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-inbox",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "agent-list",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-map-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ]
+    },
+    {
+      "id": "agent-mention",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-mermaid-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ]
+    },
+    {
+      "id": "agent-pattern-just-bash",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-pdf-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-plan",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-run-tree",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "agent-sheet-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-slides-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agent-summary",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "agent-thread",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-usecase-marketing-plan-implement",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "agent-xlsx-artifact",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "agents-screen",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "ai-agents-parallel-processing",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-agents-routing",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-answer",
+      "slots": [
+        "badge",
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "ai-artifact-table",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-chat-agent-evaluator-optimizer-pattern",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-chat-agent-multi-step-tool-pattern",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-chat-agent-orchestrater-pattern",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-column-create",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-elements-image",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-elements-inline-citation",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-elements-plan",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-elements-queue",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-elements-reasoning-chat",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-elements-task-demo",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-elements-tool",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-human-in-the-loop-agentic-context-builder",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-human-in-the-loop-inquire-multiple-choice",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "ai-human-in-the-loop-inquire-text",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-pdf-ingest",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "ai-sdk-enrich-form",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-sdk-gemini-flash-image",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-sdk-gemini-flash-image-edit",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-sdk-gemini-flash-text",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-sdk-prompt-few-shot",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ai-websearch",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "ai-workflow-basic",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "answer-comments",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "api-key-manager",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "api-reference-nav",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "app-sidebar",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "approval-queue",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "artifact-panel",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "ask-and-wait",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "attachments-tray",
+      "slots": [
+        "button",
+        "card",
+        "tabs",
+        "tabs-content",
+        "tabs-list",
+        "tabs-trigger"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "tabs",
+        "tabs-content",
+        "tabs-list",
+        "tabs-trigger"
+      ]
+    },
+    {
+      "id": "audit-log",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "away-digest",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "before-after",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "best-of-n-judge",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "board-screen",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "branch-history",
+      "slots": [
+        "button",
+        "card",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "input"
+      ]
+    },
+    {
+      "id": "browser-session",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "budget-alerts",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "cancel-flow",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "cell-inspector",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "change-impact",
+      "slots": [
+        "badge",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "badge",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "channel-setup",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "channel-tree",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "chart-result",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "chat-layout",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "chat-screen",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "chat-thread",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "checkout-summary",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "cheerio-scraper",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "chunk-inspector",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "claude-email-tool",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "claude-image-search-tool",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "claude-input",
+      "slots": [
+        "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
+        "textarea"
+      ]
+    },
+    {
+      "id": "claude-map-itinerary-tool",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "claude-recipe-tool",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "claude-text-tool",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "code-block",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "code-mode-compare",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "column-mapper",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "command-bar",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "commit-history",
+      "slots": [
+        "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "composite-scorecard",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "confidence-router",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "connector-setup",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "connector-sync",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "context-picker",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "context-window",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "copy-page-menu",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "cost-anomaly",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "credit-top-up",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "cursor-questions-panel",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "custom-instructions",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "data-bars",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "data-controls",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "data-region",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "data-retention",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "data-table-result",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "decision-inbox",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "deploy-channels",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "device-sessions",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "dispatch-room",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "document-extract",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "document-history",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "domain-verification",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "downgrade-impact",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "edit-before-run",
+      "slots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
+        "textarea"
+      ]
+    },
+    {
+      "id": "edit-region",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "editorial-studio",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "email-layout",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "email-tags",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "email-unsubscribe",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "embed-configurator",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "embed-widget",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "endpoint-bar",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "enrichment-grid",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "entity-resolution",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "eval-case-editor",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
+        "textarea"
+      ]
+    },
+    {
+      "id": "eval-criteria-editor",
+      "slots": [
+        "badge",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "badge",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "eval-dataset",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "eval-run-history",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "eval-scorecard",
+      "slots": [
+        "badge",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "badge",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "eve-approval-operations-agent",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "eve-memory-agent",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "eve-scheduled-digest-agent",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "eve-simple-agent",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "eve-triage-orchestrator-agent",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "event-trigger",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "example-agent-a11y-audit",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "example-agent-branding",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ]
+    },
+    {
+      "id": "example-agent-competitor",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ]
+    },
+    {
+      "id": "example-agent-data-analysis",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "example-agent-just-bash-marketing",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "example-agent-reddit-validation",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "example-agent-seo-audit",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "example-brand-guidelines-image-generation",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "example-brand-image-generation",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "example-brand-mood-image-generation",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "examples-chat-base-clone",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "examples-form-generator",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "extension-directory",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "failure-clusters",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "file-diff",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "file-import",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "firecrawl-brand-pdf",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header"
+      ]
+    },
+    {
+      "id": "firecrawl-landing-page-teardown-pdf",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "follow-up-suggestions",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "format-workbench",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-image-fal",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-image-google",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-image-grok",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-image-openai",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-object-claude",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-basics-generate-object-google",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-basics-generate-object-openai",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-basics-generate-speech-elevenlabs",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-speech-openai",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-generate-text",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-stream-object",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-basics-stream-text",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-tool-scrape-cheerio",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-tool-scrape-jina",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-tool-scrape-markdown-new",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-basics-tool-search-exa",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-basics-tool-search-firecrawl",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-basics-transcribe-elevenlabs",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "free-basics-transcribe-openai",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "free-chat-claude",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-chat-gpt",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-chat-grok",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-chat-thread",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-jev-action-gate",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-jev-confidence-router",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-jev-search-filter",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "free-markdown",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "free-starter-prompts",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "free-tool-call-card",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "free-wdk-workflows-evaluator-workflow",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "free-wdk-workflows-orchestrator-worfklow",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-wdk-workflows-parallel-worfklow",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-wdk-workflows-routing-worfklow",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "free-wdk-workflows-sequential-worfklow",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "gateway-chat",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "gemini-flash-image-merge",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "generative-form",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "ghost-completion",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "guardrail-notice",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "handoff-card",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "image-results",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "import-review",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "inbox-screen",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "inbox-views",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "inline-prompt",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "instructions-editor",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "interrupted-reply",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "invite-accept",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "invite-members",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "invoice-history",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "jev-aeo-audit",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "jev-evals",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "jev-infinite-faq",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "jev-json-render",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "jev-memory",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "jev-semantic-clustering",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "jev-sub-agent-delegation",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "jev-tool-permissions",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "jev-web-context",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "jina-scraper",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "json-render-email",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-generate",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-image",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-pdf",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-remotion",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-shadcn",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-table",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "json-render-threejs",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "judge-sampling",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "knowledge-graph",
+      "slots": [
+        "badge",
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "knowledge-sources",
+      "slots": [
+        "button",
+        "card",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "input"
+      ]
+    },
+    {
+      "id": "knowledge-workbench",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "leave-workspace",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "levee-brand-strategy",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "levee-user-research",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "limit-reached",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "line-items",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "live-preview",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "local-image-ingest",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "local-image-search",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "loop-breaker",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "markdown-brief",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "markdown-new-scraper",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "markdown-parser-export",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "textarea"
+      ]
+    },
+    {
+      "id": "marketing-bento-1",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "marketing-calculator-agent-roi",
+      "slots": [
+        "card",
+        "input"
+      ],
+      "mobileSlots": [
+        "card",
+        "input"
+      ]
+    },
+    {
+      "id": "marketing-feature-code-block",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "marketing-feature-grid-1",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "marketing-integrations-1",
+      "slots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "marketing-integrations-2",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "marketing-model-comparison",
+      "slots": [
+        "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "button",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "marketing-model-comparison-table-1",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "mcp-server-list",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "mcp-tool-inspector",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "members-table",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "memory-manager",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "mention-menu",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "message-actions",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "message-branches",
+      "slots": [
+        "badge",
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "message-queue",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "mode-switcher",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "model-access",
+      "slots": [
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "model-compare",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "model-picker",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "model-settings",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "model-unavailable",
+      "slots": [
+        "badge",
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "moderation-queue",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "multiplayer-thread",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "notification-center",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "notification-channels",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "notification-preferences",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "notify-when-done",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "openai-chat-image",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "openai-image-loader",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "openai-whats-new-dialog",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "output-verifier",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "panel-dock",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "payment-method",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "pdf-viewer",
+      "slots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "plan-compare",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "plan-picker",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "point-and-ask",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "profile-settings",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "prompt-enhancer",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "prompt-input",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "prompt-library",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "prompt-ui-improver",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "prose-diff",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "publish-review",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "quality-alerts",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "quality-drop",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "quality-trend",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "quickstart",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "quiet-hours",
+      "slots": [
+        "input"
+      ],
+      "mobileSlots": [
+        "input"
+      ]
+    },
+    {
+      "id": "rate-limit-status",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "read-aloud",
+      "slots": [
+        "button",
+        "card",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "region-overlay",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "report-output",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "request-log",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "research-job",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "research-notebook",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "research-report",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "response-examples",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "retrieval-inspector",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "retrieval-notebook",
+      "slots": [
+        "button",
+        "card",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "input"
+      ]
+    },
+    {
+      "id": "review-queue",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "role-editor",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "role-goal-picker",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "run-estimate",
+      "slots": [
+        "input"
+      ],
+      "mobileSlots": [
+        "input"
+      ]
+    },
+    {
+      "id": "run-finished-toast",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "run-log",
+      "slots": [
+        "input"
+      ],
+      "mobileSlots": [
+        "input"
+      ]
+    },
+    {
+      "id": "run-receipt",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "run-recovery",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-content",
+        "card-footer",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-content",
+        "card-footer",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "schedule-card",
+      "slots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "scheduled-tasks",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "schema-fields",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "scim-provisioning",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "sdk-stream",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "seat-usage",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "secrets-manager",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "selection-actions",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "session-list",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "session-tabs",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "setup-checklist",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "share-thread",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "sign-up-card",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "skill-detail",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "skill-library",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "slash-command-menu",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "source-ingest",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "spend-breakdown",
+      "slots": [
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "spend-limits",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "spreadsheet-agent",
+      "slots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-content",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "sso-setup",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "starter-prompts",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "step-inspector",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "step-picker",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "stream-chat",
+      "slots": [
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "structured-output",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "textarea"
+      ]
+    },
+    {
+      "id": "sub-agent-orchestrator",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "subprocessor-list",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "subscription-status",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "supply-shop",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "support-desk",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "swarm-roster",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "table-query",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "task-pool",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "task-thread",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "task-tray",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "team-chat",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "terminal-result",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "terms-consent",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "test-run-panel",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "test-run-result",
+      "slots": [
+        "button",
+        "card"
+      ],
+      "mobileSlots": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "id": "thinking-state",
+      "slots": [
+        "badge",
+        "button"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "id": "thread-header",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "thread-search",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "thread-sync",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "tool-api-context",
+      "slots": [
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ],
+      "mobileSlots": [
+        "card",
+        "card-header",
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
+      ]
+    },
+    {
+      "id": "tool-api-dynamic-tool",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-api-input-lifecycle-hooks",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-api-preliminary-tool-results",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "tool-api-tool-call-repair",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "tool-memory-supermemory",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-permissions",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "tool-picker",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-websearch-claude",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-websearch-exa",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-websearch-exa-2",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "tool-websearch-firecrawl",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "top-spenders",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "trace-viewer",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "trial-banner",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "trial-ended",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "trigger-list",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "trust-center",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "upgrade-paywall",
+      "slots": [
+        "button",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "usage-meter",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "version-history",
+      "slots": [
+        "button",
+        "card",
+        "card-header"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header"
+      ]
+    },
+    {
+      "id": "voice-dictation",
+      "slots": [
+        "button",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "textarea"
+      ]
+    },
+    {
+      "id": "voice-session",
+      "slots": [
+        "button"
+      ],
+      "mobileSlots": [
+        "button"
+      ]
+    },
+    {
+      "id": "waiting-on",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "webhook-trigger",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "textarea"
+      ]
+    },
+    {
+      "id": "whats-new",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "workflow-canvas",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "workflow-run",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "input",
+        "textarea"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "input",
+        "textarea"
+      ]
+    },
+    {
+      "id": "workflow-step",
+      "slots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ],
+      "mobileSlots": [
+        "badge",
+        "button",
+        "card",
+        "card-header",
+        "input"
+      ]
+    },
+    {
+      "id": "workspace-create",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title",
+        "input"
+      ]
+    },
+    {
+      "id": "workspace-data-policy",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    },
+    {
+      "id": "workspace-switcher",
+      "slots": [
+        "button",
+        "input"
+      ],
+      "mobileSlots": [
+        "button",
+        "input"
+      ]
+    },
+    {
+      "id": "xlsx-csv-export",
+      "slots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ],
+      "mobileSlots": [
+        "button",
+        "card",
+        "card-header",
+        "card-title"
+      ]
+    }
+  ]
+}
