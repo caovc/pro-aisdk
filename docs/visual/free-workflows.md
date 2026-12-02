@@ -21,3 +21,36 @@ CHROMIUM_PATH="$(command -v chromium)" node src/free-blocks/previews/workflows.b
 ```
 
 The test runs on an ephemeral local Vite server by default. To exercise a production build, point `SMOKE_SITE_URL` at the served build. The test checks every workflow's sample execution, pan, zoom, fit, lock and node availability on desktop and its touch controls and overflow at 390 px.
+
+## Self-hosted worker
+
+Each pattern also has a **Self-hosted workflow worker** panel. On a local checkout, start the two processes below in separate terminals. Open the local Vite site, edit the example inputs, expand the panel and choose **Start worker run**.
+
+```sh
+node server/workflow-runs.mjs
+npm run dev
+```
+
+The loopback API runs on port 4319 through Vite’s same-origin proxy. The five examples use the same SQLite job queue as the graph editor. The default database is `~/.local/share/fieldwork/workflow-runs.sqlite`. Set `FIELDWORK_RUN_DB` to choose another persistent file. Static Pages provides the browser runner and local startup instructions.
+
+Each run captures its submitted inputs. Use its link or ID to inspect or control it from another browser connected to that local service. Closing the page leaves the job running. Pause preserves pending work. Cancel stops pending stages and persists that terminal state. SQLite commits each local output with its per-visit stage receipt. Replaying a submitted run ID or retrying a rolled-back stage preserves committed outputs. A revision loop has separate receipts for its first and second checks. Operators can repair a storage failure and select **Retry stage**. The worker resumes eligible jobs when restarted with the same database.
+
+| Example | Verified worker outcomes |
+| --- | --- |
+| Evaluator | An interrupted HTTP submission was retrieved by the same ID. A French translation paused in a desktop session and resumed from its link in a fresh mobile browser after the desktop tab closed. Both glossary scores and the final translation persisted. |
+| Orchestrator | Create and archive workers received assignments, the update worker was skipped, and the final handoff retained the request for clarification. |
+| Parallel review | The three local reviewers produced separate receipts before the handoff. A second run was restored by ID in another browser and cancelled. Reloading the first browser retained cancellation and showed no final output. |
+| Router | An upload question selected technical support and skipped the refund and general handlers. The default refund route was checked against the browser model separately. |
+| Sequential | The initial draft failed the registration check and a revised draft passed. A worker process was killed and restarted on its original database. A deliberately failed SQLite output commit was retried twice and each finished stage still had exactly one output. |
+
+Run the worker tests with Node 24 and Chromium.
+
+```sh
+node --test server/wdk-queue.test.mjs server/workflow-runs.test.mjs
+npm run build -- --base /pro-aisdk/
+CHROMIUM_PATH="$(command -v chromium)" node src/free-blocks/previews/workflows-worker.browser.mjs
+```
+
+The comparison used the five public 960 × 600 thumbnails linked from the catalog. The local canvas uses a top-left title, dotted background, compact stage cards with separate title/content/status bands and fit/lock icons. The desktop controls run along the lower edge. Narrow screens stack the stages for touch interaction. The original uses a vertical toolbar, longer curved connections and different labels. Worker controls and receipts appear below the diagram in a separate expandable panel.
+
+Hosted Workflow DevKit execution, distributed scheduling, real model calls and external tool side effects require a separately configured compatible deployment. The tests cover the independent local worker and transactional SQLite outputs. Third-party APIs, provider billing and delivery guarantees have no live acceptance evidence here.
