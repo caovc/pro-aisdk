@@ -1,3 +1,5 @@
+import { RecordedAnswer } from './recorded-answer'
+import { SourceAnswer } from './source-answer'
 import { Card } from '../ui/card'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -86,8 +88,8 @@ export function AnswerDemo() {
   const [mode, setMode] = useState('Complete')
   const [run, setRun] = useState(0)
   function start(next: string) { setMode(next); setRun(n => n + 1) }
-  return <Stage><Options label="Answer state" options={['Stream', 'Complete', 'Error']} value={mode} onChange={start} />
-    <AnswerRun key={run} mode={mode} restart={() => start('Stream')} /></Stage>
+  return <Stage><Options label="Answer state" options={['Stream', 'Complete', 'Error', 'From sources', 'HTTP stream']} value={mode} onChange={start} />
+    {mode === 'From sources' ? <SourceAnswer/> : mode === 'HTTP stream' ? <RecordedAnswer/> : <AnswerRun key={run} mode={mode} restart={() => start('Stream')} />}</Stage>
 }
 
 const sampleCode = `export type Budget = {
@@ -153,9 +155,9 @@ function RecoveryRun({ reason }: { reason: keyof typeof stopped }) {
   </div>
 }
 export function RecoveryDemo() {
-  const [reason, setReason] = useState<keyof typeof stopped>('Stopped')
-  return <Stage><Options label="Interruption" options={['Stopped', 'Connection lost', 'Length limit']} value={reason} onChange={setReason} />
-    <RecoveryRun key={reason} reason={reason} /></Stage>
+  const [reason, setReason] = useState<keyof typeof stopped | 'HTTP stream'>('Stopped')
+  return <Stage><Options label="Interruption" options={['Stopped', 'Connection lost', 'Length limit', 'HTTP stream']} value={reason} onChange={setReason} />
+    {reason === 'HTTP stream' ? <RecordedAnswer/> : <RecoveryRun key={reason} reason={reason} />}</Stage>
 }
 
 const availability = {

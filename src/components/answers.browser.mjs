@@ -1,3 +1,4 @@
+import { checkAnswerEvidence } from './answer-evidence.browser.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -133,6 +134,7 @@ try {
     console.log('Eight answer components passed at ' + width + 'px.')
     await page.close()
   }
+  await checkAnswerEvidence(browser,site)
 } finally {
   await browser.close()
   await server?.close()

@@ -54,7 +54,7 @@ try {
       { name: 'handoff.md', mimeType: 'text/markdown', buffer: Buffer.from('The proof includes a copper lantern.\nSecond release sentence.') },
       { name: 'bad.bin', mimeType: 'application/octet-stream', buffer: Buffer.from([255, 0, 1]) },
     ])
-    await panel.getByRole('alert').filter({ hasText: 'Use a text, Markdown, CSV or JSON file.' }).waitFor()
+    await panel.getByRole('alert').filter({ hasText: 'Use a text, Markdown, CSV, JSON or PDF file.' }).waitFor()
     await panel.getByText('3 sources indexed on this device').waitFor()
     const search = panel.getByRole('searchbox', { name: 'Search knowledge sources' })
     await search.fill('copper lantern')

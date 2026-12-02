@@ -1,0 +1,4 @@
+{"stream":"release-review.v1","seq":1,"text":"Before the rollout, confirm the destination and the reviewer. ","last":false}
+{"stream":"release-review.v1","seq":2,"text":"Check the staging proof with the release owner. ","last":false}
+{"stream":"release-review.v1","seq":3,"text":"The proof includes a café label and a 紙 sample. ","last":false}
+{"stream":"release-review.v1","seq":4,"text":"Share the signed rollback instructions with the on-call lead.","last":true}

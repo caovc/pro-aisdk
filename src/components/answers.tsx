@@ -1,3 +1,4 @@
+import { SourceReader } from './source-reader'
 import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Card } from '../ui/card'
 import { Textarea } from '../ui/textarea'
@@ -16,6 +17,7 @@ export interface AnswerPart {
 
 export function CitedAnswer({ parts }: { parts: readonly AnswerPart[] }) {
   const sources = [...new Map(parts.flatMap(part => part.source ? [[part.source.id, part.source] as const] : [])).values()]
+  const documentCount = new Set(sources.map(source => source.documentId ?? source.id)).size
   const [selected, setSelected] = useState('')
   const citation = sources.find(source => source.id === selected)
   const toggle = (id: string) => setSelected(value => value === id ? '' : id)
@@ -24,13 +26,14 @@ export function CitedAnswer({ parts }: { parts: readonly AnswerPart[] }) {
     try { href = new URL(citation.href) } catch { /* A citation can be a local note. */ }
   }
   return <article className="aui-stack ar-answer">
-    <div className="aui-row aui-between"><strong>Answer</strong><Badge variant="outline">{sources.length} sources</Badge></div>
+    <div className="aui-row aui-between"><strong>Answer</strong><Badge variant="outline">{documentCount} {documentCount === 1 ? 'source' : 'sources'}</Badge></div>
     {sources.length > 0 && <div className="ar-source-rail" role="group" aria-label="Answer sources">
       {sources.map((source, index) => <Button variant="ghost" size="sm" key={source.id} aria-pressed={selected === source.id} onClick={() => toggle(source.id)}>
-        <small>Source {index + 1}</small><strong>{source.title}</strong>
+        <small>{source.location ? 'Passage ' : 'Source '}{index + 1}</small><strong>{source.title}</strong>
       </Button>)}
     </div>}
     {citation && <aside className="ar-citation-detail" aria-label="Selected citation"><strong>{citation.title}</strong><p>{citation.excerpt}</p>
+      {citation.location && <SourceReader name={citation.title} location={citation.location} />}
       {href && ['https:', 'http:'].includes(href.protocol) && <a href={href.href} target="_blank" rel="noreferrer">Open source ↗</a>}
     </aside>}
     {parts.map(part => <p key={part.id}>{part.text}{part.source && <Button variant="ghost" size="sm" type="button" className="aui-citation aui-compact"

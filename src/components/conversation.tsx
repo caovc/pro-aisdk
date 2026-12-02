@@ -283,6 +283,8 @@ export function ToolTimeline({ calls }: { calls: readonly ToolCall[] }) {
 }
 
 export interface Citation {
+  documentId?: string
+  location?: import('./source-passages').SourceLocation
   id: string
   title: string
   href: string

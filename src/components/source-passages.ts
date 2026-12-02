@@ -3,8 +3,8 @@ import { passages, indexSources, rankPassages } from '../templates/knowledge-mod
 export const storageKey = 'fieldwork.component.knowledge.v1'
 export const fileLimit = 192 * 1024
 export const sourceLimit = 8
-export interface SavedSource { id: string; name: string; body: string }
-export interface SourceLocation { body: string; start: number; end: number; line: number }
+export interface SavedSource { id: string; name: string; body: string; pages?: number[] }
+export interface SourceLocation { body: string; start: number; end: number; line: number; page?: number }
 
 export function validSourceList(value: unknown): value is SavedSource[] {
   if (!Array.isArray(value) || value.length > sourceLimit) return false
@@ -13,6 +13,8 @@ export function validSourceList(value: unknown): value is SavedSource[] {
     if (!row || typeof row.name !== 'string' || !row.name.trim() || row.name.length > 255 || row.id !== 'file:' + row.name ||
       ids.has(row.id) || typeof row.body !== 'string' || !row.body.trim() || row.body.includes('\0') ||
       row.body.length > fileLimit || new TextEncoder().encode(row.body).length > fileLimit) return false
+    if (row.pages !== undefined && (!Array.isArray(row.pages) || row.pages.length !== row.body.split('\n').length ||
+      !row.pages.every((page:unknown) => typeof page === 'number' && Number.isInteger(page) && page >= 1 && page <= 12))) return false
     ids.add(row.id)
     return true
   })
@@ -25,8 +27,9 @@ export function savedSources(): SavedSource[] {
   } catch { /* Imports can remain available in memory. */ }
   return []
 }
-export function sourceLocation(body: string, start: number, end: number): SourceLocation {
-  return { body, start, end, line: (body.slice(0,start).match(/\r\n?|\n/g)?.length ?? 0) + 1 }
+export function sourceLocation(body: string, start: number, end: number, pages?: number[]): SourceLocation {
+  const line = (body.slice(0,start).match(/\r\n?|\n/g)?.length ?? 0) + 1
+  return { body, start, end, line, ...(pages?.[line - 1] && { page: pages[line - 1] }) }
 }
 export function locateMatches(body: string, query: string) {
   const value = query.trim()
@@ -48,9 +51,9 @@ export function citeSources(sources: SavedSource[], question: string) {
       if (start < 0) return []
       cursor = start + sentence.length
       if (index === hit.index) {
-        const location = sourceLocation(source.body, start, cursor)
+        const location = sourceLocation(source.body, start, cursor, source.pages)
         const id = source.id + ':' + start
-        return [{ id, text: sentence, source: { id, title: source.name, href: '', excerpt: sentence, location } }]
+        return [{ id, text: sentence, source: { id, documentId: source.id, title: source.name, href: '', excerpt: sentence, location } }]
       }
     }
     return []
