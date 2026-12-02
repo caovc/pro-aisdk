@@ -199,6 +199,7 @@ const checks = {
     await v.has('$31.00 left')
   },
   'top-spenders': async (v) => {
+    await v.button('Show 1 other').waitFor()
     await v.click('Keys')
     await v.click('Show 2 others')
     await v.has('Testing')

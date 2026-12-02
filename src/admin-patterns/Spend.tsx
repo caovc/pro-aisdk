@@ -321,7 +321,7 @@ export function TopSpenders() {
         <span className="adm-spend-fill" aria-hidden="true" style={{width:row.current/total*100+'%'}}/>
         <b>{row.name}</b><span>{Math.round(row.current/total*100)}% · {money(row.current)}</span>
       </div>)}
-      {hidden.length>0&&<div className="adm-spend-rank"><Button variant="ghost" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Collapse remainder':'Show '+hidden.length+' others'}</Button>
+      {hidden.length>0&&<div className="adm-spend-rank"><Button variant="ghost" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Collapse remainder':'Show '+hidden.length+(hidden.length===1?' other':' others')}</Button>
         {!all&&<small>{money(hidden.reduce((sum,row)=>sum+row.current,0))}</small>}</div>}
     </div>
     <UsageSource source={source}/>
