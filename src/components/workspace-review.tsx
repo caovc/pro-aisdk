@@ -1,5 +1,7 @@
+import { filePatch, type DiffFile } from './unified-diff'
+export type { DiffFile, DiffLine } from './unified-diff'
 import { Button } from '../ui/button'
-import { useEffect, useId, useState } from 'react'
+import { Fragment, useEffect, useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import './workspace-review.css'
 
@@ -69,23 +71,16 @@ export function RunTree({ runs, replay = false }: { runs: readonly RunNode[]; re
   </section>
 }
 
-export interface DiffLine {
-  id: string
-  type: 'same' | 'added' | 'removed'
-  text: string
+type FileDiffProps = DiffFile | {
+  files: readonly DiffFile[]
+  accepted?: readonly string[]
+  onAccept?: (path: string) => void
 }
-
-export interface DiffFile {
-  path: string
-  lines: readonly DiffLine[]
-  startBefore?: number
-  startAfter?: number
-}
-
-type FileDiffProps = DiffFile | { files: readonly DiffFile[] }
 const diffPrefixes = { same: ' ', added: '+', removed: '-' }
 
-function DiffPanel({ file, changesOnly, initialOpen }: { file: DiffFile; changesOnly: boolean; initialOpen: boolean }) {
+function DiffPanel({ file, changesOnly, initialOpen, accepted, onAccept }: {
+  file: DiffFile; changesOnly: boolean; initialOpen: boolean; accepted?: boolean; onAccept?: (path: string) => void
+}) {
   const id = useId()
   const [open, setOpen] = useState(initialOpen)
   const [copyStatus, setCopyStatus] = useState('')
@@ -95,20 +90,22 @@ function DiffPanel({ file, changesOnly, initialOpen }: { file: DiffFile; changes
   const afterStart = file.startAfter ?? 1
   let oldLine = beforeStart
   let newLine = afterStart
-  const numbered = file.lines.map(line => ({
+  const numbered = file.patch ? file.lines : file.lines.map(line => ({
     ...line,
     before: line.type === 'added' ? undefined : oldLine++,
     after: line.type === 'removed' ? undefined : newLine++,
   }))
-  const visible = changesOnly ? numbered.filter(line => line.type !== 'same') : numbered
+  let pendingHunk: string | undefined
+  const visible = numbered.flatMap(line => {
+    if (line.hunk) pendingHunk = line.hunk
+    if (changesOnly && line.type === 'same') return []
+    const row = { ...line, hunk: pendingHunk }
+    pendingHunk = undefined
+    return [row]
+  })
 
   async function copy() {
-    const body = file.lines.map(line => diffPrefixes[line.type] + line.text)
-    const beforeCount = oldLine - beforeStart
-    const afterCount = newLine - afterStart
-    const before = beforeCount ? beforeStart : Math.max(0, beforeStart - 1)
-    const after = afterCount ? afterStart : Math.max(0, afterStart - 1)
-    const patch = [`--- a/${file.path}`, `+++ b/${file.path}`, `@@ -${before},${beforeCount} +${after},${afterCount} @@`, ...body, ''].join('\n')
+    const patch = filePatch(file)
     try {
       await navigator.clipboard.writeText(patch)
       setCopyStatus('Diff copied.')
@@ -124,16 +121,19 @@ function DiffPanel({ file, changesOnly, initialOpen }: { file: DiffFile; changes
       </Button>
       <div className="aui-row aui-wrap">
         <small aria-label={`${added} added, ${removed} removed`}><span className="aui-diff-add">+{added}</span> <span className="aui-diff-remove">−{removed}</span></small>
+        {onAccept && <Button size="sm" variant="outline" aria-pressed={accepted} aria-label={'Accept ' + file.path}
+          onClick={() => onAccept(file.path)}>{accepted ? 'Accepted' : 'Accept'}</Button>}
         <Button variant="outline" type="button" aria-label={`Copy diff for ${file.path}`} onClick={copy} disabled={!file.lines.length}>Copy diff</Button>
       </div>
     </div>
     <div id={id} hidden={!open}>
       {visible.length ? <pre className="aui-code aui-diff-code" aria-label={`Diff lines for ${file.path}`} tabIndex={0}><code>
-        {visible.map(line => <span key={line.id} data-change={line.type}>
+        {visible.map(line => <Fragment key={line.id}>{line.hunk && <span className="aui-diff-hunk">{line.hunk}</span>}
+          <span data-change={line.type}>
           <span className="aui-diff-num" aria-hidden="true">{line.before}</span>
           <span className="aui-diff-num" aria-hidden="true">{line.after}</span>
           <span className="aui-diff-mark">{diffPrefixes[line.type]}</span><span>{line.text}</span>
-        </span>)}
+        </span></Fragment>)}
       </code></pre> : <p>No changed lines.</p>}
     </div>
     <p className="aui-copy-status" role="status">{copyStatus}</p>
@@ -148,7 +148,8 @@ export function FileDiff(props: FileDiffProps) {
       <strong>{files.length} {files.length === 1 ? 'file' : 'files'} in review</strong>
       <label className="aui-toggle"><input type="checkbox" checked={changesOnly} onChange={event => setChangesOnly(event.currentTarget.checked)} />Changes only</label>
     </div>
-    {files.map((file, index) => <DiffPanel file={file} key={file.path} changesOnly={changesOnly} initialOpen={index < 2} />)}
+    {files.map((file, index) => <DiffPanel file={file} key={file.path} changesOnly={changesOnly} initialOpen={index < 2}
+      accepted={'files' in props && props.accepted?.includes(file.path)} onAccept={'files' in props ? props.onAccept : undefined} />)}
     {!files.length ? <p>No files in this review.</p> : null}
   </section>
 }

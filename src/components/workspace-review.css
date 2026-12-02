@@ -43,3 +43,4 @@
 .aui-test-assertion dt { font-size: .77rem; font-weight: 650; }
 .aui-test-assertion dd { margin: 0; }
 .aui-test-assertion pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
+.aui-diff-hunk { display:block; font-size:.72rem; color:var(--muted); padding:.3rem .55rem; background:var(--surface-subtle); }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
@@ -35,6 +36,28 @@ try {
   assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
   await toggle.click()
   await docs.getByText('The release team receives one brief each weekday.', { exact: true }).waitFor()
+
+  const firstPatch = '--- a/brief.md\n+++ b/brief.md\n@@ -1 +1 @@\n-old\n+new\n@@ -5 +5 @@\n-context\n+expanded\n'
+  const secondPatch = '--- /dev/null\n+++ b/other.md\n@@ -0,0 +1 @@\n+added\n'
+  const input = desktop.getByLabel('Choose a unified patch')
+  await input.setInputFiles({ name: 'working.patch', mimeType: 'text/plain', buffer: Buffer.from(firstPatch + secondPatch) })
+  await diff.getByText('2 files in review').waitFor()
+  const brief = diff.getByRole('article', { name: 'brief.md' })
+  assert.equal(await brief.locator('.aui-diff-hunk').count(), 2)
+  assert.deepEqual(await brief.locator('[data-change=added]').last().locator('.aui-diff-num').allTextContents(), ['', '5'])
+  await brief.getByRole('button', { name: 'Accept brief.md' }).click()
+  await desktop.reload()
+  const accept = brief.getByRole('button', { name: 'Accept brief.md' })
+  await accept.waitFor()
+  assert.equal(await accept.getAttribute('aria-pressed'), 'true')
+  const download = desktop.waitForEvent('download')
+  await desktop.getByRole('button', { name: 'Download accepted patch' }).click()
+  assert.equal(await readFile(await (await download).path(), 'utf8'), firstPatch)
+  await input.setInputFiles({ name: 'bad.patch', mimeType: 'text/plain', buffer: Buffer.from('This is not a text patch.') })
+  await desktop.getByText('Choose a unified text diff with file and hunk headers.').waitFor()
+  await diff.getByText('2 files in review').waitFor()
+  await desktop.getByRole('button', { name: 'Show sample files' }).click()
+  await diff.getByText('3 files in review').waitFor()
 
   await open('test-run-result')
   const tests = desktop.getByRole('region', { name: 'Test results' })

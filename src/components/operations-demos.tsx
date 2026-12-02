@@ -1,3 +1,4 @@
+import { DiffReviewDesk } from './unified-diff-review'
 import { loadSchedule, nextRun, scheduleZones } from './schedule'
 import { Input } from '../ui/input'
 import { NativeSelect, NativeSelectOption } from '../ui/native-select'
@@ -6,7 +7,7 @@ import { Button } from '../ui/button'
 import { Textarea } from '../ui/textarea'
 import { useEffect, useRef, useState } from 'react'
 import {
-  ConnectorSync, DecisionInbox, EditBeforeRun, FileDiff, LimitNotice, RunTree,
+  ConnectorSync, DecisionInbox, EditBeforeRun, LimitNotice, RunTree,
   ScheduleCard, SpendBreakdown, TestRunResult,
 } from './operations'
 import type {
@@ -130,7 +131,7 @@ export function SpendDemo() {
   </div>
 }
 export function RunTreeDemo() { return <RunTree runs={runs} replay /> }
-export function DiffDemo() { return <FileDiff files={files} /> }
+export function DiffDemo() { return <DiffReviewDesk samples={files} /> }
 export function TestResultDemo() {
   const [normalize, setNormalize] = useState(false)
   const [utc, setUtc] = useState(false)
