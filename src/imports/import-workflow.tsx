@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Format } from '../artifacts/data'
 import { Download } from '../artifacts/ui'
 import {
-  acceptContacts, checkMapping, contactFields, mapContacts, maxImportBytes, readSheet,
+  acceptContacts, checkMapping, contactFields, mapContacts, readSheet,
   resolveDuplicates, reviewContacts, sampleSheet, sampleText, suggestMapping,
 } from './import-data'
 import type { ContactField, ContactRow, DuplicatePolicy, Mapping, Sheet } from './import-data'
@@ -180,7 +180,7 @@ export function FileImport({ onImport, initialValue = '', initialFormat = 'csv',
       {sheet ? (
         <section className="imp-stack imp-section" aria-label="Imported table">
           <div className="imp-row imp-between">
-            <strong>{fileName || 'Table preview'}</strong><Badge variant="secondary">{source?.kind ?? format.toUpperCase()}</Badge>
+            <strong>{fileName || (text === sampleText ? 'field-contacts.csv' : 'Table preview')}</strong><Badge variant="secondary">{source?.kind ?? format.toUpperCase()}</Badge>
           </div>
           <SheetPreview sheet={sheet} />
         </section>

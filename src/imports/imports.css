@@ -182,3 +182,11 @@
 .imp-review-counts div:nth-child(3) dt::before { background: #b17d25; }
 .imp-review-counts div:nth-child(4) dt::before { background: #78808d; }
 @media(max-width:620px) { .imp-map-row > [data-slot=native-select-wrapper] { grid-column: 1/-1; grid-row: 2; } }
+.imp-panel[aria-label="File import"] > * { order: 2; }
+.imp-panel[aria-label="File import"] > .imp-sample-switch { order: 0; }
+.imp-panel[aria-label="File import"] > .imp-section[aria-label="Imported table"] { order: 1; }
+.imp-panel[aria-label="File import"] > button[type=submit] { order: 3; justify-self: end; }
+.imp-edit-table td:has(> input) { padding-block: .32rem; }
+.imp-map-row [data-slot=native-select-wrapper] { max-width: 100%; }
+.imp-map-row [data-slot=native-select] { width: 100%; }
+.imp-stack select[data-slot=native-select] { height: 2.1rem; padding: .15rem 1.8rem .15rem .65rem; line-height: 1.25; }

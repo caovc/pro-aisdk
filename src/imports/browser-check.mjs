@@ -92,6 +92,10 @@ try {
   await rendered('José')
   assert.equal(attempts, 2)
   await open('column-mapper', 'Column mapping')
+  assert.ok(await field('Email (required)').evaluate(select => {
+    const css = getComputedStyle(select)
+    return select.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) >= parseFloat(css.lineHeight)
+  }), 'The complete native selection fits between its paddings')
   await field('Email (required)').selectOption('Contact Person')
   await rendered('Map each source column at most once.')
   assert.equal(await button('Apply mapping').isDisabled(), true)
@@ -164,6 +168,11 @@ try {
   if (['localhost','127.0.0.1','[::1]'].includes(site.hostname)) {
     await field('Column engine').selectOption('model')
     await field('Column instruction').fill('Return the initials of the supplied value')
+    await page.route('**/api/chat', route => route.fulfill({ contentType:'text/event-stream',headers:{'x-vercel-ai-ui-message-stream':'v1'},
+      body:'data: {"type":"text-start","id":"preview"}\n\ndata: {"type":"text-delta","id":"preview","delta":"Trial result"}\n\ndata: {"type":"text-end","id":"preview"}\n\ndata: [DONE]\n\n' }))
+    await button('Try first three rows').click()
+    await main.getByRole('region',{name:'Generated preview'}).getByText('Trial result',{exact:true}).nth(2).waitFor()
+    await page.unroute('**/api/chat')
     await button('Create column').click()
     let failed = true
     await page.route('**/api/chat', route => {
@@ -181,6 +190,10 @@ try {
   }
   await page.setViewportSize({width: 390, height: 844})
   await open('cell-inspector', 'Cell inspector')
+  await main.getByRole('region', {name:'Cell inspector'}).getByText('example.org', {exact:true}).waitFor()
+  await button('Long answer').click()
+  await main.getByRole('region', {name:'Cell inspector'}).getByText(/photograph the new marker/).first().waitFor()
+  await button('Failed').click()
   await main.getByRole('region', {name: 'Cell inspector'}).getByText('Source is not a valid email address.', {exact: true}).waitFor()
   await field('Source for row 3').fill('rae@studio.example')
   await rendered('Source changed. Re-run this cell to refresh its result.')
@@ -194,7 +207,7 @@ try {
   await main.getByText(/Cell history ·/).click()
   await main.locator('.imp-history').getByText('studio.example', {exact:false}).first().waitFor()
   assert.deepEqual(errors, [])
-  console.log('Passed 6 bulk-run demos, 3 download payloads, mobile viewport and runtime health.')
+  console.log('Six import and enrichment routes passed workbook, retry, contact storage, model job, cell history and mobile checks.')
 } finally {
   await browser.close()
   await server?.close()

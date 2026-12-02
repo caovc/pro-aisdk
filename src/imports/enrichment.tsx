@@ -135,6 +135,7 @@ export function EnrichmentGrid({
   latest.current = grid
   const standaloneInspector = initialSelectedRow !== undefined && !allowExport
   const inspected = rows.find((item) => item.row === selected)
+  const contextIndex = sheet.headers.findIndex(name => name !== definition.source)
   const completeCount = rows.filter((item) => item.trace).length
   function updateRow(row: number, update: (item: GridRow) => GridRow) {
     setGrid(previous => ({ ...previous, rows: previous.rows.map(item => item.row === row ? update(item) : item) }))
@@ -199,11 +200,12 @@ export function EnrichmentGrid({
       <div className="imp-scroll" tabIndex={0} role="region" aria-label="Enrichment grid">
         <table className="imp-table imp-edit-table">
           <caption className="imp-visually-hidden">Editable source values and derived cells</caption>
-          <thead><tr><th scope="col">Row</th><th scope="col">{definition.source}</th><th scope="col">{definition.title}</th><th scope="col">Trace</th></tr></thead>
+          <thead><tr><th scope="col">Row</th>{contextIndex >= 0 && <th scope="col">{sheet.headers[contextIndex]}</th>}<th scope="col">{definition.source}</th><th scope="col">{definition.title}</th><th scope="col">Trace</th></tr></thead>
           <tbody>
-            {rows.map((item) => (
+            {rows.map((item, index) => (
               <tr key={item.row} data-selected={item.row === selected}>
                 <th scope="row">{item.row}</th>
+                {contextIndex >= 0 && <td>{sheet.rows[index]?.cells[contextIndex]}</td>}
                 <td><Input value={item.input} aria-label={`Source for row ${item.row}`} onChange={(event) => {
                   const input = event.currentTarget.value
                   updateRow(item.row, (previous) => ({ ...previous, input }))
@@ -250,6 +252,9 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
   const [title, setTitle] = useState('Request topic')
   const [source, setSource] = useState(sheet.headers.at(-1) ?? '')
   const [prompt, setPrompt] = useState<string>(operations.classify.sample)
+  const [trial, setTrial] = useState<{ signature: string; values: string[]; running: boolean }>()
+  const previewController = useRef<AbortController | undefined>(undefined)
+  useEffect(() => () => { previewController.current?.abort(); previewController.current = undefined }, [source, prompt, mode, sheet])
   let definition: ColumnDefinition | undefined
   let error = ''
   try {
@@ -264,6 +269,23 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
   }
 
   const index = sheet.headers.indexOf(source)
+  const signature = JSON.stringify([source, prompt, mode])
+  const matchedTrial = trial?.signature === signature ? trial : undefined
+  async function tryModel() {
+    if (!definition || definition.operation !== 'model' || !canRunModel()) return
+    previewController.current?.abort()
+    const controller = new AbortController()
+    previewController.current = controller
+    const values: string[] = []
+    setTrial({ signature, values: [], running: true })
+    for (const row of sheet.rows.slice(0,3)) {
+      try { values.push((await runModelCell(prompt, row.cells[index], controller.signal)).value) }
+      catch (error) { if (!controller.signal.aborted) values.push(error instanceof Error ? error.message : 'Preview failed.') }
+      if (controller.signal.aborted) return
+      setTrial({ signature, values: [...values], running: values.length < Math.min(3, sheet.rows.length) })
+    }
+    if (previewController.current === controller) previewController.current = undefined
+  }
   const preview = definition ? buildGridRows({ ...sheet, rows: sheet.rows.slice(0, 3) }, definition, 'all') : []
 
   return (
@@ -297,12 +319,16 @@ export function GeneratedColumnBuilder({ sheet, onCreate }: {
         </div>
       </details>
       {error ? <p role="status" className="imp-error">{error}</p> : null}
+      {definition?.operation === 'model' && <div className="imp-row">
+        <Button size="sm" variant="outline" disabled={!canRunModel() || matchedTrial?.running} onClick={() => void tryModel()}>Try first three rows</Button>
+        {matchedTrial?.running && <Button size="sm" variant="ghost" onClick={() => { previewController.current?.abort(); setTrial({ ...matchedTrial, running: false }) }}>Stop preview</Button>}
+      </div>}
       {definition ? (
         <SheetPreview label="Generated preview" limit={3} sheet={{
           headers: [source, definition.title],
           rows: preview.map((item, rowIndex) => ({
             row: item.row,
-            cells: [sheet.rows[rowIndex].cells[index], item.trace?.result.value || item.trace?.result.evidence || (mode === 'model' ? 'Awaiting run' : '')],
+            cells: [sheet.rows[rowIndex].cells[index], item.trace?.result.value || item.trace?.result.evidence || (mode === 'model' ? matchedTrial?.values[rowIndex] ?? 'Awaiting run' : '')],
           })),
         }} />
       ) : null}
@@ -350,6 +376,17 @@ export function GeneratedColumnDemo() {
   )
 }
 
+const extendedNote: Sheet = { headers: ['Contact', 'Inspection note'], rows: [{ row: 1, cells: ['June Lin',
+  'The night crew moved the tide gauge to the covered platform after the wind increased. Check the fastenings on the east side and photograph the new marker before handing the keys to the next team.'] }] }
+const fullNoteColumn: ColumnDefinition = { title: 'Inspection summary', source: 'Inspection note', operation: 'clean' }
+
 export function CellInspectorDemo() {
-  return <EnrichmentGrid storageId="inspector" sheet={sampleSheet} definition={exampleDomainColumn} initial="all" initialSelectedRow={3} allowExport={false} />
+  const [example, setExample] = useState<'Answered' | 'Failed' | 'Long answer'>('Answered')
+  const long = example === 'Long answer'
+  return <div className="imp-stack"><div className="imp-sample-switch" role="group" aria-label="Cell examples">
+    {(['Answered','Failed','Long answer'] as const).map(name => <Button key={name} size="sm" variant={name === example ? 'secondary' : 'ghost'}
+      aria-pressed={name === example} onClick={() => setExample(name)}>{name}</Button>)}</div>
+    <EnrichmentGrid key={example} storageId={'inspector-' + example} sheet={long ? extendedNote : sampleSheet} definition={long ? fullNoteColumn : exampleDomainColumn}
+      initial="all" initialSelectedRow={example === 'Failed' ? 3 : 1} allowExport={false} />
+  </div>
 }
