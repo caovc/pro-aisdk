@@ -92,6 +92,7 @@ export default function ProjectNotes() {
       <td><span className="ledger-column-label" aria-hidden="true">Status</span><details><summary><i data-tone={item.status} aria-hidden="true"/>{pretty(item.status)}</summary>
         <p>{meanings[item.status]} {item.remaining && <span lang="zh-CN">{item.remaining}</span>}</p>
         {'acceptance' in item && item.acceptance && <p><a href={'https://github.com/caovc/pro-aisdk/blob/' + item.acceptance.commit + '/' + item.acceptance.test}>Acceptance test · {item.acceptance.localIds.join(', ')} · {item.acceptance.commit} ↗</a></p>}
+        {'localChecks' in item && item.localChecks && Object.entries(item.localChecks).map(([id, check]) => check && <p key={id}><a href={'https://github.com/caovc/pro-aisdk/blob/' + check.revision + '/' + check.script}>Browser test · {id} ↗</a></p>)}
         {item.localIds.map(id => {
           const observed = primitivesById.get(id)
           return observed && <section key={'reui-' + id} className="ledger-review"><strong>ReUI · {id}</strong>
@@ -107,7 +108,9 @@ export default function ProjectNotes() {
             <p>{review.evidence}</p>
             {primary && 'visualDifference' in review && typeof review.visualDifference === 'string' && <p><b>Visual difference</b> · <span lang="zh-CN">{review.visualDifference}</span></p>}
             <p><b>Remaining</b> · {review.remaining}</p>
-            <a href={docs + review.notesFile}>Comparison notes ↗</a></section>
+            <a href={docs + review.notesFile}>Comparison notes ↗</a>
+            {'browserCheck' in review && review.browserCheck && <a href={'https://github.com/caovc/pro-aisdk/blob/' + review.browserCheck.revision + '/' + review.browserCheck.script}>Browser test · {review.browserCheck.revision} ↗</a>}
+          </section>
         })}
       </details></td>
       <td><span className="ledger-column-label" aria-hidden="true">Examples</span>

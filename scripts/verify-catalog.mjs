@@ -41,6 +41,10 @@ await Promise.all(previews.map(item => access(resolve(root,'public/previews/' + 
 for (const row of visual.entries) {
   assert.ok(row.evidence?.trim() && row.remaining?.trim(), row.localId + ' is missing visual observations or the remaining scope.')
   await access(resolve(root,'docs',row.notesFile))
+  if (row.browserCheck) {
+    assert.match(row.browserCheck.revision,/^[a-f0-9]{7,40}$/)
+    await access(resolve(root,row.browserCheck.script))
+  }
   for (const ref of row.publicReferences) {
     assert.ok(upstream.has(ref.detail), row.localId + ' has a missing public reference.')
     assert.equal(ref.inventoryStatus, upstream.get(ref.detail), row.localId + ' has a stale reference status.')

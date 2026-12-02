@@ -11,6 +11,7 @@ const suites = [
   ['SDK tools, citations and prompt editing', 'src/chat-patterns/browser-check.mjs'],
   ['Agent and utility workflows', 'src/agent-utilities/browser-check.mjs', ...(extended ? [] : ['ai-pdf-ingest', 'xlsx-csv-export', 'local-image-ingest', 'local-image-search'])],
   ...(extended ? [
+    ['Basics generation and streamed structured outputs', 'src/free-blocks/previews/basics.browser.mjs'],
     ['Free chat controls, attachments and source delivery', 'src/free-blocks/previews/chat.browser.mjs'],
     ['Licensed component behavior and source packages', 'src/free/licensed.browser.mjs'],
     ['Notification delivery and quiet hours', 'src/observability/notifications.browser.mjs'],
@@ -44,6 +45,7 @@ const suites = [
     ['Agent setup, evaluation and deployment', 'src/agent-workspace/browser-check.mjs'],
     ['Applied agent examples', 'src/applied-patterns/applied.browser.mjs'],
     ['Display and marketing components', 'src/display-patterns/browser-check.mjs'],
+    ['Image uploads, OCR and region editing', 'src/image-interactions/browser-check.mjs'],
     ['Image generation and editing', 'src/media-patterns/browser-check.mjs'],
   ] : []),
 ]

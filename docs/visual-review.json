@@ -70,7 +70,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考有三个图标、居中标题和底部输入；本站的三个图标可以直接运行示例，右下箭头和计数与原预览接近，异步状态与重新生成采用本站实现。",
@@ -133,7 +133,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -187,6 +187,8 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Field notes",
+          "Workspace index",
           "Sources used · 1",
           "Inspect source 1: Volunteer orientation",
           "Inspect supporting passage in Volunteer orientation",
@@ -203,7 +205,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -219,7 +221,11 @@
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
       },
-      "comparisonNotes": "../src/templates/KNOWLEDGE-INDEX.md"
+      "comparisonNotes": "../src/templates/KNOWLEDGE-INDEX.md",
+      "browserCheck": {
+        "revision": "f6ea961",
+        "script": "src/templates/knowledge-index.browser.mjs"
+      }
     },
     {
       "localId": "approval-queue",
@@ -295,7 +301,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
@@ -310,6 +316,10 @@
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "0e92775",
+        "script": "src/blocks/browser-check.mjs"
       }
     },
     {
@@ -354,7 +364,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "原站是多轮对话加历史树。本站保留对应树形浮层及父版本选择，在消息区下方增加收起的账户/文件面板；390px 可完整浏览与操作。",
@@ -397,7 +407,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "local-inspected-no-reference",
       "adjacentExample": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
@@ -457,7 +467,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -518,7 +528,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览将输入类型、分隔符和表头放在左栏，将输出格式和表格放在右栏。本站保持双栏并增加文件入口、命名记录选项和多页预览，手机堆叠显示。",
@@ -532,6 +542,10 @@
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "cbf5136",
+        "script": "src/artifacts/browser-check.mjs"
       }
     },
     {
@@ -571,7 +585,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开文本产物默认突出文档标题、任务和正文，背景对话退居后方。本站保留原创纸张预览、淡化背景，新加完整 Markdown 编辑、文件导入及非破坏式版本选择。",
@@ -585,6 +599,10 @@
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "cbf5136",
+        "script": "src/artifacts/browser-check.mjs"
       }
     },
     {
@@ -631,7 +649,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开财务产物以蓝色趋势图、指标和逐期收支明细为主。本站将原来的紫色图线改为蓝色，加入可选月份与逐行账目，支持小额美元显示。",
@@ -645,6 +663,10 @@
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "cbf5136",
+        "script": "src/artifacts/browser-check.mjs"
       }
     },
     {
@@ -683,7 +705,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开查询卡片在标题旁显示块数，下方有预设问题和圆形提交。本站调整为轻边框紧凑卡片与圆形提交，保留带匹配词和余弦值的三栏结果；高级评测折叠在设置中。",
@@ -697,6 +719,10 @@
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "cbf5136",
+        "script": "src/artifacts/browser-check.mjs"
       }
     },
     {
@@ -728,7 +754,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "local-inspected-no-reference",
       "visualDifference": "这是本站原创工具，没有对应公开预览。本轮扩展原双栏输入与结果面板，增加文件读取状态和取消入口，来源证据明确标注 PDF 页及文本行。",
@@ -742,7 +768,11 @@
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
       },
-      "implementationGap": "本地 OCR 使用英语语言包；PDF 限 12 页、12 MB，输出最多 6 万字符。任意实体识别、复杂表格重建与多语 OCR 尚未提供。"
+      "implementationGap": "本地 OCR 使用英语语言包；PDF 限 12 页、12 MB，输出最多 6 万字符。任意实体识别、复杂表格重建与多语 OCR 尚未提供。",
+      "browserCheck": {
+        "revision": "cbf5136",
+        "script": "src/artifacts/browser-check.mjs"
+      }
     },
     {
       "localId": "gateway-chat",
@@ -778,6 +808,7 @@
           "Use prompt: Draft a handoff note",
           "Prompt",
           "Generate",
+          "Model settings",
           "Connect a Gateway model locally"
         ],
         "visibleHeadings": [
@@ -788,7 +819,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在标题上方有一组模型图标；本站将可执行的本地生成置于同一张卡内，提示框下方另有真实 Gateway 的折叠配置。",
@@ -847,7 +878,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的去向区占较大画布，本站让阈值、路由决策、四条去向泳道与历史在较紧凑的面板内排列。",
@@ -900,7 +931,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考使用纵向的提交与评分卡，本站将可编辑笔记与三条加权评分并排。",
@@ -952,7 +983,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考中输入到候选结果间留有较大空白，本站在同一紧凑画布中直接显示并排候选和当前优先答案。",
@@ -1005,7 +1036,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开示例首屏显示通过的答复、状态和阈值条；本站首屏现也呈现已验证答复和绿色判定，保留开发者可展开的 JSON 和资料库。",
@@ -1019,6 +1050,10 @@
         "firstGalleryCommit": "684cec2",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "511f775",
+        "script": "src/decisions/decisions.browser.mjs"
       }
     },
     {
@@ -1059,7 +1094,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照公开首屏，现默认展示已完成的一次查询、任务选择区、停止决定及带阈值的覆盖率条；可切换原有手工工具轨迹。",
@@ -1073,6 +1108,10 @@
         "firstGalleryCommit": "684cec2",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "511f775",
+        "script": "src/decisions/decisions.browser.mjs"
       }
     },
     {
@@ -1120,7 +1159,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用纵向邮件列表和标签展示分拣；本站将收件箱与当前邮件的文字和标签解释并排。",
@@ -1178,7 +1217,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开示例为密集账单清单加右侧商户区；本站现在直接展示日期、描述、金额、匹配及两个面板，使用原创样本，保留独立的组织名称模式。",
@@ -1192,6 +1231,10 @@
         "firstGalleryCommit": "684cec2",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "511f775",
+        "script": "src/decisions/decisions.browser.mjs"
       }
     },
     {
@@ -1237,7 +1280,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "首屏由固定库存换成与公开画面对应的筛选/排序、供应商简述、金额、日期及匹配强调。样本、标签与示例业务均原创。",
@@ -1251,6 +1294,10 @@
         "firstGalleryCommit": "684cec2",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
+      },
+      "browserCheck": {
+        "revision": "511f775",
+        "script": "src/decisions/decisions.browser.mjs"
       }
     },
     {
@@ -1274,27 +1321,34 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Conversations",
           "New conversation",
           "2 project notes",
+          "Review rationale",
+          "Previous version",
+          "Next version",
           "Prompt",
           "Attach",
           "Sample sources",
+          "Voice mode",
           "Send",
           "Summarize the release plan",
           "Find open checks",
           "Draft a handoff note",
-          "Explain stopping a stream"
+          "Explain stopping a stream",
+          "Model connection"
         ],
         "visibleHeadings": [
           "Review the import handoff",
-          "Checks to run"
+          "Validation steps",
+          "Before the handoff"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "中性白底、右对齐提问、来源、分节答案、代码和快捷建议，对话与图标使用原创内容。",
@@ -1310,6 +1364,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "9d8196f",
+        "script": "src/free-blocks/previews/chat.browser.mjs"
       }
     },
     {
@@ -1333,23 +1391,30 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Conversations",
           "New conversation",
           "2 project notes",
+          "Review rationale",
+          "Previous version",
+          "Next version",
           "Prompt",
           "Attach",
+          "Response profile",
           "Detailed notes",
-          "Send"
+          "Send",
+          "Model connection"
         ],
         "visibleHeadings": [
           "Review the import handoff",
-          "Checks to run"
+          "Validation steps",
+          "Before the handoff"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "暖色阅读区及衬线回答、右侧问题和底部工具，三档选择使用本地配置名称。",
@@ -1365,6 +1430,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "9d8196f",
+        "script": "src/free-blocks/previews/chat.browser.mjs"
       }
     },
     {
@@ -1388,24 +1457,32 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Conversations",
           "New conversation",
           "2 project notes",
+          "Review rationale",
+          "Previous version",
+          "Next version",
           "Prompt",
           "Attach",
           "Sample sources",
+          "Voice mode",
+          "Response profile",
           "Review steps",
-          "Send"
+          "Send",
+          "Model connection"
         ],
         "visibleHeadings": [
           "Review the import handoff",
-          "Checks to run"
+          "Validation steps",
+          "Before the handoff"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "中性浅灰、右侧问题、分级回答和底部检索、复核、模式选择保留，使用原创语料与图标。",
@@ -1421,6 +1498,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "9d8196f",
+        "script": "src/free-blocks/previews/chat.browser.mjs"
       }
     },
     {
@@ -1460,7 +1541,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都提供脚本、声音选择和生成，本站还可在三个自有文本样本间切换。",
@@ -1516,7 +1597,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的播放器和转写操作在一栏中。本站以自有样例录音、可定位的幅值波形及预备文本完成本地流程。",
@@ -1559,8 +1640,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Use prompt: Summarize open checks",
+          "Use prompt: Draft a handoff note",
+          "Use prompt: Explain a text stream",
           "Prompt",
-          "Generate"
+          "Generate",
+          "Model settings"
         ],
         "visibleHeadings": [
           "Generate a reply"
@@ -1570,14 +1655,14 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考标题上方包含图标并用圆形发送钮，本站用简单居中标题、文字生成按钮和下方 MIT 资料区。",
-      "notesFile": "visual/free-chat.md",
-      "evidence": "图标和用途居中，底部输入框显示空提示、字数和发送。 居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。",
-      "remaining": "配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
-      "implementationGap": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
+      "visualDifference": "公开的居中示例控件、输入字数和紧凑发送按钮已复核；服务设置折叠在下方。",
+      "notesFile": "../src/free-blocks/previews/BASICS.md",
+      "evidence": "1360 和 390 像素复验原入口。新页面实际通过同源 HTTP 调用 SDK generateText，完成前无结果；验证 Google profile、凭据拒绝和重试。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
+      "implementationGap": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1588,6 +1673,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "a07d955",
+        "script": "src/free-blocks/previews/basics.browser.mjs"
       }
     },
     {
@@ -1611,8 +1700,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Use prompt: Summarize open checks",
+          "Use prompt: Draft a handoff note",
+          "Use prompt: Explain a text stream",
           "Prompt",
-          "Stream"
+          "Stream",
+          "Model settings"
         ],
         "visibleHeadings": [
           "Stream a reply"
@@ -1622,14 +1715,14 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "双方均有字数和输入，本站用文字按钮发送/停止，结果在卡片内流式更新。",
-      "notesFile": "visual/free-chat.md",
-      "evidence": "初始视图为居中标题和带计数、发送圆钮的空输入框。 同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。",
-      "remaining": "连接实际模型服务后验证断流、重接及跨请求历史。",
-      "implementationGap": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。",
+      "visualDifference": "居中示例控制和有字数的输入卡保留；发送位就地切换为停止。",
+      "notesFile": "../src/free-blocks/previews/BASICS.md",
+      "evidence": "SDK 文本增量经真实 HTTP 传输。浏览器确认首段可见时取消会触发模型 AbortSignal，已收片段保留，再次运行完整结束；协议覆盖传输被截断。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
+      "implementationGap": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1640,6 +1733,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "a07d955",
+        "script": "src/free-blocks/previews/basics.browser.mjs"
       }
     },
     {
@@ -1663,8 +1760,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Use brief: Create a mint and lime spritz",
+          "Use brief: Make a ginger cooler",
+          "Use brief: Suggest a tea and peach blend",
           "Menu brief",
-          "Stream menu"
+          "Stream menu",
+          "Model settings"
         ],
         "visibleHeadings": [
           "Streaming drinks menu"
@@ -1674,14 +1775,14 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考的标题居中、输入框较宽；本站以左对齐的菜单编辑器和单行生成操作开场。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "居中标题下有已填写提示词和实时字数区域。 本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。",
-      "remaining": "补齐真实提供商分块、截断或不合法对象的端到端验收。",
-      "implementationGap": "本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。补齐真实提供商分块、截断或不合法对象的端到端验收。",
+      "visualDifference": "对照公开浅色长输入面板，加入预填提示、示例按钮与字数，增量输出按食材及制法分组。",
+      "notesFile": "../src/free-blocks/previews/BASICS.md",
+      "evidence": "SDK partialOutputStream 渐进输出结构化字段；浏览器停止后保留未验证部分，另一次完整生成通过 schema。真实 HTTP 覆盖截断 JSON 与重试，浏览器样例覆盖错误字段。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
+      "implementationGap": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1692,6 +1793,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "a07d955",
+        "script": "src/free-blocks/previews/basics.browser.mjs"
       }
     },
     {
@@ -1716,27 +1821,30 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Menu brief",
-          "Generate menu"
+          "Generate menu",
+          "Model settings"
         ],
         "visibleHeadings": [
           "OpenAI structured menu",
           "Orchard fizz",
           "Ginger cooler",
-          "Citrus highball"
+          "Citrus highball",
+          "Mint garden",
+          "Berry steep"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考首屏有较长配方清单，本站将三条原创菜单结果、提示词和生成控件放在同一面板。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "结果按名称与材料说明排列成多张纵向卡片。 输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。",
-      "remaining": "用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。",
-      "implementationGap": "输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。",
+      "visualDifference": "公开列表第一屏为五个饮品；本地改为五行原创配方，食材及制法分组，表单与服务配置置后。",
+      "notesFile": "../src/free-blocks/previews/BASICS.md",
+      "evidence": "浏览器验证默认 OpenAI profile 收到 SDK JSON schema 与原始提示；错误字段拒绝、重试展示通过校验的完整菜单。服务端通过 BASICS_OPENAI_MODEL 选模型。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
+      "implementationGap": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1747,6 +1855,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "a07d955",
+        "script": "src/free-blocks/previews/basics.browser.mjs"
       }
     },
     {
@@ -1771,27 +1883,30 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Menu brief",
-          "Generate menu"
+          "Generate menu",
+          "Model settings"
         ],
         "visibleHeadings": [
           "Claude structured menu",
           "Citrus highball",
           "Mint garden",
-          "Berry steep"
+          "Berry steep",
+          "Amber tea",
+          "Lime spritz"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考以多项饮品清单为主，本站用三张偏暖色的配方卡和显式生成栏。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "各结果由单独带小图标的行组成，包含标题和多行说明。 纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。",
-      "remaining": "接入 Claude 对象生成，验证真实推理错误和非预置提示。",
-      "implementationGap": "纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。接入 Claude 对象生成，验证真实推理错误和非预置提示。",
+      "visualDifference": "对照逐行标题和微型标记，本地五条原创配方按制法与食材排列，表单置于结果之后。",
+      "notesFile": "../src/free-blocks/previews/BASICS.md",
+      "evidence": "浏览器验证默认 Anthropic profile 收到 SDK JSON schema 与输入；无效结构不会作为最终结果，重试生成对应服务模型的配方。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
+      "implementationGap": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1802,6 +1917,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "a07d955",
+        "script": "src/free-blocks/previews/basics.browser.mjs"
       }
     },
     {
@@ -1826,27 +1945,30 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Menu brief",
-          "Generate menu"
+          "Generate menu",
+          "Model settings"
         ],
         "visibleHeadings": [
           "Google structured menu",
           "Amber tea",
           "Lime spritz",
-          "Peach blossom"
+          "Peach blossom",
+          "Ruby soda",
+          "Orchard fizz"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考清单较长且行间构图密，本站使用三条浅青结果及常驻的输入区。",
-      "notesFile": "visual/free-structured.md",
-      "evidence": "列表逐行显示对象名称与材料、步骤两个字段。 各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。",
-      "remaining": "验证 Gemini 请求、真实结构化输出和返回失败处理。",
-      "implementationGap": "各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。验证 Gemini 请求、真实结构化输出和返回失败处理。",
+      "visualDifference": "对照逐行名称、食材和制法的五项列表；原创建模与本地配色保留。",
+      "notesFile": "../src/free-blocks/previews/BASICS.md",
+      "evidence": "浏览器验证默认 Google profile 收到 SDK JSON schema 与用户提示；可配置 BASICS_GOOGLE_MODEL，并已验证错误字段与重试。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
+      "implementationGap": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1857,6 +1979,10 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
+      },
+      "browserCheck": {
+        "revision": "a07d955",
+        "script": "src/free-blocks/previews/basics.browser.mjs"
       }
     },
     {
@@ -1893,7 +2019,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图是居中标题和独立输入卡片；本站保留同样的分离布局和输入框右下角提交。",
@@ -1947,7 +2073,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图是居中标题和独立输入卡片；本站保留同样的分离布局和输入框右下角提交。",
@@ -2001,7 +2127,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将标题与提示置于紧凑卡片，本站将图标、说明和带计数的编辑区组合在同一面板。",
@@ -2055,7 +2181,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将标题与提示置于紧凑卡片，本站将图标、说明和带计数的编辑区组合在同一面板。",
@@ -2112,7 +2238,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以脚本和提供商声音设置开场，本站用原创文本、示例声音和较宽的生成按钮。",
@@ -2166,7 +2292,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在短波形下方有转写操作，本站的独立播放器可在原创样本间切换、变速和下载。",
@@ -2221,7 +2347,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏显示较长外网来源列表；本站以三个本地文档及可展开证据实现较短的结果列表。",
@@ -2281,7 +2407,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考展示较密的网页摘要，本站把可解释的本地来源、发现与网址列表分区呈现。",
@@ -2326,10 +2452,10 @@
           "Source document",
           "View source page ↗",
           "Extract from your own HTML",
-          "http://127.0.0.1:33863/pro-aisdk/studio-notes/edition.html ↗",
-          "http://127.0.0.1:33863/pro-aisdk/studio-notes/binding.html#paper ↗",
-          "http://127.0.0.1:33863/pro-aisdk/studio-notes/delivery.html#dispatch ↗",
-          "http://127.0.0.1:33863/pro-aisdk/previews/free-markdown.webp ↗"
+          "http://127.0.0.1:42431/pro-aisdk/studio-notes/edition.html ↗",
+          "http://127.0.0.1:42431/pro-aisdk/studio-notes/binding.html#paper ↗",
+          "http://127.0.0.1:42431/pro-aisdk/studio-notes/delivery.html#dispatch ↗",
+          "http://127.0.0.1:42431/pro-aisdk/previews/free-markdown.webp ↗"
         ],
         "visibleHeadings": [
           "Edition handoff",
@@ -2341,7 +2467,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考默认有较多外站链接，本站只解析内置或用户提供的原文，结果附本地链接和图片清单。",
@@ -2398,7 +2524,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考呈现较长网页提取正文，本站将本地文档、段落、链接和图片分组为较短的审阅区域。",
@@ -2459,7 +2585,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考显示一篇较长的 Markdown 页面，本站把所选本地页面转为简要正文，并保留可展开来源。",
@@ -2514,7 +2640,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将示例操作及门控提示置于居中面板，本站把操作预设、待审文本和评分刻度放进更紧凑的一张卡。",
@@ -2575,7 +2701,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图留有较大的路由输出空间，本站默认在请求输入下方直接可见四个本地路由区域。",
@@ -2650,7 +2776,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开把物件散落在货架演示底部，本站将自有符号按规则整齐排成网格并保留文本筛选。",
@@ -2718,7 +2844,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "桌面标题贴近左上角并保留上方复评回路；连接线、卡片文案和底部横向工具栏与公开图仍不同。",
@@ -2737,7 +2863,11 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/free-workflows.md"
+      "comparisonNotes": "visual/free-workflows.md",
+      "browserCheck": {
+        "revision": "6291ab3",
+        "script": "src/free-blocks/previews/workflows-worker.browser.mjs"
+      }
     },
     {
       "localId": "free-wdk-workflows-orchestrator-worfklow",
@@ -2784,7 +2914,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "工作者从协调器分为三路后重新汇合；原图有曲线和节点端口，本地使用对齐的直角连线。",
@@ -2803,7 +2933,11 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/free-workflows.md"
+      "comparisonNotes": "visual/free-workflows.md",
+      "browserCheck": {
+        "revision": "6291ab3",
+        "script": "src/free-blocks/previews/workflows-worker.browser.mjs"
+      }
     },
     {
       "localId": "free-wdk-workflows-parallel-worfklow",
@@ -2850,7 +2984,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "桌面保留三张分支卡和汇总节点；卡片内容、直角连线和横向按钮栏与公开图有差异。",
@@ -2869,7 +3003,11 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/free-workflows.md"
+      "comparisonNotes": "visual/free-workflows.md",
+      "browserCheck": {
+        "revision": "6291ab3",
+        "script": "src/free-blocks/previews/workflows-worker.browser.mjs"
+      }
     },
     {
       "localId": "free-wdk-workflows-routing-worfklow",
@@ -2916,7 +3054,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "分类器位于三种处理节点之前和共同交付之前；本地节点使用原创资料、直角连线和底部横向控制。",
@@ -2935,7 +3073,11 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/free-workflows.md"
+      "comparisonNotes": "visual/free-workflows.md",
+      "browserCheck": {
+        "revision": "6291ab3",
+        "script": "src/free-blocks/previews/workflows-worker.browser.mjs"
+      }
     },
     {
       "localId": "free-wdk-workflows-sequential-worfklow",
@@ -2982,7 +3124,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留上方修订分支和底部五个顺序节点；本地分支位置和线型与公开图不同，小屏改为上下排列。",
@@ -3001,7 +3143,11 @@
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
       },
-      "comparisonNotes": "visual/free-workflows.md"
+      "comparisonNotes": "visual/free-workflows.md",
+      "browserCheck": {
+        "revision": "6291ab3",
+        "script": "src/free-blocks/previews/workflows-worker.browser.mjs"
+      }
     },
     {
       "localId": "ai-elements-plan",
@@ -3040,7 +3186,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3048,7 +3194,11 @@
       "evidence": "导入含两步及完成标记的结构化 JSON，两个标签同时增加不同步骤，刷新后保留两项并从真实 Markdown 下载核对已完成步骤。",
       "remaining": "同一浏览器的协同依靠 IndexedDB 和标签广播；跨设备编辑、远程身份和模型实时推送仍待接入。",
       "implementationGap": "同一浏览器的协同依靠 IndexedDB 和标签广播；跨设备编辑、远程身份和模型实时推送仍待接入。",
-      "visualDifference": "默认展示可勾选的紧凑清单，进入编辑后才展开重排、增删和导入控件；参考图在清单上方还有完整的助手回复。"
+      "visualDifference": "默认展示可勾选的紧凑清单，进入编辑后才展开重排、增删和导入控件；参考图在清单上方还有完整的助手回复。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/planning/planning.browser.mjs"
+      }
     },
     {
       "localId": "ai-elements-task-demo",
@@ -3096,7 +3246,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3104,7 +3254,11 @@
       "evidence": "在任务行给地图任务分配 Milo，刷新后负责人保持；未完成场地预约时，地图仍无法启动。前置关系、状态及负责人通过事务保存。",
       "remaining": "同源浏览器事务执行依赖约束；跨设备的服务端任务分配、成员目录和推送仍缺。",
       "implementationGap": "同源浏览器事务执行依赖约束；跨设备的服务端任务分配、成员目录和推送仍缺。",
-      "visualDifference": "白色标题区和轻量任务状态更紧凑；本站默认显示已有任务列表和编辑控件，参考图以少量建议操作起步。"
+      "visualDifference": "白色标题区和轻量任务状态更紧凑；本站默认显示已有任务列表和编辑控件，参考图以少量建议操作起步。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/planning/planning.browser.mjs"
+      }
     },
     {
       "localId": "ai-elements-queue",
@@ -3145,7 +3299,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3153,7 +3307,11 @@
       "evidence": "创建任务，运行后立即暂停并刷新，在队列中核对任务和暂停状态。多个标签共享原子计时状态、进度、取消和重试，期间不会重复执行同一个计时片。",
       "remaining": "所有页面均关闭时没有后台工作进程。外部任务实际执行、取消确认协议和跨设备监控仍缺。",
       "implementationGap": "所有页面均关闭时没有后台工作进程。外部任务实际执行、取消确认协议和跨设备监控仍缺。",
-      "visualDifference": "保留按任务、消息和文件分组的列表；本站以队列控制台呈现，公开图含对话、附件和底部输入区。"
+      "visualDifference": "保留按任务、消息和文件分组的列表；本站以队列控制台呈现，公开图含对话、附件和底部输入区。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/planning/planning.browser.mjs"
+      }
     },
     {
       "localId": "ai-human-in-the-loop-inquire-multiple-choice",
@@ -3192,7 +3350,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3200,7 +3358,11 @@
       "evidence": "一个标签确认场地，另一个标签同步看到已选择场地；刷新后请求回执 ID 不变，再询问生成新 ID。事务仅允许等待中的请求作出一次决定。",
       "remaining": "记录位于浏览器。真实响应者身份和外部 agent 续跑尚未接入。",
       "implementationGap": "记录位于浏览器。真实响应者身份和外部 agent 续跑尚未接入。",
-      "visualDifference": "问题、选项说明和确认动作集中在一张卡片内；本站另提供折叠决策回执，公开图底部还有对话建议和聊天输入。"
+      "visualDifference": "问题、选项说明和确认动作集中在一张卡片内；本站另提供折叠决策回执，公开图底部还有对话建议和聊天输入。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/planning/planning.browser.mjs"
+      }
     },
     {
       "localId": "ai-human-in-the-loop-inquire-text",
@@ -3237,7 +3399,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3245,7 +3407,11 @@
       "evidence": "填写通道说明后确认，在另一个标签及刷新后均看到同一回答；修订会创建新请求并保留已填写内容。跳过和回答均以请求 ID 落盘。",
       "remaining": "外部 agent 消费回执、服务端身份验证及跨设备访问仍缺。",
       "implementationGap": "外部 agent 消费回执、服务端身份验证及跨设备访问仍缺。",
-      "visualDifference": "文本答复区与确认动作紧邻，本站使用种子交换场景，同时显示长度要求和可查阅的回执。"
+      "visualDifference": "文本答复区与确认动作紧邻，本站使用种子交换场景，同时显示长度要求和可查阅的回执。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/planning/planning.browser.mjs"
+      }
     },
     {
       "localId": "agent-hil-plan",
@@ -3283,7 +3449,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3291,7 +3457,11 @@
       "evidence": "改写第一步并批准后记录修订 1。完成一步时取消，刷新后仍处于 1/3；从检查点继续直到完成，下载的交接 Markdown 保留更改。",
       "remaining": "草案生成仍为确定性模板。跨设备审批、服务端调度、真实模型生成和工具执行仍待接入。",
       "implementationGap": "草案生成仍为确定性模板。跨设备审批、服务端调度、真实模型生成和工具执行仍待接入。",
-      "visualDifference": "保留建议目标和可修改草案。本站使用显式审核表单与节点进度，公开图采用对话式编辑器。"
+      "visualDifference": "保留建议目标和可修改草案。本站使用显式审核表单与节点进度，公开图采用对话式编辑器。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/planning/planning.browser.mjs"
+      }
     },
     {
       "localId": "agent-api-loop-control-stop-when",
@@ -3316,7 +3486,9 @@
         "visibleControls": [
           "Step budget",
           "Stop when a card is marked",
-          "Stop on the ink swatch result"
+          "Stop on the ink swatch result",
+          "Review request",
+          "Execution model"
         ],
         "visibleHeadings": [
           "Print review loop",
@@ -3327,14 +3499,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
       "evidence": "可编辑请求实际进入 SDK；真实 HTTP 注入模型分别触发两步色样停止及一次纯文本提前结束，更改步数和工具标记也有回归。",
       "remaining": "需真实供应商验证不确定工具选择、延迟和计费上限。",
       "implementationGap": "需真实供应商验证不确定工具选择、延迟和计费上限。",
-      "visualDifference": "本地使用印刷流程的步骤选择、复选框和结果时间线；公开页面主要用场景切换。"
+      "visualDifference": "本地使用印刷流程的步骤选择、复选框和结果时间线；公开页面主要用场景切换。",
+      "browserCheck": {
+        "revision": "00c9ebb",
+        "script": "src/agent-controls/browser-check.mjs"
+      }
     },
     {
       "localId": "agent-api-prepare-step-trim-messages",
@@ -3359,7 +3535,10 @@
         "visibleControls": [
           "Keep recent turns",
           "Inspect call",
-          "Preview 7 seeded messages"
+          "Preview 7 seeded messages",
+          "Follow-up turn",
+          "Compare with an untrimmed run",
+          "Execution model"
         ],
         "visibleHeadings": [
           "Model input inspector",
@@ -3370,14 +3549,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
       "evidence": "追加新提问后，以保留一轮运行，并独立执行全历史对照。HTTP 注入模型实收裁剪后 1/3 条、基准 9/11 条，工具调用和结果保持成对。",
       "remaining": "需基于实际供应商分词对开销计量；外部历史存储和跨设备恢复尚未实现。",
       "implementationGap": "需基于实际供应商分词对开销计量；外部历史存储和跨设备恢复尚未实现。",
-      "visualDifference": "本地用折叠时间线展示裁剪和基准的逐条输入，与公开样式的 token 计数/上下栏不同。"
+      "visualDifference": "本地用折叠时间线展示裁剪和基准的逐条输入，与公开样式的 token 计数/上下栏不同。",
+      "browserCheck": {
+        "revision": "00c9ebb",
+        "script": "src/agent-controls/browser-check.mjs"
+      }
     },
     {
       "localId": "agent-api-call-options-customer-context",
@@ -3402,25 +3585,29 @@
         "visibleControls": [
           "Customer",
           "Priority",
-          "Service request"
+          "Service request",
+          "Execution model"
         ],
         "visibleHeadings": [
-          "Account handoff",
-          "Request received by the model"
+          "Account handoff"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
       "evidence": "同一工单经 HTTP 运行，普通账户仅向模型暴露并执行 lookupReview；加急档案账户额外暴露并执行 pageCoordinator；浏览器显示实际工具回执。",
       "remaining": "需真实账户认证、CRM 和通知服务接通，验证真实提供商对指令和工具的执行。",
       "implementationGap": "需真实账户认证、CRM 和通知服务接通，验证真实提供商对指令和工具的执行。",
-      "visualDifference": "本地原创账户/优先级选择与工单回执不同于公开页面的分档控件和客服对话。"
+      "visualDifference": "本地原创账户/优先级选择与工单回执不同于公开页面的分档控件和客服对话。",
+      "browserCheck": {
+        "revision": "00c9ebb",
+        "script": "src/agent-controls/browser-check.mjs"
+      }
     },
     {
       "localId": "agent-api-structured-agent-output-choice",
@@ -3447,25 +3634,31 @@
           "Sketch the jacket",
           "Bind the proof",
           "Ship the edition",
-          "Test an invalid model response"
+          "Test an invalid model response",
+          "Show SDK example",
+          "Execution model",
+          "Generate result"
         ],
         "visibleHeadings": [
-          "Request routing",
-          "Validated destination"
+          "Request routing"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
       "evidence": "生成按钮单次提交所选模型；HTTP 注入模型的越界枚举触发 422，修改提示后正常生成。浏览器实测编辑时未调用 Gateway，示例代码可复制当前提示。",
       "remaining": "真实托管模型的 schema 支持、领域分类准确度及费用待验。",
       "implementationGap": "真实托管模型的 schema 支持、领域分类准确度及费用待验。",
-      "visualDifference": "保留三项建议、可展开示例代码及整行蓝色生成按钮；原创分类、运行源选择和故障输入区别于公开界面。"
+      "visualDifference": "保留三项建议、可展开示例代码及整行蓝色生成按钮；原创分类、运行源选择和故障输入区别于公开界面。",
+      "browserCheck": {
+        "revision": "00c9ebb",
+        "script": "src/agent-controls/browser-check.mjs"
+      }
     },
     {
       "localId": "agent-api-structured-agent-output-array",
@@ -3491,25 +3684,31 @@
           "One work item per line",
           "Binding run",
           "Dispatch run",
-          "Test an invalid model response"
+          "Test an invalid model response",
+          "Show SDK example",
+          "Execution model",
+          "Generate result"
         ],
         "visibleHeadings": [
-          "Edition checklist",
-          "3 validated items"
+          "Edition checklist"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
       "evidence": "HTTP 请求真实执行 SDK Output.array；含数字任务的无效元素导致整份结果 422，纠正后再次生成通过，桌面和移动端检查编号任务。",
       "remaining": "需部署兼容的模型，评估自由文本结构化抽取和供应商 schema 的质量。",
       "implementationGap": "需部署兼容的模型，评估自由文本结构化抽取和供应商 schema 的质量。",
-      "visualDifference": "本地有原创任务预设、代码折叠和整行蓝色生成按钮；任务输入及验证错误状态与公开天气例子不同。"
+      "visualDifference": "本地有原创任务预设、代码折叠和整行蓝色生成按钮；任务输入及验证错误状态与公开天气例子不同。",
+      "browserCheck": {
+        "revision": "00c9ebb",
+        "script": "src/agent-controls/browser-check.mjs"
+      }
     },
     {
       "localId": "tool-api-context",
@@ -3533,6 +3732,8 @@
         "status": "rendered-in-chromium",
         "visibleControls": [
           "Tool execution context",
+          "Tool room argument",
+          "Execution model",
           "readSchedule · completed"
         ],
         "visibleHeadings": [
@@ -3544,14 +3745,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
       "evidence": "在真实 HTTP SDK 调度中，同一工作区分别传空参数和显式房间，readSchedule 按显式参数覆盖继承上下文；实测参数、SDK 上下文和不同房间响应。",
       "remaining": "工作区权限和真实排期/天气查询需外部服务，线上模型选择可选工具参数待验证。",
       "implementationGap": "工作区权限和真实排期/天气查询需外部服务，线上模型选择可选工具参数待验证。",
-      "visualDifference": "本地使用双选择器和可展开的工具参数/上下文，公开预览用建议问题和聊天气泡。"
+      "visualDifference": "本地使用双选择器和可展开的工具参数/上下文，公开预览用建议问题和聊天气泡。",
+      "browserCheck": {
+        "revision": "00c9ebb",
+        "script": "src/agent-controls/browser-check.mjs"
+      }
     },
     {
       "localId": "tool-api-input-lifecycle-hooks",
@@ -3574,12 +3779,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Label text",
           "Proof A",
           "Blue foil",
           "Cover stamp",
+          "Label text",
           "Characters per delta",
+          "HTTP transport",
           "SDK callback order",
+          "Cancel run",
           "Replay run"
         ],
         "visibleHeadings": [
@@ -3590,13 +3797,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/sdk.md",
-      "evidence": "Example prompts lead into streaming input hook progress. Label presets and a chunk-size selector control a streamed tool request. A collapsible trace adds start, delta, available and execution events as the SDK emits them.",
-      "remaining": "Local chunk timing and boundaries are controlled fixtures.",
-      "implementationGap": "已由 SDK 回调记录输入开始、增量、可用及执行顺序；真实提供商的网络节奏、取消和异常分块待验证。"
+      "notesFile": "../src/tool-lifecycle/README.md",
+      "evidence": "生产浏览器通过实际 HTTP 流重建带中文和表情的标签；截断与损坏帧保留已到达的 SDK 回调且不执行工具。取消活动流后重试可正常结束。集成测试验证分割 UTF-8 字符、顺序、同一调用 ID 及最终大写结果。",
+      "remaining": "HTTP 分片来自本站的可控本地服务，静态 Pages 保留 SDK 浏览器演示。商业模型供应商的具体分片、鉴权和真实网络延迟仍需凭据与远端环境验证。",
+      "implementationGap": "HTTP 分片来自本站的可控本地服务，静态 Pages 保留 SDK 浏览器演示。商业模型供应商的具体分片、鉴权和真实网络延迟仍需凭据与远端环境验证。",
+      "visualDifference": "参考图把用户请求与紧凑的四阶段回调卡分开；本站将输入与参数放在卡片上方，用圆点时间线展示包含原文的增量，并另列失败和重试。",
+      "browserCheck": {
+        "revision": "d73bd73",
+        "script": "src/tool-lifecycle/browser-check.mjs"
+      }
     },
     {
       "localId": "tool-api-preliminary-tool-results",
@@ -3623,6 +3835,7 @@
           "Inspect complete proof",
           "Proof checks",
           "SDK result stream",
+          "Cancel run",
           "Replay run"
         ],
         "visibleHeadings": [
@@ -3633,13 +3846,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/sdk.md",
-      "evidence": "Suggested questions demonstrate progress events before a final result. Select a short or complete inspection. A real async-generator tool yields per-proof progress and a final SDK tool result in a replayable disclosure.",
-      "remaining": "Operates on four local proof checks. Background job resumption is unavailable.",
-      "implementationGap": "实际 SDK 流可区分工具初步结果和最终值；远端长任务、断线续传与持久化检查点待接入。"
+      "notesFile": "../src/tool-lifecycle/README.md",
+      "evidence": "四项检查的 SDK 异步生成器逐项输出；取消后刷新，先显示已暂停，从本标签保存的检查点继续，只执行余项并得到唯一的 Final 事件。再次完整回放可从第一项重新执行。",
+      "remaining": "检查点保存于浏览器标签会话。关闭浏览器后仍运行的独立任务、跨设备接管和远端持久任务队列仍需服务部署。",
+      "implementationGap": "检查点保存于浏览器标签会话。关闭浏览器后仍运行的独立任务、跨设备接管和远端持久任务队列仍需服务部署。",
+      "visualDifference": "参考图使用工具进度卡和单独的完成结果；本站按时间排列初步输出、检查点和最终值，并保留真实的停止与恢复操作。",
+      "browserCheck": {
+        "revision": "d73bd73",
+        "script": "src/tool-lifecycle/browser-check.mjs"
+      }
     },
     {
       "localId": "tool-api-tool-call-repair",
@@ -3665,6 +3883,7 @@
           "Valid number",
           "Numeric string",
           "Invalid text",
+          "Malformed JSON",
           "Copies from model (string)",
           "Repair numeric strings from 1 to 99",
           "Reservation trace",
@@ -3678,13 +3897,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/sdk.md",
-      "evidence": "Example requests distinguish valid and repaired arguments. Valid number, numeric string and invalid text scenarios demonstrate bypass, repair and refusal. Toggle repair and inspect original, normalized and executed values.",
-      "remaining": "Repairs only decimal strings representing 1–99 copies. No model-based recovery.",
-      "implementationGap": "SDK 可修正受限范围内的数字字符串并拒绝其他不合规参数；多种工具 schema、真实提供商与失败恢复待验证。"
+      "notesFile": "../src/tool-lifecycle/README.md",
+      "evidence": "SDK 修复回调接收原始 JSON。浏览器验证严格整数、数字字符串、带单个尾逗号的原始输入和带额外字段的拒绝分支；日志记录修复尝试、归一化、实际执行次数及结果。关闭修复时非法输入执行次数为零。",
+      "remaining": "确定性修复仅支持预订份数的有限 schema，未接入付费模型自动修复或外部印刷订单。",
+      "implementationGap": "确定性修复仅支持预订份数的有限 schema，未接入付费模型自动修复或外部印刷订单。",
+      "visualDifference": "参考图在工具卡内显示改正后的 JSON 与最终业务结果；本站同时展示原始字段、JSON 编辑器、修复事件和执行次数，采用独立印刷示例。",
+      "browserCheck": {
+        "revision": "d73bd73",
+        "script": "src/tool-lifecycle/browser-check.mjs"
+      }
     },
     {
       "localId": "tool-api-dynamic-tool",
@@ -3709,6 +3933,7 @@
         "visibleControls": [
           "Registered tool",
           "Source label",
+          "Discover and execute via HTTP",
           "Registered input schema",
           "Executed registration",
           "Replay run"
@@ -3721,13 +3946,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/sdk.md",
-      "evidence": "A conversion selector changes the generated schema preview. A second selector chooses the model before chat. Initials and word-count each generate their own argument field and schema. Inspect the exact schema, send a label and inspect dynamicToolResults.",
-      "remaining": "One fixture model and two allowlisted operations. Interactive model selection and multi-turn chat are absent.",
-      "implementationGap": "运行时可从两个本地处理器注册工具并读取结果；远程工具发现、权限隔离和服务端错误处理待接入。"
+      "notesFile": "../src/tool-lifecycle/README.md",
+      "evidence": "可选择两种不同参数名的动态操作；在真实 HTTP 连接中发现本站允许列表并执行，浏览器核对请求携带的字段和服务端结果。服务端拒绝未知操作，SDK 通过 dynamicToolResults 返回值。",
+      "remaining": "本站本地注册表不加载第三方代码。多用户工具授权、任意外部注册表、多轮商业模型对话和不同提供商的行为仍需集成。",
+      "implementationGap": "本站本地注册表不加载第三方代码。多用户工具授权、任意外部注册表、多轮商业模型对话和不同提供商的行为仍需集成。",
+      "visualDifference": "参考图先配置转换器与模型，再创建聊天；本站保留双列配置及 schema 预览，第二列改为可编辑标签并增加真实 HTTP 注册方式。",
+      "browserCheck": {
+        "revision": "d73bd73",
+        "script": "src/tool-lifecycle/browser-check.mjs"
+      }
     },
     {
       "localId": "chat-thread",
@@ -3760,7 +3990,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -3802,7 +4032,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
@@ -3846,7 +4076,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -3890,7 +4120,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -3936,7 +4166,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -3968,7 +4198,8 @@
           "Add source",
           "Search knowledge sources",
           "AI SDK conversation guide",
-          "AI SDK tool calls"
+          "AI SDK tool calls",
+          "Save or transfer source files"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -3976,14 +4207,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
       "evidence": "真实导入 UTF-8、Markdown、CSV、JSON，新增复用 PDF 提取与英文 OCR；实测两页 PDF 和含中英文/CRLF 的 Markdown。前后定位同一词的两处出现，可查看行、字符区间、PDF 页。SQLite 账户快照从 1360px 设备传至 390px 独立设备，旧版本更新被拒，第三个账户读不到来源。",
       "remaining": "设备导入限 8 个文件，文本 192 KiB，PDF 12 MB/12 页；跨设备需部署账户服务并显式同步，协同实时合并、稠密向量服务和生产托管未验收。",
       "implementationGap": "设备导入限 8 个文件，文本 192 KiB，PDF 12 MB/12 页；跨设备需部署账户服务并显式同步，协同实时合并、稠密向量服务和生产托管未验收。",
-      "visualDifference": "比对公开文件行、文档来源、导入状态与错误。本站保留独立来源列表与搜索，在匹配行内展开上下文，账户传递收在折叠面板。"
+      "visualDifference": "比对公开文件行、文档来源、导入状态与错误。本站保留独立来源列表与搜索，在匹配行内展开上下文，账户传递收在折叠面板。",
+      "browserCheck": {
+        "revision": "ac1a79b",
+        "script": "src/components/answer-evidence.browser.mjs"
+      }
     },
     {
       "localId": "attachments-tray",
@@ -4020,7 +4255,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4055,7 +4290,8 @@
           "Try another draft",
           "Helpful",
           "Needs work",
-          "Report this response"
+          "Report this response",
+          "Regenerate with a model"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -4063,14 +4299,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
       "evidence": "在原有按消息编辑、复制、换稿、举报与投票的基础上，通过真实 HTTP Gateway 验证模型再生成：预览、确认、只替换对应消息、重置旧反馈并刷新保留新正文和模型标签。1360px/390px 回归通过。",
       "remaining": "真实模型需另配凭据，付费提供商输出未验证；跨设备投票及账户级举报审核未实现。",
       "implementationGap": "真实模型需另配凭据，付费提供商输出未验证；跨设备投票及账户级举报审核未实现。",
-      "visualDifference": "沿用公开图中问题与回复交替的消息布局、每条回复下的独立操作行。可选模型草稿默认折叠，维持原来问题和回复的顺序。"
+      "visualDifference": "沿用公开图中问题与回复交替的消息布局、每条回复下的独立操作行。可选模型草稿默认折叠，维持原来问题和回复的顺序。",
+      "browserCheck": {
+        "revision": "ac1a79b",
+        "script": "src/components/answer-evidence.browser.mjs"
+      }
     },
     {
       "localId": "context-window",
@@ -4107,7 +4347,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
@@ -4152,7 +4392,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4191,7 +4431,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4234,7 +4474,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4268,24 +4508,31 @@
           "Report destination",
           "Include anonymized quotes",
           "Run instructions",
+          "Request shared workspace review",
           "Restore original",
           "Decline run",
           "Use these instructions"
         ],
-        "visibleHeadings": [],
+        "visibleHeadings": [
+          "Save a review draft"
+        ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/components/EDIT-BEFORE-RUN.md",
       "evidence": "在独立表单改写来源、目的地、多行正文和引用策略。通过三个独立服务端账户，让编辑者在 #approval-queue 看到相同的待决参数，读者只能查看；拒绝非法目的地和同键改参，再次批准仍只写入一份文档。重载后从文档读取原始四项参数。静态设备模式也可跨页面审批并读回保存的正文。",
       "remaining": "已实现本站 save_review_draft 工具和固定参数契约。任意第三方工具、外部业务系统、支付退款与通用 schema 编辑器尚未接入。跨设备需部署 Commonroom 工作区服务，静态 Pages 的设备模式在同一浏览器内运行。",
       "implementationGap": "已实现本站 save_review_draft 工具和固定参数契约。任意第三方工具、外部业务系统、支付退款与通用 schema 编辑器尚未接入。跨设备需部署 Commonroom 工作区服务，静态 Pages 的设备模式在同一浏览器内运行。",
-      "visualDifference": "公开缩略图采用紧凑的标签/参数两列、开关和右对齐决策操作；本站保留该布局，使用独立的保存草稿场景、多行指示和可选的共享审核账户。"
+      "visualDifference": "公开缩略图采用紧凑的标签/参数两列、开关和右对齐决策操作；本站保留该布局，使用独立的保存草稿场景、多行指示和可选的共享审核账户。",
+      "browserCheck": {
+        "revision": "13d24cd",
+        "script": "src/components/edited-run.browser.mjs"
+      }
     },
     {
       "localId": "agent-run-tree",
@@ -4319,7 +4566,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4360,7 +4607,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4400,7 +4647,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4446,7 +4693,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4494,7 +4741,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4544,7 +4791,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -4588,7 +4835,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4636,7 +4883,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4680,7 +4927,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4727,7 +4974,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4767,7 +5014,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4812,7 +5059,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4844,6 +5091,8 @@
           "Stream",
           "Complete",
           "Error",
+          "From sources",
+          "HTTP stream",
           "Source 1 AI SDK UI chat guide",
           "Source 2 AI SDK Core tool guide",
           "Source: AI SDK UI chat guide",
@@ -4861,14 +5110,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
       "evidence": "Chromium 在 390px 浏览器从独立设备私有来源中查询实际上传的 Markdown 和两页 PDF，点击编号分别定位原文第 5 行和 PDF 第 2 页；未知查询明确为空。Gateway 实际 HTTP 调用注入测试模型，验证基于选中证据生成独立综合答复。录制模式验证分片及恢复。",
       "remaining": "Pages 可运行 TF-IDF 检索、原文与录制；自由生成需要配置 Gateway，商业模型正确性和稠密语义嵌入待验。",
       "implementationGap": "Pages 可运行 TF-IDF 检索、原文与录制；自由生成需要配置 Gateway，商业模型正确性和稠密语义嵌入待验。",
-      "visualDifference": "保留公开图的状态选择、顶部来源带、正文编号、反馈与追问。新增独立的 From sources 及 HTTP stream 状态，原文在卡片内按位置高亮，手机无需横向滚动。"
+      "visualDifference": "保留公开图的状态选择、顶部来源带、正文编号、反馈与追问。新增独立的 From sources 及 HTTP stream 状态，原文在卡片内按位置高亮，手机无需横向滚动。",
+      "browserCheck": {
+        "revision": "ac1a79b",
+        "script": "src/components/answer-evidence.browser.mjs"
+      }
     },
     {
       "localId": "message-branches",
@@ -4906,7 +5159,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -4950,7 +5203,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -4983,6 +5236,7 @@
           "Stopped",
           "Connection lost",
           "Length limit",
+          "HTTP stream",
           "Continue reply"
         ],
         "visibleHeadings": [],
@@ -4991,14 +5245,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
       "evidence": "真实 TCP 服务器发送含 UTF-8 的一条完整 NDJSON 记录和下一条部分字节后断开。Chromium 刷新后发送精确 Range，从已确认偏移恢复并与原始文件逐字比对；覆盖跨包汉字、无重复/跳片。单测覆盖 200 回退检查已收前缀、缺号、重排和短响应。",
       "remaining": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
       "implementationGap": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
-      "visualDifference": "保留公开图的停止、断线、限长和继续按钮。额外 HTTP stream 面板显示已收分片与字节数，错误后保留原正文与恢复入口。"
+      "visualDifference": "保留公开图的停止、断线、限长和继续按钮。额外 HTTP stream 面板显示已收分片与字节数，错误后保留原正文与恢复入口。",
+      "browserCheck": {
+        "revision": "ac1a79b",
+        "script": "src/components/answer-evidence.browser.mjs"
+      }
     },
     {
       "localId": "model-unavailable",
@@ -5033,7 +5291,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5078,7 +5336,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5121,7 +5379,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5163,7 +5421,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5216,14 +5474,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
       "evidence": "1360px 与 390px 均成功复制用例、修改输入与标签、生成候选、切换只读、保存快照、导出并在刷新后读回。",
       "remaining": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。",
       "implementationGap": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。",
-      "visualDifference": "采用公开图中纵排的输入、输出、期望和标签；额外提供用例选择及运行快照。"
+      "visualDifference": "采用公开图中纵排的输入、输出、期望和标签；额外提供用例选择及运行快照。",
+      "browserCheck": {
+        "revision": "8080b97",
+        "script": "src/evaluation/browser-check.mjs"
+      }
     },
     {
       "localId": "eval-criteria-editor",
@@ -5264,14 +5526,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
       "evidence": "两个视口均把裁判权重调到 100%，录入 96 分，再通过实际本地 HTTP Gateway 与确定性模型接受 92 分及理由。",
       "remaining": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。",
       "implementationGap": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。",
-      "visualDifference": "保留分组标准、权重与配置入口，本站使用手动和 Gateway 裁判，控件较公开图宽。"
+      "visualDifference": "保留分组标准、权重与配置入口，本站使用手动和 Gateway 裁判，控件较公开图宽。",
+      "browserCheck": {
+        "revision": "8080b97",
+        "script": "src/evaluation/browser-check.mjs"
+      }
     },
     {
       "localId": "eval-scorecard",
@@ -5308,14 +5574,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
       "evidence": "两个视口均展开单项耗时 730 ms，显示通过用例，重算 4 条保存的用例并记录运行快照。",
       "remaining": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。",
       "implementationGap": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。",
-      "visualDifference": "采用通过数、紧凑结果条和失败用例的纵向层次，本站展开行展示词集分、裁判分与耗时。"
+      "visualDifference": "采用通过数、紧凑结果条和失败用例的纵向层次，本站展开行展示词集分、裁判分与耗时。",
+      "browserCheck": {
+        "revision": "8080b97",
+        "script": "src/evaluation/browser-check.mjs"
+      }
     },
     {
       "localId": "change-impact",
@@ -5351,14 +5621,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
       "evidence": "两个视口均拒绝错误 JSON，再导入单独运行作为基线；共同样本从 3 变为 4，读回 420 → 730 ms，计算当前通过率的 95% Wilson 区间。",
       "remaining": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。",
       "implementationGap": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。",
-      "visualDifference": "参考图以两点显示前后变化，本站同样按行画出两个实测点，可在质量、重合度与延迟之间切换。"
+      "visualDifference": "参考图以两点显示前后变化，本站同样按行画出两个实测点，可在质量、重合度与延迟之间切换。",
+      "browserCheck": {
+        "revision": "8080b97",
+        "script": "src/evaluation/browser-check.mjs"
+      }
     },
     {
       "localId": "free-starter-prompts",
@@ -5399,7 +5673,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5407,7 +5681,11 @@
       "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "切换横排布局并选择建议。",
       "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
-      "visualDifference": "原创选项与来源提示采用同一套横竖布局。加载和禁用演示置于可展开的附加状态中。"
+      "visualDifference": "原创选项与来源提示采用同一套横竖布局。加载和禁用演示置于可展开的附加状态中。",
+      "browserCheck": {
+        "revision": "01fba2b",
+        "script": "src/free/licensed.browser.mjs"
+      }
     },
     {
       "localId": "free-markdown",
@@ -5442,7 +5720,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5450,7 +5728,11 @@
       "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "重放 Markdown 增量写入并结束回放。",
       "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
-      "visualDifference": "报告卡内保留表格、代码复制和引文，使用编辑部交货文案，附加编辑器默认折叠。"
+      "visualDifference": "报告卡内保留表格、代码复制和引文，使用编辑部交货文案，附加编辑器默认折叠。",
+      "browserCheck": {
+        "revision": "01fba2b",
+        "script": "src/free/licensed.browser.mjs"
+      }
     },
     {
       "localId": "free-chat-thread",
@@ -5484,7 +5766,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5492,7 +5774,11 @@
       "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "提交追问后显示新增的一轮消息。",
       "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
-      "visualDifference": "独立滚动的线程、工具行、右侧用户气泡与底部输入框使用获许可实现，演示内容和失败回放来自本地。"
+      "visualDifference": "独立滚动的线程、工具行、右侧用户气泡与底部输入框使用获许可实现，演示内容和失败回放来自本地。",
+      "browserCheck": {
+        "revision": "01fba2b",
+        "script": "src/free/licensed.browser.mjs"
+      }
     },
     {
       "localId": "free-tool-call-card",
@@ -5519,9 +5805,9 @@
           "Single call",
           "Review",
           "Completed",
-          "Running tools 1 of 2 done 0.7s",
+          "Running tools 1 of 2 done 0.0s",
           "find_proofs shelf: \"A4\" Finished 0.8s",
-          "reserve_samples count: 2 Running 0.7s",
+          "reserve_samples count: 2 Running 0.0s",
           "More tool states"
         ],
         "visibleHeadings": [],
@@ -5530,7 +5816,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5538,7 +5824,11 @@
       "remaining": "公开 MIT 组件的前端及源码交付验收通过。",
       "interactionVerified": "切换工具审批并记录决定。",
       "implementationGap": "公开 MIT 组件的前端及源码交付验收通过。",
-      "visualDifference": "采用单卡及调用组组件，提问内容和工具名为原创；额外预备与失败状态位于默认折叠区。"
+      "visualDifference": "采用单卡及调用组组件，提问内容和工具名为原创；额外预备与失败状态位于默认折叠区。",
+      "browserCheck": {
+        "revision": "01fba2b",
+        "script": "src/free/licensed.browser.mjs"
+      }
     },
     {
       "localId": "eval-dataset",
@@ -5577,14 +5867,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
       "evidence": "Chromium 上传坏 JSONL，确认原四例保留；上传两个真实用例并逐行比对导出，刷新仍保留两例。",
       "remaining": "账号级数据集同步和在线模型批量生成。",
       "implementationGap": "账号级数据集同步和在线模型批量生成。",
-      "visualDifference": "改为可展开的紧凑行；搜索置顶，导入导出折叠。保留独立的取件示例。"
+      "visualDifference": "改为可展开的紧凑行；搜索置顶，导入导出折叠。保留独立的取件示例。",
+      "browserCheck": {
+        "revision": "dc57ae2",
+        "script": "src/observability/quality.browser.mjs"
+      }
     },
     {
       "localId": "eval-run-history",
@@ -5623,14 +5917,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
       "evidence": "读取命名评测 JSON 和时区，导出再导入快照不重复；新建精确匹配运行，按相同 ID 与目标计算 -50 个百分点；跨标签页验证历史快照不可变。",
       "remaining": "服务端采集提供商运行、发布版本号与账号历史。",
       "implementationGap": "服务端采集提供商运行、发布版本号与账号历史。",
-      "visualDifference": "主得分、按真实时间定位的折线、可选择的历史行和基线选择器；配色和数据为本地实现。"
+      "visualDifference": "主得分、按真实时间定位的折线、可选择的历史行和基线选择器；配色和数据为本地实现。",
+      "browserCheck": {
+        "revision": "dc57ae2",
+        "script": "src/observability/quality.browser.mjs"
+      }
     },
     {
       "localId": "failure-clusters",
@@ -5669,14 +5967,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
       "evidence": "第二标签页实时响应历史选择；按错误总数计算组内占比，手改观察结果后另存修订快照，原快照保留。",
       "remaining": "语义主题聚类、服务端聚合与线上流量接入。",
       "implementationGap": "语义主题聚类、服务端聚合与线上流量接入。",
-      "visualDifference": "橙色比例条、组内失败占比和相对基线的数量变化并排，点击展开案例。"
+      "visualDifference": "橙色比例条、组内失败占比和相对基线的数量变化并排，点击展开案例。",
+      "browserCheck": {
+        "revision": "dc57ae2",
+        "script": "src/observability/quality.browser.mjs"
+      }
     },
     {
       "localId": "quality-trend",
@@ -5711,14 +6013,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
       "evidence": "同一组已保存运行按 UTC 时间排序；验证最近两次运行的 50 个百分点上升、时间标签、失败数和通过率。",
       "remaining": "外部延迟、费用及评审评分的多指标时间序列。",
       "implementationGap": "外部延迟、费用及评审评分的多指标时间序列。",
-      "visualDifference": "突出当前得分和日期范围；时间轴使用真实间隔，底部显示逐次运行指标。"
+      "visualDifference": "突出当前得分和日期范围；时间轴使用真实间隔，底部显示逐次运行指标。",
+      "browserCheck": {
+        "revision": "dc57ae2",
+        "script": "src/observability/quality.browser.mjs"
+      }
     },
     {
       "localId": "quality-alerts",
@@ -5754,14 +6060,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
       "evidence": "浏览器联动基线和阈值，验证最新运行下降 50 个百分点触发，确认后刷新保留，重新打开恢复一条未处理告警。",
       "remaining": "后台监控、收件人管理和真实通知投递。",
       "implementationGap": "后台监控、收件人管理和真实通知投递。",
-      "visualDifference": "规则和待处理数集中在卡片上方；独立规则说明和确认操作显示在触发的运行项。"
+      "visualDifference": "规则和待处理数集中在卡片上方；独立规则说明和确认操作显示在触发的运行项。",
+      "browserCheck": {
+        "revision": "dc57ae2",
+        "script": "src/observability/quality.browser.mjs"
+      }
     },
     {
       "localId": "audit-log",
@@ -5796,7 +6106,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -5825,28 +6135,35 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Input tokens per run",
-          "Input cost per million",
-          "Output tokens per run",
-          "Output cost per million",
-          "Runs"
+          "In credits",
+          "In dollars",
+          "All 20",
+          "Failed 4",
+          "First 10",
+          "Reserve estimate",
+          "Export quote",
+          "Usage samples and pricing"
         ],
         "visibleHeadings": [
-          "Run cost worksheet"
+          "Run estimate"
         ],
         "mobileViewport": {
           "width": 390,
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/ESTIMATES.md",
       "evidence": "桌面与 390px Chromium 导入两条 SDK 测量值，计算十行 0.15 美元。14 分余额阻止 15 分预留，选 4 行可预留 6 分，刷新读回 8 分可用余额，导出可检查 JSON 后撤回。",
       "remaining": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。",
       "implementationGap": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。",
-      "visualDifference": "按公开图的金额、样本范围、行选择、余额与动作垂直排布。本站允许美元/积分切换，把测量值和价格详情放入折叠区。"
+      "visualDifference": "按公开图的金额、样本范围、行选择、余额与动作垂直排布。本站允许美元/积分切换，把测量值和价格详情放入折叠区。",
+      "browserCheck": {
+        "revision": "9688b78",
+        "script": "src/observability/estimate.browser.mjs"
+      }
     },
     {
       "localId": "notification-center",
@@ -5889,14 +6206,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/NOTIFICATIONS.md",
       "evidence": "真实运行与工作区事件在另一标签页出现；浏览器验证静默队列、释放、外部待投递、归档刷新、批量已读和撤销。",
       "remaining": "账号级收件箱、跨设备同步和外部送达回执。",
       "implementationGap": "账号级收件箱、跨设备同步和外部送达回执。",
-      "visualDifference": "可收起的日分组消息面板、主题标记、状态过滤和操作行，桌面与手机实测。"
+      "visualDifference": "可收起的日分组消息面板、主题标记、状态过滤和操作行，桌面与手机实测。",
+      "browserCheck": {
+        "revision": "c46f517",
+        "script": "src/observability/notifications.browser.mjs"
+      }
     },
     {
       "localId": "notification-preferences",
@@ -5941,14 +6262,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/NOTIFICATIONS.md",
       "evidence": "四渠道按主题持久化配置；启用工作区站内通知并生成真实审计事件，验证跨标签入箱；关闭渠道后事件静默，邮件留在待投递队列。",
       "remaining": "真实邮件、Slack 和推送需要账号与收件人授权、设备注册和服务端投递。",
       "implementationGap": "真实邮件、Slack 和推送需要账号与收件人授权、设备注册和服务端投递。",
-      "visualDifference": "紧凑事件行与四列渠道矩阵，测试控件折叠，词句和图标为独立实现。"
+      "visualDifference": "紧凑事件行与四列渠道矩阵，测试控件折叠，词句和图标为独立实现。",
+      "browserCheck": {
+        "revision": "c46f517",
+        "script": "src/observability/notifications.browser.mjs"
+      }
     },
     {
       "localId": "quiet-hours",
@@ -5994,14 +6319,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/NOTIFICATIONS.md",
       "evidence": "纽约星期一跨夜窗口将两条实际通知留队，测试时钟以 UTC 推进至星期二本地 07:00 后释放；验证重要质量事件绕过以及夏令时双向切换。",
       "remaining": "所有标签关闭时的后台调度和多设备时区偏好同步。",
       "implementationGap": "所有标签关闭时的后台调度和多设备时区偏好同步。",
-      "visualDifference": "星期选择、起止时间、时区、临时暂停和重要通知例外并排，增加可复现的测试时钟。"
+      "visualDifference": "星期选择、起止时间、时区、临时暂停和重要通知例外并排，增加可复现的测试时钟。",
+      "browserCheck": {
+        "revision": "c46f517",
+        "script": "src/observability/notifications.browser.mjs"
+      }
     },
     {
       "localId": "run-receipt",
@@ -6036,14 +6365,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
       "evidence": "Chromium 导入含 200 输入、88 输出、20 缓存读取、5 缓存写入和 30 推理 token 的 SDK/Gateway 形状 JSON，核对 0.02400 美元及导出字段；样例 FW-217 导出 3,382 token。",
       "remaining": "需要接入已授权供应商的计费查询与账单核验。未提供价格时显示成本未报告。",
       "implementationGap": "需要接入已授权供应商的计费查询与账单核验。未提供价格时显示成本未报告。",
-      "visualDifference": "对照公开成本卡调整分段色条与逐调用成本行，本地样例首屏保留三列指标，导入后展示五类 token。"
+      "visualDifference": "对照公开成本卡调整分段色条与逐调用成本行，本地样例首屏保留三列指标，导入后展示五类 token。",
+      "browserCheck": {
+        "revision": "935cda9",
+        "script": "tests/browser.mjs"
+      }
     },
     {
       "localId": "trace-viewer",
@@ -6083,14 +6416,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
       "evidence": "浏览器实际 GET 自有 JSON 后切换到追踪页，逐层选取 Receive headers 与 Read response body，在下方切换载荷并核对 Content-Type、原文件标题及耗时。",
       "remaining": "还需 OTLP 或其他分布式追踪源、多级任意树和媒体附件。",
       "implementationGap": "还需 OTLP 或其他分布式追踪源、多级任意树和媒体附件。",
-      "visualDifference": "对照公开瀑布图将选择行、条和耗时横向对齐，下方独立展示输入输出；当前真实采集展示请求及两项子跨度。"
+      "visualDifference": "对照公开瀑布图将选择行、条和耗时横向对齐，下方独立展示输入输出；当前真实采集展示请求及两项子跨度。",
+      "browserCheck": {
+        "revision": "935cda9",
+        "script": "tests/browser.mjs"
+      }
     },
     {
       "localId": "run-log",
@@ -6136,14 +6473,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
       "evidence": "从请求日志实际创建记录，运行页搜索 gallery 并刷新，保留一条匹配记录和两段子耗时。再验证状态过滤、排序控件和桌面/390px 布局。",
       "remaining": "共享账号存储、跨设备留存及服务端分页待接。当前每个标签页最多保留 30 条浏览器请求。",
       "implementationGap": "共享账号存储、跨设备留存及服务端分页待接。当前每个标签页最多保留 30 条浏览器请求。",
-      "visualDifference": "按公开列表与选中运行双栏构图实现桌面列表和右侧瀑布图；手机改为上下阅读。默认示例数量较少。"
+      "visualDifference": "按公开列表与选中运行双栏构图实现桌面列表和右侧瀑布图；手机改为上下阅读。默认示例数量较少。",
+      "browserCheck": {
+        "revision": "935cda9",
+        "script": "tests/browser.mjs"
+      }
     },
     {
       "localId": "request-log",
@@ -6188,14 +6529,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
       "evidence": "实际获取站内原创建例 JSON，检查 Request/Response 视图并导出状态、路径、响应体。另对 localhost 诊断服务产生的 429 按提供方与错误筛选，展开核对 Retry-After。",
       "remaining": "任意模型调用的统一采集、服务端留存、分页及通用请求重放待接。当前支持两个项目自有端点和许可字段。",
       "implementationGap": "任意模型调用的统一采集、服务端留存、分页及通用请求重放待接。当前支持两个项目自有端点和许可字段。",
-      "visualDifference": "对照公开状态与延迟列表，在表内展开首个错误，分开原始请求与响应视图。筛选栏保留明确文字说明。"
+      "visualDifference": "对照公开状态与延迟列表，在表内展开首个错误，分开原始请求与响应视图。筛选栏保留明确文字说明。",
+      "browserCheck": {
+        "revision": "935cda9",
+        "script": "tests/browser.mjs"
+      }
     },
     {
       "localId": "rate-limit-status",
@@ -6236,14 +6581,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
       "evidence": "实际本地 HTTP 在两个成功请求后返回 429，按钮锁定，选择到期重试后只发送一次并得到 200；浏览器另核对粘贴响应头的 7/80 请求和 65/1000 token 余额。",
       "remaining": "真实账户供应商需提供其响应头，跨实例配额需共享服务。Pages 支持粘贴头及样例窗口，HTTP 限流诊断使用本地服务。",
       "implementationGap": "真实账户供应商需提供其响应头，跨实例配额需共享服务。Pages 支持粘贴头及样例窗口，HTTP 限流诊断使用本地服务。",
-      "visualDifference": "对照公开的限流、接近上限与正常三种状态，加入倒计时及双列余量表；本地额外保留受控时钟和头导入面板。"
+      "visualDifference": "对照公开的限流、接近上限与正常三种状态，加入倒计时及双列余量表；本地额外保留受控时钟和头导入面板。",
+      "browserCheck": {
+        "revision": "935cda9",
+        "script": "tests/browser.mjs"
+      }
     },
     {
       "localId": "members-table",
@@ -6284,14 +6633,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "按公开分组将活跃成员和待处理邀请分开展示。保护最后一位所有者，更新角色、续邀及撤销；相同本机工作区的接受记录会自动出现在成员表。可选账户服务可实际撤销或调整已加入的库成员。",
       "remaining": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。",
       "implementationGap": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。",
-      "visualDifference": "公开预览用头像、活动时间、角色选择和独立邀请组；本站用原创姓名缩写，保留搜索、邀请链接与显式移除操作。"
+      "visualDifference": "公开预览用头像、活动时间、角色选择和独立邀请组；本站用原创姓名缩写，保留搜索、邀请链接与显式移除操作。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "invite-members",
@@ -6329,14 +6682,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "从预填地址开始，逐个移除地址、规范化粘贴、检查重复和非法地址，超过可用席位无法提交。新邀请占座，生成限时可在本浏览器目录中接受的链接。自托管入口签发真实一次性编辑或阅读代码。",
       "remaining": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。",
       "implementationGap": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。",
-      "visualDifference": "复现已录入地址芯片、角色选择、席位和主要操作的层级，本站批量结果给每个地址一个独立链接。"
+      "visualDifference": "复现已录入地址芯片、角色选择、席位和主要操作的层级，本站批量结果给每个地址一个独立链接。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "role-editor",
@@ -6370,14 +6727,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "复制内建策略后，权限矩阵出现可比较的自定义列。修改许可和额度、验证高级模型的预算约束、保存并分配，刷新仍可再次编辑同一角色。策略按工作区隔离。",
       "remaining": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。",
       "implementationGap": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。",
-      "visualDifference": "公开预览为多角色权限矩阵；本站展示四种能力与副本比较，编辑表单只在复制后展开。"
+      "visualDifference": "公开预览为多角色权限矩阵；本站展示四种能力与副本比较，编辑表单只在复制后展开。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "access-request",
@@ -6413,14 +6774,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "浏览器保留申请、复核人、原因和审批过程。自托管后可提交给指定库所有者，所有者同一事务记录决定并授予真实编辑权限。拒绝须注明理由，申请人可修改后再次提交。",
       "remaining": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。",
       "implementationGap": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。",
-      "visualDifference": "参考画面在小卡片里并列权限说明、复核人及申请操作；本站有独立复核及历史记录区，可选服务操作收在详情中。"
+      "visualDifference": "参考画面在小卡片里并列权限说明、复核人及申请操作；本站有独立复核及历史记录区，可选服务操作收在详情中。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "workspace-switcher",
@@ -6458,14 +6823,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "工作区选择、加入及创建跨刷新保留，可用方向键移动；切换到新的空间后成员、策略、请求均隔离。可选服务读取签入账号真正有权打开的库，跳转到该库的团队聊天。",
       "remaining": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。",
       "implementationGap": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。",
-      "visualDifference": "参考是窄型工作区菜单；本站增加原创颜色标记和选中符号，将新建和切换失败演示折叠。"
+      "visualDifference": "参考是窄型工作区菜单；本站增加原创颜色标记和选中符号，将新建和切换失败演示折叠。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "invite-accept",
@@ -6500,14 +6869,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "根据邀请链接读取目标空间、地址、角色和截止时间。实际验证错误地址、首次接受、刷新后重复使用不可再接受。不匹配、过期或撤销均禁用动作；自托管下可将阅读邀请码兑换为真实成员资格。",
       "remaining": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。",
       "implementationGap": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。",
-      "visualDifference": "参照窄卡、品牌标记、邀请人和角色摘要；本站把演示状态选择折叠，保留独立账号服务兑换入口。"
+      "visualDifference": "参照窄卡、品牌标记、邀请人和角色摘要；本站把演示状态选择折叠，保留独立账号服务兑换入口。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "document-history",
@@ -6545,14 +6918,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 实测保存、刷新恢复、还原和撤销、同一设备双标签冲突保留草稿和另存、两个浏览器账号同步及独立账号隔离。",
       "remaining": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。",
       "implementationGap": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。",
-      "visualDifference": "公开缩略图和本地桌面/手机核对了紧凑版本行、署名时间、还原按钮和变更标记。采用原创路线文案和可折叠编辑区。"
+      "visualDifference": "公开缩略图和本地桌面/手机核对了紧凑版本行、署名时间、还原按钮和变更标记。采用原创路线文案和可折叠编辑区。",
+      "browserCheck": {
+        "revision": "7fbbd3c",
+        "script": "src/writing/writing.browser.mjs"
+      }
     },
     {
       "localId": "prose-diff",
@@ -6599,14 +6976,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 实测场景与回放、逐处接受和拒绝、整批决策与撤销、格式预览、真实 Gateway 传输注入测试模型提案。",
       "remaining": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。",
       "implementationGap": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。",
-      "visualDifference": "已在公开图、本地桌面和手机核对工具行及正文内红绿行内变更。采用原创文案，底部可展开源文本和格式面板。"
+      "visualDifference": "已在公开图、本地桌面和手机核对工具行及正文内红绿行内变更。采用原创文案，底部可展开源文本和格式面板。",
+      "browserCheck": {
+        "revision": "7fbbd3c",
+        "script": "src/writing/writing.browser.mjs"
+      }
     },
     {
       "localId": "selection-actions",
@@ -6649,14 +7030,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证手动圈选和一键选首句、浮动操作、摘引至输入框、依据草稿提问、解释、改写预览、应用和撤销，移动工具栏边界通过。Gateway 引用问答传输已测。",
       "remaining": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。",
       "implementationGap": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。",
-      "visualDifference": "公开图与本地桌面、手机比对了选区旁操作栏及下方提问框，封面实际选中首句；采用原创稿件和独立操作名称。"
+      "visualDifference": "公开图与本地桌面、手机比对了选区旁操作栏及下方提问框，封面实际选中首句；采用原创稿件和独立操作名称。",
+      "browserCheck": {
+        "revision": "7fbbd3c",
+        "script": "src/writing/writing.browser.mjs"
+      }
     },
     {
       "localId": "inline-prompt",
@@ -6692,14 +7077,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证选区指令、缩短和语气建议、光标插入、模型自由指令、预览应用、撤销与其他段落保留；目录封面使用真实键盘选区。",
       "remaining": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。",
       "implementationGap": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。",
-      "visualDifference": "比对了桌面和手机中的随光标指令弹框、语气按钮与选段；原创建议和对比确认区。"
+      "visualDifference": "比对了桌面和手机中的随光标指令弹框、语气按钮与选段；原创建议和对比确认区。",
+      "browserCheck": {
+        "revision": "7fbbd3c",
+        "script": "src/writing/writing.browser.mjs"
+      }
     },
     {
       "localId": "ghost-completion",
@@ -6737,14 +7126,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证 Tab 接受、Alt+右方向键单词接受、Esc 关闭、撤销、段落之间依据上文补全、保留后文及流式模型生成。",
       "remaining": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。",
       "implementationGap": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。",
-      "visualDifference": "比对公开缩略图与本地桌面、手机的灰色行内续写、编辑框和键盘提示，另提供按钮使触屏可用。"
+      "visualDifference": "比对公开缩略图与本地桌面、手机的灰色行内续写、编辑框和键盘提示，另提供按钮使触屏可用。",
+      "browserCheck": {
+        "revision": "7fbbd3c",
+        "script": "src/writing/writing.browser.mjs"
+      }
     },
     {
       "localId": "custom-instructions",
@@ -6790,14 +7183,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
       "evidence": "Chromium 验证保存、暂停、重载、语气和格式示例、两个浏览器同账号传输、两个账号隔离、陈旧更新阻止覆盖；Gateway 确实收到保存后的指导和问题。",
       "remaining": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。",
       "implementationGap": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。",
-      "visualDifference": "比对了公开图、桌面及手机的开关、指令编辑与样例区域，窄屏纵向排列，使用原创建议和路线任务。"
+      "visualDifference": "比对了公开图、桌面及手机的开关、指令编辑与样例区域，窄屏纵向排列，使用原创建议和路线任务。",
+      "browserCheck": {
+        "revision": "7fbbd3c",
+        "script": "src/writing/writing.browser.mjs"
+      }
     },
     {
       "localId": "file-import",
@@ -6835,14 +7232,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
       "evidence": "用浏览器读取原创 XLSX 并切换到夜班表，导出 Lina Seo 的真实行；损坏工作簿阻止继续并清掉旧导出。HTTPS 文件第一次返回 503，再试取得 Windows-1252 分号 CSV，预览正确显示 José。",
       "remaining": "限每文件 1 MB、每页 500 行和 32 列，XLSX 解包合计 8 MB。未接入旧版 XLS、ODS、加密工作簿和带认证远端源。",
       "implementationGap": "限每文件 1 MB、每页 500 行和 32 列，XLSX 解包合计 8 MB。未接入旧版 XLS、ODS、加密工作簿和带认证远端源。",
-      "visualDifference": "公开卡片先展示所选文件和预览表。本地将文件名、格式和表格排在来源工具之前，提供 CSV、工作簿和清空状态，窄屏横向滚动表格。"
+      "visualDifference": "公开卡片先展示所选文件和预览表。本地将文件名、格式和表格排在来源工具之前，提供 CSV、工作簿和清空状态，窄屏横向滚动表格。",
+      "browserCheck": {
+        "revision": "f2a75ff",
+        "script": "src/imports/browser-check.mjs"
+      }
     },
     {
       "localId": "column-mapper",
@@ -6879,14 +7280,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
       "evidence": "检查重复字段阻止提交，基于列名与有效邮箱样本推荐来源，保存预设后改选再恢复；校验恢复后的真实目标列。",
       "remaining": "当前固定联系人目标字段，任意目标 schema 与模型建议仍待接入。",
       "implementationGap": "当前固定联系人目标字段，任意目标 schema 与模型建议仍待接入。",
-      "visualDifference": "与公开画面一致按行排列字段、选择器和判断状态；附加复用映射的预设面板，原始实例和文案独立。"
+      "visualDifference": "与公开画面一致按行排列字段、选择器和判断状态；附加复用映射的预设面板，原始实例和文案独立。",
+      "browserCheck": {
+        "revision": "f2a75ff",
+        "script": "src/imports/browser-check.mjs"
+      }
     },
     {
       "localId": "import-review",
@@ -6940,14 +7345,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
       "evidence": "修改无效地址，按邮箱去重并合并两行备注，核对 JSON；把已接受联系人写进 IndexedDB，重复保存和刷新后再次导出，仅保留一个联系地址。",
       "remaining": "联系人保存在本设备，不含服务器联系人数据库、共享鉴权或多端冲突解决。",
       "implementationGap": "联系人保存在本设备，不含服务器联系人数据库、共享鉴权或多端冲突解决。",
-      "visualDifference": "审核计数以彩色状态放在表格前，另可展开重复策略与设备联系人库。为保留编辑能力，每行比公开截图多一组输入控件。"
+      "visualDifference": "审核计数以彩色状态放在表格前，另可展开重复策略与设备联系人库。为保留编辑能力，每行比公开截图多一组输入控件。",
+      "browserCheck": {
+        "revision": "f2a75ff",
+        "script": "src/imports/browser-check.mjs"
+      }
     },
     {
       "localId": "enrichment-grid",
@@ -6990,14 +7399,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
       "evidence": "逐行处理、暂停后刷新恢复并继续。手动覆盖不被批量重跑改写，源数据变动能标记过期。重试仅执行失败行，下载 JSON 与显示状态一致。",
       "remaining": "待处理队列保存在本标签，需打开页面继续运行；尚无独立后台 worker、远端持久化或多端订阅。",
       "implementationGap": "待处理队列保存在本标签，需打开页面继续运行；尚无独立后台 worker、远端持久化或多端订阅。",
-      "visualDifference": "与公开宽表对应显示来源标识、输入、派生结果及查看详情，队列进度单独可读。原站数据集和列名使用原创样例替代。"
+      "visualDifference": "与公开宽表对应显示来源标识、输入、派生结果及查看详情，队列进度单独可读。原站数据集和列名使用原创样例替代。",
+      "browserCheck": {
+        "revision": "f2a75ff",
+        "script": "src/imports/browser-check.mjs"
+      }
     },
     {
       "localId": "ai-column-create",
@@ -7033,14 +7446,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
       "evidence": "本地规则预览与校验正常。选择模型后任意提示和真实单元格输入可先试跑前三行，再将全列送入 /api/chat，消费 AI SDK 流，模拟 503 后仅重试失败行，导出五行实际返回文字。刷新保留已建定义。",
       "remaining": "真实付费模型需要本地 Gateway 凭据，静态 Pages 使用本地规则；模型成本与列依赖图未实现。",
       "implementationGap": "真实付费模型需要本地 Gateway 凭据，静态 Pages 使用本地规则；模型成本与列依赖图未实现。",
-      "visualDifference": "保留指令、数据源、三行预览到创建的顺序，新增明确的本地规则/模型选择，未复用参考画面的付费生成内容。"
+      "visualDifference": "保留指令、数据源、三行预览到创建的顺序，新增明确的本地规则/模型选择，未复用参考画面的付费生成内容。",
+      "browserCheck": {
+        "revision": "f2a75ff",
+        "script": "src/imports/browser-check.mjs"
+      }
     },
     {
       "localId": "cell-inspector",
@@ -7088,14 +7505,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
       "evidence": "切换成功、失败和长文本状态，修复域名源值、重算并手改结果；记录上一个输入、输出和时间。390px 浏览器检查来源变更、历史与实际生成值。",
       "remaining": "历史限本标签最近十条；尚无模型 token 统计、远程追踪及跨设备留存。",
       "implementationGap": "历史限本标签最近十条；尚无模型 token 统计、远程追踪及跨设备留存。",
-      "visualDifference": "和公开画面一样用状态切换器置于检查卡上方，先显示输出与依据，再展开源数据及历史。"
+      "visualDifference": "和公开画面一样用状态切换器置于检查卡上方，先显示输出与依据，再展开源数据及历史。",
+      "browserCheck": {
+        "revision": "f2a75ff",
+        "script": "src/imports/browser-check.mjs"
+      }
     },
     {
       "localId": "trial-banner",
@@ -7129,14 +7550,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "在最后一分钟添加模拟卡；刷新仍有卡，跨过 12 月 15 日到期边界后解锁 Studio，再刷新仍为已转化。模型测试同时覆盖无卡时转为只读。",
       "remaining": "试用时钟由访客推进，支付方式是本地标记。接入真实卡、支付授权与提供商试用通知仍需要外部账户和服务端。",
       "implementationGap": "试用时钟由访客推进，支付方式是本地标记。接入真实卡、支付授权与提供商试用通知仍需要外部账户和服务端。",
-      "visualDifference": "公开图用顶部情景切换与窄倒计时条；本站保留圆形倒计时与行内操作，把可持续读回的时钟放在折叠区。"
+      "visualDifference": "公开图用顶部情景切换与窄倒计时条；本站保留圆形倒计时与行内操作，把可持续读回的时钟放在折叠区。",
+      "browserCheck": {
+        "revision": "3777f27",
+        "script": "src/subscriptions/subscriptions.browser.mjs"
+      }
     },
     {
       "localId": "trial-ended",
@@ -7172,14 +7597,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "写入草稿并续用三天，在 12 月 18 日前发送第一条消息；到期后刷新看见消息和第二份草稿，不能再次续期，切换 Free 后可发送第二条。",
       "remaining": "浏览器保存在途草稿和本地消息；真实 AI 会话、跨设备历史和提供商续时授权仍需接入。",
       "implementationGap": "浏览器保存在途草稿和本地消息；真实 AI 会话、跨设备历史和提供商续时授权仍需接入。",
-      "visualDifference": "保存的内容在恢复操作上方，主要恢复操作突出；本站用可直接编辑的草稿输入框，公开图采用静态草稿摘要与独立价格行。"
+      "visualDifference": "保存的内容在恢复操作上方，主要恢复操作突出；本站用可直接编辑的草稿输入框，公开图采用静态草稿摘要与独立价格行。",
+      "browserCheck": {
+        "revision": "3777f27",
+        "script": "src/subscriptions/subscriptions.browser.mjs"
+      }
     },
     {
       "localId": "subscription-status",
@@ -7214,14 +7643,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "两标签交叉操作，两个月暂停可在生效前撤回；重新预定后 12 月 31 日仍为待执行，1 月 1 日暂停，刷新后仍显示 3 月 1 日重开，并能按期恢复一次。",
       "remaining": "本地账本依靠可推进的 UTC 时钟。闭页自动调度、跨设备鉴权、提供商续费与 webhook 对账仍需服务器。",
       "implementationGap": "本地账本依靠可推进的 UTC 时钟。闭页自动调度、跨设备鉴权、提供商续费与 webhook 对账仍需服务器。",
-      "visualDifference": "状态、日期与撤回操作集中在紧凑卡片；默认展示有效订阅，公开图默认展示取消排期，并在卡片外切换样例。"
+      "visualDifference": "状态、日期与撤回操作集中在紧凑卡片；默认展示有效订阅，公开图默认展示取消排期，并在卡片外切换样例。",
+      "browserCheck": {
+        "revision": "3777f27",
+        "script": "src/subscriptions/subscriptions.browser.mjs"
+      }
     },
     {
       "localId": "downgrade-impact",
@@ -7258,14 +7691,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "选择保留所有者的 Free 套餐、撤销再确认；生效后 Dara 只能读取，Source checker 暂停。所有者运行一次占用 5,000/8,000 额度，第二次受限；恢复 Collective 后 Dara 可执行，刷新仍显示 10,000 已用。",
       "remaining": "编辑席位、代理和额度在本浏览器执行本地规则。真实组织成员、云端代理运维、服务端强制授权与账单供应商仍需接入。",
       "implementationGap": "编辑席位、代理和额度在本浏览器执行本地规则。真实组织成员、云端代理运维、服务端强制授权与账单供应商仍需接入。",
-      "visualDifference": "按公开布局分列席位、代理、用量并折叠保留名单。本站提供可执行的权限验证区，名单、配额及恢复报价使用独立示例。"
+      "visualDifference": "按公开布局分列席位、代理、用量并折叠保留名单。本站提供可执行的权限验证区，名单、配额及恢复报价使用独立示例。",
+      "browserCheck": {
+        "revision": "3777f27",
+        "script": "src/subscriptions/subscriptions.browser.mjs"
+      }
     },
     {
       "localId": "cancel-flow",
@@ -7303,14 +7740,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "接受减半报价后，在 4 月和 5 月续期分别产生 $12 和 $24 的本地记录；刷新可恢复取消说明，在另一标签确认取消已生效后重新开通。暂停与撤回也和状态页同步。",
       "remaining": "保留报价采用规则匹配。真实挽留谈判、客服处理、支付退款和服务端注销仍需外部接入。",
       "implementationGap": "保留报价采用规则匹配。真实挽留谈判、客服处理、支付退款和服务端注销仍需外部接入。",
-      "visualDifference": "原因纵向单选、初始主操作禁用并与当前价格并排；选择理由后展开备注。公开样例展示不同的原因和操作文案。"
+      "visualDifference": "原因纵向单选、初始主操作禁用并与当前价格并排；选择理由后展开备注。公开样例展示不同的原因和操作文案。",
+      "browserCheck": {
+        "revision": "3777f27",
+        "script": "src/subscriptions/subscriptions.browser.mjs"
+      }
     },
     {
       "localId": "plan-picker",
@@ -7348,14 +7789,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "验算 31 天周期剩余 17 天的 $19.74 升级；两标签同时确认也只生成一笔记录，刷新可读回。年度切换可撤回；重新确认后 1 月 1 日才切为年付，状态页读回下一次续期为 2028 年 1 月 1 日。",
       "remaining": "金额以美分在本地估算，真实税费、支付授权、发票号、供应商按比例计费及对账仍需外部接入。",
       "implementationGap": "金额以美分在本地估算，真实税费、支付授权、发票号、供应商按比例计费及对账仍需外部接入。",
-      "visualDifference": "保留三档价格、用量条和选中边框。本站采用紧凑的原生计费周期选择和单独报价确认，公开图为分段切换与底部摘要。"
+      "visualDifference": "保留三档价格、用量条和选中边框。本站采用紧凑的原生计费周期选择和单独报价确认，公开图为分段切换与底部摘要。",
+      "browserCheck": {
+        "revision": "3777f27",
+        "script": "src/subscriptions/subscriptions.browser.mjs"
+      }
     },
     {
       "localId": "eve-approval-operations-agent",
@@ -7391,14 +7836,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
       "evidence": "从旧会话迁移到事务存储；两标签对同一待批操作同时确认，导出的 JSON 中仅有一个对应请求、操作 ID 和时间。检查跨空间限制、阈值及会话首次审批。",
       "remaining": "本地审计和去重已实现；生产身份边界、真实业务操作、外部回执和服务端重试仍需后端。",
       "implementationGap": "本地审计和去重已实现；生产身份边界、真实业务操作、外部回执和服务端重试仍需后端。",
-      "visualDifference": "白色标题下并排展示策略和精确待批请求；记录列表现在可查看时间并下载完整审计。"
+      "visualDifference": "白色标题下并排展示策略和精确待批请求；记录列表现在可查看时间并下载完整审计。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/approval-workflows/approval-workflows.browser.mjs"
+      }
     },
     {
       "localId": "ai-human-in-the-loop-agentic-context-builder",
@@ -7434,14 +7883,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
       "evidence": "使用网站分析保存的真实页面简报预填组织和动作，补充缺失的受众后生成上下文，刷新后核对完整结果。暂停状态和未完成编辑按字段事务保存。",
       "remaining": "接受已提取页面资料并在同源标签中保留上下文；动态模型提问、远程数据源和真实多 agent 编排仍缺。",
       "implementationGap": "接受已提取页面资料并在同源标签中保留上下文；动态模型提问、远程数据源和真实多 agent 编排仍缺。",
-      "visualDifference": "保留从项目请求到调研回执再到补充问题的顺序，本站以可编辑的结构化资料卡代替完整对话流。"
+      "visualDifference": "保留从项目请求到调研回执再到补充问题的顺序，本站以可编辑的结构化资料卡代替完整对话流。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/approval-workflows/approval-workflows.browser.mjs"
+      }
     },
     {
       "localId": "ai-elements-tool",
@@ -7478,7 +7931,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -7520,7 +7973,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -7576,7 +8029,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -7618,7 +8071,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -7661,7 +8114,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -7704,14 +8157,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
       "evidence": "在生产页面从独立 HTTP origin 实际获取允许 CORS 的 HTML，提取 heading、title、description、主要动作。暂停后刷新可继续。另导入 HTML 确认页面脚本从未执行。",
       "remaining": "跨域页面需要站点开放读取或手动导入 HTML。登录后抓取、服务端抓取、真实模型分析与后台调度仍缺。",
       "implementationGap": "跨域页面需要站点开放读取或手动导入 HTML。登录后抓取、服务端抓取、真实模型分析与后台调度仍缺。",
-      "visualDifference": "首屏改用较窄的单列 URL 卡，保留输入和主启动操作。另提供可折叠 HTML 导入、真实结果与阶段记录。"
+      "visualDifference": "首屏改用较窄的单列 URL 卡，保留输入和主启动操作。另提供可折叠 HTML 导入、真实结果与阶段记录。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/approval-workflows/approval-workflows.browser.mjs"
+      }
     },
     {
       "localId": "examples-chat-base-clone",
@@ -7749,7 +8206,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -7794,14 +8251,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
       "evidence": "保存含 17 份未领取信封的新资料后按自定义问题检索，排名后在综合答案中命中真实段落。刷新后问题、来源与已执行输出保留；支持文本文件导入。",
       "remaining": "已有资料的确定性检索不包含联网搜索、嵌入、真实模型调用或托管追踪。",
       "implementationGap": "已有资料的确定性检索不包含联网搜索、嵌入、真实模型调用或托管追踪。",
-      "visualDifference": "改用带连接线的点阵阶段图，手机按纵向依次连接。公开预览还把输入和结果也放在大画布中。"
+      "visualDifference": "改用带连接线的点阵阶段图，手机按纵向依次连接。公开预览还把输入和结果也放在大画布中。",
+      "browserCheck": {
+        "revision": "704f145",
+        "script": "src/approval-workflows/approval-workflows.browser.mjs"
+      }
     },
     {
       "localId": "edit-region",
@@ -7841,7 +8302,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/image-interactions/README.md",
@@ -7883,7 +8344,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/image-interactions/README.md",
@@ -7929,7 +8390,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/image-interactions/README.md",
@@ -7973,7 +8434,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/image-interactions/README.md",
@@ -8018,7 +8479,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/image-interactions/README.md",
@@ -8062,7 +8523,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/image-interactions/README.md",
@@ -8119,14 +8580,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "标题、文件、模型、工作区及正文按相关性排序，保留筛选和键盘打开；浏览器用拼错的 relesae 实际找到发布检查，列表改名后的新标题也可检索。",
       "remaining": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。",
       "implementationGap": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。",
-      "visualDifference": "保持公开双栏结果和内容预览、上方查询与筛选；修正多行结果的按钮高度，行内保留原创对话和状态。"
+      "visualDifference": "保持公开双栏结果和内容预览、上方查询与筛选；修正多行结果的按钮高度，行内保留原创对话和状态。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "session-list",
@@ -8173,14 +8638,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "保留按日期和置顶分组，8 条一页；新增会话跨过页界后展开旧记录、改名并从搜索找回。额外的账号库可从另一设备读取允许访问的对话快照。",
       "remaining": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。",
       "implementationGap": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。",
-      "visualDifference": "公开预览是窄型会话导航；本站把新建缩为图标，保留改名、分组和可折叠的服务端快照列表。"
+      "visualDifference": "公开预览是窄型会话导航；本站把新建缩为图标，保留改名、分组和可折叠的服务端快照列表。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "session-tabs",
@@ -8224,14 +8693,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "从所选标签打开独立窗口，在该线程输入消息，原页面能读取新消息；弹窗仍绑定原线程。保留拖放、键盘选择、排序和关闭。",
       "remaining": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。",
       "implementationGap": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。",
-      "visualDifference": "公开标签条包含加号、关闭及活动内容面板；本站压缩加号并把窗口及键盘排序动作放在内容区。"
+      "visualDifference": "公开标签条包含加号、关闭及活动内容面板；本站压缩加号并把窗口及键盘排序动作放在内容区。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "thread-header",
@@ -8265,14 +8738,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "静态 Pages 能生成内容仅放 URL fragment 的便携只读快照，另一设备可读取消息和同意记录。服务端版本仅当前授权成员可读，发布者或所有者撤销后同一链接立即无效，亦支持下载 Markdown。",
       "remaining": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。",
       "implementationGap": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。",
-      "visualDifference": "公开标题、模型与分享同行；本站使用 ReUI 模型徽标及独立详情，分享区展开后提供本地与受控链接。"
+      "visualDifference": "公开标题、模型与分享同行；本站使用 ReUI 模型徽标及独立详情，分享区展开后提供本地与受控链接。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "chat-screen",
@@ -8329,14 +8806,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "打开窗口后在同一保存线程继续编辑，审批写入实际时间，自包含链接能展示决定。可选本机 Gateway 使用最近六条消息流式生成可采纳的追问结果。 使用测试模型验证真实 HTTP 流和采纳结果。",
       "remaining": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。",
       "implementationGap": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。",
-      "visualDifference": "保留原站侧栏、工具折叠、审批、正文及底部输入；手机侧栏可收起，原创建议和文字操作与参考不同。"
+      "visualDifference": "保留原站侧栏、工具折叠、审批、正文及底部输入；手机侧栏可收起，原创建议和文字操作与参考不同。",
+      "browserCheck": {
+        "revision": "d47c6fb",
+        "script": "src/workspace-members/members-and-threads.browser.mjs"
+      }
     },
     {
       "localId": "checkout-summary",
@@ -8379,14 +8860,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
       "evidence": "浏览器给三个席位应用 STUDIO15，扣除期初余额、促销和示例税后生成 56.12 美元报价。刷新后下载报价 JSON，回读整数 5612 分及促销字段。",
       "remaining": "税区、第三方优惠券验证、支付授权与正式收款尚需支付服务。",
       "implementationGap": "税区、第三方优惠券验证、支付授权与正式收款尚需支付服务。",
-      "visualDifference": "按公开图对齐绿色抵扣、虚线合计和右侧蓝色操作，左侧促销可展开。额外保留本地报价历史。"
+      "visualDifference": "按公开图对齐绿色抵扣、虚线合计和右侧蓝色操作，左侧促销可展开。额外保留本地报价历史。",
+      "browserCheck": {
+        "revision": "78a2ea3",
+        "script": "src/billing-ui/billing.browser.mjs"
+      }
     },
     {
       "localId": "upgrade-paywall",
@@ -8427,14 +8912,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
       "evidence": "从用量台账读取 11 月 110,001 token，切换月付、增至三席，核验每月 72 美元。打开本地权限并执行研究简报，刷新后恢复草稿、预览权限与执行状态；可重新锁定。",
       "remaining": "真实账户授权、模型调用与托管支付尚未接入。",
       "implementationGap": "真实账户授权、模型调用与托管支付尚未接入。",
-      "visualDifference": "对照公开遮罩弹窗调整权益勾选、亮蓝操作和计量条。保留原创研究简报与可编辑席位。"
+      "visualDifference": "对照公开遮罩弹窗调整权益勾选、亮蓝操作和计量条。保留原创研究简报与可编辑席位。",
+      "browserCheck": {
+        "revision": "78a2ea3",
+        "script": "src/billing-ui/billing.browser.mjs"
+      }
     },
     {
       "localId": "invoice-history",
@@ -8467,7 +8956,8 @@
           "▸ September 2026 $43.00",
           "Download invoice FW-2609",
           "▸ August 2026 $39.90",
-          "Download invoice FW-2608"
+          "Download invoice FW-2608",
+          "Import usage records"
         ],
         "visibleHeadings": [
           "All invoices settled"
@@ -8477,14 +8967,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
       "evidence": "两个标签同时导入两份真实文件。重复回读未重复入账，冲突批次未写入。按微美元汇总 1.008000 美元后核对 1.01，拒绝 1.00；刷新后回读 PDF 的模型与总计，以及 JSON 的行 ID 和对账状态。样例失败发票结算亦可刷新恢复。",
       "remaining": "自动订阅供应商账单、跨设备账簿、官方税务发票待接。当前按浏览器、美元、最多 2000 条记录。",
       "implementationGap": "自动订阅供应商账单、跨设备账簿、官方税务发票待接。当前按浏览器、美元、最多 2000 条记录。",
-      "visualDifference": "公开图的账单折叠行、比例条和模型颜色已对齐。导入后的月度明细额外提供核额、可打印 PDF 与逐条 JSON。"
+      "visualDifference": "公开图的账单折叠行、比例条和模型颜色已对齐。导入后的月度明细额外提供核额、可打印 PDF 与逐条 JSON。",
+      "browserCheck": {
+        "revision": "78a2ea3",
+        "script": "src/billing-ui/billing.browser.mjs"
+      }
     },
     {
       "localId": "usage-meter",
@@ -8512,7 +9006,8 @@
           "On Credits",
           "Credits Exhausted",
           "Preview upgrade",
-          "Simulate 10,000-token run"
+          "Simulate 10,000-token run",
+          "Import usage records"
         ],
         "visibleHeadings": [
           "Token usage"
@@ -8522,14 +9017,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
       "evidence": "浏览器跨标签同步 83,000 个 4 月 token，使用了 3,000 额外额度；切换 11 月 110,001 token，明确显示超过基础与额外额度 10,001。刷新复测、UTC 月界与未定价记录保留通过。",
       "remaining": "供应商实时推送、跨设备汇总、真实余额购买与服务端配额强制执行待接。",
       "implementationGap": "供应商实时推送、跨设备汇总、真实余额购买与服务端配额强制执行待接。",
-      "visualDifference": "按公开图对齐场景切换、橙色预警条和蓝色升级操作。导入记录可切换月份，并显示超过额外额度后的实际差值。"
+      "visualDifference": "按公开图对齐场景切换、橙色预警条和蓝色升级操作。导入记录可切换月份，并显示超过额外额度后的实际差值。",
+      "browserCheck": {
+        "revision": "78a2ea3",
+        "script": "src/billing-ui/billing.browser.mjs"
+      }
     },
     {
       "localId": "eve-memory-agent",
@@ -8571,7 +9070,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现将能力清单与深色验证台并排；参考默认展示通过的核验，本站下方另有可操作的租户记忆表单。",
@@ -8615,7 +9114,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现有专员列表与深色验证台，公开默认展示另一套队列；本站保留直接提交新工单的输入。",
@@ -8660,7 +9159,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "双方均有排程能力和深色验证区，本站加上可推进的模拟时钟和投递操作。",
@@ -8708,7 +9207,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现显示可展开的源文件清单及深色验证台，公开页面默认还带分类页签。",
@@ -8755,7 +9254,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站初始已有真实 SDK 本地路由结果和可展开步骤；公开图的对话内容较长，本站以短工单、决策及去向为主。",
@@ -8800,7 +9299,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边默认均有居中说明和问题建议，本站另标列三个本地审核角色和单行操作。",
@@ -8848,7 +9347,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站默认已列出可展开的检索步骤和结果；公开预览将工具调用更深地嵌入连续会话。",
@@ -8893,7 +9392,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都有居中编排说明及底部输入，本站用原创的拆分、委派和合成术语，并提供预填简报。",
@@ -8941,7 +9440,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站打开时已运行本地评估并展示改进轨迹；公开图用较长的会话历史衔接工具结果。",
@@ -8983,7 +9482,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在账户选择器下有请求框与建议问题，本站通过两个工作区按钮和一个读取日程动作展示上下文。",
@@ -9031,7 +9530,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站初始包含真实 SDK 本地代理及报告；公开图的结果采用独立的长文本板块，本站优先呈现可折叠简报。",
@@ -9076,7 +9575,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站默认显示最近一次只读目录操作的文件清单及三个快捷命令；公开图保留更多会话留白。",
@@ -9119,7 +9618,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现有请求对和缓存样例指标，输入系统文字与问题仍常驻在可操作区域。",
@@ -9163,7 +9662,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站首屏已有样例请求及缓存指标；本地显式断点复选框与系统提示仍在可编辑表单内。",
@@ -9207,7 +9706,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考强调真实网页 URL 与常见网站建议，本站默认输入本地文件名并提供三个本地文档按钮。",
@@ -9251,7 +9750,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考是 URL 输入和外网网站示例，本站从本地文件起步，并将文件选择按钮放在输入框下。",
@@ -9295,7 +9794,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考使用站点图标及外网地址建议，本站将本地文档来源与转换入口放在单卡。",
@@ -9339,7 +9838,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览为带底部输入的会话框，本站以关键词建议与查询表单开始。",
@@ -9380,7 +9879,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图为较大上传区域及独立的提取流程，本站默认使用标准文件选择器和打开示例按钮。",
@@ -9424,7 +9923,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏显示带引文的长回答和会话输入，本站从简洁的搜索表单开始。",
@@ -9468,7 +9967,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考已展示多段排序结果及底部建议，本站默认只有词条建议和查询栏。",
@@ -9512,7 +10011,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考包含已展开的摘要和高亮结果，本站在用户查询后才显示结果。",
@@ -9556,7 +10055,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏含聊天答复和引用；本站以预设词、单行输入和搜索按钮开场。",
@@ -9598,7 +10097,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把输入输出排为两栏；本站显式列出解析段数，使用原生导出格式选择器与下载按钮。",
@@ -9639,7 +10138,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用居中的拖放上传区，本站采用标准文件选择器和打开示例工作簿操作。",
@@ -9684,7 +10183,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图在顶部切换记忆和召回模式，本站将写入框和查询结果卡同时放在面板内。",
@@ -9731,7 +10230,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考使用多种几何构图的稠密方图网格，本站默认使用原创山景图和文件导入控件。",
@@ -9780,7 +10279,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考为多行主题图像网格，本站以较大的原创风景缩略图、查询框和筛选开始。",
@@ -9821,7 +10320,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考已展示本次运行的状态和置信条，本站先呈现一行任务，结果在委派后展开。",
@@ -9866,7 +10365,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考输入位于问题长列表下方，本站先显示较短的问题集合，并以显式按钮提交新问题。",
@@ -9914,7 +10413,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏有较密的候选工具清单，本站保留精简的一组工具按钮及单独的审核操作。",
@@ -9955,7 +10454,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图首屏有令牌、大小和失败信息，本站初始只显示操作选择和比较按钮。",
@@ -9997,7 +10496,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏包含来源列表和已产生的评分，本站从问题与待分析文本开始。",
@@ -10043,7 +10542,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考从多组已产生的事实列表开场，本站先显示待审核与已保存的两个空区域。",
@@ -10088,7 +10587,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考为带几个建议的单个提问框，本站独立放置检索开关、主题建议和比较按钮。",
@@ -10131,7 +10630,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考给现有候选回复逐行展示评级入口，本站默认同时呈现草拟 rubric 和三条文本回复。",
@@ -10172,7 +10671,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考显示较长的反馈清单和聚类设置，本站以多行简短样例及查找主题按钮开始。",
@@ -10217,7 +10716,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把多级阈值与接收人组织成表，本站显示一组可调阈值、接收渠道和模拟运行操作。",
@@ -10260,7 +10759,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考同时显示更多负责人并用彩条强调异常，本站默认显示两个分组和展开余项操作。",
@@ -10302,7 +10801,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以大额节省摘要和方案标识开场，本站首屏多了可调的令牌数量，并用自有方案名比较。",
@@ -10348,7 +10847,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考突出红色扣款提醒和银行卡品牌，本站以文字警告、示例账户及更换操作呈现。",
@@ -10396,7 +10895,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开用有价格和使用天数说明的面额卡，本站使用简化额度选项、复选框与模拟消耗。",
@@ -10440,7 +10939,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开以密集排行及头像展示多个成员，本站优先显示两项费用贡献，余项默认收起。",
@@ -10484,7 +10983,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考显示较多成员、空闲时长和图标，本站以紧凑色块及默认勾选的三名空闲成员呈现。",
@@ -10528,7 +11027,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开显示细粒度历史每日费用并用橙色强调突增，本站以少量样例柱和当前集中贡献摘要开场。",
@@ -10575,7 +11074,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考突出下次处理的对象数量与分类明细，本站直接列出一组保留策略选择器和导出操作。",
@@ -10619,7 +11118,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开列表有提供商品牌与开关，本站使用自有模型名、复选框和默认模型选择器。",
@@ -10663,7 +11162,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考列表含截断的原因、举报数及时间，本站初始行只显示简化的问题类别与次数。",
@@ -10707,7 +11206,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用独立的策略开关和修改记录，本站用角色页签、复选框与统一的应用按钮。",
@@ -10750,7 +11249,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开将安全保证、文件和协议分组列出，本站以地区选择、政策摘要及文件操作开场。",
@@ -10799,7 +11298,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以可识别提供商和变更标签组织章节，本站以原创示例供应者、地区筛选及 CSV 导出呈现。",
@@ -10842,7 +11341,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考列表以旗帜、城市和搬迁提示区分区域，本站用文字选项与选中高亮展示可选地区。",
@@ -10887,7 +11386,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考包含多条域名记录及验证状态，本站从单个 TXT 记录和本地 DNS 模拟动作开始。",
@@ -10930,7 +11429,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏展示供应商图标及完整步骤概要，本站用三种文字选项和单个下一步按钮。",
@@ -10978,7 +11477,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考含同步状态、活动及组映射的紧凑摘要，本站直接展示待处理成员和可编辑组选择器。",
@@ -11021,7 +11520,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图先展示多条密钥和一组签发信息，本站默认呈现单个示例密钥及常驻创建表单。",
@@ -11068,7 +11567,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考可见一段多行代码和成功回执，本站以短示例命令、独立复制按钮及手动发起本地请求开场。",
@@ -11112,7 +11611,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考默认展示了一个端点的示例 JSON 响应，本站先显示运行 ID 和发请求按钮，再按操作呈现响应。",
@@ -11154,7 +11653,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用紧凑字段清单呈现 schema，本站将“仅必填”筛选和嵌套字段折叠控件放进同一个列表。",
@@ -11200,7 +11699,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图保留 JSON 排版和语法颜色，本站以较短的字段摘要开始并可复制完整响应。",
@@ -11246,7 +11745,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考主要展示端点侧栏，本站同时显示筛选输入、端点清单与独立的当前路径说明。",
@@ -11290,7 +11789,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开通过右上角浮层展示目标，本站将展开后的操作排列在卡片正文中。",
@@ -11343,7 +11842,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开卡将回答逐行编号，本站先展示更多分支标签，再用文字选项及独立的跳过入口。",
@@ -11390,7 +11889,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考将会话消息放在独立卡片上方，本站直接以场景选择开头，并将消息及表单嵌入同一画布。",
@@ -11435,7 +11934,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在一张阻止通知内用明显图标和警示操作，本站使用类型标签、摘要及折叠的审查依据。",
@@ -11481,7 +11980,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考已列出带时间估算的待执行步骤，本站默认显示可编辑的步骤文本和状态，并预留添加行。",
@@ -11527,7 +12026,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开初始页有四个编号选项，本站样例有三个选项，并在底部提供直接的前后翻页。",
@@ -11575,7 +12074,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以头像、状态点和短时间标识区分会话，本站使用复选框、两个文字摘要行和独立筛选框。",
@@ -11620,7 +12119,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考回复配有代理身份和内联工具状态，本站预览压缩为文字消息、可展开来源及批准操作。",
@@ -11675,7 +12174,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的筛选轨带图标，本站用带计数文字按钮并排放置消息选项。",
@@ -11722,7 +12221,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏以醒目数字提示阻塞数量，本站使用较短的问题卡、可选回答和推进样本时钟的按钮。",
@@ -11766,7 +12265,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将各种等待情境放在顶部标签，本站以文本计时、答复框和手动到期操作展示过程。",
@@ -11821,7 +12320,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览以较高的三窗格窗口展示信箱，本站在紧凑画布中并排折叠筛选、会话和摘要。",
@@ -11866,7 +12365,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边首屏都展示摄影横幅与排版后的邮件。本站使用原创静物摄影和自有文案；可展开 JSON 编辑器后导出。本地尚未覆盖真实邮件客户端的显示差异。",
@@ -11917,7 +12416,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览将聊天和电子表格工作区并排，本站直接将可编辑的 CSV 与表格并排。",
@@ -11963,7 +12462,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图主体为居中的联系表单，本站把源 JSON 作为与表单等宽的常驻栏目。",
@@ -12006,7 +12505,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开场景含环境光、地面和投影，本站默认呈现深色画布、单个球体以及常驻的场景数据。",
@@ -12051,7 +12550,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开初始画面以预设选择为主，本站首屏同时展示预设按钮、JSON 和渲染结果。",
@@ -12101,7 +12600,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图含工作簿外框和密集单元格，本站是紧凑的三列表，底部另有合计与导出。",
@@ -12143,7 +12642,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开左侧以产物生成提示为主，本站用常驻工作簿名及 CSV 输入取代会话式创建区。",
@@ -12190,14 +12689,18 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览把含建议和输入框的请求放在左栏，将 Word 空白页和下载放在右栏。本站采用相同布局，另给出可折叠编辑区、自产样本和本地文件控件。",
       "notesFile": "../src/artifact-patterns/README.md",
       "evidence": "1360px/390px Chromium 生成文档、修改标题与加粗文字、录入表格、附上本地 PNG，下载后校验 Open XML 和媒体关系。LibreOffice 把下载文件实际渲染为两张 A4，Pandoc 读回俄文、中文、表格和图片。",
       "remaining": "自定义 Word 高级模板、复杂排版与付费模型输出质量仍待验；模型生成依赖服务器 Gateway 密钥。",
-      "implementationGap": "自定义 Word 高级模板、复杂排版与付费模型输出质量仍待验；模型生成依赖服务器 Gateway 密钥。"
+      "implementationGap": "自定义 Word 高级模板、复杂排版与付费模型输出质量仍待验；模型生成依赖服务器 Gateway 密钥。",
+      "browserCheck": {
+        "revision": "670ed09",
+        "script": "src/artifact-patterns/artifacts.browser.mjs"
+      }
     },
     {
       "localId": "agent-pdf-artifact",
@@ -12233,7 +12736,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图由生成输入和 PDF 预览组成。本站保留可编辑标题、正文和独立预览区，在工具区新增主动选择的模型草拟。",
@@ -12289,7 +12792,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图含五列编号行、单页白底画布、编辑和预览切换、上下页与页码。本站按此改为左索引右画布，手机使用双列索引以节省高度。",
@@ -12336,7 +12839,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将可阅读文档置于中央并在外围提供编辑和历史入口。本站从默认表单改为阅读画布，结构沿用原创活动简报。",
@@ -12379,7 +12882,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开代码编辑器以深色工作区为主体，本站将可编辑源代码和深色预览并排放置。",
@@ -12424,7 +12927,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开卡片中央为紧凑纵向图、细连接线、菱形与分叉。本站用正式 Mermaid 自动排布，默认窄幅纵向并适配画布，仍使用自有流程示例。",
@@ -12481,7 +12984,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览在浅色街区底图上并排显示蓝色区域和紫色路线。本站降低原创底图饱和度，扩大两个并排区域，保留可选择的路点与图层控制，并另设真实经纬度模式。",
@@ -12525,7 +13028,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考起始状态已有绘图工具及示意图，本站以空白画布、颜色和导出操作开始。",
@@ -12572,7 +13075,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考页是完整会话中的表单结果，本站把 JSON 编辑与生成的表单同时放在第一屏。",
@@ -12616,7 +13119,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图左侧为示例和输入，中间 JSON，右侧为文档阅读器。本站采用较紧凑的双栏 JSON 和页面预览，导出区提供纸张和字体设置。",
@@ -12658,7 +13161,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图含输入提示、源数据和结果区，本站为 JSON 搭配单张原创排版卡的双栏布局。",
@@ -12702,7 +13205,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考主要显示宽屏视频播放器，本站以纯色标题卡、独立时间滑块和导出操作展示。",
@@ -12747,7 +13250,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图首先呈现自然语言需求与生成进度，本站打开时已展示可操作的第一步和 JSON 表单定义。",
@@ -12798,7 +13301,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的表格占主体并有独立对话侧栏，本站用小型可编辑表格和下方的命令输入。",
@@ -12846,7 +13349,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图用图标和说明区分服务器，本站以文字列表、逐项开关与底部 JSON 展示。",
@@ -12893,7 +13396,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图含参数类型与调用证据并排的检查区，本站常驻工具搜索、示例参数及简化 JSON 结果。",
@@ -12940,7 +13443,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开展示在正文中标色的模板变量与行内告警，本站使用普通文本编辑框和下方的变量区。",
@@ -12989,7 +13492,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站将工具的角色说明压缩在名称下方，公开图每行带更多元信息和图标。",
@@ -13039,7 +13542,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览将状态紧凑排列，本站为每种工具留出单独一行和原生权限选择。",
@@ -13083,7 +13586,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的列表行带图标及右侧小型操作；本站用文字条目、独立搜索和状态按钮呈现。",
@@ -13127,7 +13630,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图包含自然语言创建框、建议及建稿说明，本站以多行文本框和独立按钮呈现类似流程。",
@@ -13171,7 +13674,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以图标、费用和最近运行趋势形成概览，本站使用文字摘要、简化柱形及独立重命名操作。",
@@ -13218,7 +13721,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把模型与提供商标记放在设置行；本站以原生选择器和 JSON 摘要展示本地选项。",
@@ -13272,7 +13775,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "条件和结果现在直接显示在节点内部，被跳过节点淡化；本地印刷订单取代原展示例，编辑器和运行日志在图下方。",
@@ -13329,7 +13832,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "已有横向连接、端口、节点状态和选中输出。公开图工具栏在更大的点阵画布内，本站在画布下方提供编辑控件。",
@@ -13378,7 +13881,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开是叠在画布上的紧凑搜索菜单，本站把步骤列表、搜索框及已选步骤平铺在面板中。",
@@ -13425,7 +13928,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用专门的字段和摘要表示步骤类型，本站用简化表单、选择器和本地测试按钮组织这些字段。",
@@ -13468,7 +13971,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考列表还有作者图标、时间与颜色高亮差异，本站首屏只在选中版本下方显示简化对比。",
@@ -13510,7 +14013,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图包含拖放区以及文件、链接和代码仓库的来源状态；本站突出本地文件选择、文字粘贴和示例重试。",
@@ -13555,7 +14058,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏着重查询结果的引用与分数，本站在列表上方常驻检索框和阈值滑块。",
@@ -13601,7 +14104,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图显示缺失说明、各秘密键的掩码和时间信息，本站按绑定及示例值的操作分列。",
@@ -13646,7 +14149,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图以事件图标、近期状态和相对时间组织列表，本站用名称、文字状态及开关呈现。",
@@ -13693,7 +14196,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览带请求细节和历史时间；本站以网址、可折叠的签名键、模板和小型状态表展示。",
@@ -13738,7 +14241,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图把事件条件呈现在紧凑的语句内，本站将条件分行呈现为原生下拉控件。",
@@ -13785,7 +14288,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图在单卡内分组显示检查结果与发布位置，本站在列表后增加常驻的发布备注编辑区。",
@@ -13829,7 +14332,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用平台标志区分发布渠道，本站主要用文字、开关及修复/设置操作标识状态。",
@@ -13879,7 +14382,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考含带图标的渠道选择及空间设置，本站用简化的勾选行和单列保存呈现。",
@@ -13937,7 +14440,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留设置与右侧即时聊天预览，窄屏堆叠。本站额外提供可复制 iframe 安装代码与独立预览链接。",
@@ -13982,7 +14485,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开缩略图中的紧凑浮动聊天、关闭按钮、底部输入和启动圆钮已在图库与独立入口共享；使用原创对话文案。",
@@ -14024,7 +14527,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图突出对话与测试转录，本站将测试输入、重跑按钮和逐步记录分成独立区域。",
@@ -14066,7 +14569,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留卡内进度与键盘评分按钮；本站使用数量更少、文案更短的工作室样本。",
@@ -14115,7 +14618,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "已用两段真实分值折线替换柱图，呈现基准、改变位置、低分问题和原因；使用原创工作室数据。",
@@ -14166,7 +14669,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图显示逐项评估成本，本站以采样比例、条件勾选和总估算为主。",
@@ -14213,7 +14716,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用展开的当前任务解释认领上下文，本站首屏平铺短任务名、负责人及认领按钮。",
@@ -14260,7 +14763,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考每位代理有身份图标、活动摘要和时间，本站以名字、角色和任务文字行呈现。",
@@ -14306,7 +14809,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考页用头像与消息时间展现对话，本站将进度和回应保存在更短的单列文字线程中。",
@@ -14352,7 +14855,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图带来源图标和较长阶段摘要，本站以进度、可展开来源及简化通知操作呈现。",
@@ -14394,7 +14897,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考托盘浮在主区域角落，本站把任务窗口与启动器同时置于演示画布中。",
@@ -14438,7 +14941,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图有多栏站点内容及过程记录；本站用模拟单据、位置说明和显式的上一帧/下一帧操作。",
@@ -14481,7 +14984,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "已组合失败原因、折叠响应、已完成步骤、待办与主操作区。本站默认展开目的地输入，并使用原创工作室派发文案。",
@@ -14525,7 +15028,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览在运行表旁还有时间线，本站右侧以有序步骤和紫色时长条呈现，左侧用简化的角色按钮导航。",
@@ -14571,7 +15074,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图为高密度团队工具窗格，本站缩减为三条频道、短对话和一个审核队列。",
@@ -14620,7 +15123,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以标签嵌入一张窄卡片，本站提供可关闭的多个标签、显式面板选择器和可勾选内容。",
@@ -14668,7 +15171,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考初始展示搜索浮层和分组建议，本站默认展开同一搜索区，另提供打开对话框操作。",
@@ -14717,7 +15220,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开组织层级带文件夹和频道图标，本站以缩进文本行、未读标记和筛选呈现层级。",
@@ -14762,7 +15265,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图侧栏包含图标与会话分组，本站用自有导航名称、文字链接和可折叠菜单。",
@@ -14806,7 +15309,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考呈现完整的对话布局与侧边信息，本站把可编辑笔记放进右栏并常驻用于调宽的滑块。",
@@ -14848,7 +15351,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以渠道图标、验证状态和动作分行，本站用自有渠道名称，并显示当前浏览器和示例设备。",
@@ -14891,7 +15394,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用居中的状态卡和单个主操作，本站常驻链接有效性切换、频率、撤销和全退订选项。",
@@ -14934,7 +15437,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以一组带身份标记的活动开场，本站以可选活动列表和下方的选中摘要呈现。",
@@ -14974,7 +15477,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在大块留白中展示后台执行，本站将进度与手动推进本地示例按钮放在紧凑卡片内。",
@@ -15015,7 +15518,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图已在右下显示完成通知，本站初始为空，通过顶部按钮生成完成、失败或审核通知。",
@@ -15056,7 +15559,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图模拟邮件正文和外部收件箱的边框，本站以紧凑的通知正文、运行指标及单独的打开按钮呈现。",
@@ -15101,7 +15604,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开列表按已知服务商图标区分连接器，本站以原创数据源、状态文字及请求权限按钮排列。",
@@ -15143,7 +15646,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开为带供应商图标的注册弹层，本站以保存草稿说明和三种文字身份选择开始。",
@@ -15186,7 +15689,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用图标和单选标记呈现较多角色，本站固定展示四个原创角色的文字卡。",
@@ -15228,7 +15731,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都有可继续的任务列表，本站使用顶端进度、当前任务说明和一枚全宽的完成按钮。",
@@ -15273,7 +15776,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开普通知识提示带图标，本站把训练偏好、年龄条件及展开条款分成三个可操作区域。",
@@ -15315,7 +15818,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开引导使用摄影主图，本站用原创的草稿/审核/就绪阶段图作为产品演示。",
@@ -15360,7 +15863,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以窄面板呈现账号与工作区信息，本站将标志上传、名称、地址和地区都展示为常驻表单。",
@@ -15402,7 +15905,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图把更新列表置于弹层，本站默认展平为更新列表，并在所选条目下展开动作。",
@@ -15443,7 +15946,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开以图标和数据控制行呈现操作，本站在下方另有可读的 JSON 摘要和删除审核。",
@@ -15494,7 +15997,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开默认展示彩色类别与较长记忆清单，本站在较短的清单后常驻新增记忆表单。",
@@ -15540,7 +16043,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏同时可见多个开关与状态，本站以列表、筛选和各任务的文字动作展示排程。",
@@ -15583,7 +16086,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考多行带图标的技能和开关，本站使用搜索、紧凑的技能行及显式的详情跳转。",
@@ -15627,7 +16130,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考按说明、工具和文件组织较密信息，本站以三个标签和可编辑字段展现自有技能。",
@@ -15675,7 +16178,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开目录以图标和多栏服务卡为主，本站使用自有纯文字连接器卡片和安装动作。",
@@ -15723,7 +16226,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用完整对话和来源设置表现分享流程，本站缩短为选段列表及公开人群、状态勾选项。",
@@ -15766,7 +16269,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图通过头像与角色展示多用户并发，本站以文字署名、排队消息和手动发布模拟协作。",
@@ -15807,7 +16310,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考包括用户身份和多段状态，本站将完成、待办及阻塞内容浓缩为交接清单和接手按钮。",
@@ -15851,7 +16354,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把身份标识紧贴会话与工具结果，本站使用统一的贡献者列表、角色说明与筛选。",
@@ -15896,7 +16399,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站展示每个目的地的成员数、同步时间和可恢复状态，公开首屏另有连接标志与已镜像的消息细节。",
@@ -15937,7 +16440,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开在引用段落附近直接显示评论人与回复，本站用高亮选段和下方简化的评论/解决列表。",
@@ -15981,7 +16484,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考目录与预览并排，本站将搜索结果和当前模板的可测试草稿放在同一列。",
@@ -16025,7 +16528,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图包含头像及逐行的编辑操作，本站将示例头像、输入框和整表保存放在同一列。",
@@ -16070,7 +16573,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边同样呈现安全状态及登录方式，本站使用简化的原生控件和示例身份，未显示公开图中的服务标记。",
@@ -16114,7 +16617,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用系统图标和强调色标识陌生装置，本站用文本行、标签和独立的识别按钮。",
@@ -16158,7 +16661,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考将转移所有权、退出与删除作为编号顺序，本站分为转移/退出区域和单独的删除区域。",
@@ -16203,7 +16706,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开初始像会话空白页，底部为输入栏；本站将示例项、提示词输入和生成按钮集中在紧凑的卡片内。",
@@ -16248,7 +16751,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考呈现方形都市图像，本站默认显示原创的横向自然风景，并附提示及预设。",
@@ -16297,7 +16800,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图并排比较方形都市图，本站并排显示原创宽幅风景，并常驻文件导入。",
@@ -16342,7 +16845,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考起始是两个留有大块空白的上传面板，本站把上传和生成收纳为两张紧凑来源卡。",
@@ -16385,7 +16888,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都展示原要求和扩展需求，本站以较短的工作台、常驻平台选择器和原生按钮代替居中的空白提示。",
@@ -16428,7 +16931,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开资料表展示更多字段，本站默认用姓名、职务和简介三个输入项，右侧留作资料摘要。",
@@ -16472,7 +16975,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用一段自然语言描述表单并显示生成中状态，本站首屏直接输入名称和逐行字段列表。",
@@ -16514,7 +17017,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图默认已列出待执行任务，本站进入时先填写目标和渠道，生成后才显示任务。",
@@ -16559,7 +17062,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图含站点资料栏及色票和评分细节，本站用示例组织选择器与较短的概览分页。",
@@ -16604,7 +17107,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考主要以 URL 和产品类型作为入口，本站以自有品牌预设、产品文字和构图设置生成画面。",
@@ -16649,7 +17152,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考从品牌 URL 和不同创作方向开始，本站用可编辑的主题、品牌选择和三个视觉预设。",
@@ -16694,7 +17197,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考默认展示多种手册页面类型，本站只提供三个排版类别与示例品牌列表。",
@@ -16740,7 +17243,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考有持续显示的企业档案和分析栏目，本站把两个企业的简短定位放到并排的卡片内。",
@@ -16786,7 +17289,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考呈现数据说明与宽大的对话工作台，本站把可编辑 CSV、指标选择和简化柱状结果并排。",
@@ -16828,7 +17331,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开默认从 URL 开始，本站从可修改的 HTML 片段开始，右侧留给检查结果。",
@@ -16870,7 +17373,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图首屏已有分数卡与结果，本站默认先展示待检查 HTML，提交后展示本地发现。",
@@ -16915,7 +17418,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考接近带文件列表的聊天工具，本站直接展示命令输入、受支持的笔记文件和下载操作。",
@@ -16960,7 +17463,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图初始可见社区发现卡片，本站默认呈现待选讨论集合和关键字，运行后才生成结果。",
@@ -17006,7 +17509,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以长阶段列表展示完整过程，本站首屏只展示三个自有阶段和精简的项目标识字段。",
@@ -17052,7 +17555,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考表单旁含较长的阶段进度，本站侧栏使用三个步骤，内容以项目名和研究问题起始。",
@@ -17093,7 +17596,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图已打开 PDF 阅读器和品牌页面，本站首屏是样本站点选择，PDF 需执行后才出现。",
@@ -17135,7 +17638,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图有参数、规范文本与结果三区，本站使用两个区域，默认先编辑重点再构建 PDF。",
@@ -17179,7 +17682,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开画面是输入、波形和操作同一行，桌面改成紧凑输入条，音源选择置于其下；小屏保留换行和可编辑草稿。",
@@ -17220,7 +17723,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站默认已展示完整样例记录，并可重放计时和音频。公开首帧则显示通话已进行的状态，列表密度和通话控制位置不同。",
@@ -17267,7 +17770,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留输入框、附件、档位和建议主题；附件预览和模型草稿按需展开，使用自有文案。",
@@ -17314,7 +17817,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留提示输入和视觉建议卡，卡片高度跟随内容。额外模型控件收在折叠面板，样图为本站生成素材。",
@@ -17367,7 +17870,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的报告正文和来源摘要对应本站的章节导航、指标和证据表。纸面输出为独立排版，截图的原站商业数据未复用。",
@@ -17403,12 +17906,7 @@
           "Previous page",
           "Next page",
           "Zoom",
-          "Find in document",
-          "Open page 1",
-          "Open page 2",
-          "Open page 3",
-          "Read page text",
-          "Page notes"
+          "Find in document"
         ],
         "visibleHeadings": [
           "Field station PDF"
@@ -17418,7 +17916,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的左侧缩略栏、单页阅读区、缩放和来源高亮已具备。本站以独立样本文档呈现，新添扫描和批注控件；窄屏把缩略栏移动到页面上方。",
@@ -17464,7 +17962,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以单行时间轴位于对话下方，本站保持同类结构；自定义朗读放进可展开的 ReUI 表单。",
@@ -17528,7 +18026,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考为有分类图例的关系画布和侧边资料卡。本站共享这套结构，默认图谱为 14 个原创实体，另将外部图源和布局编辑放在折叠面板。",
@@ -17584,7 +18082,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开截图为已完成的订单摘要，本站默认打开可逐格编辑的报价，行内多出删除和新增项操作。",
@@ -17632,7 +18130,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以接近成稿密度的多段文档为主体，本站默认是简短的单段交接稿，并在内容上方固定导出菜单。",
@@ -17676,7 +18174,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考初始显示一张待操作卡及下方测试反馈，本站额外保持显式的运行容器、场景标签和重启控件。",
@@ -17727,7 +18225,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考紧凑表格显示较多浏览器数据行，本站初始显示较少的地点数据，并为查询说明和名称筛选留有常驻行。",
@@ -17775,7 +18273,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图的标题和一行分析说明构成卡片开头，本站将图形切换、数据切换和宽幅折线作为主要可控区域。",
@@ -17833,7 +18331,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在实地地图旁显示行程详情。本站默认使用原创场地地形和编号路点，可切换到所选站点的 OpenStreetMap；车辆路径绘制在独立坐标画布上。",
@@ -17885,7 +18383,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图为并排的食物照片与长列表，本站以一张原创横图开头，再分栏显示配料和做法。",
@@ -17929,7 +18427,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图在留白的消息预览右下显示打开外部应用操作，本站常驻一个可编辑文本框并将复制和跳转放在左下。",
@@ -17974,7 +18472,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将正文像邮件成品排版，本站将主题、正文与签名呈现在可编辑的原生表单中。",
@@ -18017,7 +18515,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图的图墙固定为相近主题的结果，本站附加本地图库搜索框，默认跨主题显示自有图像。",
@@ -18061,7 +18559,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开默认突出失败行和红色错误定位，本站首屏使用多个可展开的命令区域，错误强调较弱。",
@@ -18109,7 +18607,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的分支时间线和可展开提交记录对应本站的默认本地示例；公共仓库连接面板展开后显示真实提交，保留独立来源与回链。",
@@ -18153,7 +18651,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图是长代码段与行号、语法着色，本站展示较短的可切换代码片段，文件均提供独立复制操作。",
@@ -18196,7 +18694,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开页有大标题与纵向三张摄影卡，本站以横向自有图像选择器和下方共用说明呈现。",
@@ -18246,7 +18744,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的非等宽信息单元含图标、集成示意与价格；本站以紧凑设置、代码、预览和模型卡组成布局。",
@@ -18293,7 +18791,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用服务商标识组织列表，本站采用自有连接类型、搜索和分类筛选。",
@@ -18338,7 +18836,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图标围绕中心排列，本站以自有文字节点、连线和当前节点的说明展示关系。",
@@ -18392,7 +18890,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开首屏以宽大的标题、筛选和排序控件为主，本站用紧凑的控制区在首屏展示更多模型卡。",
@@ -18440,7 +18938,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图为长模型矩阵，本站加入逐行选择框、搜索和入围筛选，使用更少的自有样例。",
@@ -18483,7 +18981,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "434c539"
+        "revision": "4048286"
       },
       "inspection": "inspected-pair",
       "visualDifference": "双方均呈现年度节省、控制项和月度比较，本站将月度工时与成本显示成下方横条，整体排列更宽。",

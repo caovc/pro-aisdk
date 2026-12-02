@@ -109,7 +109,7 @@
         "gateway-chat",
         "free-basics-generate-text"
       ],
-      "remaining": "居中标题下是可编辑提示词、4,000 字符计数与生成按钮；本地 SDK 在完成时一次显示结果。配置服务端 AI Gateway，验证真实模型结果、鉴权失败和请求中止。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "section": "Basics",
       "license": "MIT",
       "earlyBlockChecks": {
@@ -130,7 +130,7 @@
         "gateway-chat",
         "free-basics-stream-text"
       ],
-      "remaining": "同一输入框内显示字数与发送。使用 SDK 浏览器 transport 逐段显示结果，可中途停止并保留已经收到的内容。连接实际模型服务后验证断流、重接及跨请求历史。",
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。",
       "section": "Basics",
       "license": "MIT",
       "earlyBlockChecks": {
@@ -155,7 +155,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "本地输入框启动菜单生成，SDK 逐块解析对象并显示食材及方法。初始布局与公开图的长输入框、居中标题不同。补齐真实提供商分块、截断或不合法对象的端到端验收。"
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
@@ -168,7 +168,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "输入下面是纵向配方卡，显示名称、材料和方法，可生成符合 schema 的本地结果。用 OpenAI 实际对象响应校验模型偏差、无效字段和超时。"
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
@@ -181,7 +181,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "纵向卡片把制法和食材标签分组，另有提示输入和重新生成，使用本地 SDK 解析。接入 Claude 对象生成，验证真实推理错误和非预置提示。"
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
@@ -194,7 +194,7 @@
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "各条配方在阴影较浅的行中显式显示名称、材料有序字段及操作说明。验证 Gemini 请求、真实结构化输出和返回失败处理。"
+      "remaining": "浏览器验收使用注入式 SDK 模型与真实本地 HTTP 服务。实际商业提供商返回、配额、时延及生产模型可用性需要有效服务端 Gateway 凭据。静态 Pages 使用浏览器 fixture。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
@@ -977,7 +977,7 @@
         "tool-api-input-lifecycle-hooks"
       ],
       "section": "Tools & Utilities",
-      "remaining": "已由 SDK 回调记录输入开始、增量、可用及执行顺序；真实提供商的网络节奏、取消和异常分块待验证。"
+      "remaining": "HTTP 分片来自本站的可控本地服务，静态 Pages 保留 SDK 浏览器演示。商业模型供应商的具体分片、鉴权和真实网络延迟仍需凭据与远端环境验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-preliminary-tool-results",
@@ -989,7 +989,7 @@
         "tool-api-preliminary-tool-results"
       ],
       "section": "Tools & Utilities",
-      "remaining": "实际 SDK 流可区分工具初步结果和最终值；远端长任务、断线续传与持久化检查点待接入。"
+      "remaining": "检查点保存于浏览器标签会话。关闭浏览器后仍运行的独立任务、跨设备接管和远端持久任务队列仍需服务部署。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-context",
@@ -1013,7 +1013,7 @@
         "tool-api-tool-call-repair"
       ],
       "section": "Tools & Utilities",
-      "remaining": "SDK 可修正受限范围内的数字字符串并拒绝其他不合规参数；多种工具 schema、真实提供商与失败恢复待验证。"
+      "remaining": "确定性修复仅支持预订份数的有限 schema，未接入付费模型自动修复或外部印刷订单。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-dynamic-tool",
@@ -1025,7 +1025,7 @@
         "tool-api-dynamic-tool"
       ],
       "section": "Tools & Utilities",
-      "remaining": "运行时可从两个本地处理器注册工具并读取结果；远程工具发现、权限隔离和服务端错误处理待接入。"
+      "remaining": "本站本地注册表不加载第三方代码。多用户工具授权、任意外部注册表、多轮商业模型对话和不同提供商的行为仍需集成。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-api-structured-agent-output-choice",
@@ -4987,7 +4987,13 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "外部向量数据库、学习型嵌入、自动文档连接器、服务端逐文档授权和代理部署需要部署对应服务。Pages 本身可本地构建与导出。"
+      "remaining": "外部向量数据库、学习型嵌入、自动文档连接器、服务端逐文档授权和代理部署需要部署对应服务。Pages 本身可本地构建与导出。",
+      "localChecks": {
+        "knowledge-workbench": {
+          "revision": "f6ea961",
+          "script": "src/templates/knowledge-index.browser.mjs"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/templates/better-auth-postgres",
