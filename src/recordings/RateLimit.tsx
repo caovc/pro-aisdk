@@ -1,3 +1,4 @@
+import { ProviderWindows } from './ProviderWindows'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useEffect, useState } from 'react'
@@ -25,6 +26,11 @@ export function RateLimit() {
   const [retryQueued,setRetryQueued] = useState(false)
   const capturedQuota = lastHttp && readQuota(new Headers(lastHttp.headers), Date.parse(lastHttp.startedAt) + (last?.durationMs ?? 0))
   const quota = source === 'headers' ? imported : source === 'local' ? capturedQuota : null
+  useEffect(()=>{
+    if(source!=='sample') return
+    const timer=window.setInterval(()=>setNow(t=>t+1),1000)
+    return ()=>window.clearInterval(timer)
+  },[source])
   const until = quota?.retryAt ?? quota?.resetAt ?? 0
   const wait = Math.max(0, Math.ceil((until - time) / 1000))
   const localUntil = retryDeadline(live.runs)
@@ -68,10 +74,10 @@ export function RateLimit() {
       if (scenario !== 'All clear') kept.push({provider,time:now,tokens:scenario === 'Limited' ? sampleLimit.tokens : Math.floor(sampleLimit.tokens * .9)})
       setEvents(kept);setMessage(`${provider} sample window updated.`)
     }}>{scenario}</Button>)}</div>
-    <table className="fwo-matrix rec-quotas"><thead><tr><th>Provider</th><th>Requests</th><th>Tokens</th></tr></thead><tbody>{(Object.keys(providerLimits) as Provider[]).map(name=>{
+    <table className="fwo-matrix rec-quotas"><thead><tr><th>Provider</th><th>Requests</th><th>Tokens</th></tr></thead><tbody>{(Object.keys(providerLimits) as Provider[]).sort((a,b)=>Number(b===limitedProvider)-Number(a===limitedProvider)).map(name=>{
       const used=quotaAt(events,name,now)
       const limit=providerLimits[name]
-      return <tr key={name}><th>{name}</th>{(['requests','tokens'] as const).map(k=><td key={k}>{used[k]} / {limit[k]}<progress aria-label={name+' '+k} max={limit[k]} value={used[k]}/></td>)}</tr>
+      return <tr key={name}><th>{name}</th>{(['requests','tokens'] as const).map(k=><td key={k} data-full={used[k]>=limit[k]}>{used[k]} / {limit[k]}<progress aria-label={name+' '+k} max={limit[k]} value={used[k]}/></td>)}</tr>
     })}</tbody></table>
     <div className="rec-filters"><label>Provider<select value={provider} onChange={e=>{setProvider(e.target.value as Provider);setMessage('')}}>
       {Object.keys(providerLimits).map(item=><option key={item}>{item}</option>)}</select></label>
@@ -84,6 +90,7 @@ export function RateLimit() {
     <details className="fwo-details"><summary>Inspect response headers</summary><div className="fwo-stack">
       <label>Response headers<Textarea value={headerText} onChange={e=>setHeaderText(e.target.value)} maxLength={12000} placeholder={'RateLimit-Limit: 100\nRateLimit-Remaining: 74'}/></label>
       <Button variant="outline" onClick={applyHeaders}>Apply header snapshot</Button><p role="status">{importMessage}</p></div></details>
+    <ProviderWindows/>
     {localDiagnostics() && <div className="rec-capture"><div className="fwo-actions"><Button variant="outline" disabled={live.pending || localWait > 0} onClick={sendLocal}>Send local HTTP request</Button>
       {localWait > 0 && <Button variant="ghost" aria-pressed={retryQueued} onClick={()=>setRetryQueued(!retryQueued)}>{retryQueued ? 'Cancel retry' : 'Retry when ready'}</Button>}</div>
       {live.message && <small role="status">{live.message}</small>}</div>}

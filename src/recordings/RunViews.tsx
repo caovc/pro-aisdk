@@ -1,10 +1,13 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
+import { StepReceipt } from './StepReceipt'
+import { meterExample, readStepMeter } from './step-meter'
+import { captureMeterSteps } from './meter-fixture'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { readUsageReceipt, type UsageReceipt } from './receipt'
 import { CaptureControls, useRecordings } from './live'
 import { Input } from '../ui/input'
 import { useRef, useState } from 'react'
-import type { ReactNode } from 'react'
 import { Notebook, downloadJson } from '../observability/surface'
 import { exampleRuns, hasFailure, spanCost, summarize, type RunRecord, type Span } from './records'
 import '../observability/observability.css'
@@ -12,19 +15,11 @@ import './recordings.css'
 
 const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:5, maximumFractionDigits:5})
 
-function RunSelection({ runs, children }: { runs: RunRecord[]; children: (run: RunRecord) => ReactNode }) {
-  const [id, setId] = useState(runs[0]?.id)
-  const selected = runs.find(run => run.id === id) ?? runs[0]
-  if (!selected) return <p>No recordings available.</p>
-  return <>
-    <label>Run<select value={selected.id} onChange={event => setId(event.target.value)}>
-      {runs.map(run => <option key={run.id} value={run.id}>{run.id} · {run.task}</option>)}
-    </select></label>
-    {children(selected)}
-  </>
-}
-
 export function RunReceipt({runs = exampleRuns}: {runs?: RunRecord[]}) {
+  const [mode,setMode] = useState('One model')
+  const [stepData,setStepData] = useState<unknown>()
+  const [busy,setBusy] = useState(false)
+  const oldRun = runs.find(run=>run.id===mode)
   const [usage,setUsage] = useState<UsageReceipt | null>(null)
   const [message,setMessage] = useState('')
   const loadId = useRef(0)
@@ -33,18 +28,29 @@ export function RunReceipt({runs = exampleRuns}: {runs?: RunRecord[]}) {
     const ticket = ++loadId.current
     try {
       if (file.size > 256 * 1024) throw new Error('Choose a JSON receipt under 256 KiB.')
-      const receipt = readUsageReceipt(JSON.parse(await file.text()))
+      const data = JSON.parse(await file.text())
+      if (Array.isArray(data?.steps)) {
+        readStepMeter(data)
+        if (ticket !== loadId.current) return
+        setStepData(data); setUsage(null); setMode('Captured steps'); setMessage('Imported SDK steps.'); return
+      }
+      const receipt = readUsageReceipt(data)
       if (ticket !== loadId.current) return
-      setUsage(receipt); setMessage('Imported ' + receipt.model)
+      setUsage(receipt); setMode('Imported usage'); setMessage('Imported ' + receipt.model)
     } catch (error) { if (ticket === loadId.current) setMessage(error instanceof Error ? error.message : 'Invalid receipt.') }
   }
-  return <Notebook title="Run receipt" context={usage ? 'Imported SDK usage' : 'Recorded fixture · USD estimate'}>
-    {usage ? <><div className="rec-watermark"><strong>{usage.totalCost === null ? 'Cost unreported' : usd.format(usage.totalCost)}</strong><span>{(usage.inputTokens+usage.outputTokens).toLocaleString('en-US')} tokens · {usage.model}</span></div>
+  return <Notebook title="Run receipt" context={mode==='Imported usage' || mode==='Captured steps' ? 'SDK usage' : 'Recorded fixture · USD estimate'}>
+    <label className="rec-meter-selector">Run<NativeSelect value={mode} onChange={e=>{loadId.current++;setMode(e.target.value);setMessage('')}}>
+      {['One model','Routed models','No prices',...(stepData ? ['Captured steps'] : []),...(usage ? ['Imported usage'] : [])].map(m=><NativeSelectOption key={m}>{m}</NativeSelectOption>)}
+      {runs.map(run=><NativeSelectOption value={run.id} key={run.id}>{run.id} · {run.task}</NativeSelectOption>)}
+    </NativeSelect></label>
+    {mode==='Imported usage' && usage ? <><div className="rec-watermark"><strong>{usage.totalCost === null ? 'Cost unreported' : usd.format(usage.totalCost)}</strong><span>{(usage.inputTokens+usage.outputTokens).toLocaleString('en-US')} tokens · {usage.model}</span></div>
       <div className="rec-token-bar" aria-hidden="true">{usage.categories.map(row=><i key={row.label} style={{flex:row.tokens}}/>)}</div>
       <dl className="rec-categories">{usage.categories.map(row=><div key={row.label}><dt>{row.label}</dt><dd>{row.tokens.toLocaleString('en-US')}</dd></div>)}</dl>
       <div className="fwo-actions"><Button variant="outline" onClick={()=>downloadJson('imported-usage-receipt.json', {model:usage.model,totalCost:usage.totalCost ?? undefined,inputTokens:usage.inputTokens,outputTokens:usage.outputTokens,inputTokenDetails:{cacheReadTokens:usage.categories[1].tokens,cacheWriteTokens:usage.categories[2].tokens},outputTokenDetails:{reasoningTokens:usage.categories[4].tokens}})}>Export receipt</Button>
-      <Button variant="ghost" onClick={()=>{setUsage(null);setMessage('')}}>View sample runs</Button></div></> :
-    <RunSelection runs={runs}>{run => {
+      <Button variant="ghost" onClick={()=>{setUsage(null);setMode('One model');setMessage('')}}>View sample runs</Button></div></> :
+    oldRun ? (()=>{
+      const run = oldRun
       const receipt = summarize(run)
       return <>
         <dl className="rec-metrics">
@@ -59,8 +65,17 @@ export function RunReceipt({runs = exampleRuns}: {runs?: RunRecord[]}) {
         </div>)}</div>
         <Button variant="outline" onClick={() => downloadJson(run.id + '-receipt.json', {run, receipt, currency:'USD'})}>Export receipt</Button>
       </>
-    }}</RunSelection>}
-    <details className="fwo-details"><summary>Import SDK usage</summary><label>Usage JSON<Input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];e.target.value='';void load(file)}}/></label><small>AI SDK result with usage, or a Gateway spend row with input and output totals.</small></details>
+    })() : <StepReceipt key={mode} data={mode==='Captured steps' ? stepData : meterExample(mode)}/>}
+    <Button size="sm" variant="ghost" disabled={busy} onClick={async()=>{
+      const ticket=++loadId.current
+      setBusy(true)
+      try {
+        const result=await captureMeterSteps()
+        if(ticket===loadId.current){setStepData(result);setMode('Captured steps');setMessage('Captured two local AI SDK model steps.')}
+      } catch {if(ticket===loadId.current)setMessage('The SDK step capture did not finish.')}
+      finally{setBusy(false)}
+    }}>Capture SDK step usage</Button>
+    <details className="fwo-details"><summary>Import SDK usage</summary><label>Usage JSON<Input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];e.target.value='';void load(file)}}/></label><small>AI SDK steps with model rates in USD per million tokens, a single usage result, or a Gateway spend row.</small></details>
     {message && <small role="status">{message}</small>}
   </Notebook>
 }
