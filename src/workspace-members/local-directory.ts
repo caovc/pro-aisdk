@@ -23,10 +23,11 @@ export function useLocalRecord<T>(name:string, initial:T,space=currentSpace()) {
     window.addEventListener('storage',update)
     return () => window.removeEventListener('storage',update)
   },[key])
-  function save(next:T) {
+  function save(next:T, requireStorage=false) {
+    try { localStorage.setItem(key,JSON.stringify({version:1,data:next})) }
+    catch(error){if(requireStorage)throw error}
     current.current=next
     setValue(next)
-    try { localStorage.setItem(key,JSON.stringify({version:1,data:next})) } catch { /* Keep in memory. */ }
   }
   const latest=()=>read(current.current)
   return [value,save,latest] as const
@@ -37,8 +38,8 @@ export type StudioMember = Member & {token?:string;expires?:number}
 export function useRoster(space=currentSpace()) {
   const initial=space==='Print studio'?roster:[{email:'lee@studio.example',role:'Owner' as const,pending:false,active:'Today'}]
   const [rows,save,latest]=useLocalRecord<StudioMember[]>('roster',initial,space)
-  async function change(transform:(rows:StudioMember[])=>StudioMember[]){
-    const update=()=>save(transform(latest()))
+  async function change(transform:(rows:StudioMember[])=>StudioMember[], requireStorage=false){
+    const update=()=>save(transform(latest()),requireStorage)
     if(navigator.locks)await navigator.locks.request(prefix+'roster-lock/'+space,update)
     else update()
   }

@@ -73,17 +73,28 @@ export function InviteAccept() {
   const [state,setState]=useState<Invitation>('Pending'),[account,setAccount]=useState(target),[joined,setJoined]=useState(false)
   const actual=token ? !invitation ? 'Revoked' : !invitation.pending ? 'Used' : (invitation.expires??0)<=Date.now() ? 'Expired' : 'Pending' : state
   const result=inviteState(actual,account,target)
+  const [saving,setSaving]=useState(false),[error,setError]=useState('')
+  async function accept(){
+    if(saving || result!=='Joinable')return
+    if(!token){setState('Used');setJoined(true);return}
+    setSaving(true);setError('')
+    let accepted=false
+    try {
+      await setRows(latest=>latest.map(row=>{
+        if(row.token!==token || !row.pending || (row.expires??0)<=Date.now() || row.email.toLowerCase()!==account.trim().toLowerCase())return row
+        accepted=true
+        return {...row,pending:false,active:'Joined today'}
+      }),true)
+      setJoined(accepted)
+    } catch {
+      setError('Could not save this membership. Try again.')
+    } finally {setSaving(false)}
+  }
   return <Pane title="Join the print studio"><div className="wm-invite-logo" aria-hidden="true">F</div><p><strong>Lee invited you to join {params.get('studioSpace')??'Print studio'}.</strong></p><div className="wm-invite-summary"><strong>{invitation?.role??'Editor'} access</strong><small>{target}</small></div>
-    <output>{joined?'Membership created for '+target:result==='Joinable'?'Ready to join':result}</output>
-    <Button variant="outline" disabled={result!=='Joinable'} onClick={()=>{
-      if(!token){setState('Used');setJoined(true);return}
-      void setRows(latest=>latest.map(row=>{
-        if(row.token!==token||!row.pending||(row.expires??0)<=Date.now()||row.email.toLowerCase()!==account.trim().toLowerCase())return row
-        setJoined(true);return {...row,pending:false,active:'Joined today'}
-      }))
-    }}>Accept invitation</Button>
+    <output aria-label="Invitation status">{saving?'Saving membership…':error|| (joined?'Membership created for '+target:result==='Joinable'?'Ready to join':result)}</output>
+    <Button variant="outline" disabled={saving||result!=='Joinable'} onClick={()=>void accept()}>Accept invitation</Button>
     <details className="wm-scenarios"><summary>Invitation details</summary><fieldset><legend>Preview conditions</legend>    <label>Invitation scenario<NativeSelect aria-label="Invitation scenario" disabled={!!token} value={actual} onChange={e=>{setState(e.target.value as Invitation);setJoined(false)}}>{['Pending','Expired','Revoked','Used'].map(s=><NativeSelectOption key={s}>{s}</NativeSelectOption>)}</NativeSelect></label>
-    <label>Signed-in email<Input type="email" value={account} onChange={e=>{setAccount(e.target.value);setJoined(false)}}/></label>
+    <label>Signed-in email<Input type="email" disabled={saving} value={account} onChange={e=>{setAccount(e.target.value);setJoined(false)}}/></label>
 </fieldset></details><AccountDirectory mode="accept"/></Pane>
 }
 export function WorkspaceSwitcher() {

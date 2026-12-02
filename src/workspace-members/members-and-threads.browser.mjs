@@ -59,9 +59,35 @@ try{
     await label(desktop,'Signed-in email').fill('another@example.org')
     assert.ok(await button(desktop,'Accept invitation').isDisabled())
     await label(desktop,'Signed-in email').fill('lin@field.example')
+    const status=pane(desktop).getByRole('status',{name:'Invitation status'})
+    await desktop.evaluate(()=>{
+      const save=Storage.prototype.setItem
+      Storage.prototype.setItem=function(key,value){
+        if(key.endsWith('/roster')){Storage.prototype.setItem=save;throw new DOMException('Storage is full','QuotaExceededError')}
+        return save.call(this,key,value)
+      }
+    })
     await button(desktop,'Accept invitation').click()
+    await status.getByText('Could not save this membership. Try again.',{exact:true}).waitFor()
+    assert.ok(await button(desktop,'Accept invitation').isEnabled())
+    const otherTab=await desktop.context().newPage()
+    await otherTab.goto(base)
+    // A second tab may be updating the same roster. The form must acknowledge
+    // the write before a reload is expected to show the consumed invitation.
+    await otherTab.evaluate(()=>new Promise(ready=>{
+      void navigator.locks.request('fieldwork.members.v2.roster-lock/Print studio',()=>new Promise(release=>{
+        window.releaseTestRoster=release;ready()
+      }))
+    }))
+    await button(desktop,'Accept invitation').click()
+    await status.getByText('Saving membership…',{exact:true}).waitFor()
+    assert.ok(await button(desktop,'Accept invitation').isDisabled())
+    await otherTab.evaluate(()=>window.releaseTestRoster())
+    await otherTab.close()
+    await status.getByText('Membership created for lin@field.example',{exact:true}).waitFor()
     await desktop.reload()
-    await pane(desktop).getByText('Used',{exact:true}).first().waitFor()
+    await status.getByText('Used',{exact:true}).waitFor()
+    assert.ok(await button(desktop,'Accept invitation').isDisabled())
     await open(desktop,'members-table')
     await pane(desktop).getByRole('region',{name:'Current members'}).getByText('lin@field.example',{exact:true}).waitFor()
     assert.ok(await label(desktop,'Role for lee@studio.example').isDisabled())
