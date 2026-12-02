@@ -3748,6 +3748,7 @@
         "button",
         "card",
         "card-header",
+        "input",
         "native-select",
         "native-select-icon",
         "native-select-option",
@@ -3757,6 +3758,7 @@
         "button",
         "card",
         "card-header",
+        "input",
         "native-select",
         "native-select-icon",
         "native-select-option",
@@ -4255,10 +4257,12 @@
     {
       "id": "model-compare",
       "slots": [
+        "badge",
         "button",
         "card"
       ],
       "mobileSlots": [
+        "badge",
         "button",
         "card"
       ]
@@ -4446,13 +4450,19 @@
         "button",
         "card",
         "card-header",
-        "card-title"
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
         "card",
         "card-header",
-        "card-title"
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
@@ -4767,13 +4777,11 @@
       "id": "report-output",
       "slots": [
         "button",
-        "card",
-        "textarea"
+        "card"
       ],
       "mobileSlots": [
         "button",
-        "card",
-        "textarea"
+        "card"
       ]
     },
     {
@@ -4878,12 +4886,14 @@
       "slots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "input"
       ],
       "mobileSlots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "input"
       ]
     },
     {

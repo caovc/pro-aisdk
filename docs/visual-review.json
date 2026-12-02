@@ -71,7 +71,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考有三个图标、居中标题和底部输入；本站的三个图标可以直接运行示例，右下箭头和计数与原预览接近，异步状态与重新生成采用本站实现。",
@@ -135,7 +135,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -210,7 +210,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -307,7 +307,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
@@ -371,7 +371,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "原站是多轮对话加历史树。本站保留对应树形浮层及父版本选择，在消息区下方增加收起的账户/文件面板；390px 可完整浏览与操作。",
@@ -414,7 +414,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "local-inspected-no-reference",
       "adjacentExample": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
@@ -474,7 +474,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -535,7 +535,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览将输入类型、分隔符和表头放在左栏，将输出格式和表格放在右栏。本站保持双栏并增加文件入口、命名记录选项和多页预览，手机堆叠显示。",
@@ -592,7 +592,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开文本产物默认突出文档标题、任务和正文，背景对话退居后方。本站保留原创纸张预览、淡化背景，新加完整 Markdown 编辑、文件导入及非破坏式版本选择。",
@@ -656,7 +656,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开财务产物以蓝色趋势图、指标和逐期收支明细为主。本站将原来的紫色图线改为蓝色，加入可选月份与逐行账目，支持小额美元显示。",
@@ -712,7 +712,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开查询卡片在标题旁显示块数，下方有预设问题和圆形提交。本站调整为轻边框紧凑卡片与圆形提交，保留带匹配词和余弦值的三栏结果；高级评测折叠在设置中。",
@@ -761,7 +761,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "local-inspected-no-reference",
       "visualDifference": "这是本站原创工具，没有对应公开预览。本轮扩展原双栏输入与结果面板，增加文件读取状态和取消入口，来源证据明确标注 PDF 页及文本行。",
@@ -828,7 +828,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在标题上方有一组模型图标；本站将可执行的本地生成置于同一张卡内，提示框下方另有真实 Gateway 的折叠配置。",
@@ -887,7 +887,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的去向区占较大画布，本站让阈值、路由决策、四条去向泳道与历史在较紧凑的面板内排列。",
@@ -940,7 +940,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考使用纵向的提交与评分卡，本站将可编辑笔记与三条加权评分并排。",
@@ -992,7 +992,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考中输入到候选结果间留有较大空白，本站在同一紧凑画布中直接显示并排候选和当前优先答案。",
@@ -1045,7 +1045,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开示例首屏显示通过的答复、状态和阈值条；本站首屏现也呈现已验证答复和绿色判定，保留开发者可展开的 JSON 和资料库。",
@@ -1103,7 +1103,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照公开首屏，现默认展示已完成的一次查询、任务选择区、停止决定及带阈值的覆盖率条；可切换原有手工工具轨迹。",
@@ -1168,7 +1168,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用纵向邮件列表和标签展示分拣；本站将收件箱与当前邮件的文字和标签解释并排。",
@@ -1226,7 +1226,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开示例为密集账单清单加右侧商户区；本站现在直接展示日期、描述、金额、匹配及两个面板，使用原创样本，保留独立的组织名称模式。",
@@ -1289,7 +1289,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "首屏由固定库存换成与公开画面对应的筛选/排序、供应商简述、金额、日期及匹配强调。样本、标签与示例业务均原创。",
@@ -1357,7 +1357,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "中性白底、右对齐提问、来源、分节答案、代码和快捷建议，对话与图标使用原创内容。",
@@ -1423,7 +1423,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "暖色阅读区及衬线回答、右侧问题和底部工具，三档选择使用本地配置名称。",
@@ -1491,7 +1491,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "中性浅灰、右侧问题、分级回答和底部检索、复核、模式选择保留，使用原创语料与图标。",
@@ -1550,7 +1550,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都提供脚本、声音选择和生成，本站还可在三个自有文本样本间切换。",
@@ -1606,7 +1606,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的播放器和转写操作在一栏中。本站以自有样例录音、可定位的幅值波形及预备文本完成本地流程。",
@@ -1665,7 +1665,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开的居中示例控件、输入字数和紧凑发送按钮已复核；服务设置折叠在下方。",
@@ -1726,7 +1726,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "居中示例控制和有字数的输入卡保留；发送位就地切换为停止。",
@@ -1787,7 +1787,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照公开浅色长输入面板，加入预填提示、示例按钮与字数，增量输出按食材及制法分组。",
@@ -1850,7 +1850,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开列表第一屏为五个饮品；本地改为五行原创配方，食材及制法分组，表单与服务配置置后。",
@@ -1913,7 +1913,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照逐行标题和微型标记，本地五条原创配方按制法与食材排列，表单置于结果之后。",
@@ -1976,7 +1976,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照逐行名称、食材和制法的五项列表；原创建模与本地配色保留。",
@@ -2034,7 +2034,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图是居中标题和独立输入卡片；本站保留同样的分离布局和输入框右下角提交。",
@@ -2088,7 +2088,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图是居中标题和独立输入卡片；本站保留同样的分离布局和输入框右下角提交。",
@@ -2142,7 +2142,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将标题与提示置于紧凑卡片，本站将图标、说明和带计数的编辑区组合在同一面板。",
@@ -2196,7 +2196,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将标题与提示置于紧凑卡片，本站将图标、说明和带计数的编辑区组合在同一面板。",
@@ -2253,7 +2253,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以脚本和提供商声音设置开场，本站用原创文本、示例声音和较宽的生成按钮。",
@@ -2307,7 +2307,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在短波形下方有转写操作，本站的独立播放器可在原创样本间切换、变速和下载。",
@@ -2364,7 +2364,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留可点击的纵向命中、日期和节选；原创语料、导入控件和 HTTP 工具面板与公开结果不同。",
@@ -2430,7 +2430,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留摘要下方的嵌套来源列表；原创报告较短，增加操作选择、映射与变更明细。",
@@ -2480,10 +2480,10 @@
           "View source page ↗",
           "Extract from your own HTML",
           "Import a public HTML document",
-          "http://127.0.0.1:46509/pro-aisdk/studio-notes/edition.html ↗",
-          "http://127.0.0.1:46509/pro-aisdk/studio-notes/binding.html#paper ↗",
-          "http://127.0.0.1:46509/pro-aisdk/studio-notes/delivery.html#dispatch ↗",
-          "http://127.0.0.1:46509/pro-aisdk/previews/free-markdown.webp ↗",
+          "http://127.0.0.1:40271/pro-aisdk/studio-notes/edition.html ↗",
+          "http://127.0.0.1:40271/pro-aisdk/studio-notes/binding.html#paper ↗",
+          "http://127.0.0.1:40271/pro-aisdk/studio-notes/delivery.html#dispatch ↗",
+          "http://127.0.0.1:40271/pro-aisdk/previews/free-markdown.webp ↗",
           "Run the HTTP tool"
         ],
         "visibleHeadings": [
@@ -2496,7 +2496,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "链接和图像分成两组展示；本地输出列表较短，增加公开源、页数和爬取深度控件。",
@@ -2559,7 +2559,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "分点大纲和引用与公开阅读面板结构相同，本地增加展开式服务响应及重试。",
@@ -2626,7 +2626,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "阅读视图支持展开 Markdown 与复制；本地标题、原创正文和来源选择不同。",
@@ -2690,7 +2690,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "窄栏八个示例居中，独立双扇门向外开启或短暂抖动，使用原创标记。",
@@ -2757,7 +2757,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "窄列输入与示例居上，复核区及 2×2 路由分区居下，扩展设置收纳历史分派。",
@@ -2837,7 +2837,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "下方按公开布局散放系统字形，命中项升至上方，支持减少动态效果。",
@@ -2909,7 +2909,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "桌面标题贴近左上角并保留上方复评回路；连接线、卡片文案和底部横向工具栏与公开图仍不同。",
@@ -2979,7 +2979,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "工作者从协调器分为三路后重新汇合；原图有曲线和节点端口，本地使用对齐的直角连线。",
@@ -3049,7 +3049,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "桌面保留三张分支卡和汇总节点；卡片内容、直角连线和横向按钮栏与公开图有差异。",
@@ -3119,7 +3119,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "分类器位于三种处理节点之前和共同交付之前；本地节点使用原创资料、直角连线和底部横向控制。",
@@ -3189,7 +3189,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留上方修订分支和底部五个顺序节点；本地分支位置和线型与公开图不同，小屏改为上下排列。",
@@ -3251,7 +3251,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3311,7 +3311,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3364,7 +3364,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3415,7 +3415,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3464,7 +3464,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3514,7 +3514,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
@@ -3564,7 +3564,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -3614,7 +3614,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -3661,7 +3661,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -3712,7 +3712,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -3762,7 +3762,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -3810,7 +3810,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/sdk.md",
@@ -3851,6 +3851,7 @@
           "Characters per delta",
           "HTTP transport",
           "SDK callback order",
+          "Cancel run",
           "Replay run"
         ],
         "visibleHeadings": [
@@ -3861,7 +3862,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/tool-lifecycle/README.md",
@@ -3910,7 +3911,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/tool-lifecycle/README.md",
@@ -3961,7 +3962,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/tool-lifecycle/README.md",
@@ -4010,7 +4011,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/tool-lifecycle/README.md",
@@ -4055,7 +4056,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4098,7 +4099,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
@@ -4143,7 +4144,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4188,7 +4189,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4236,7 +4237,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4278,7 +4279,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
@@ -4327,7 +4328,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4372,7 +4373,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
@@ -4422,7 +4423,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
@@ -4473,7 +4474,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4513,7 +4514,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4557,7 +4558,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4605,7 +4606,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/components/EDIT-BEFORE-RUN.md",
@@ -4651,7 +4652,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4693,7 +4694,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4734,7 +4735,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4781,7 +4782,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4830,7 +4831,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4884,7 +4885,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/queue-context.md",
@@ -4934,7 +4935,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -4983,7 +4984,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -5028,7 +5029,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -5078,7 +5079,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/queue-context.md",
@@ -5123,7 +5124,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -5169,7 +5170,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
@@ -5221,7 +5222,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/source-answers.md",
@@ -5271,7 +5272,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5316,7 +5317,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5351,6 +5352,7 @@
           "Connection lost",
           "Length limit",
           "HTTP stream",
+          "SDK stream",
           "Continue reply"
         ],
         "visibleHeadings": [],
@@ -5359,7 +5361,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/reply-actions.md",
@@ -5406,7 +5408,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/answers.md",
@@ -5437,11 +5439,11 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Incorrect information",
-          "Inappropriate output",
-          "Exposed sensitive information",
-          "Other",
-          "Notes (optional)",
+          "Incorrect informationUnsupported claims",
+          "Inappropriate outputConduct or abuse",
+          "Exposed sensitive informationPrivate details",
+          "Immediate safety concernUrgent support",
+          "OtherAnother issue",
           "Start over",
           "Submit report",
           "Open as a dialog"
@@ -5452,7 +5454,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/reply-actions.md",
@@ -5486,6 +5488,7 @@
           "Stream",
           "Complete",
           "One failed",
+          "Two models",
           "Prefer Swift",
           "Prefer Focus",
           "Prefer Reed"
@@ -5496,7 +5499,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/reply-actions.md",
@@ -5530,6 +5533,7 @@
           "↳ Give me a worked example",
           "↳ Make this a checklist",
           "↳ List possible risks",
+          "Stream suggestions",
           "Ask a follow-up",
           "Send follow-up"
         ],
@@ -5539,7 +5543,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/reply-actions.md",
@@ -5581,6 +5585,7 @@
           "Tags",
           "Context and timing",
           "Generate candidate answer",
+          "Embed in row",
           "Add case",
           "Duplicate",
           "Run data and history"
@@ -5593,7 +5598,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
@@ -5632,10 +5637,19 @@
           "Criteria",
           "Judge",
           "Rule data",
-          "Judge weight 0%",
-          "Judge instructions",
-          "Minimum score 85%",
-          "Latency ceiling (ms)",
+          "Criterion",
+          "Evaluation question",
+          "Answer type",
+          "Pass mark",
+          "Points for level 1",
+          "Description for level 1",
+          "Points for level 2",
+          "Description for level 2",
+          "Add criterion",
+          "Remove criterion",
+          "Save rubric",
+          "Export SDK questions",
+          "Scoring policy",
           "Run data and history"
         ],
         "visibleHeadings": [
@@ -5646,7 +5660,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
@@ -5695,7 +5709,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
@@ -5733,6 +5747,8 @@
           "Quality",
           "Overlap",
           "Latency",
+          "Feedback",
+          "Collect more cases · export decision",
           "Run data and history"
         ],
         "visibleHeadings": [
@@ -5743,7 +5759,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
@@ -5796,7 +5812,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5843,7 +5859,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5890,7 +5906,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5930,9 +5946,9 @@
           "Single call",
           "Review",
           "Completed",
-          "Running tools 1 of 2 done 1.0s",
+          "Running tools 1 of 2 done 0.1s",
           "find_proofs shelf: \"A4\" Finished 0.8s",
-          "reserve_samples count: 2 Running 1.0s",
+          "reserve_samples count: 2 Running 0.1s",
           "More tool states"
         ],
         "visibleHeadings": [],
@@ -5941,7 +5957,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/licensed.md",
@@ -5993,7 +6009,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
@@ -6044,7 +6060,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
@@ -6095,7 +6111,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
@@ -6142,7 +6158,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
@@ -6190,7 +6206,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/QUALITY.md",
@@ -6236,7 +6252,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -6282,7 +6298,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/ESTIMATES.md",
@@ -6337,7 +6353,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/NOTIFICATIONS.md",
@@ -6394,7 +6410,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/NOTIFICATIONS.md",
@@ -6452,7 +6468,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/NOTIFICATIONS.md",
@@ -6498,7 +6514,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -6549,7 +6565,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -6606,7 +6622,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -6662,7 +6678,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -6714,7 +6730,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
@@ -6766,7 +6782,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -6815,7 +6831,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -6860,7 +6876,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -6907,7 +6923,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -6956,7 +6972,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -7002,7 +7018,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -7051,7 +7067,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
@@ -7109,7 +7125,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
@@ -7163,7 +7179,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
@@ -7210,7 +7226,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
@@ -7259,7 +7275,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
@@ -7316,7 +7332,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/writing/README.md",
@@ -7366,7 +7382,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
@@ -7415,7 +7431,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
@@ -7481,7 +7497,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
@@ -7536,7 +7552,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
@@ -7584,7 +7600,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
@@ -7644,7 +7660,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/imports/README.md",
@@ -7689,7 +7705,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
@@ -7736,7 +7752,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
@@ -7782,7 +7798,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
@@ -7830,7 +7846,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
@@ -7879,7 +7895,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
@@ -7928,7 +7944,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
@@ -7975,7 +7991,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
@@ -8022,7 +8038,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
@@ -8070,7 +8086,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -8112,7 +8128,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -8168,7 +8184,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -8210,7 +8226,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -8253,7 +8269,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -8296,7 +8312,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
@@ -8345,7 +8361,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/chat-patterns/README.md",
@@ -8390,7 +8406,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/approval-workflows/README.md",
@@ -8435,6 +8451,8 @@
           "Region coordinates",
           "Edit instruction",
           "Apply local edit",
+          "Download mask PNG",
+          "Download edit request",
           "Retouch another image"
         ],
         "visibleHeadings": [
@@ -8445,7 +8463,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
@@ -8484,6 +8502,7 @@
           "Mark a detail by name",
           "Question about marks",
           "Ask about marks",
+          "Download message parts",
           "Pin an uploaded screenshot"
         ],
         "visibleHeadings": [
@@ -8494,7 +8513,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
@@ -8547,7 +8566,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
@@ -8600,7 +8619,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
@@ -8652,7 +8671,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
@@ -8703,7 +8722,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
@@ -8765,7 +8784,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -8823,7 +8842,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -8878,7 +8897,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -8923,7 +8942,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -8991,7 +9010,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
@@ -9045,7 +9064,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
@@ -9097,7 +9116,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
@@ -9152,7 +9171,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
@@ -9202,7 +9221,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/billing.md",
@@ -9255,7 +9274,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现将能力清单与深色验证台并排；参考默认展示通过的核验，本站下方另有可操作的租户记忆表单。",
@@ -9299,7 +9318,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现有专员列表与深色验证台，公开默认展示另一套队列；本站保留直接提交新工单的输入。",
@@ -9344,7 +9363,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "双方均有排程能力和深色验证区，本站加上可推进的模拟时钟和投递操作。",
@@ -9392,7 +9411,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现显示可展开的源文件清单及深色验证台，公开页面默认还带分类页签。",
@@ -9439,7 +9458,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站初始已有真实 SDK 本地路由结果和可展开步骤；公开图的对话内容较长，本站以短工单、决策及去向为主。",
@@ -9484,7 +9503,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边默认均有居中说明和问题建议，本站另标列三个本地审核角色和单行操作。",
@@ -9532,7 +9551,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站默认已列出可展开的检索步骤和结果；公开预览将工具调用更深地嵌入连续会话。",
@@ -9577,7 +9596,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都有居中编排说明及底部输入，本站用原创的拆分、委派和合成术语，并提供预填简报。",
@@ -9625,7 +9644,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站打开时已运行本地评估并展示改进轨迹；公开图用较长的会话历史衔接工具结果。",
@@ -9667,7 +9686,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在账户选择器下有请求框与建议问题，本站通过两个工作区按钮和一个读取日程动作展示上下文。",
@@ -9715,7 +9734,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站初始包含真实 SDK 本地代理及报告；公开图的结果采用独立的长文本板块，本站优先呈现可折叠简报。",
@@ -9760,7 +9779,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站默认显示最近一次只读目录操作的文件清单及三个快捷命令；公开图保留更多会话留白。",
@@ -9803,7 +9822,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站现有请求对和缓存样例指标，输入系统文字与问题仍常驻在可操作区域。",
@@ -9847,7 +9866,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站首屏已有样例请求及缓存指标；本地显式断点复选框与系统提示仍在可编辑表单内。",
@@ -9891,7 +9910,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考强调真实网页 URL 与常见网站建议，本站默认输入本地文件名并提供三个本地文档按钮。",
@@ -9935,7 +9954,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考是 URL 输入和外网网站示例，本站从本地文件起步，并将文件选择按钮放在输入框下。",
@@ -9979,7 +9998,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考使用站点图标及外网地址建议，本站将本地文档来源与转换入口放在单卡。",
@@ -10023,7 +10042,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览为带底部输入的会话框，本站以关键词建议与查询表单开始。",
@@ -10064,7 +10083,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图为较大上传区域及独立的提取流程，本站默认使用标准文件选择器和打开示例按钮。",
@@ -10108,7 +10127,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏显示带引文的长回答和会话输入，本站从简洁的搜索表单开始。",
@@ -10152,7 +10171,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考已展示多段排序结果及底部建议，本站默认只有词条建议和查询栏。",
@@ -10196,7 +10215,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考包含已展开的摘要和高亮结果，本站在用户查询后才显示结果。",
@@ -10240,7 +10259,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏含聊天答复和引用；本站以预设词、单行输入和搜索按钮开场。",
@@ -10282,7 +10301,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把输入输出排为两栏；本站显式列出解析段数，使用原生导出格式选择器与下载按钮。",
@@ -10323,7 +10342,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用居中的拖放上传区，本站采用标准文件选择器和打开示例工作簿操作。",
@@ -10368,7 +10387,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图在顶部切换记忆和召回模式，本站将写入框和查询结果卡同时放在面板内。",
@@ -10415,7 +10434,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考使用多种几何构图的稠密方图网格，本站默认使用原创山景图和文件导入控件。",
@@ -10464,7 +10483,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考为多行主题图像网格，本站以较大的原创风景缩略图、查询框和筛选开始。",
@@ -10505,7 +10524,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考已展示本次运行的状态和置信条，本站先呈现一行任务，结果在委派后展开。",
@@ -10550,7 +10569,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考输入位于问题长列表下方，本站先显示较短的问题集合，并以显式按钮提交新问题。",
@@ -10598,7 +10617,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏有较密的候选工具清单，本站保留精简的一组工具按钮及单独的审核操作。",
@@ -10639,7 +10658,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图首屏有令牌、大小和失败信息，本站初始只显示操作选择和比较按钮。",
@@ -10681,7 +10700,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏包含来源列表和已产生的评分，本站从问题与待分析文本开始。",
@@ -10727,7 +10746,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考从多组已产生的事实列表开场，本站先显示待审核与已保存的两个空区域。",
@@ -10772,7 +10791,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考为带几个建议的单个提问框，本站独立放置检索开关、主题建议和比较按钮。",
@@ -10815,7 +10834,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考给现有候选回复逐行展示评级入口，本站默认同时呈现草拟 rubric 和三条文本回复。",
@@ -10856,7 +10875,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考显示较长的反馈清单和聚类设置，本站以多行简短样例及查找主题按钮开始。",
@@ -10901,7 +10920,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把多级阈值与接收人组织成表，本站显示一组可调阈值、接收渠道和模拟运行操作。",
@@ -10944,7 +10963,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考同时显示更多负责人并用彩条强调异常，本站默认显示两个分组和展开余项操作。",
@@ -10986,7 +11005,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以大额节省摘要和方案标识开场，本站首屏多了可调的令牌数量，并用自有方案名比较。",
@@ -11032,7 +11051,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考突出红色扣款提醒和银行卡品牌，本站以文字警告、示例账户及更换操作呈现。",
@@ -11080,7 +11099,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开用有价格和使用天数说明的面额卡，本站使用简化额度选项、复选框与模拟消耗。",
@@ -11124,7 +11143,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开以密集排行及头像展示多个成员，本站优先显示两项费用贡献，余项默认收起。",
@@ -11168,7 +11187,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考显示较多成员、空闲时长和图标，本站以紧凑色块及默认勾选的三名空闲成员呈现。",
@@ -11212,7 +11231,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开显示细粒度历史每日费用并用橙色强调突增，本站以少量样例柱和当前集中贡献摘要开场。",
@@ -11259,7 +11278,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考突出下次处理的对象数量与分类明细，本站直接列出一组保留策略选择器和导出操作。",
@@ -11303,7 +11322,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开列表有提供商品牌与开关，本站使用自有模型名、复选框和默认模型选择器。",
@@ -11347,7 +11366,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考列表含截断的原因、举报数及时间，本站初始行只显示简化的问题类别与次数。",
@@ -11391,7 +11410,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用独立的策略开关和修改记录，本站用角色页签、复选框与统一的应用按钮。",
@@ -11434,7 +11453,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开将安全保证、文件和协议分组列出，本站以地区选择、政策摘要及文件操作开场。",
@@ -11483,7 +11502,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以可识别提供商和变更标签组织章节，本站以原创示例供应者、地区筛选及 CSV 导出呈现。",
@@ -11526,7 +11545,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考列表以旗帜、城市和搬迁提示区分区域，本站用文字选项与选中高亮展示可选地区。",
@@ -11571,7 +11590,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考包含多条域名记录及验证状态，本站从单个 TXT 记录和本地 DNS 模拟动作开始。",
@@ -11614,7 +11633,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏展示供应商图标及完整步骤概要，本站用三种文字选项和单个下一步按钮。",
@@ -11662,7 +11681,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考含同步状态、活动及组映射的紧凑摘要，本站直接展示待处理成员和可编辑组选择器。",
@@ -11705,7 +11724,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图先展示多条密钥和一组签发信息，本站默认呈现单个示例密钥及常驻创建表单。",
@@ -11752,7 +11771,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考可见一段多行代码和成功回执，本站以短示例命令、独立复制按钮及手动发起本地请求开场。",
@@ -11796,7 +11815,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考默认展示了一个端点的示例 JSON 响应，本站先显示运行 ID 和发请求按钮，再按操作呈现响应。",
@@ -11838,7 +11857,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用紧凑字段清单呈现 schema，本站将“仅必填”筛选和嵌套字段折叠控件放进同一个列表。",
@@ -11884,7 +11903,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图保留 JSON 排版和语法颜色，本站以较短的字段摘要开始并可复制完整响应。",
@@ -11930,7 +11949,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考主要展示端点侧栏，本站同时显示筛选输入、端点清单与独立的当前路径说明。",
@@ -11974,7 +11993,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开通过右上角浮层展示目标，本站将展开后的操作排列在卡片正文中。",
@@ -12027,7 +12046,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开卡将回答逐行编号，本站先展示更多分支标签，再用文字选项及独立的跳过入口。",
@@ -12074,7 +12093,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考将会话消息放在独立卡片上方，本站直接以场景选择开头，并将消息及表单嵌入同一画布。",
@@ -12119,7 +12138,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在一张阻止通知内用明显图标和警示操作，本站使用类型标签、摘要及折叠的审查依据。",
@@ -12165,7 +12184,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考已列出带时间估算的待执行步骤，本站默认显示可编辑的步骤文本和状态，并预留添加行。",
@@ -12211,7 +12230,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开初始页有四个编号选项，本站样例有三个选项，并在底部提供直接的前后翻页。",
@@ -12259,7 +12278,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以头像、状态点和短时间标识区分会话，本站使用复选框、两个文字摘要行和独立筛选框。",
@@ -12304,7 +12323,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考回复配有代理身份和内联工具状态，本站预览压缩为文字消息、可展开来源及批准操作。",
@@ -12359,7 +12378,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的筛选轨带图标，本站用带计数文字按钮并排放置消息选项。",
@@ -12406,7 +12425,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏以醒目数字提示阻塞数量，本站使用较短的问题卡、可选回答和推进样本时钟的按钮。",
@@ -12450,7 +12469,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将各种等待情境放在顶部标签，本站以文本计时、答复框和手动到期操作展示过程。",
@@ -12505,7 +12524,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览以较高的三窗格窗口展示信箱，本站在紧凑画布中并排折叠筛选、会话和摘要。",
@@ -12551,7 +12570,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边首屏都展示摄影横幅与排版后的邮件。本站使用原创静物摄影和自有文案；可展开 JSON 编辑器后导出。本地尚未覆盖真实邮件客户端的显示差异。",
@@ -12603,7 +12622,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览将聊天和电子表格工作区并排，本站直接将可编辑的 CSV 与表格并排。",
@@ -12650,7 +12669,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图主体为居中的联系表单，本站把源 JSON 作为与表单等宽的常驻栏目。",
@@ -12694,7 +12713,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开场景含环境光、地面和投影，本站默认呈现深色画布、单个球体以及常驻的场景数据。",
@@ -12740,7 +12759,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开初始画面以预设选择为主，本站首屏同时展示预设按钮、JSON 和渲染结果。",
@@ -12791,7 +12810,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图含工作簿外框和密集单元格，本站是紧凑的三列表，底部另有合计与导出。",
@@ -12834,7 +12853,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开左侧以产物生成提示为主，本站用常驻工作簿名及 CSV 输入取代会话式创建区。",
@@ -12882,7 +12901,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览把含建议和输入框的请求放在左栏，将 Word 空白页和下载放在右栏。本站采用相同布局，另给出可折叠编辑区、自产样本和本地文件控件。",
@@ -12930,7 +12949,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图由生成输入和 PDF 预览组成。本站保留可编辑标题、正文和独立预览区，在工具区新增主动选择的模型草拟。",
@@ -12988,7 +13007,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图含五列编号行、单页白底画布、编辑和预览切换、上下页与页码。本站按此改为左索引右画布，手机使用双列索引以节省高度。",
@@ -13036,7 +13055,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将可阅读文档置于中央并在外围提供编辑和历史入口。本站从默认表单改为阅读画布，结构沿用原创活动简报。",
@@ -13080,7 +13099,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开代码编辑器以深色工作区为主体，本站将可编辑源代码和深色预览并排放置。",
@@ -13126,7 +13145,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开卡片中央为紧凑纵向图、细连接线、菱形与分叉。本站用正式 Mermaid 自动排布，默认窄幅纵向并适配画布，仍使用自有流程示例。",
@@ -13184,7 +13203,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览在浅色街区底图上并排显示蓝色区域和紫色路线。本站降低原创底图饱和度，扩大两个并排区域，保留可选择的路点与图层控制，并另设真实经纬度模式。",
@@ -13229,7 +13248,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考起始状态已有绘图工具及示意图，本站以空白画布、颜色和导出操作开始。",
@@ -13277,7 +13296,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考页是完整会话中的表单结果，本站把 JSON 编辑与生成的表单同时放在第一屏。",
@@ -13322,7 +13341,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图左侧为示例和输入，中间 JSON，右侧为文档阅读器。本站采用较紧凑的双栏 JSON 和页面预览，导出区提供纸张和字体设置。",
@@ -13365,7 +13384,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图含输入提示、源数据和结果区，本站为 JSON 搭配单张原创排版卡的双栏布局。",
@@ -13410,7 +13429,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考主要显示宽屏视频播放器，本站以纯色标题卡、独立时间滑块和导出操作展示。",
@@ -13456,7 +13475,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图首先呈现自然语言需求与生成进度，本站打开时已展示可操作的第一步和 JSON 表单定义。",
@@ -13508,7 +13527,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的表格占主体并有独立对话侧栏，本站用小型可编辑表格和下方的命令输入。",
@@ -13557,7 +13576,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图用图标和说明区分服务器，本站以文字列表、逐项开关与底部 JSON 展示。",
@@ -13605,7 +13624,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图含参数类型与调用证据并排的检查区，本站常驻工具搜索、示例参数及简化 JSON 结果。",
@@ -13653,7 +13672,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开展示在正文中标色的模板变量与行内告警，本站使用普通文本编辑框和下方的变量区。",
@@ -13703,7 +13722,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站将工具的角色说明压缩在名称下方，公开图每行带更多元信息和图标。",
@@ -13754,7 +13773,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览将状态紧凑排列，本站为每种工具留出单独一行和原生权限选择。",
@@ -13799,7 +13818,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图的列表行带图标及右侧小型操作；本站用文字条目、独立搜索和状态按钮呈现。",
@@ -13844,7 +13863,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图包含自然语言创建框、建议及建稿说明，本站以多行文本框和独立按钮呈现类似流程。",
@@ -13889,7 +13908,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以图标、费用和最近运行趋势形成概览，本站使用文字摘要、简化柱形及独立重命名操作。",
@@ -13937,7 +13956,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把模型与提供商标记放在设置行；本站以原生选择器和 JSON 摘要展示本地选项。",
@@ -13992,7 +14011,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "条件和结果现在直接显示在节点内部，被跳过节点淡化；本地印刷订单取代原展示例，编辑器和运行日志在图下方。",
@@ -14050,7 +14069,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "已有横向连接、端口、节点状态和选中输出。公开图工具栏在更大的点阵画布内，本站在画布下方提供编辑控件。",
@@ -14100,7 +14119,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开是叠在画布上的紧凑搜索菜单，本站把步骤列表、搜索框及已选步骤平铺在面板中。",
@@ -14148,7 +14167,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用专门的字段和摘要表示步骤类型，本站用简化表单、选择器和本地测试按钮组织这些字段。",
@@ -14192,7 +14211,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考列表还有作者图标、时间与颜色高亮差异，本站首屏只在选中版本下方显示简化对比。",
@@ -14235,7 +14254,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图包含拖放区以及文件、链接和代码仓库的来源状态；本站突出本地文件选择、文字粘贴和示例重试。",
@@ -14281,7 +14300,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏着重查询结果的引用与分数，本站在列表上方常驻检索框和阈值滑块。",
@@ -14328,7 +14347,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图显示缺失说明、各秘密键的掩码和时间信息，本站按绑定及示例值的操作分列。",
@@ -14374,7 +14393,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图以事件图标、近期状态和相对时间组织列表，本站用名称、文字状态及开关呈现。",
@@ -14422,7 +14441,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览带请求细节和历史时间；本站以网址、可折叠的签名键、模板和小型状态表展示。",
@@ -14468,7 +14487,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图把事件条件呈现在紧凑的语句内，本站将条件分行呈现为原生下拉控件。",
@@ -14516,7 +14535,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图在单卡内分组显示检查结果与发布位置，本站在列表后增加常驻的发布备注编辑区。",
@@ -14561,7 +14580,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用平台标志区分发布渠道，本站主要用文字、开关及修复/设置操作标识状态。",
@@ -14612,7 +14631,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考含带图标的渠道选择及空间设置，本站用简化的勾选行和单列保存呈现。",
@@ -14671,7 +14690,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留设置与右侧即时聊天预览，窄屏堆叠。本站额外提供可复制 iframe 安装代码与独立预览链接。",
@@ -14717,7 +14736,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开缩略图中的紧凑浮动聊天、关闭按钮、底部输入和启动圆钮已在图库与独立入口共享；使用原创对话文案。",
@@ -14760,7 +14779,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图突出对话与测试转录，本站将测试输入、重跑按钮和逐步记录分成独立区域。",
@@ -14793,7 +14812,8 @@
         "visibleControls": [
           "Skip · S",
           "Fail · F",
-          "Pass · P"
+          "Pass · P",
+          "Review other messages"
         ],
         "visibleHeadings": [
           "Output review"
@@ -14803,7 +14823,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留卡内进度与键盘评分按钮；本站使用数量更少、文案更短的工作室样本。",
@@ -14853,7 +14873,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "已用两段真实分值折线替换柱图，呈现基准、改变位置、低分问题和原因；使用原创工作室数据。",
@@ -14889,12 +14909,14 @@
           "10%",
           "25%",
           "100%",
-          "Accurate",
-          "Grounded",
-          "Followed guidance",
-          "Tone",
+          "Accurate$0.16",
+          "Grounded$0.16",
+          "Followed guidance+$0.16",
+          "Tone+$0.16",
           "Judge model",
-          "Always judge negative ratings"
+          "Always judge negative ratings",
+          "Sampling method",
+          "Check a chat ID"
         ],
         "visibleHeadings": [
           "Judge sampling",
@@ -14905,7 +14927,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图显示逐项评估成本，本站以采样比例、条件勾选和总估算为主。",
@@ -14953,7 +14975,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用展开的当前任务解释认领上下文，本站首屏平铺短任务名、负责人及认领按钮。",
@@ -15001,7 +15023,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考每位代理有身份图标、活动摘要和时间，本站以名字、角色和任务文字行呈现。",
@@ -15048,7 +15070,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考页用头像与消息时间展现对话，本站将进度和回应保存在更短的单列文字线程中。",
@@ -15095,7 +15117,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图带来源图标和较长阶段摘要，本站以进度、可展开来源及简化通知操作呈现。",
@@ -15138,7 +15160,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考托盘浮在主区域角落，本站把任务窗口与启动器同时置于演示画布中。",
@@ -15183,7 +15205,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图有多栏站点内容及过程记录；本站用模拟单据、位置说明和显式的上一帧/下一帧操作。",
@@ -15227,7 +15249,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "已组合失败原因、折叠响应、已完成步骤、待办与主操作区。本站默认展开目的地输入，并使用原创工作室派发文案。",
@@ -15272,7 +15294,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开预览在运行表旁还有时间线，本站右侧以有序步骤和紫色时长条呈现，左侧用简化的角色按钮导航。",
@@ -15319,7 +15341,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图为高密度团队工具窗格，本站缩减为三条频道、短对话和一个审核队列。",
@@ -15369,7 +15391,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开缩略图是低对比标签栏与单页文档。本站采用紧凑标签栏、自有校对清单和可操作的新增面板选择器。",
@@ -15418,7 +15440,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考初始展示搜索浮层和分组建议，本站默认展开同一搜索区，另提供打开对话框操作。",
@@ -15468,7 +15490,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开组织层级带文件夹和频道图标，本站以缩进文本行、未读标记和筛选呈现层级。",
@@ -15501,12 +15523,14 @@
         "visibleControls": [
           "Collapse sidebar",
           "New chat",
+          "Search",
           "Chats",
           "Projects",
           "Agents",
           "Library",
           "Import release checks",
-          "Proof handoff"
+          "Print proof handoff",
+          "Account"
         ],
         "visibleHeadings": [],
         "mobileViewport": {
@@ -15514,7 +15538,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留产品标记、图标列、近期会话、用量及末端账户。本站使用 Fieldwork 品牌和当前本地会话标题，步骤与用量文本为自有内容。",
@@ -15559,7 +15583,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留三栏与可拖动间隙，小屏收为覆于对话上的面板；本站采用交接线程、可编辑笔记和额外的键盘宽度控件。",
@@ -15602,7 +15626,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以渠道图标、验证状态和动作分行，本站用自有渠道名称，并显示当前浏览器和示例设备。",
@@ -15646,7 +15670,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用居中的状态卡和单个主操作，本站常驻链接有效性切换、频率、撤销和全退订选项。",
@@ -15690,7 +15714,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以一组带身份标记的活动开场，本站以可选活动列表和下方的选中摘要呈现。",
@@ -15731,7 +15755,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在大块留白中展示后台执行，本站将进度与手动推进本地示例按钮放在紧凑卡片内。",
@@ -15773,7 +15797,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图已在右下显示完成通知，本站初始为空，通过顶部按钮生成完成、失败或审核通知。",
@@ -15815,7 +15839,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图模拟邮件正文和外部收件箱的边框，本站以紧凑的通知正文、运行指标及单独的打开按钮呈现。",
@@ -15861,7 +15885,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开列表按已知服务商图标区分连接器，本站以原创数据源、状态文字及请求权限按钮排列。",
@@ -15904,7 +15928,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开为带供应商图标的注册弹层，本站以保存草稿说明和三种文字身份选择开始。",
@@ -15948,7 +15972,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用图标和单选标记呈现较多角色，本站固定展示四个原创角色的文字卡。",
@@ -15991,7 +16015,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都有可继续的任务列表，本站使用顶端进度、当前任务说明和一枚全宽的完成按钮。",
@@ -16037,7 +16061,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开普通知识提示带图标，本站把训练偏好、年龄条件及展开条款分成三个可操作区域。",
@@ -16080,7 +16104,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开引导使用摄影主图，本站用原创的草稿/审核/就绪阶段图作为产品演示。",
@@ -16126,7 +16150,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以窄面板呈现账号与工作区信息，本站将标志上传、名称、地址和地区都展示为常驻表单。",
@@ -16169,7 +16193,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图把更新列表置于弹层，本站默认展平为更新列表，并在所选条目下展开动作。",
@@ -16211,7 +16235,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开以图标和数据控制行呈现操作，本站在下方另有可读的 JSON 摘要和删除审核。",
@@ -16263,7 +16287,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开默认展示彩色类别与较长记忆清单，本站在较短的清单后常驻新增记忆表单。",
@@ -16310,7 +16334,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考首屏同时可见多个开关与状态，本站以列表、筛选和各任务的文字动作展示排程。",
@@ -16354,7 +16378,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考多行带图标的技能和开关，本站使用搜索、紧凑的技能行及显式的详情跳转。",
@@ -16399,7 +16423,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考按说明、工具和文件组织较密信息，本站以三个标签和可编辑字段展现自有技能。",
@@ -16448,7 +16472,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开目录以图标和多栏服务卡为主，本站使用自有纯文字连接器卡片和安装动作。",
@@ -16497,7 +16521,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考用完整对话和来源设置表现分享流程，本站缩短为选段列表及公开人群、状态勾选项。",
@@ -16541,7 +16565,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图通过头像与角色展示多用户并发，本站以文字署名、排队消息和手动发布模拟协作。",
@@ -16583,7 +16607,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考包括用户身份和多段状态，本站将完成、待办及阻塞内容浓缩为交接清单和接手按钮。",
@@ -16628,7 +16652,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考把身份标识紧贴会话与工具结果，本站使用统一的贡献者列表、角色说明与筛选。",
@@ -16674,7 +16698,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站展示每个目的地的成员数、同步时间和可恢复状态，公开首屏另有连接标志与已镜像的消息细节。",
@@ -16716,7 +16740,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开在引用段落附近直接显示评论人与回复，本站用高亮选段和下方简化的评论/解决列表。",
@@ -16761,7 +16785,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考目录与预览并排，本站将搜索结果和当前模板的可测试草稿放在同一列。",
@@ -16806,7 +16830,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图包含头像及逐行的编辑操作，本站将示例头像、输入框和整表保存放在同一列。",
@@ -16852,7 +16876,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边同样呈现安全状态及登录方式，本站使用简化的原生控件和示例身份，未显示公开图中的服务标记。",
@@ -16897,7 +16921,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用系统图标和强调色标识陌生装置，本站用文本行、标签和独立的识别按钮。",
@@ -16942,7 +16966,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考将转移所有权、退出与删除作为编号顺序，本站分为转移/退出区域和单独的删除区域。",
@@ -16988,7 +17012,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开初始像会话空白页，底部为输入栏；本站将示例项、提示词输入和生成按钮集中在紧凑的卡片内。",
@@ -17034,7 +17058,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考呈现方形都市图像，本站默认显示原创的横向自然风景，并附提示及预设。",
@@ -17084,7 +17108,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图并排比较方形都市图，本站并排显示原创宽幅风景，并常驻文件导入。",
@@ -17130,7 +17154,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考起始是两个留有大块空白的上传面板，本站把上传和生成收纳为两张紧凑来源卡。",
@@ -17173,7 +17197,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "两边都展示原要求和扩展需求，本站以较短的工作台、常驻平台选择器和原生按钮代替居中的空白提示。",
@@ -17216,7 +17240,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开资料表展示更多字段，本站默认用姓名、职务和简介三个输入项，右侧留作资料摘要。",
@@ -17260,7 +17284,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用一段自然语言描述表单并显示生成中状态，本站首屏直接输入名称和逐行字段列表。",
@@ -17302,7 +17326,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图默认已列出待执行任务，本站进入时先填写目标和渠道，生成后才显示任务。",
@@ -17347,7 +17371,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图含站点资料栏及色票和评分细节，本站用示例组织选择器与较短的概览分页。",
@@ -17392,7 +17416,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考主要以 URL 和产品类型作为入口，本站以自有品牌预设、产品文字和构图设置生成画面。",
@@ -17437,7 +17461,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考从品牌 URL 和不同创作方向开始，本站用可编辑的主题、品牌选择和三个视觉预设。",
@@ -17482,7 +17506,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考默认展示多种手册页面类型，本站只提供三个排版类别与示例品牌列表。",
@@ -17528,7 +17552,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考有持续显示的企业档案和分析栏目，本站把两个企业的简短定位放到并排的卡片内。",
@@ -17574,7 +17598,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考呈现数据说明与宽大的对话工作台，本站把可编辑 CSV、指标选择和简化柱状结果并排。",
@@ -17616,7 +17640,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开默认从 URL 开始，本站从可修改的 HTML 片段开始，右侧留给检查结果。",
@@ -17658,7 +17682,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图首屏已有分数卡与结果，本站默认先展示待检查 HTML，提交后展示本地发现。",
@@ -17703,7 +17727,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考接近带文件列表的聊天工具，本站直接展示命令输入、受支持的笔记文件和下载操作。",
@@ -17748,7 +17772,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图初始可见社区发现卡片，本站默认呈现待选讨论集合和关键字，运行后才生成结果。",
@@ -17794,7 +17818,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以长阶段列表展示完整过程，本站首屏只展示三个自有阶段和精简的项目标识字段。",
@@ -17840,7 +17864,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考表单旁含较长的阶段进度，本站侧栏使用三个步骤，内容以项目名和研究问题起始。",
@@ -17881,7 +17905,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图已打开 PDF 阅读器和品牌页面，本站首屏是样本站点选择，PDF 需执行后才出现。",
@@ -17923,7 +17947,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图有参数、规范文本与结果三区，本站使用两个区域，默认先编辑重点再构建 PDF。",
@@ -17967,7 +17991,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开画面是输入、波形和操作同一行，桌面改成紧凑输入条，音源选择置于其下；小屏保留换行和可编辑草稿。",
@@ -18008,7 +18032,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "本站默认已展示完整样例记录，并可重放计时和音频。公开首帧则显示通话已进行的状态，列表密度和通话控制位置不同。",
@@ -18055,7 +18079,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留输入框、附件、档位和建议主题；附件预览和模型草稿按需展开，使用自有文案。",
@@ -18102,7 +18126,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "保留提示输入和视觉建议卡，卡片高度跟随内容。额外模型控件收在折叠面板，样图为本站生成素材。",
@@ -18155,7 +18179,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的报告正文和来源摘要对应本站的章节导航、指标和证据表。纸面输出为独立排版，截图的原站商业数据未复用。",
@@ -18201,7 +18225,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的左侧缩略栏、单页阅读区、缩放和来源高亮已具备。本站以独立样本文档呈现，新添扫描和批注控件；窄屏把缩略栏移动到页面上方。",
@@ -18247,7 +18271,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考以单行时间轴位于对话下方，本站保持同类结构；自定义朗读放进可展开的 ReUI 表单。",
@@ -18311,7 +18335,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考为有分类图例的关系画布和侧边资料卡。本站共享这套结构，默认图谱为 14 个原创实体，另将外部图源和布局编辑放在折叠面板。",
@@ -18367,7 +18391,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开截图为已完成的订单摘要，本站默认打开可逐格编辑的报价，行内多出删除和新增项操作。",
@@ -18415,7 +18439,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图以接近成稿密度的多段文档为主体，本站默认是简短的单段交接稿，并在内容上方固定导出菜单。",
@@ -18459,7 +18483,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考初始显示一张待操作卡及下方测试反馈，本站额外保持显式的运行容器、场景标签和重启控件。",
@@ -18510,7 +18534,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考紧凑表格显示较多浏览器数据行，本站初始显示较少的地点数据，并为查询说明和名称筛选留有常驻行。",
@@ -18558,7 +18582,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图的标题和一行分析说明构成卡片开头，本站将图形切换、数据切换和宽幅折线作为主要可控区域。",
@@ -18616,7 +18640,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考在实地地图旁显示行程详情。本站默认使用原创场地地形和编号路点，可切换到所选站点的 OpenStreetMap；车辆路径绘制在独立坐标画布上。",
@@ -18668,7 +18692,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图为并排的食物照片与长列表，本站以一张原创横图开头，再分栏显示配料和做法。",
@@ -18712,7 +18736,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图在留白的消息预览右下显示打开外部应用操作，本站常驻一个可编辑文本框并将复制和跳转放在左下。",
@@ -18757,7 +18781,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图将正文像邮件成品排版，本站将主题、正文与签名呈现在可编辑的原生表单中。",
@@ -18800,7 +18824,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图的图墙固定为相近主题的结果，本站附加本地图库搜索框，默认跨主题显示自有图像。",
@@ -18844,7 +18868,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开默认突出失败行和红色错误定位，本站首屏使用多个可展开的命令区域，错误强调较弱。",
@@ -18892,7 +18916,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的分支时间线和可展开提交记录对应本站的默认本地示例；公共仓库连接面板展开后显示真实提交，保留独立来源与回链。",
@@ -18936,7 +18960,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考图是长代码段与行号、语法着色，本站展示较短的可切换代码片段，文件均提供独立复制操作。",
@@ -18979,7 +19003,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开页有大标题与纵向三张摄影卡，本站以横向自有图像选择器和下方共用说明呈现。",
@@ -19029,7 +19053,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "参考的非等宽信息单元含图标、集成示意与价格；本站以紧凑设置、代码、预览和模型卡组成布局。",
@@ -19076,7 +19100,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图用服务商标识组织列表，本站采用自有连接类型、搜索和分类筛选。",
@@ -19121,7 +19145,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图标围绕中心排列，本站以自有文字节点、连线和当前节点的说明展示关系。",
@@ -19175,7 +19199,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开首屏以宽大的标题、筛选和排序控件为主，本站用紧凑的控制区在首屏展示更多模型卡。",
@@ -19223,7 +19247,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开图为长模型矩阵，本站加入逐行选择框、搜索和入围筛选，使用更少的自有样例。",
@@ -19266,7 +19290,7 @@
           "height": 844,
           "documentWidth": 390
         },
-        "revision": "f7a6993"
+        "revision": "c29d85c"
       },
       "inspection": "inspected-pair",
       "visualDifference": "双方均呈现年度节省、控制项和月度比较，本站将月度工时与成本显示成下方横条，整体排列更宽。",
