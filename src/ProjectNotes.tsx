@@ -66,6 +66,7 @@ export default function ProjectNotes() {
     <header className="ledger-heading"><div><h1>Coverage ledger</h1>
       <p>Track implementation progress across the public catalog. Open a status to see the remaining work.</p></div>
       <div className="ledger-docs"><a className="ledger-handoff" href={docs + 'VISUAL-REVIEW.md'}>Visual review · {visualReview.entries.length} entries ↗</a>
+        <a className="ledger-handoff" href="https://github.com/caovc/pro-aisdk/blob/main/AGENTS.md">ReUI architecture rules ↗</a>
         <a className="ledger-handoff" href={docs + 'REUI-MIGRATION.md'}>ReUI migration ↗</a>
         <a className="ledger-handoff" href={docs + 'EARLY-BLOCKS.md'}>First 51 Blocks ↗</a>
         <a className="ledger-handoff" href={docs + 'visual/maps-graphs-workspaces.md'}>Maps and workspace checks ↗</a>
@@ -107,7 +108,7 @@ export default function ProjectNotes() {
           return <section className="ledger-review" key={id}><strong>{primary ? 'Visual check' : 'Shared workflow'} · {review.title}</strong>
             <p>{review.evidence}</p>
             {primary && 'visualDifference' in review && typeof review.visualDifference === 'string' && <p><b>Visual difference</b> · <span lang="zh-CN">{review.visualDifference}</span></p>}
-            <p><b>Remaining</b> · {review.remaining}</p>
+            <p><b>Remaining</b> · {mapping && 'scopeReview' in mapping && typeof mapping.scopeReview === 'string' ? mapping.scopeReview : primary ? review.remaining : item.remaining}</p>
             <a href={docs + review.notesFile}>Comparison notes ↗</a>
             {'browserCheck' in review && review.browserCheck && <a href={'https://github.com/caovc/pro-aisdk/blob/' + review.browserCheck.revision + '/' + review.browserCheck.script}>Browser test · {review.browserCheck.revision} ↗</a>}
           </section>
