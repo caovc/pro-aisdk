@@ -43,23 +43,51 @@ export function gradeFromInstruction(instruction: string): Grade | undefined {
   if (/\b(warm|warmer|gold|golden|sepia|sunrise)\b/i.test(instruction)) return grades[1]
 }
 
-export async function gradePhoto(source: string, grade: Grade, region?: Region) {
-  const image = new Image()
-  image.src = source
-  await image.decode()
-  const canvas = document.createElement('canvas')
-  canvas.width = image.naturalWidth
-  canvas.height = image.naturalHeight
-  const context = canvas.getContext('2d')
-  if (!context) throw new Error('Canvas unavailable')
-  if (region) {
-    context.drawImage(image, 0, 0)
-    context.beginPath()
-    context.rect(canvas.width * region.x / 100, canvas.height * region.y / 100, canvas.width * region.width / 100, canvas.height * region.height / 100)
-    context.clip()
+export interface Stroke {points:Point[];size:number}
+export interface EditStep {grade:Grade;region?:Region;strokes?:Stroke[]}
+async function imageCanvas(source:string) {
+  const image=new Image();image.src=source;await image.decode()
+  const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight
+  const context=canvas.getContext('2d');if(!context)throw new Error('Canvas unavailable.')
+  context.drawImage(image,0,0)
+  return {canvas,context}
+}
+export function drawStroke(context:CanvasRenderingContext2D,stroke:Stroke,width:number,height:number) {
+  const start=stroke.points[0];if(!start)return
+  const diameter=stroke.size*Math.min(width,height)/100
+  const x=(point:Point)=>point.x*width/100,y=(point:Point)=>point.y*height/100
+  context.save();context.beginPath();context.lineCap='round';context.lineJoin='round';context.lineWidth=diameter
+  if(stroke.points.length===1){context.arc(x(start),y(start),diameter/2,0,2*Math.PI);context.fill()}
+  else{context.moveTo(x(start),y(start));for(const point of stroke.points.slice(1))context.lineTo(x(point),y(point));context.stroke()}
+  context.restore()
+}
+export async function renderEdits(source:string,steps:EditStep[]) {
+  const {canvas,context}=await imageCanvas(source)
+  const layer=document.createElement('canvas');layer.width=canvas.width;layer.height=canvas.height
+  const ctx=layer.getContext('2d');if(!ctx)throw new Error('Canvas unavailable.')
+  for(const step of steps){
+    ctx.clearRect(0,0,layer.width,layer.height);ctx.save();ctx.filter=step.grade.filter;ctx.drawImage(canvas,0,0);ctx.restore()
+    context.save()
+    if(step.strokes){
+      const mask=document.createElement('canvas');mask.width=canvas.width;mask.height=canvas.height
+      const pen=mask.getContext('2d')!;for(const stroke of step.strokes)drawStroke(pen,stroke,mask.width,mask.height)
+      ctx.save();ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);ctx.restore();
+      context.save();context.globalCompositeOperation='destination-out';context.drawImage(mask,0,0);context.restore();mask.width=mask.height=0
+    }else if(step.region){const r=step.region;context.beginPath();context.rect(canvas.width*r.x/100,canvas.height*r.y/100,canvas.width*r.width/100,canvas.height*r.height/100);context.clip()}
+    if(!step.strokes)context.clearRect(0,0,canvas.width,canvas.height)
+    context.drawImage(layer,0,0);context.restore()
   }
-  context.filter = grade.filter
-  context.drawImage(image, 0, 0)
+  layer.width=layer.height=0
+  return canvas.toDataURL('image/png')
+}
+export function gradePhoto(source:string,grade:Grade,region?:Region){return renderEdits(source,[{grade,region}])}
+export async function comparePhoto(source:string,after:string,split:number,filter:string){
+  const {canvas,context}=await imageCanvas(source)
+  const image=new Image();image.src=after;await image.decode()
+  const scale=Math.max(canvas.width/image.width,canvas.height/image.height)
+  const w=image.width*scale,h=image.height*scale
+  context.save();context.beginPath();context.rect(canvas.width*split/100,0,canvas.width,canvas.height);context.clip();context.filter=filter
+  context.drawImage(image,(canvas.width-w)/2,(canvas.height-h)/2,w,h);context.restore()
   return canvas.toDataURL('image/png')
 }
 

@@ -5,6 +5,7 @@ import coreUrl from 'tesseract.js-core/tesseract-core-lstm.wasm.js?url'
 
 export interface ScannedLine {
   text: string
+  confidence: number
   x: number
   y: number
   width: number
@@ -23,6 +24,11 @@ export async function recognizePage(page: PDFPageProxy, signal: AbortSignal, pro
   const stopPaint = () => paint.cancel()
   signal.addEventListener('abort', stopPaint, { once: true })
   try { await paint.promise } finally { signal.removeEventListener('abort', stopPaint) }
+  try { return await recognizeCanvas(image, signal, progress) }
+  finally { image.width = image.height = 0 }
+}
+
+export async function recognizeCanvas(image: HTMLCanvasElement, signal: AbortSignal, progress: (value:number) => void): Promise<ScannedPage> {
   signal.throwIfAborted()
   const worker = await createWorker('eng', OEM.LSTM_ONLY, {
     langPath: new URL('ocr/', new URL(import.meta.env.BASE_URL, document.baseURI)).href,
@@ -41,13 +47,12 @@ export async function recognizePage(page: PDFPageProxy, signal: AbortSignal, pro
     return {
       text: result.text.trim(),
       lines: (result.blocks ?? []).flatMap(block => block.paragraphs.flatMap(paragraph => paragraph.lines.map(line => ({
-        text: line.text.trim(), x: line.bbox.x0 / image.width, y: line.bbox.y0 / image.height,
+        text: line.text.trim(), confidence: line.confidence, x: line.bbox.x0 / image.width, y: line.bbox.y0 / image.height,
         width: (line.bbox.x1 - line.bbox.x0) / image.width, height: (line.bbox.y1 - line.bbox.y0) / image.height,
       })))),
     }
   } finally {
     if (abort) signal.removeEventListener('abort', abort)
     await worker.terminate()
-    image.width = image.height = 0
   }
 }

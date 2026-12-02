@@ -25,7 +25,12 @@ if (requested.size) {
 }
 
 async function setDemoState(id, view) {
-  if (id === 'agent-mermaid-artifact') {
+  if (id === 'openai-image-loader') {
+    await view.getByRole('region', {name:'Automatic reveal'}).getByText('Image ready').waitFor()
+  } else if (id === 'point-and-ask') {
+    await view.locator('[data-fact=pickup]').click()
+    await view.locator('[data-fact=hold]').click()
+  } else if (id === 'agent-mermaid-artifact') {
     await view.getByRole('img', { name: 'Mermaid flowchart' }).evaluate(image => image.decode())
   } else if (['free-basics-transcribe-openai', 'free-basics-transcribe-elevenlabs'].includes(id)) {
     await view.locator('.fwa-seek input:enabled').waitFor()

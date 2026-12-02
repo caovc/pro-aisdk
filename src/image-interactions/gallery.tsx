@@ -1,3 +1,5 @@
+import {readImage} from '../media-patterns/tools'
+import {TransferPanel} from './TransferPanel'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { useEffect, useId, useState } from 'react'
@@ -22,34 +24,40 @@ export function ImageResults() {
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const promptId = useId()
-  const options = buildSet(prompt, attempt)
+  const [photos,setPhotos]=useState<{id:string;url:string;name:string}[]>([])
+  const options=photos.length?photos.map(photo=>({...grades[0],...photo})):buildSet(prompt,attempt).map(grade=>({...grade,url:lake}))
   const picked = options.find(result => result.id === selected) ?? options[0]
 
   async function exportSelection() {
     setBusy(true)
     try {
-      downloadPhoto(await gradePhoto(lake, picked), `fieldwork-selection-${picked.id}.png`)
+      downloadPhoto(await gradePhoto(picked.url, grades.find(grade=>grade.id===picked.id)??grades[0]), `fieldwork-selection-${picked.id}.png`)
       setNotice(`Downloaded ${picked.name}.`)
     } catch { setNotice('The selected result could not be exported.') }
     finally { setBusy(false) }
   }
 
-  return <ImageDesk title="Image contact sheet">
+  return <ImageDesk className="fwi-interaction" title="Image contact sheet">
     <div className="fwi-gallery" role="group" aria-label="Image results">{options.map((option, index) => <Button variant="ghost" type="button" key={option.id}
       aria-pressed={picked.id === option.id} onClick={() => { setSelected(option.id); setNotice(`Selected ${option.name}.`) }}>
-      <img src={lake} alt="" width="1536" height="1024" style={{ filter: option.filter }} />
+      <img src={option.url} alt="" style={{ filter: option.filter }} />
       <span><small>{String(index + 1).padStart(2, '0')}</small>{option.name}</span>
     </Button>)}</div>
     <form className="fwi-form" onSubmit={event => {
       event.preventDefault()
       if (!draft.trim()) return
-      setPrompt(draft.trim()); setAttempt(value => value + 1); setSelected(undefined); setNotice('Refreshed the local result set.')
+      setPhotos([]); setPrompt(draft.trim()); setAttempt(value => value + 1); setSelected(undefined); setNotice('Refreshed the local result set.')
     }}><label htmlFor={promptId}>Describe a treatment</label>
       <div className="fwi-controls"><Input id={promptId} maxLength={140} value={draft} onChange={event => setDraft(event.currentTarget.value)} />
         <Button type="submit" disabled={!draft.trim()}>Regenerate set</Button></div>
     </form>
     <div className="fwi-controls fwi-spread"><p>Selected: <strong>{picked.name}</strong></p>
       <Button variant="outline" className="fwi-primary" type="button" disabled={busy} onClick={() => { void exportSelection() }}>Download selected</Button></div>
+    <details className="fwi-details"><summary>Review your results</summary><label className="fwi-file">Candidate images<Input type="file" multiple accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={async e=>{
+      const files=Array.from(e.currentTarget.files??[]);e.currentTarget.value='';if(!files.length)return
+      if(files.length>4){setNotice('Choose one to four candidate images.');return}
+      setBusy(true);try{const next=await Promise.all(files.map(async(file,i)=>({id:'candidate-'+(i+1),name:file.name,url:await readImage(file)})));setPhotos(next);setSelected(next[0].id);setNotice('Loaded '+next.length+' local candidates.')}catch(e){setNotice(e instanceof Error?e.message:'Could not read the candidate set.')}finally{setBusy(false)}
+    }}/></label></details>
     <Status>{notice}</Status>
   </ImageDesk>
 }
@@ -82,7 +90,7 @@ function RevealPanel({ mode, title }: { mode: RevealMode; title: string }) {
     <div className="fwi-loader-photo">
       <img src={lake} alt={lakeAlt} width="1536" height="1024" aria-hidden={!complete} />
       {!complete && <div aria-hidden="true" className="fwi-mosaic">{cells.map((stage, index) => <span key={index}
-        style={{ opacity: stage < progress ? 0 : .63 + stage / 400 }} />)}</div>}
+        style={{ opacity: stage < progress ? 0 : .91 + stage / 1100 }} />)}</div>}
     </div>
     <div role="status" className="fwi-loader-phase">{phase}</div>
     <progress aria-label={title + ' progress'} value={progress} max="100" />
@@ -102,11 +110,12 @@ function RevealPanel({ mode, title }: { mode: RevealMode; title: string }) {
 }
 
 export function ImageLoader() {
-  return <ImageDesk title="Progressive image reveal">
+  return <ImageDesk className="fwi-interaction" title="Progressive image reveal">
     <div className="fwi-loaders">
       <RevealPanel mode="automatic" title="Automatic reveal" />
       <RevealPanel mode="manual" title="Manual reveal" />
       <RevealPanel mode="simulation" title="Render simulation" />
     </div>
+    <TransferPanel/>
   </ImageDesk>
 }

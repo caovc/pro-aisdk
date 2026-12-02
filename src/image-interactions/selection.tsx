@@ -1,7 +1,9 @@
+import { PhotoInput, ScanInput, type ReadPhoto } from './uploads'
+import {ScreenPins} from './ScanReview'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
-import { useId, useRef, useState, type PointerEvent } from 'react'
-import { centeredRegion, clamp, downloadPhoto, draggedRegion, gradeFromInstruction, gradePhoto, lake, lakeAlt, relativePoint, type Point, type Region } from './photo'
+import { useEffect, useId, useRef, useState, type PointerEvent } from 'react'
+import { centeredRegion, clamp, downloadPhoto, draggedRegion, gradeFromInstruction, renderEdits, drawStroke, type EditStep, type Stroke, lake, lakeAlt, relativePoint, type Point, type Region } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
 
 const cabinRegion: Region = { x: 72, y: 35, width: 18, height: 18 }
@@ -10,7 +12,19 @@ const coordinateNames = { x: 'Left', y: 'Top', width: 'Width', height: 'Height' 
 
 export function EditRegion() {
   const [source, setSource] = useState(lake)
-  const [previousImage, setPreviousImage] = useState<string>()
+  const [original,setOriginal]=useState({url:lake,name:lakeAlt,width:1536,height:1024})
+  const [steps,setSteps]=useState<EditStep[]>([])
+  const [cursor,setCursor]=useState(0)
+  const [tool,setTool]=useState<'Rectangle'|'Freehand'>('Rectangle')
+  const [strokes,setStrokes]=useState<Stroke[]>([])
+  const [draft,setDraft]=useState<Stroke|null>(null)
+  const mask=useRef<HTMLCanvasElement>(null)
+  const pen=useRef<{id:number;stroke:Stroke}|null>(null)
+  useEffect(()=>{
+    const canvas=mask.current,ctx=canvas?.getContext('2d');if(!canvas||!ctx)return
+    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.strokeStyle=ctx.fillStyle='#175ee4'
+    for(const stroke of draft?[...strokes,draft]:strokes)drawStroke(ctx,stroke,canvas.width,canvas.height)
+  },[tool,strokes,draft,original])
   const [region, setRegion] = useState<Region | null>(cabinRegion)
   const [previousRegion, setPreviousRegion] = useState<Region | null>()
   const [size, setSize] = useState(17)
@@ -27,14 +41,20 @@ export function EditRegion() {
   }
 
   function startSelection(event: PointerEvent<HTMLDivElement>) {
-    if (event.button !== 0 || gesture.current) return
+    if (event.button !== 0 || gesture.current || pending || pen.current) return
     const start = relativePoint(event, event.currentTarget)
+    if(tool==='Freehand'){
+      const stroke={points:[start],size:size/2};pen.current={id:event.pointerId,stroke};setDraft(stroke);event.currentTarget.setPointerCapture(event.pointerId);return
+    }
     gesture.current = { start, previous: region, id: event.pointerId }
     event.currentTarget.setPointerCapture(event.pointerId)
     setRegion(centeredRegion(start, size))
   }
 
   function moveSelection(event: PointerEvent<HTMLDivElement>) {
+    if(pen.current?.id===event.pointerId){const point=relativePoint(event,event.currentTarget);const stroke=pen.current.stroke
+      if(Math.hypot(point.x-stroke.points.at(-1)!.x,point.y-stroke.points.at(-1)!.y)>.2){stroke.points.push(point);setDraft({...stroke})}return}
+
     const active = gesture.current
     if (!active || active.id !== event.pointerId) return
     const point = relativePoint(event, event.currentTarget)
@@ -43,6 +63,8 @@ export function EditRegion() {
   }
 
   function endSelection(event: PointerEvent<HTMLDivElement>) {
+    if(pen.current?.id===event.pointerId){const stroke=pen.current.stroke;const end=relativePoint(event,event.currentTarget);const last=stroke.points.at(-1)!;if(last.x!==end.x||last.y!==end.y)stroke.points.push(end);setStrokes(rows=>[...rows,stroke]);setDraft(null);pen.current=null;return}
+
     const active = gesture.current
     if (!active || active.id !== event.pointerId) return
     gesture.current = null
@@ -60,14 +82,15 @@ export function EditRegion() {
   }
 
   async function apply() {
-    if (!region || pending || !instruction.trim()) return
+    if ((tool==='Freehand'?!strokes.length:!region) || pending || cursor>=20 || !instruction.trim()) return
     const grade = gradeFromInstruction(instruction)
     if (!grade) { setStatus('Try a warm, cool, brighter, misty or grayscale edit.'); return }
     setPending(true)
     setStatus('Applying the local edit…')
     try {
-      const edited = await gradePhoto(source, grade, region)
-      setPreviousImage(source)
+      const step:EditStep=tool==='Freehand'?{grade,strokes}:{grade,region:region!}
+      const edited = await renderEdits(source, [step])
+      setSteps([...steps.slice(0,cursor),step]);setCursor(cursor+1)
       setSource(edited)
       setStatus(`${grade.name} applied inside the selected region.`)
     } catch {
@@ -75,40 +98,50 @@ export function EditRegion() {
     } finally { setPending(false) }
   }
 
-  return <ImageDesk title="Local retouch">
+  async function restore(next:number){
+    if(pending || next<0 || next>steps.length)return
+    setPending(true)
+    try {setSource(next ? await renderEdits(original.url,steps.slice(0,next)) : original.url);setCursor(next);setStatus(`Showing edit ${next} of ${steps.length}.`)}
+    catch{setStatus('Could not restore this edit.')}finally{setPending(false)}
+  }
+  return <ImageDesk className="fwi-interaction" title="Local retouch">
     <div className="fwi-photo fwi-draw" onPointerDown={startSelection} onPointerMove={moveSelection}
       onPointerUp={endSelection} onPointerCancel={() => {
+        pen.current=null;setDraft(null)
         const previous = gesture.current?.previous
         gesture.current = null
         if (previous !== undefined) setRegion(previous)
       }}>
-      <img alt={lakeAlt} src={source} draggable={false} width="1536" height="1024" />
-      {region && <span className="fwi-mask" aria-hidden="true" style={{ left: region.x + '%', top: region.y + '%', width: region.width + '%', height: region.height + '%' }} />}
+      <img alt={original.name} src={source} draggable={false} width="1536" height="1024" />
+      {tool==='Freehand'&&<canvas aria-hidden="true" className="fwi-pen-mask" ref={mask} width={Math.max(1,Math.round(original.width*900/Math.max(original.width,original.height)))} height={Math.max(1,Math.round(original.height*900/Math.max(original.width,original.height)))}/>}
+      {tool==='Rectangle'&&region && <span className="fwi-mask" aria-hidden="true" style={{ left: region.x + '%', top: region.y + '%', width: region.width + '%', height: region.height + '%' }} />}
     </div>
     <Controls label="Selection tools">
+      {(['Rectangle','Freehand'] as const).map(name=><Button size="sm" variant="ghost" key={name} aria-pressed={tool===name} onClick={()=>setTool(name)}>{name}</Button>)}
       {brushes.map(brush => <Button variant="ghost" key={brush.size} type="button" aria-pressed={size === brush.size} onClick={() => setSize(brush.size)}>{brush.name}</Button>)}
-      <Button variant="outline" type="button" disabled={previousRegion === undefined} onClick={() => { setRegion(previousRegion ?? null); setPreviousRegion(undefined); setStatus('Selection undone.') }}>Undo selection</Button>
-      <Button variant="outline" type="button" disabled={!region} onClick={() => select(null)}>Clear selection</Button>
+      <Button variant="outline" type="button" disabled={tool==='Freehand'?!strokes.length:previousRegion === undefined} onClick={() => { if(tool==='Freehand')setStrokes(rows=>rows.slice(0,-1));else{setRegion(previousRegion ?? null); setPreviousRegion(undefined)}setStatus('Selection undone.') }}>Undo selection</Button>
+      <Button variant="outline" type="button" disabled={tool==='Freehand'?!strokes.length:!region} onClick={() => tool==='Freehand'?setStrokes([]):select(null)}>Clear selection</Button>
     </Controls>
-    <details className="fwi-details">
+    {tool==='Rectangle'&&<details className="fwi-details">
       <summary>Region coordinates</summary>
       <p>Set the region as a percentage of the image, or drag directly on the photo.</p>
-      {!region ? <Button variant="outline" type="button" onClick={() => select(cabinRegion)}>Select boathouse</Button> : <div className="fwi-coordinates">
+      {!region ? <Button variant="outline" type="button" onClick={() => select(original.url===lake?cabinRegion:centeredRegion({x:50,y:50},size))}>{original.url===lake?'Select boathouse':'Select image center'}</Button> : <div className="fwi-coordinates">
         {Object.entries(coordinateNames).map(([field, label]) => <label key={field}>{label} (%)
           <Input type="number" min="0" max="100" value={Number(region[field as keyof Region].toFixed(1))}
             onChange={event => coordinate(field as keyof Region, Number(event.currentTarget.value))} />
         </label>)}
       </div>}
-    </details>
+    </details>}
     <form className="fwi-form" onSubmit={event => { event.preventDefault(); void apply() }}>
       <label htmlFor={instructionId}>Edit instruction</label>
       <div className="fwi-controls"><Input id={instructionId} value={instruction} maxLength={140} onChange={event => setInstruction(event.currentTarget.value)} />
-        <Button type="submit" className="fwi-primary" disabled={!region || pending || !instruction.trim()}>Apply local edit</Button></div>
+        <Button type="submit" className="fwi-primary" disabled={(tool==='Freehand'?!strokes.length:!region) || pending || cursor>=20 || !instruction.trim()}>Apply local edit</Button></div>
     </form>
-    {source !== lake && <Controls label="Edited image actions">
-      <Button variant="outline" type="button" disabled={!previousImage || pending} onClick={() => { if (previousImage) setSource(previousImage); setPreviousImage(undefined); setStatus('Edit undone.') }}>Undo edit</Button>
-      <Button variant="outline" type="button" onClick={() => downloadPhoto(source, 'fieldwork-retouch.png')}>Download edit</Button>
+    {steps.length>0 && <Controls label="Edited image actions">
+      <Button variant="outline" type="button" disabled={!cursor || pending} onClick={() => restore(cursor-1)}>Undo edit</Button><Button variant="outline" disabled={pending||cursor===steps.length} onClick={()=>restore(cursor+1)}>Redo edit</Button><small>Edit {cursor} of {steps.length}</small>
+      <Button variant="outline" type="button" disabled={pending || cursor===0} onClick={() => downloadPhoto(source, 'fieldwork-retouch.png')}>Download edit</Button>
     </Controls>}
+    <details className="fwi-details"><summary>Retouch another image</summary><PhotoInput label="Image to retouch" disabled={pending} onPhoto={photo=>{setOriginal(photo);setSource(photo.url);setSteps([]);setCursor(0);setStrokes([]);setRegion(null);setPreviousRegion(undefined);setStatus('Local image ready.')}}/></details>
     <Status>{status}</Status>
   </ImageDesk>
 }
@@ -124,6 +157,7 @@ type FactId = (typeof dispatchFacts)[number]['id']
 interface Mark extends Point { id: number; fact?: FactId }
 
 export function PointAndAsk() {
+  const [scan,setScan]=useState<ReadPhoto|null>(null)
   const board = useRef<HTMLDivElement>(null)
   const nextId = useRef(0)
   const [marks, setMarks] = useState<Mark[]>([])
@@ -146,8 +180,8 @@ export function PointAndAsk() {
     add(relativePoint({ clientX: bounds.left + bounds.width / 2, clientY: bounds.top + bounds.height / 2 }, panel), fact)
   }
 
-  return <ImageDesk title="Ask about a marked detail">
-    <div className="fwi-controls fwi-spread"><p>Select up to five positions on the sample dispatch board.</p>
+  return <ImageDesk className="fwi-interaction" title="Ask about a marked detail">
+    {scan?<ScreenPins key={scan.id} photo={scan}/>:<><div className="fwi-controls fwi-spread"><p>Select up to five positions on the sample dispatch board.</p>
       <Button variant="outline" type="button" disabled={!marks.length} onClick={() => { setMarks([]); setAnswer(undefined) }}>Clear marks</Button></div>
     <div className="fwi-dispatch" ref={board} onClick={event => {
       const target = (event.target as Element).closest<HTMLElement>('[data-fact]')
@@ -175,6 +209,7 @@ export function PointAndAsk() {
         <Button className="fwi-primary" disabled={!marks.length || !question.trim()} type="submit">Ask about marks</Button></div>
     </form>
     {answer && <section className="fwi-note" aria-label="Local mark answer"><strong>{answer.question}</strong>
-      <ul>{answer.notes.map(note => <li key={note}>{note}</li>)}</ul><small>Answer drawn from the marked fields on this sample board.</small></section>}
+      <ul>{answer.notes.map(note => <li key={note}>{note}</li>)}</ul><small>Answer drawn from the marked fields on this sample board.</small></section>}</>}
+    <details className="fwi-details"><summary>Pin an uploaded screenshot</summary><ScanInput label="Screenshot image" onRead={setScan}/>{scan&&<Button variant="ghost" onClick={()=>setScan(null)}>Use sample board</Button>}</details>
   </ImageDesk>
 }

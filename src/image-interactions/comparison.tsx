@@ -1,6 +1,8 @@
 import { Button } from '../ui/button'
+import { ScanInput, PhotoInput, type ReadPhoto, type LocalPhoto } from './uploads'
+import { ScanReview } from './ScanReview'
 import { useState } from 'react'
-import { clamp, downloadPhoto, gradePhoto, grades, lake, lakeAlt, relativePoint, type Grade } from './photo'
+import { clamp, comparePhoto, downloadPhoto, grades, lake, lakeAlt, relativePoint, type Grade } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
 
 const fields = [
@@ -20,6 +22,7 @@ const items = [
 ]
 
 export function RegionOverlay() {
+  const [photo,setPhoto]=useState<ReadPhoto|null>(null)
   const [view, setView] = useState<'read' | 'fields'>('fields')
   const [selected, setSelected] = useState<Field>('total')
   const [reviewed, setReviewed] = useState(false)
@@ -31,12 +34,12 @@ export function RegionOverlay() {
     return <span data-field={id} className={view === 'fields' && selected === id ? 'fwi-receipt-active' : undefined}>{field.text}</span>
   }
 
-  return <ImageDesk title="Receipt review">
+  return <ImageDesk className="fwi-interaction" title="Receipt review">
     <Controls label="Receipt view">
       <Button variant="ghost" type="button" aria-pressed={view === 'read'} onClick={() => setView('read')}>Read receipt</Button>
       <Button variant="ghost" type="button" aria-pressed={view === 'fields'} onClick={() => setView('fields')}>Review fields</Button>
     </Controls>
-    <div className="fwi-receipt-layout" data-view={view}>
+    {photo?<ScanReview key={photo.id} photo={photo} readOnly={view==='read'}/>:<div className="fwi-receipt-layout" data-view={view}>
       <section className="fwi-receipt" aria-label="Sample receipt" data-review={view === 'fields'}>
         <div className="fwi-receipt-mast"><strong>{value('merchant')}</strong><small>19 Crossing Way · Whittaker</small></div>
         <div className="fwi-receipt-line"><span>{value('date')}</span><span>{value('number')}</span></div>
@@ -52,28 +55,36 @@ export function RegionOverlay() {
         <p>{reviewed ? 'All fields checked.' : '1 field to check.'}</p>
         {active.id === 'number' && !reviewed && <Button variant="outline" className="fwi-primary" type="button" onClick={() => { setReviewed(true); setNotice('Receipt number verified.') }}>Confirm receipt number</Button>}
       </div>}
-    </div>
+    </div>}
+    <details className="fwi-details"><summary>Scan a receipt</summary><ScanInput onRead={data=>{setPhoto(data);setView('fields');setNotice('')}}/>{photo&&<Button variant="ghost" onClick={()=>setPhoto(null)}>Use sample receipt</Button>}</details>
     <Status>{notice}</Status>
   </ImageDesk>
 }
 
 export function BeforeAfter() {
+  const [source,setSource]=useState<LocalPhoto>({url:lake,name:lakeAlt,width:1536,height:1024})
+  const [after,setAfter]=useState<LocalPhoto|null>(null)
+  const [pair,setPair]=useState(false)
   const [split, setSplit] = useState(50)
   const [selected, setSelected] = useState<Grade>(grades[1])
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
 
-  async function useGrade() {
+  const treatment=pair&&after ? after.name : selected.name
+  const right=pair&&after ? after.url : source.url
+  const filter=pair&&after ? 'none' : selected.filter
+  const [saved,setSaved]=useState<{grade:Grade;split:number;pair:boolean}[]>([])
+  async function useGrade(composite=false) {
     if (busy) return
     setBusy(true)
     try {
-      downloadPhoto(await gradePhoto(lake, selected), 'fieldwork-' + selected.id + '.png')
-      setNotice(`Downloaded ${selected.name}.`)
+      downloadPhoto(await comparePhoto(source.url,right,composite?split:0,filter),composite?'fieldwork-comparison.png':'fieldwork-'+(pair?'after':selected.id)+'.png')
+      setNotice(`Downloaded ${composite?'comparison':treatment}.`)
     } catch { setNotice('Unable to export this grade. Try again.') }
     finally { setBusy(false) }
   }
 
-  return <ImageDesk title="Compare color grades">
+  return <ImageDesk className="fwi-interaction" title="Compare color grades">
     <div className="fwi-photo fwi-compare" onPointerDown={event => {
       if (event.button !== 0) return
       event.currentTarget.setPointerCapture(event.pointerId)
@@ -81,23 +92,28 @@ export function BeforeAfter() {
     }} onPointerMove={event => {
       if (event.currentTarget.hasPointerCapture(event.pointerId)) setSplit(Math.round(relativePoint(event, event.currentTarget).x))
     }}>
-      <img src={lake} alt={lakeAlt} width="1536" height="1024" draggable={false} />
-      <img className="fwi-after" src={lake} alt="" width="1536" height="1024" draggable={false}
-        style={{ filter: selected.filter, clipPath: `inset(0 0 0 ${split}%)` }} />
+      <img src={source.url} alt={source.name} width={source.width} height={source.height} draggable={false} />
+      <img className="fwi-after" src={right} alt="" draggable={false}
+        style={{ filter, height:'100%', objectFit:'cover', clipPath: `inset(0 0 0 ${split}%)` }} />
       {split > 12 && <span className="fwi-before-label">Original</span>}
-      {split < 88 && <span className="fwi-after-label">{selected.name}</span>}
+      {split < 88 && <span className="fwi-after-label">{treatment}</span>}
       <span className="fwi-compare-edge" aria-hidden="true" style={{ left: clamp(split, .3, 99.7) + '%' }}><span>↔</span></span>
     </div>
     <label className="fwi-range">Comparison split
-      <input type="range" min="0" max="100" value={split} aria-valuetext={`${split}% original, ${100 - split}% ${selected.name}`}
+      <input type="range" min="0" max="100" value={split} aria-valuetext={`${split}% original, ${100 - split}% ${treatment}`}
         onChange={event => setSplit(Number(event.currentTarget.value))} />
       <span>{split}% original</span>
     </label>
     <div className="fwi-grade-grid" role="group" aria-label="Compare treatments">{grades.slice(1, 5).map(grade => <Button variant="ghost" type="button"
-      key={grade.id} aria-pressed={selected.id === grade.id} onClick={() => { setSelected(grade); setNotice('') }}>
-      <img src={lake} alt="" width="1536" height="1024" style={{ filter: grade.filter }} /><span>{grade.name}</span>
+      key={grade.id} aria-pressed={!pair && selected.id === grade.id} onClick={() => { setSelected(grade); setPair(false); setNotice('') }}>
+      <img src={source.url} alt="" style={{ filter: grade.filter }} /><span>{grade.name}</span>
     </Button>)}</div>
-    <Controls label="Grade export"><Button variant="outline" className="fwi-primary" type="button" disabled={busy} onClick={() => { void useGrade() }}>Use this grade</Button></Controls>
+    <Controls label="Grade export"><Button variant="outline" className="fwi-primary" type="button" disabled={busy} onClick={() => { void useGrade() }}>{pair?'Use after image':'Use this grade'}</Button><Button variant="outline" disabled={busy} onClick={()=>useGrade(true)}>Export split PNG</Button></Controls>
+    <details className="fwi-details"><summary>Compare your images</summary><div className="fwi-upload"><PhotoInput label="Original image" disabled={busy} onPhoto={photo=>{setSource(photo);setAfter(null);setPair(false);setSaved([]);setNotice('Original image loaded.')}}/>
+    <PhotoInput label="After image" disabled={busy} onPhoto={photo=>{setAfter(photo);setPair(true);setSaved([]);setNotice('After image loaded and fitted to the original.')}}/>
+    {after&&<Button variant="ghost" aria-pressed={pair} onClick={()=>setPair(true)}>Show uploaded after image</Button>}</div></details>
+    <details className="fwi-details"><summary>Comparison history</summary><Button size="sm" variant="outline" onClick={()=>setSaved(rows=>[{grade:selected,split,pair},...rows].slice(0,8))}>Save view</Button>
+    {saved.map((row,index)=><Button variant="ghost" size="sm" key={index} onClick={()=>{setSelected(row.grade);setPair(row.pair);setSplit(row.split)}}>Restore {row.pair?'uploaded pair':row.grade.name} · {row.split}%</Button>)}</details>
     <Status>{notice}</Status>
   </ImageDesk>
 }

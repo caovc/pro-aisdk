@@ -1,0 +1,14 @@
+# Image editing, comparison and OCR
+
+Chromium displayed the six public light thumbnails and each local gallery entrance at desktop and phone width. Public images stayed outside the repository. The lake, dispatch board and receipt remain Fieldwork originals. Source and result files for the pixel and OCR tests were created in the test browser.
+
+| Route | Public anatomy | Local browser evidence and differences |
+| --- | --- | --- |
+| [Edit region](https://www.aisdkagents.com/ai-components/edit-region) | Localized blue mask, brush controls and instruction action around one photo. | Tested a real freehand mask on a red 240 × 160 upload. A point inside became grayscale, the outside stayed red, and undo restored a matching PNG. Fieldwork retains a separate keyboard coordinate panel and uses a landscape sample. |
+| [Point and ask](https://www.aisdkagents.com/ai-components/point-and-ask) | Numbered pins on an interface and a question underneath. | The local board uses blue numbered positions. Uploaded screenshots supply text evidence through English OCR. An exported pin landed inside the pixel bounds of the selected receipt total. General vision answers remain open. |
+| [Region overlay](https://www.aisdkagents.com/ai-components/region-overlay) | Selected receipt field on the left and linked review values on the right. | The selected box and field row share the active state. Verified correction and persistence for an uploaded receipt, measured confidence and exported source-pixel position. Uploaded images expose detected lines pending domain-specific field parsing. |
+| [Before and after](https://www.aisdkagents.com/ai-components/before-after) | Draggable divider on one image, treatment thumbnails and an apply action. | Keyboard/pointer split control drives both the view and PNG output. Export from a red 240 × 160 original and a blue square showed the expected colors on opposite sides. The local view adds source upload and history controls. |
+| [Image results](https://www.aisdkagents.com/ai-components/image-results) | Four prominent candidate images in a two-column sheet above regeneration. | Full-height image cells show candidate content. Imported two distinct images and verified the selected blue candidate's PNG and native dimensions. Sample regeneration still applies local treatments to one source. |
+| [Image loader](https://www.aisdkagents.com/ai-components/openai-image-loader) | Finished image, manual reveal and simulated progress panels alongside one another. | Three panels keep independent controls. The cover shows the automatic image after completion. A separate real HTTP transfer reports received bytes and successful decode, while the generation reveal remains a simulation. |
+
+[Supported files, limits and test commands](../../../src/image-interactions/README.md)

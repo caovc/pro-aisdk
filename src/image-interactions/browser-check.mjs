@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {verifyImageUploads} from './upload-check.mjs'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -104,6 +105,7 @@ try {
   await open('image-results')
   const gallery = desk.getByRole('group', { name: 'Image results' })
   assert.equal(await gallery.getByRole('button').count(), 4)
+  assert.ok((await gallery.getByRole('button').first().boundingBox()).height>80, 'Full contact-sheet thumbnails are visible')
   const second = gallery.getByRole('button').nth(1)
   await second.press('Enter')
   assert.equal(await second.getAttribute('aria-pressed'), 'true')
@@ -130,6 +132,8 @@ try {
   await simulation.getByText('Simulation stopped').waitFor()
   await simulation.getByRole('button', { name: 'Start simulation' }).click()
   await simulation.getByText('Image ready').waitFor()
+
+  await verifyImageUploads(page,site)
 
   await page.setViewportSize({ width: 390, height: 844 })
   for (const name of names) {
