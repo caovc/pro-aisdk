@@ -1,3 +1,4 @@
+import { openWorkspaces } from './workspaces.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import assert from 'node:assert/strict'
 import test from 'node:test'
