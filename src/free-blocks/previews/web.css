@@ -14,3 +14,14 @@
 .web-tool summary { cursor: pointer; }.web-paste { margin-top: 9px; font-size: 12px; }.web-paste form { margin-top: 8px; }.web-paste label { flex-basis: 100%; }
 .web-markdown-controls { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
 .web-tool footer { font-size: 11px; color: #6b6d72; }
+.web-service { border-top: 1px solid #eceef0; margin: .75rem 0; padding: .65rem 0; font-size: .83rem; }
+.web-service-panel { display: grid; padding: .8rem; margin-top: .5rem; gap: .65rem; }
+.web-service form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .6rem; align-items: end; }
+.web-service form button { width: fit-content; }
+.web-service-results { display: grid; gap: .55rem; min-width: 0; }
+.web-service-results article { padding: .65rem; border: 1px solid #e2e3e5; border-radius: .4rem; }
+.web-service-results :is(pre,p,h4,ul) { margin: .35rem 0; }
+.web-service-results pre { max-block-size: 16rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: .76rem/1.5 ui-monospace,monospace; }
+.web-service-results ul { padding-inline-start: 1rem; }
+.web-service .web-source-choice { display: flex; align-items: center; gap: .35rem; }
+.web-source-choice input[type=checkbox] { width: auto; }

@@ -2,7 +2,7 @@ export const files = ['edition.html', 'binding.html', 'delivery.html'] as const
 export type StudioFile = typeof files[number]
 
 export interface Note {
-  file: StudioFile
+  file: string
   url: string
   title: string
   date: string
@@ -22,7 +22,7 @@ function resolveLink(value: string | null, base: string) {
   return undefined
 }
 
-export function extractNote(file: StudioFile, url: string, html: string): Note {
+export function extractNote(file: string, url: string, html: string): Note {
   // A detached template keeps the pasted document inert, including its media and scripts.
   const template = document.createElement('template')
   template.innerHTML = html
