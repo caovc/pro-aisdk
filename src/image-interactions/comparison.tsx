@@ -1,7 +1,10 @@
+import {Input} from '../ui/input'
+import type {GenerateImageResult, UIMessage} from 'ai'
+import {readVersions, versionsFromSdk} from './versions'
 import { Button } from '../ui/button'
 import { ScanInput, PhotoInput, type ReadPhoto, type LocalPhoto } from './uploads'
 import { ScanReview } from './ScanReview'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { clamp, comparePhoto, downloadPhoto, grades, lake, lakeAlt, relativePoint, type Grade } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
 
@@ -61,9 +64,11 @@ export function RegionOverlay() {
   </ImageDesk>
 }
 
-export function BeforeAfter() {
+export function BeforeAfter({history}:{history?:Pick<GenerateImageResult,'images'>|UIMessage[]}={}) {
   const [source,setSource]=useState<LocalPhoto>({url:lake,name:lakeAlt,width:1536,height:1024})
-  const [after,setAfter]=useState<LocalPhoto|null>(null)
+  const [versions,setVersions]=useState<(LocalPhoto & {id:string})[]>([])
+  const [activeVersion,setActiveVersion]=useState('')
+  const after=versions.find(version=>version.id===activeVersion)
   const [pair,setPair]=useState(false)
   const [split, setSplit] = useState(50)
   const [selected, setSelected] = useState<Grade>(grades[1])
@@ -73,7 +78,35 @@ export function BeforeAfter() {
   const treatment=pair&&after ? after.name : selected.name
   const right=pair&&after ? after.url : source.url
   const filter=pair&&after ? 'none' : selected.filter
-  const [saved,setSaved]=useState<{grade:Grade;split:number;pair:boolean}[]>([])
+  const [saved,setSaved]=useState<{grade:Grade;split:number;version:string}[]>([])
+  useEffect(()=>{
+    if(!history)return
+    let active=true
+    if((Array.isArray(history)?history.length:history.images.length)===0){
+      setVersions([]);setActiveVersion('');setPair(false);setSaved([])
+      return
+    }
+    versionsFromSdk(history).then(photos=>{
+      if(!active)return
+      const next=photos.map(photo=>({...photo,id:crypto.randomUUID()}))
+      setVersions(next);setActiveVersion(next[next.length-1].id);setPair(true);setSaved([])
+    }).catch(error=>{if(active)setNotice(error instanceof Error?error.message:'Could not read this history.')})
+    return ()=>{active=false}
+  },[history])
+  function addVersions(photos:LocalPhoto[]) {
+    const incoming=photos.map(photo=>({...photo,id:crypto.randomUUID()}))
+    const next=[...versions,...incoming].slice(-8)
+    setVersions(next)
+    setSaved(rows=>rows.filter(row=>!row.version||next.some(photo=>photo.id===row.version)))
+    setActiveVersion(incoming[incoming.length-1].id)
+    setPair(true)
+  }
+  async function importVersions(file:File) {
+    setBusy(true)
+    try{const photos=await readVersions(file);addVersions(photos);setNotice(photos.length+' image versions imported.')}
+    catch(error){setNotice(error instanceof Error?error.message:'Could not import these versions.')}
+    finally{setBusy(false)}
+  }
   async function useGrade(composite=false) {
     if (busy) return
     setBusy(true)
@@ -108,12 +141,17 @@ export function BeforeAfter() {
       key={grade.id} aria-pressed={!pair && selected.id === grade.id} onClick={() => { setSelected(grade); setPair(false); setNotice('') }}>
       <img src={source.url} alt="" style={{ filter: grade.filter }} /><span>{grade.name}</span>
     </Button>)}</div>
+    {versions.length>0&&<div className="fwi-versions" role="group" aria-label="Image versions">{versions.map((version,i)=>
+      <Button variant="ghost" key={version.id} aria-label={'Version '+(i+1)+' · '+version.name} aria-pressed={pair&&activeVersion===version.id} onClick={()=>{setActiveVersion(version.id);setPair(true);setNotice('')}}>
+        <img src={version.url} alt=""/><span>{version.name}</span>
+      </Button>)}</div>}
     <Controls label="Grade export"><Button variant="outline" className="fwi-primary" type="button" disabled={busy} onClick={() => { void useGrade() }}>{pair?'Use after image':'Use this grade'}</Button><Button variant="outline" disabled={busy} onClick={()=>useGrade(true)}>Export split PNG</Button></Controls>
-    <details className="fwi-details"><summary>Compare your images</summary><div className="fwi-upload"><PhotoInput label="Original image" disabled={busy} onPhoto={photo=>{setSource(photo);setAfter(null);setPair(false);setSaved([]);setNotice('Original image loaded.')}}/>
-    <PhotoInput label="After image" disabled={busy} onPhoto={photo=>{setAfter(photo);setPair(true);setSaved([]);setNotice('After image loaded and fitted to the original.')}}/>
+    <details className="fwi-details"><summary>Compare your images</summary><div className="fwi-upload"><PhotoInput label="Original image" disabled={busy} onPhoto={photo=>{setSource(photo);setVersions([]);setActiveVersion('');setPair(false);setSaved([]);setNotice('Original image loaded.')}}/>
+    <PhotoInput label="After image" disabled={busy} onPhoto={photo=>{addVersions([photo]);setNotice('After image loaded and fitted to the original.')}}/>
+    <label className="fwi-file">Import SDK image versions<Input type="file" accept="application/json,.json" disabled={busy} onChange={event=>{const file=event.currentTarget.files?.[0];event.currentTarget.value='';if(file)void importVersions(file)}}/></label>
     {after&&<Button variant="ghost" aria-pressed={pair} onClick={()=>setPair(true)}>Show uploaded after image</Button>}</div></details>
-    <details className="fwi-details"><summary>Comparison history</summary><Button size="sm" variant="outline" onClick={()=>setSaved(rows=>[{grade:selected,split,pair},...rows].slice(0,8))}>Save view</Button>
-    {saved.map((row,index)=><Button variant="ghost" size="sm" key={index} onClick={()=>{setSelected(row.grade);setPair(row.pair);setSplit(row.split)}}>Restore {row.pair?'uploaded pair':row.grade.name} · {row.split}%</Button>)}</details>
+    <details className="fwi-details"><summary>Comparison history</summary><Button size="sm" variant="outline" onClick={()=>setSaved(rows=>[{grade:selected,split,version:pair?activeVersion:''},...rows].slice(0,8))}>Save view</Button>
+    {saved.map((row,index)=><Button variant="ghost" size="sm" key={index} onClick={()=>{setSelected(row.grade);setActiveVersion(row.version||activeVersion);setPair(!!row.version);setSplit(row.split)}}>Restore {row.version?'uploaded pair':row.grade.name} · {row.split}%</Button>)}</details>
     <Status>{notice}</Status>
   </ImageDesk>
 }

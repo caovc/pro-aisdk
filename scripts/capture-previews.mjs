@@ -29,7 +29,10 @@ async function setDemoState(id, view) {
     await view.getByRole('region', {name:'Automatic reveal'}).getByText('Image ready').waitFor()
   } else if (id === 'point-and-ask') {
     await view.locator('[data-fact=pickup]').click()
-    await view.locator('[data-fact=hold]').click()
+    const named = view.locator('summary').getByText('Mark a detail by name', {exact:true})
+    await named.click()
+    await view.getByRole('button', {name:'Box hold notice', exact:true}).click()
+    await named.click()
   } else if (id === 'agent-mermaid-artifact') {
     await view.getByRole('img', { name: 'Mermaid flowchart' }).evaluate(image => image.decode())
   } else if (['free-basics-transcribe-openai', 'free-basics-transcribe-elevenlabs'].includes(id)) {

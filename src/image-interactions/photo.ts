@@ -45,7 +45,7 @@ export function gradeFromInstruction(instruction: string): Grade | undefined {
 
 export interface Stroke {points:Point[];size:number}
 export interface EditStep {grade:Grade;region?:Region;strokes?:Stroke[]}
-async function imageCanvas(source:string) {
+export async function imageCanvas(source:string) {
   const image=new Image();image.src=source;await image.decode()
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight
   const context=canvas.getContext('2d');if(!context)throw new Error('Canvas unavailable.')
@@ -60,6 +60,21 @@ export function drawStroke(context:CanvasRenderingContext2D,stroke:Stroke,width:
   if(stroke.points.length===1){context.arc(x(start),y(start),diameter/2,0,2*Math.PI);context.fill()}
   else{context.moveTo(x(start),y(start));for(const point of stroke.points.slice(1))context.lineTo(x(point),y(point));context.stroke()}
   context.restore()
+}
+export function editMask(width:number,height:number,selection:{region?:Region;strokes?:Stroke[]}) {
+  const mask=document.createElement('canvas')
+  mask.width=width;mask.height=height
+  const ctx=mask.getContext('2d')
+  if(!ctx)throw new Error('Canvas unavailable.')
+  ctx.fillStyle='white'
+  ctx.fillRect(0,0,width,height)
+  ctx.globalCompositeOperation='destination-out'
+  if(selection.region){
+    const r=selection.region
+    ctx.fillRect(r.x*width/100,r.y*height/100,r.width*width/100,r.height*height/100)
+  }
+  for(const stroke of selection.strokes??[])drawStroke(ctx,stroke,width,height)
+  return mask.toDataURL('image/png')
 }
 export async function renderEdits(source:string,steps:EditStep[]) {
   const {canvas,context}=await imageCanvas(source)

@@ -6,6 +6,8 @@ import {downloadJson} from '../observability/surface'
 import {usePlanningRecord} from '../planning/record'
 import type {ReadPhoto} from './uploads'
 import {Controls} from './surface'
+import {AnnotationMark, MessageExport, overlaps, useAnnotationGesture, type Annotation} from './annotation'
+import {imageCanvas} from './photo'
 
 interface Revision {line:number;text:string;at:string}
 export function ScanReview({photo,readOnly}:{photo:ReadPhoto;readOnly:boolean}) {
@@ -31,19 +33,37 @@ export function ScanReview({photo,readOnly}:{photo:ReadPhoto;readOnly:boolean}) 
 }
 
 export function ScreenPins({photo}:{photo:ReadPhoto}) {
-  type Pin={id:string;x:number;y:number;line:number|null}
+  type Pin={id:string;x:number;y:number;line:number|null;width?:number;height?:number}
   const [pins,update]=usePlanningRecord<Pin[]>('image.pins.v1.'+photo.id,[])
   const [chosen,setChosen]=useState('0'),[question,setQuestion]=useState('What text appears at these positions?'),[answer,setAnswer]=useState('')
-  function add(x:number,y:number,index?:number){
-    const line=index??photo.lines.findIndex(row=>x>=row.x&&x<=row.x+row.width&&y>=row.y&&y<=row.y+row.height)
-    const point={id:crypto.randomUUID(),x,y,line:line<0?null:line};update(now=>now.length<5?[...now,point]:now);setAnswer('')
+  function linesAt(mark:Annotation) {
+    return photo.lines.filter(row=>overlaps(mark,row.x*100,row.y*100,row.width*100,row.height*100))
   }
-  const evidence=pins.map((pin,i)=>({pin:i+1,x:pin.x,y:pin.y,pixelX:Math.min(photo.width-1,Math.floor(pin.x*photo.width)),pixelY:Math.min(photo.height-1,Math.floor(pin.y*photo.height)),line:pin.line===null?null:photo.lines[pin.line]??null}))
-  return <><div className="fwi-scanned fwi-pinboard" onClick={e=>{const rect=e.currentTarget.getBoundingClientRect();add(Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)),Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height)))}}><img src={photo.url} alt={photo.name}/>{pins.map((pin,i)=><span key={pin.id} className="fwi-mark-dot" style={{left:pin.x*100+'%',top:pin.y*100+'%'}}>{i+1}</span>)}</div>
+  function add(mark:Annotation,index?:number) {
+    const hit=index??photo.lines.indexOf(linesAt(mark)[0])
+    const pin:Pin={id:crypto.randomUUID(),x:mark.x/100,y:mark.y/100,line:hit<0?null:hit}
+    if(mark.width!==undefined){pin.width=mark.width/100;pin.height=(mark.height??0)/100}
+    update(now=>now.length<5?[...now,pin]:now)
+    setAnswer('')
+  }
+  const {events,draft}=useAnnotationGesture(add,pins.length>=5)
+  const marks=pins.map(pin=>{
+    const mark:Annotation={x:pin.x*100,y:pin.y*100}
+    if(pin.width!==undefined){mark.width=pin.width*100;mark.height=(pin.height??0)*100}
+    const lines=mark.width!==undefined?linesAt(mark):pin.line!==null&&photo.lines[pin.line]?[photo.lines[pin.line]]:[]
+    return {...mark,lines,description:lines.map(line=>line.text).join(' · ')}
+  })
+  const evidence=pins.map((pin,i)=>({pin:i+1,x:pin.x,y:pin.y,width:pin.width,height:pin.height,pixelX:Math.min(photo.width-1,Math.floor(pin.x*photo.width)),pixelY:Math.min(photo.height-1,Math.floor(pin.y*photo.height)),line:marks[i].lines[0]??null,lines:marks[i].lines}))
+  return <><p>Click to pin or drag to outline up to five details.</p>
+    <div className="fwi-scanned fwi-pinboard" {...events}><img src={photo.url} alt={photo.name} draggable={false}/>
+    {marks.map((mark,i)=><AnnotationMark key={pins[i].id} mark={mark} number={i+1}/>)}
+    {draft&&<AnnotationMark mark={draft} number={marks.length+1}/>}</div>
     <div className="fwi-controls"><label>Detected line<NativeSelect size="sm" value={chosen} onChange={e=>setChosen(e.target.value)}>{photo.lines.map((row,i)=><NativeSelectOption key={i} value={i}>{row.text}</NativeSelectOption>)}</NativeSelect></label>
-    <Button variant="outline" disabled={!photo.lines.length||pins.length>=5} onClick={()=>{const i=Number(chosen),line=photo.lines[i];add(line.x+line.width/2,line.y+line.height/2,i)}}>Pin detected line</Button></div>
-    <ol className="fwi-mark-list">{evidence.map((pin,i)=><li key={pins[i].id}>{pin.line?.text??'No detected text'} · {pin.pixelX}, {pin.pixelY} px <Button variant="ghost" aria-label={`Remove screenshot pin ${i+1}`} onClick={()=>{update(rows=>rows.filter(p=>p.id!==pins[i].id));setAnswer('')}}>Remove</Button></li>)}</ol>
+    <Button variant="outline" disabled={!photo.lines.length||pins.length>=5} onClick={()=>{const i=Number(chosen),line=photo.lines[i];add({x:(line.x+line.width/2)*100,y:(line.y+line.height/2)*100},i)}}>Pin detected line</Button>
+    <Button variant="outline" disabled={!photo.lines.length||pins.length>=5} onClick={()=>{const row=photo.lines[Number(chosen)];add({x:row.x*100,y:row.y*100,width:row.width*100,height:row.height*100})}}>Box detected line</Button></div>
+    <ol className="fwi-mark-list">{evidence.map((pin,i)=><li key={pins[i].id}>{marks[i].description||'No detected text'} · {pin.pixelX}, {pin.pixelY} px <Button variant="ghost" aria-label={`Remove screenshot pin ${i+1}`} onClick={()=>{update(rows=>rows.filter(p=>p.id!==pins[i].id));setAnswer('')}}>Remove</Button></li>)}</ol>
     <form className="fwi-form" onSubmit={e=>{e.preventDefault();setAnswer(question.trim())}}><label>Question about screenshot pins<Input value={question} onChange={e=>{setQuestion(e.target.value);setAnswer('')}}/></label><Button disabled={!pins.length||!question.trim()} type="submit">Inspect pinned evidence</Button></form>
-    {answer&&<section className="fwi-note" aria-label="Pinned screenshot evidence"><strong>{answer}</strong><ol>{evidence.map(pin=><li key={pin.pin}>{pin.line?`${pin.line.text} · ${pin.line.confidence.toFixed(0)}% OCR confidence`:'No detected text at this position.'}</li>)}</ol></section>}
-    <Button variant="outline" disabled={!pins.length} onClick={()=>downloadJson('pinned-evidence.json',{file:photo.name,sha256:photo.id,width:photo.width,height:photo.height,question,pins:evidence})}>Export pinned evidence</Button></>
+    {answer&&<section className="fwi-note" aria-label="Pinned screenshot evidence"><strong>{answer}</strong><ol>{evidence.map(pin=><li key={pin.pin}>{pin.lines.map(row=>row.text+' · '+row.confidence.toFixed(0)+'% OCR confidence').join(' / ')||'No detected text at this position.'}</li>)}</ol></section>}
+    <Controls label="Export annotations"><Button variant="outline" disabled={!pins.length} onClick={()=>downloadJson('pinned-evidence.json',{file:photo.name,sha256:photo.id,width:photo.width,height:photo.height,question,pins:evidence})}>Export pinned evidence</Button>
+      <MessageExport marks={marks} question={question} canvas={async()=>(await imageCanvas(photo.url)).canvas}/></Controls></>
 }

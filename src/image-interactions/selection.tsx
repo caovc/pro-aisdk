@@ -1,9 +1,11 @@
+import { downloadJson } from '../observability/surface'
+import { AnnotationMark, describeMark, dispatchCanvas, MessageExport, overlaps, useAnnotationGesture, type Annotation } from './annotation'
 import { PhotoInput, ScanInput, type ReadPhoto } from './uploads'
 import {ScreenPins} from './ScanReview'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react'
-import { centeredRegion, clamp, downloadPhoto, draggedRegion, gradeFromInstruction, renderEdits, drawStroke, type EditStep, type Stroke, lake, lakeAlt, relativePoint, type Point, type Region } from './photo'
+import { centeredRegion, clamp, downloadPhoto, draggedRegion, gradeFromInstruction, imageCanvas, editMask, renderEdits, drawStroke, type EditStep, type Stroke, lake, lakeAlt, relativePoint, type Point, type Region } from './photo'
 import { Controls, ImageDesk, Status } from './surface'
 
 const cabinRegion: Region = { x: 72, y: 35, width: 18, height: 18 }
@@ -98,6 +100,21 @@ export function EditRegion() {
     } finally { setPending(false) }
   }
 
+  const selected = tool==='Rectangle' ? !!region : strokes.length>0
+  async function exportSelection(withImage:boolean) {
+    if(!selected||pending)return
+    setPending(true)
+    try{
+      const mask=editMask(original.width,original.height,tool==='Rectangle'?{region:region!}:{strokes})
+      if(withImage){
+        const {canvas}=await imageCanvas(source)
+        downloadJson('image-edit-request.json',{prompt:{text:instruction.trim(),images:[canvas.toDataURL('image/png')],mask}})
+      }else downloadPhoto(mask,'edit-mask.png')
+      setStatus(withImage?'Edit prompt, source and mask exported.':'Selection mask exported. Transparent pixels mark the edit area.')
+    }catch{setStatus('The edit inputs could not be exported.')}
+    finally{setPending(false)}
+  }
+
   async function restore(next:number){
     if(pending || next<0 || next>steps.length)return
     setPending(true)
@@ -137,6 +154,10 @@ export function EditRegion() {
       <div className="fwi-controls"><Input id={instructionId} value={instruction} maxLength={140} onChange={event => setInstruction(event.currentTarget.value)} />
         <Button type="submit" className="fwi-primary" disabled={(tool==='Freehand'?!strokes.length:!region) || pending || cursor>=20 || !instruction.trim()}>Apply local edit</Button></div>
     </form>
+    <Controls label="Image edit inputs">
+      <Button variant="outline" type="button" disabled={!selected||pending} onClick={()=>exportSelection(false)}>Download mask PNG</Button>
+      <Button variant="outline" type="button" disabled={!selected||pending||!instruction.trim()} onClick={()=>exportSelection(true)}>Download edit request</Button>
+    </Controls>
     {steps.length>0 && <Controls label="Edited image actions">
       <Button variant="outline" type="button" disabled={!cursor || pending} onClick={() => restore(cursor-1)}>Undo edit</Button><Button variant="outline" disabled={pending||cursor===steps.length} onClick={()=>restore(cursor+1)}>Redo edit</Button><small>Edit {cursor} of {steps.length}</small>
       <Button variant="outline" type="button" disabled={pending || cursor===0} onClick={() => downloadPhoto(source, 'fieldwork-retouch.png')}>Download edit</Button>
@@ -154,7 +175,7 @@ const dispatchFacts = [
 ] as const
 
 type FactId = (typeof dispatchFacts)[number]['id']
-interface Mark extends Point { id: number; fact?: FactId }
+interface Mark extends Annotation { id:number; facts:FactId[] }
 
 export function PointAndAsk() {
   const [scan,setScan]=useState<ReadPhoto|null>(null)
@@ -165,49 +186,60 @@ export function PointAndAsk() {
   const [answer, setAnswer] = useState<{ question: string; notes: string[] }>()
   const questionId = useId()
 
-  function add(point: Point, fact?: FactId) {
-    if (marks.length >= 5) return
-    const id = ++nextId.current
-    setMarks(current => [...current, { ...point, fact, id }])
+  function add(mark:Annotation) {
+    const panel=board.current
+    if(!panel || marks.length>=5)return
+    const bounds=panel.getBoundingClientRect()
+    const facts=dispatchFacts.filter(fact=>{
+      const box=panel.querySelector('[data-fact="'+fact.id+'"]')!.getBoundingClientRect()
+      return overlaps(mark,(box.left-bounds.left)*100/bounds.width,(box.top-bounds.top)*100/bounds.height,box.width*100/bounds.width,box.height*100/bounds.height)
+    }).map(fact=>fact.id)
+    const next={...mark,facts,id:++nextId.current}
+    setMarks(current=>current.length<5?[...current,next]:current)
     setAnswer(undefined)
   }
-
-  function markFact(fact: FactId) {
+  const {draft,events}=useAnnotationGesture(add,marks.length>=5)
+  function factText(mark:Mark,field:'title'|'detail'|'value') {
+    return dispatchFacts.filter(fact=>mark.facts.includes(fact.id)).map(fact=>fact[field]).join(' · ')
+  }
+  function markFact(fact: FactId, box=false) {
     const panel = board.current
     const item = panel?.querySelector(`[data-fact="${fact}"]`)
     if (!panel || !item) return
     const bounds = item.getBoundingClientRect()
-    add(relativePoint({ clientX: bounds.left + bounds.width / 2, clientY: bounds.top + bounds.height / 2 }, panel), fact)
+    if(box){
+      const surface=panel.getBoundingClientRect()
+      add({...relativePoint({clientX:bounds.left+1,clientY:bounds.top+1},panel),width:(bounds.width-2)/surface.width*100,height:(bounds.height-2)/surface.height*100})
+    }else add(relativePoint({ clientX: bounds.left + bounds.width / 2, clientY: bounds.top + bounds.height / 2 }, panel))
   }
 
   return <ImageDesk className="fwi-interaction" title="Ask about a marked detail">
-    {scan?<ScreenPins key={scan.id} photo={scan}/>:<><div className="fwi-controls fwi-spread"><p>Select up to five positions on the sample dispatch board.</p>
+    {scan?<ScreenPins key={scan.id} photo={scan}/>:<><div className="fwi-controls fwi-spread"><p>Click to pin or drag to outline up to five details.</p>
       <Button variant="outline" type="button" disabled={!marks.length} onClick={() => { setMarks([]); setAnswer(undefined) }}>Clear marks</Button></div>
-    <div className="fwi-dispatch" ref={board} onClick={event => {
-      const target = (event.target as Element).closest<HTMLElement>('[data-fact]')
-      add(relativePoint(event, event.currentTarget), target?.dataset.fact as FactId | undefined)
-    }}>
+    <div className="fwi-dispatch" ref={board} {...events}>
       <div className="fwi-dispatch-heading"><strong>North Lake dispatch</strong><small>Crate 418</small></div>
       <div className="fwi-dispatch-grid">{dispatchFacts.map(fact => <div key={fact.id} data-fact={fact.id}>
         <span>{fact.title}</span><strong>{fact.value}</strong></div>)}</div>
-      {marks.map((mark, index) => <span aria-hidden="true" className="fwi-mark-dot" key={mark.id}
-        style={{ left: clamp(mark.x, 3, 97) + '%', top: clamp(mark.y, 5, 95) + '%' }}>{index + 1}</span>)}
+      {marks.map((mark,index)=><AnnotationMark key={mark.id} mark={mark} number={index+1}/>)}
+      {draft&&<AnnotationMark mark={draft} number={marks.length+1}/>}
     </div>
     <details className="fwi-details"><summary>Mark a detail by name</summary>
       <Controls label="Mark locations">{dispatchFacts.map(fact => <Button variant="outline" key={fact.id} type="button" disabled={marks.length >= 5} onClick={() => markFact(fact.id)}>Mark {fact.title.toLowerCase()}</Button>)}</Controls>
+      <Controls label="Box locations">{dispatchFacts.map(fact=><Button size="sm" variant="ghost" key={fact.id} type="button" disabled={marks.length>=5} onClick={()=>markFact(fact.id,true)}>Box {fact.title.toLowerCase()}</Button>)}</Controls>
     </details>
     {marks.length > 0 && <ol className="fwi-mark-list" aria-label="Selected marks">{marks.map((mark, index) => <li key={mark.id}>
-      <span>{dispatchFacts.find(fact => fact.id === mark.fact)?.title || 'Board position'} · {Math.round(mark.x)}%, {Math.round(mark.y)}%</span>
+      <span>{factText(mark,'title') || 'Board position'} · {describeMark(mark)}</span>
       <Button variant="ghost" type="button" aria-label={`Remove mark ${index + 1}`} onClick={() => { setMarks(marks.filter(item => item.id !== mark.id)); setAnswer(undefined) }}>Remove</Button>
     </li>)}</ol>}
     <form className="fwi-form" onSubmit={event => {
       event.preventDefault()
       if (!marks.length || !question.trim()) return
-      setAnswer({ question: question.trim(), notes: marks.map((mark, index) => `Mark ${index + 1}: ${dispatchFacts.find(fact => fact.id === mark.fact)?.detail || 'This marker is outside the labeled dispatch facts.'}`) })
+      setAnswer({ question: question.trim(), notes: marks.map((mark, index) => `Mark ${index + 1}: ${factText(mark,'detail') || 'This marker is outside the labeled dispatch facts.'}`) })
     }}><label htmlFor={questionId}>Question about marks</label>
       <div className="fwi-controls"><Input id={questionId} value={question} maxLength={250} onChange={event => setQuestion(event.currentTarget.value)} />
         <Button className="fwi-primary" disabled={!marks.length || !question.trim()} type="submit">Ask about marks</Button></div>
     </form>
+    <MessageExport marks={marks.map(mark=>({...mark,description:factText(mark,'value')}))} question={question} canvas={()=>dispatchCanvas(board.current!)}/>
     {answer && <section className="fwi-note" aria-label="Local mark answer"><strong>{answer.question}</strong>
       <ul>{answer.notes.map(note => <li key={note}>{note}</li>)}</ul><small>Answer drawn from the marked fields on this sample board.</small></section>}</>}
     <details className="fwi-details"><summary>Pin an uploaded screenshot</summary><ScanInput label="Screenshot image" onRead={setScan}/>{scan&&<Button variant="ghost" onClick={()=>setScan(null)}>Use sample board</Button>}</details>

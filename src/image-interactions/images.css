@@ -107,3 +107,10 @@
 .fwi-interaction:is([aria-label="Local retouch"],[aria-label="Compare color grades"],[aria-label="Image contact sheet"]){max-width:34rem}.fwi-interaction .fwi-loader-panel{border:0;background:transparent}.fwi-loader-panel .fwi-loader-photo{grid-row:1}.fwi-interaction .fwi-mosaic span{background:#e2e3e5;border-color:#f6f6f8}.fwi-interaction .fwi-mosaic span:nth-child(6n + 1){background:#bfc0c3}.fwi-interaction .fwi-mosaic span:nth-child(8n + 2){background:#dedfe0}.fwi-interaction .fwi-loader-panel h4{margin-top:.25rem}.fwi-interaction .fwi-grade-grid{gap:.25rem}.fwi-compare-edge{background:white;border:0;box-shadow:0 0 2px #23263055}
 .fwi-interaction .fwi-gallery button,.fwi-interaction .fwi-grade-grid button{height:auto;min-height:0;align-items:stretch;justify-content:stretch;grid-template-rows:auto auto;white-space:normal}.fwi-interaction .fwi-gallery img,.fwi-interaction .fwi-grade-grid img{min-width:0}.fwi-interaction .fwi-gallery button span{font-size:.76rem}
 .fwi-interaction[aria-label="Progressive image reveal"]{container-type:inline-size}.fwi-interaction .fwi-loaders{grid-template-columns:repeat(3,minmax(0,1fr))}@container(max-width:420px){.fwi-interaction .fwi-loaders{grid-template-columns:1fr}}
+.fwi-dispatch,.fwi-pinboard { touch-action:none; user-select:none; }
+.fwi-area-mark { position:absolute; pointer-events:none; border:2px solid #2563eb; background:#2563eb28; }
+.fwi-area-mark .fwi-mark-dot { left:0; top:0; }
+.fwi-versions { display:flex; gap:.45rem; overflow-x:auto; padding-block:.25rem; }
+.fwi-versions button { display:grid; gap:.22rem; align-content:start; flex:0 0 5.5rem; height:auto; }
+.fwi-versions button img { width:100%; aspect-ratio:1.55; object-fit:cover; border-radius:3px; }
+.fwi-versions button span { max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:.7rem; }
