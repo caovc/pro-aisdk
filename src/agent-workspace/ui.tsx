@@ -25,11 +25,13 @@ export function Panel({
   )
 }
 export function Segments<T extends string>({
+  disabled = false,
   values,
   value,
   onChange,
   label,
 }: {
+  disabled?: boolean
   values: readonly T[]
   value: T
   onChange: (value: T) => void
@@ -38,7 +40,7 @@ export function Segments<T extends string>({
   return (
     <div className="aw-segments" role="group" aria-label={label}>
       {values.map((item) => (
-        <Button size="sm" variant="outline" key={item} type="button" aria-pressed={value === item} onClick={() => onChange(item)}>
+        <Button size="sm" variant="outline" key={item} disabled={disabled} type="button" aria-pressed={value === item} onClick={() => onChange(item)}>
           {item}
         </Button>
       ))}
