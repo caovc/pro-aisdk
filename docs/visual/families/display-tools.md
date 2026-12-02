@@ -1,0 +1,16 @@
+# Claude tool cards
+
+Chromium displayed the public light previews and the local cards at desktop and phone widths. The public thumbnail images stayed outside the repository. The text, model fixtures and generated photography belong to this independent implementation.
+
+| Route | Public appearance | Verified local behavior |
+| --- | --- | --- |
+| [Recipe](https://www.aisdkagents.com/ai-components/claude-recipe-tool) | A compact vertical recipe with adjacent food photos at the top, followed by quantities, ingredients and steps. | The two-up carousel cycles through three original food shots with buttons or keys. Chromium changed two servings to three, converted 2.25 US cups to 532.3 ml, read the same recipe from the clipboard and downloaded file, and checked the print document. It started, paused, resumed, completed and reset a step timer. |
+| [Text draft](https://www.aisdkagents.com/ai-components/claude-text-tool) | Tone choices above a broad text region with actions along the bottom. | Each named variant keeps its own edits. Reset restored the selected version and preserved the other draft. The SMS link encodes the active content and can be omitted through the component prop. |
+| [Email draft](https://www.aisdkagents.com/ai-components/claude-email-tool) | Tone choices, subject and body on one card, with compose actions at the bottom. | Reset restored both original fields of the selected variant. The browser decoded a revised subject and a Unicode multiline body from the Gmail compose URL. The mailto action still accepts the same current fields. |
+| [Image search](https://www.aisdkagents.com/ai-components/claude-image-search-tool) | A tall leading image and two smaller companions, with dark source badges over the images. | A validated SDK image-search message produced a collage with real domain labels and a supplied favicon. The modal cycled forward and backward with keyboard controls, linked to the selected source, closed with Escape and returned focus to the opening tile. Invalid replacement data preserved the preceding results. |
+
+The sample food carousel uses the existing generated chickpea bowl and two newly generated views of the ingredients and prepared salad. No source-site images or third-party marks ship in these cards. The search sample uses three original images spanning different topics. Importing a completed search can show a single-topic set.
+
+For application use, pass `variants` to `TextTool` or `EmailTool`. Text variants map display names to strings. Email variants map display names to `{subject, body}`. Pass `openInMessages={false}` to omit the SMS URL. `ImageSearchTool` accepts a completed static or dynamic tool part or a UI message through `message`. Its gallery also imports JSON messages. The output may contain `images` or `results`. Each entry supplies `title`, `url` or `imageUrl`, and `sourceUrl` or `pageUrl`, with optional `description` and `faviconUrl`. The imported file is limited to 12 MB and 60 entries. Direct links use HTTP or HTTPS, and image bytes may also use embedded PNG, JPEG or WebP data URLs.
+
+The print regression intercepted the browser print call after inspecting the print document. No message or email was sent, and the external mail application was not opened. [Regression source](../../../src/display-patterns/tool-cards-check.mjs)

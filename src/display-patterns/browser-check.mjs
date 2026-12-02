@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {verifyToolCards} from './tool-cards-check.mjs'
 import { mkdir, readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -41,6 +42,8 @@ try {
     const result = await waiting
     return readFile(await result.path())
   }
+
+  await verifyToolCards(browser,site)
 
   await open('voice-dictation')
   await button('Start dictation').click()
