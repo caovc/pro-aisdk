@@ -31,3 +31,30 @@
 .sub-panel .sub-reasons legend{margin-bottom:.55rem;}
 @media(max-width:650px){.sub-panel .sub-report{grid-template-columns:1fr;}}
 .sub-panel button.sub-primary:enabled{background:var(--accent,#6945c0);border-color:var(--accent,#6945c0);color:#fff;}
+
+.sub-panel{width:min(100%,33rem);border-color:var(--line,#dedee2);border-radius:.85rem;box-shadow:0 1px 2px #1617240a;padding:clamp(.9rem,2.2vw,1.3rem);gap:.72rem;}
+.sub-panel h3{display:flex;align-items:center;gap:.45rem;font-size:1rem;line-height:1.3;letter-spacing:-.018em;}
+.sub-mark{display:inline-grid;place-items:center;width:1.44rem;height:1.44rem;border-radius:.45rem;background:#eeecfc;color:#565094;font-size:1rem;}
+.sub-panel :is(p,output,blockquote){font-size:.85rem;line-height:1.5;}
+.sub-panel fieldset{border:0;padding:.2rem 0;}
+.sub-panel legend,.sub-panel summary{color:var(--muted,#656572);}
+.sub-panel .sub-report,.sub-panel output{background:var(--surface-muted,#f7f7f9);}
+.sub-panel .sub-report{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;border:1px solid var(--line,#dedee2);border-radius:.6rem;padding:.65rem;}
+.sub-panel .sub-report strong{font-size:.85rem;}
+.sub-panel .sub-report :is(strong,p){display:block;}
+.sub-meter{position:relative;width:1.4rem;height:1.4rem;color:#6155b9;border-radius:50%;}
+.sub-meter:after{content:"";position:absolute;inset:3px;background:var(--surface,#fff);border-radius:50%;}
+.sub-panel button.sub-primary:enabled{background:#4543a7;border-color:#4543a7;color:white;}
+.sub-panel button{height:auto;line-height:1.35;padding:.42rem .7rem;border-radius:.5rem;}
+.sub-panel .sub-plan-choice:has(:checked){border-color:#6864b2;background:var(--surface-muted,#faf9fd);}
+.sub-panel .sub-plan-choice{padding:.65rem .8rem;}
+.sub-panel .sub-check{font-weight:450;min-height:1.65rem;}
+.sub-panel .cn-native-select-wrapper{width:100%;}
+.sub-panel .cn-native-select{padding-right:2rem;}
+.sub-panel .sub-details{border-top:1px solid var(--line,#dedee2);padding-top:.65rem;}
+.sub-details[open]>*+*,.sub-panel details>.sub-actions{margin-top:.55rem;}
+.sub-activity{list-style:none;margin:0;padding:0;max-height:12rem;overflow:auto;}
+.sub-activity li{display:flex;gap:.4rem;align-items:baseline;border-top:1px solid var(--line,#dedee2);padding:.35rem 0;font-size:.74rem;}
+.sub-activity time{color:var(--muted,#666674);}
+.sub-activity b{margin-left:auto;}
+@media(max-width:700px){.sub-panel .sub-report{grid-template-columns:auto minmax(0,1fr);}.sub-report button{grid-column:2;}}
