@@ -1,3 +1,6 @@
+import { Input } from '../ui/input'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { answerPassages, retrieve, sources, type NotebookExchange } from './notebook'
 import { useTabMemory } from './tab-memory'
@@ -29,9 +32,9 @@ function NotebookAnswer({ exchange }: { exchange: NotebookExchange }) {
           <summary>Sources used · {results.length}</summary>
           <ol className="fwb-sources">
             {results.map((result, i) => <li key={result.source.id}>
-              <button type="button" aria-pressed={i === selection.source} onClick={() => inspect(i, result.selected[0])}>
+              <Button type="button" aria-pressed={i === selection.source} onClick={() => inspect(i, result.selected[0])}>
                 <span className="fwb-meta">{i + 1}</span> {result.source.title}
-              </button>
+              </Button>
             </li>)}
           </ol>
           <div className="fwb-source-detail" aria-live="polite"><strong>{selected.source.title}</strong>
@@ -43,10 +46,10 @@ function NotebookAnswer({ exchange }: { exchange: NotebookExchange }) {
         {results.map((result, i) => <div key={result.source.id}>
           {result.selected.map((paragraph, j) => <p className="fwb-cited-excerpt" key={paragraph}>
             {result.evidence[paragraph]}{' '}
-            <button type="button" className="fwb-citation"
+            <Button type="button" className="fwb-citation"
               aria-label={j === 0 ? 'Inspect source ' + (i + 1) + ': ' + result.source.title :
                 'Inspect supporting passage in ' + result.source.title}
-              onClick={() => inspect(i, paragraph)}>{i + 1}</button>
+              onClick={() => inspect(i, paragraph)}>{i + 1}</Button>
           </p>)}
         </div>)}
       </> : <p className="fwb-empty">No notebook excerpt matched this query. Try a different word, or clear the search to browse every note.</p>}
@@ -65,7 +68,7 @@ export function RetrievalNotebook() {
   }
   function submit(event: FormEvent) { event.preventDefault(); runSearch(query) }
 
-  return <section className="fw-block fwb-notebook" aria-label="Retrieval notebook demo">
+  return <Card role="region" className="fw-block fwb-notebook" aria-label="Retrieval notebook demo">
     <div className="fwb-body fwb-inquiry">
       <div className="fwb-notebook-stage">
         {exchanges.length > 1 && <details className="fwb-evidence fwb-past-queries"><summary>Earlier questions · {exchanges.length - 1}</summary>
@@ -75,14 +78,14 @@ export function RetrievalNotebook() {
       </div>
       <form className="fwb-form fwb-chat-composer" onSubmit={submit}>
         <div className="fwb-actions fwb-inquiry-prompts" aria-label="Example notebook queries">
-          {prompts.map(prompt => <button type="button" key={prompt} onClick={() => runSearch(prompt)}>{prompt}</button>)}
+          {prompts.map(prompt => <Button type="button" key={prompt} onClick={() => runSearch(prompt)}>{prompt}</Button>)}
         </div>
         <div className="fwb-inline">
-          <input id={queryId} aria-label="Search notebook" placeholder="Ask about the field notes…" value={query} maxLength={220}
+          <Input id={queryId} aria-label="Search notebook" placeholder="Ask about the field notes…" value={query} maxLength={220}
             onChange={event => setQuery(event.target.value)} />
-          <button className="fwb-primary" aria-label="Retrieve" title="Retrieve sources">↑</button>
+          <Button type="submit" className="fwb-primary" aria-label="Retrieve" title="Retrieve sources">↑</Button>
         </div>
       </form>
     </div>
-  </section>
+  </Card>
 }

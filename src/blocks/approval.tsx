@@ -1,6 +1,12 @@
-import { useEffect, useId, useReducer } from 'react'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Card } from '../ui/card'
+import { Badge } from '../ui/badge'
+import { Button } from '../ui/button'
+import { useReviewDesk } from './approval-desk'
+import { useEffect, useId } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
-import { initialApproval, reviewSeconds, updateApproval } from './approval-model'
+import { reviewSeconds } from './approval-model'
 import type { ApprovalOutcome, ApprovalView, ReviewScenario } from './approval-model'
 
 const scenarios = [
@@ -23,7 +29,7 @@ const stateLabels: Record<ApprovalView, string> = {
 
 export function ApprovalQueue() {
   const instanceId = useId()
-  const [state, dispatch] = useReducer(updateApproval, initialApproval)
+  const { state, dispatch, archive, error, refresh } = useReviewDesk()
   const { draft, view, records } = state
   const impact = draft?.scenario === 'high-impact'
   const canApprove = Boolean(draft?.subject.trim() && (!impact || draft.acknowledged))
@@ -76,20 +82,20 @@ export function ApprovalQueue() {
     document.getElementById(instanceId + '-' + target)?.focus()
   }
 
-  return <section className="fw-block fwb-approval" aria-label="Tool approval queue demo" onKeyDown={keyboardDecision}>
+  return <Card role="region" className="fw-block fwb-approval" aria-label="Tool approval queue demo" onKeyDown={keyboardDecision}>
     <div className="fwb-actions fwb-review-scenarios" role="group" aria-label="Review scenarios">
-      {scenarios.map(scenario => <button key={scenario.value} type="button" aria-pressed={view === 'pending' && (draft?.scenario ?? 'request') === scenario.value}
-        onClick={() => dispatch({ type: 'scenario', scenario: scenario.value, now: Date.now() })}>{scenario.label}</button>)}
-      <button type="button" aria-pressed={view !== 'pending'} onClick={() => dispatch({ type: 'view', view: records.at(-1)?.outcome ?? 'approved' })}>Records</button>
+      {scenarios.map(scenario => <Button key={scenario.value} type="button" aria-pressed={view === 'pending' && (draft?.scenario ?? 'request') === scenario.value}
+        onClick={() => dispatch({ type: 'scenario', scenario: scenario.value, now: Date.now() })}>{scenario.label}</Button>)}
+      <Button type="button" aria-pressed={view !== 'pending'} onClick={() => dispatch({ type: 'view', view: records.at(-1)?.outcome ?? 'approved' })}>Records</Button>
     </div>
-    <div className="fwb-approval-tabs" role="tablist" aria-label="Review states">
-      {tabs.map(({ value, label }, index) => <button type="button" role="tab"
+    <div hidden={view === 'pending'} className="fwb-approval-tabs" role="tablist" aria-label="Review states">
+      {tabs.map(({ value, label }, index) => <Button type="button" role="tab"
         key={value} id={instanceId + '-' + value} aria-selected={value === view}
         aria-controls={instanceId + '-panel'} tabIndex={value === view ? 0 : -1}
         onClick={() => dispatch({ type: 'view', view: value })} onKeyDown={event => moveTab(event, index)}>
         {label}
         <span className="fwb-approval-count">{value === 'pending' ? Number(!!draft) : records.filter(record => record.outcome === value).length}</span>
-      </button>)}
+      </Button>)}
     </div>
 
     <div className="fwb-body" role="tabpanel" id={instanceId + '-panel'} aria-labelledby={instanceId + '-' + view} tabIndex={0}>
@@ -100,29 +106,29 @@ export function ApprovalQueue() {
         </div>
         <div className="fwb-approval-card" data-impact={impact}>
           <header className="fwb-approval-head">
-            <div><h3>{impact ? 'Archive sample draft' : 'Save review draft'}</h3><p>{impact ? 'Records an archive decision in this demo session.' : 'Stores a draft for this demo session.'}</p></div>
-            <span role="status" className="fwb-approval-state" data-decision={view}>{stateLabels[view]}</span>
+            <div><h3>{impact ? 'Archive sample draft' : 'Save review draft'}</h3><p>{impact ? 'Moves the North Dock sample to the device archive.' : 'Saves a review note on this device.'}</p></div>
+            <Badge role="status" className="fwb-approval-state" data-decision={view}>{stateLabels[view]}</Badge>
           </header>
 
           <form className="fwb-form" onSubmit={approve}>
             <div className="fwb-arguments">
-              <div className="fwb-argument-preview"><span>Destination</span><strong>{impact ? 'Local demo archive' : 'Session notes'}</strong></div>
+              <div className="fwb-argument-preview"><span>Destination</span><strong>{impact ? 'Local demo archive' : 'Device notes'}</strong></div>
               <label htmlFor={instanceId + '-subject'}>Draft subject</label>
-              <input id={instanceId + '-subject'} value={draft.subject} maxLength={100}
+              <Input id={instanceId + '-subject'} value={draft.subject} maxLength={100}
                 onChange={event => dispatch({ type: 'edit', field: 'subject', value: event.target.value })}
                 onKeyDown={event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) event.preventDefault() }} />
               <details>
                 <summary>Tool arguments</summary>
                 <dl>
                   <dt>Tool</dt><dd><code>{impact ? 'archive_sample_draft' : 'save_review_draft'}</code></dd>
-                  <dt>Destination</dt><dd>{impact ? 'Local demo archive' : 'Session notes'}</dd>
+                  <dt>Destination</dt><dd>{impact ? 'Local demo archive' : 'Device notes'}</dd>
                   <dt>Subject</dt><dd>{draft.subject.trim() || 'Subject required'}</dd>
                 </dl>
               </details>
               <details>
                 <summary>Add a decline reason</summary>
                 <label className="fwb-reason">Reason for declining
-                  <textarea rows={2} maxLength={160} value={draft.reason}
+                  <Textarea rows={2} maxLength={160} value={draft.reason}
                     onChange={event => dispatch({ type: 'edit', field: 'reason', value: event.target.value })} />
                 </label>
               </details>
@@ -132,17 +138,17 @@ export function ApprovalQueue() {
               onChange={event => dispatch({ type: 'acknowledge', value: event.currentTarget.checked })} /> Confirm this local archive decision</label> : null}
 
             <div className="fwb-actions fwb-timing">
-              <button type="button" aria-pressed={remaining !== null} onClick={() => dispatch({ type: 'timer', now: Date.now() })}>
+              <Button type="button" aria-pressed={remaining !== null} onClick={() => dispatch({ type: 'timer', now: Date.now() })}>
                 {remaining === null ? `Start ${reviewSeconds}-second timer` : 'Remove time limit'}
-              </button>
+              </Button>
               {remaining !== null ? <span role="timer">{remaining}s left</span> : null}
             </div>
 
             <div className="fwb-actions fwb-decision-actions">
-              <button type="button" aria-keyshortcuts="Escape" onClick={() => decide('denied')}>Decline draft <kbd aria-hidden="true">Esc</kbd></button>
-              <button type="submit" className="fwb-primary" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!canApprove}>
+              <Button type="button" aria-keyshortcuts="Escape" onClick={() => decide('denied')}>Decline draft <kbd aria-hidden="true">Esc</kbd></Button>
+              <Button type="submit" className="fwb-primary" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!canApprove}>
                 Approve draft <kbd aria-hidden="true">Ctrl/⌘ Enter</kbd>
-              </button>
+              </Button>
             </div>
           </form>
         </div>
@@ -150,7 +156,7 @@ export function ApprovalQueue() {
         {latest ? <>
           <header className="fwb-approval-head">
             <div><h3>{latest.scenario === 'high-impact' ? 'Archive sample draft' : 'Save review draft'}</h3><p>Review {latest.id}</p></div>
-            <span role="status" className="fwb-approval-state" data-decision={view}>{stateLabels[view]}</span>
+            <Badge role="status" className="fwb-approval-state" data-decision={view}>{stateLabels[view]}</Badge>
           </header>
           <div className="fwb-approval-receipt">
             <div>
@@ -158,17 +164,27 @@ export function ApprovalQueue() {
               {latest.outcome === 'denied' && latest.reason ? <p className="fwb-receipt-reason">Reason: {latest.reason}</p> : null}
               {latest.outcome === 'expired' ? <p className="fwb-receipt-reason">The review window closed before a decision.</p> : null}
             </div>
-            <button type="button" onClick={() => dispatch({ type: 'restart' })}>{draft ? 'Back to current draft' : 'Review another draft'}</button>
+            <Button type="button" onClick={() => dispatch({ type: 'restart' })}>{draft ? 'Back to current draft' : 'Review another draft'}</Button>
           </div>
         </> : <div className="fwb-actions fwb-approval-empty">
           <p>{view === 'pending' ? 'No draft is waiting for review.' : 'No reviews have reached this state.'}</p>
-          <button type="button" onClick={() => dispatch({ type: 'restart' })}>{draft ? 'Back to current draft' : 'Review another draft'}</button>
+          <Button type="button" onClick={() => dispatch({ type: 'restart' })}>{draft ? 'Back to current draft' : 'Review another draft'}</Button>
         </div>}
       </div>}
 
+      {view !== 'pending' && <details className="fwb-evidence fwb-device-records" onToggle={e => { if (e.currentTarget.open) refresh() }}>
+        <summary>Device records · {archive.decisions.length}</summary>
+        <div><h4>Local documents</h4><ul>{archive.documents.map(document =>
+          <li key={document.key}>{document.title} · {document.archived ? 'Archived' : 'Saved'}</li>)}</ul>
+          <h4>Decision history</h4><ol>{archive.decisions.map(decision =>
+            <li key={decision.key}><strong>{decision.subject || 'Untitled draft'}</strong> · {decision.outcome}
+              <span className="fwb-meta"> · {new Date(decision.decidedAt).toLocaleString()}</span></li>)}</ol>
+        </div>
+      </details>}
+      {error && <p role="alert">{error} <Button type="button" onClick={refresh}>Retry archive</Button></p>}
       {records.length ? <section className="fwb-log"><h4>Review log</h4><ol>{records.map(record => <li key={record.id}>
         {record.outcome === 'approved' ? `Approved draft: ${record.subject}` : record.outcome === 'denied' ? 'Declined draft request' : 'Draft review expired'}{record.reason ? <span> · {record.reason}</span> : null}
       </li>)}</ol></section> : null}
     </div>
-  </section>
+  </Card>
 }

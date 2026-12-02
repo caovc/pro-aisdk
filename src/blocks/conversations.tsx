@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { findSources } from './notebook'
@@ -94,7 +97,7 @@ export function StreamingChat() {
     })
   }
 
-  return <section className="fw-block fwb-chat-desk" aria-label="Streaming chat demo">
+  return <Card role="region" className="fw-block fwb-chat-desk" aria-label="Streaming chat demo">
     <header className="fwb-head"><h3>Field desk</h3><span>Local simulation</span></header>
     <div className="fwb-body fwb-chat-body">
       <div className="fwb-chat-stage">
@@ -102,10 +105,10 @@ export function StreamingChat() {
         <span className="fwb-desk-mark" aria-hidden="true" />
         <h4>What are you working on?</h4>
         <p>Draft a note or ask the local notebook for references.</p>
-        <div className="fwb-actions" aria-label="Example fieldwork prompts">{examplePrompts.map(label => <button type="button" key={label} onClick={() => {
+        <div className="fwb-actions" aria-label="Example fieldwork prompts">{examplePrompts.map(label => <Button type="button" key={label} onClick={() => {
           setPrompt(label)
           input.current?.focus()
-        }}>{label}</button>)}</div>
+        }}>{label}</Button>)}</div>
       </div> : <ol className="fwb-transcript" aria-label="Conversation" ref={transcript} onScroll={event => {
         const panel = event.currentTarget
         follow.current = panel.scrollHeight - panel.scrollTop - panel.clientHeight < 40
@@ -125,7 +128,7 @@ export function StreamingChat() {
       </div>
       <form className="fwb-form fwb-chat-composer" onSubmit={submit} ref={composer}>
         <label htmlFor={promptId}>Message</label>
-        <textarea ref={input} id={promptId} rows={2} maxLength={500} placeholder="Enter a prompt" value={prompt} onChange={event => setPrompt(event.target.value)}
+        <Textarea ref={input} id={promptId} rows={2} maxLength={500} placeholder="Enter a prompt" value={prompt} onChange={event => setPrompt(event.target.value)}
           onKeyDown={event => {
             if (event.nativeEvent.isComposing || event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return
             event.preventDefault()
@@ -138,15 +141,15 @@ export function StreamingChat() {
               <option>Field desk</option><option>Quick draft</option>
             </select>
           </label>
-          <button className="fwb-primary" disabled={!prompt.trim() || running}>Send message</button>
-          {running ? <button type="button" onClick={stop}>Stop response</button> : active ? <button type="button" onClick={retry}>Retry response</button> : null}
-          {active?.state === 'stopped' ? <button type="button" onClick={resume}>Resume response</button> : null}
-          {active && !running ? <button type="button" onClick={() => setExchanges([])}>Clear chat</button> : null}
+          <Button type="submit" className="fwb-primary" disabled={!prompt.trim() || running}>Send message</Button>
+          {running ? <Button type="button" onClick={stop}>Stop response</Button> : active ? <Button type="button" onClick={retry}>Retry response</Button> : null}
+          {active?.state === 'stopped' ? <Button type="button" onClick={resume}>Resume response</Button> : null}
+          {active && !running ? <Button type="button" onClick={() => setExchanges([])}>Clear chat</Button> : null}
         </div>
       </form>
       <p className="fwb-status" role="status">{running ? 'Response streaming' : active?.state === 'stopped' ? 'Response stopped' : active ? 'Response complete' : ''}</p>
     </div>
-  </section>
+  </Card>
 }
 
 export { BranchHistory } from './branch-history'

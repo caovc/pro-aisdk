@@ -1,3 +1,6 @@
+import { Input } from '../ui/input'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useTabMemory } from './tab-memory'
 
@@ -21,8 +24,8 @@ function BranchIndex({ items, parentId, selected, onSelect }: {
 }) {
   const siblings = items.filter(item => item.parentId === parentId)
   return siblings.length ? <ol className="fwb-branch-index">{siblings.map((item, index) => <li key={item.id}>
-    <button type="button" aria-label={`Open branch: ${item.label}`} aria-current={selected === item.id ? 'true' : undefined}
-      onClick={() => onSelect(item.id)}><small>{index + 1}</small><span>{item.label}</span></button>
+    <Button type="button" aria-label={`Open branch: ${item.label}`} aria-current={selected === item.id ? 'true' : undefined}
+      onClick={() => onSelect(item.id)}><small>{index + 1}</small><span>{item.label}</span></Button>
     <BranchIndex items={items} parentId={item.id} selected={selected} onSelect={onSelect} />
   </li>)}</ol> : null
 }
@@ -108,22 +111,22 @@ export function BranchHistory() {
     setIdea('')
   }
 
-  return <section className="fw-block fwb-branch-desk" aria-label="Conversation branches demo">
+  return <Card role="region" className="fw-block fwb-branch-desk" aria-label="Conversation branches demo">
     <div className="fwb-body">
       <div className="fwb-branch-stage" onKeyDown={event => {
         if (event.key === 'Escape' && history) { setHistory(false); toggle.current?.focus() }
       }}>
-        {previous && <button type="button" className="fwb-back-turn" onClick={() => selectTurn(previous.turn, previous.branch)}>
+        {previous && <Button type="button" className="fwb-back-turn" onClick={() => selectTurn(previous.turn, previous.branch)}>
           ← Previous turn · {turns[previous.turn].branches[previous.branch - 1].label}
-        </button>}
+        </Button>}
         <div className="fwb-message fwb-user"><p>{turn.prompt}</p></div>
         <div className="fwb-history-anchor">
-          <button type="button" ref={toggle} aria-expanded={history} aria-controls={panelId}
-            onClick={() => setHistory(!history)}>Branch history · {current + 1}/{turns.length}</button>
+          <Button type="button" ref={toggle} aria-expanded={history} aria-controls={panelId}
+            onClick={() => setHistory(!history)}>Branch history · {current + 1}/{turns.length}</Button>
           {history && <div id={panelId} className="fwb-branch-popover fwb-branch-tree" aria-label="Branch history">
             {turns.map((item, index) => <section key={index}>
-              <button className="fwb-turn-link" type="button" aria-label={'Open turn ' + (index + 1) + ': ' + item.prompt}
-                aria-pressed={index === current} onClick={() => selectTurn(index)}>{index + 1}. {item.prompt}</button>
+              <Button className="fwb-turn-link" type="button" aria-label={'Open turn ' + (index + 1) + ': ' + item.prompt}
+                aria-pressed={index === current} onClick={() => selectTurn(index)}>{index + 1}. {item.prompt}</Button>
               {index === current && <BranchIndex items={item.branches} selected={item.selected} onSelect={id => selectTurn(index, id)} />}
             </section>)}
           </div>}
@@ -131,28 +134,28 @@ export function BranchHistory() {
         <div className="fwb-branch-reply">
           <div className="fwb-message" aria-live="polite"><strong>{branch.label}</strong><p>{branch.body}</p></div>
           <div className="fwb-actions fwb-tab-row" aria-label="Branch navigation">
-            <button aria-label="Previous" title="Previous version" disabled={position === 0} onClick={() => selectTurn(current, branches[position - 1].id)}>‹</button>
+            <Button aria-label="Previous" title="Previous version" disabled={position === 0} onClick={() => selectTurn(current, branches[position - 1].id)}>‹</Button>
             <span className="fwb-meta">{position + 1} / {branches.length}</span>
-            <button aria-label="Next" title="Next version" disabled={position + 1 === branches.length} onClick={() => selectTurn(current, branches[position + 1].id)}>›</button>
-            <button title="Regenerate reply" aria-label="Regenerate reply" onClick={() => add('Another reply ' + (branches.length + 1),
-              'An alternative to “' + branch.label + '”: review one observation with a teammate before expanding.', branch.parentId)}>↻</button>
-            {parent && <button onClick={() => selectTurn(current, parent.id)}>Back to {parent.label}</button>}
+            <Button aria-label="Next" title="Next version" disabled={position + 1 === branches.length} onClick={() => selectTurn(current, branches[position + 1].id)}>›</Button>
+            <Button title="Regenerate reply" aria-label="Regenerate reply" onClick={() => add('Another reply ' + (branches.length + 1),
+              'An alternative to “' + branch.label + '”: review one observation with a teammate before expanding.', branch.parentId)}>↻</Button>
+            {parent && <Button onClick={() => selectTurn(current, parent.id)}>Back to {parent.label}</Button>}
           </div>
           <p className="fwb-meta">{parent ? 'Forked from ' + parent.label + ' · ' : ''}{childCount} {childCount === 1 ? 'child branch' : 'child branches'}</p>
           {!history && siblings.length > 1 && <div className="fwb-actions" aria-label="Reply versions">{siblings.map(item =>
-            <button key={item.id} aria-pressed={item.id === selected} onClick={() => selectTurn(current, item.id)}>{item.label}</button>)}</div>}
-          {continuations.map(item => <button type="button" key={item.index} className="fwb-back-turn"
-            onClick={() => selectTurn(item.index)}>Continue · {item.prompt}</button>)}
+            <Button key={item.id} aria-pressed={item.id === selected} onClick={() => selectTurn(current, item.id)}>{item.label}</Button>)}</div>}
+          {continuations.map(item => <Button type="button" key={item.index} className="fwb-back-turn"
+            onClick={() => selectTurn(item.index)}>Continue · {item.prompt}</Button>)}
         </div>
       </div>
       <form className="fwb-form fwb-branch-compose" onSubmit={submit}>
-        <div className="fwb-actions"><button type="button" aria-pressed={!followUp} onClick={() => setFollowUp(false)}>Branch this reply</button>
-          <button type="button" aria-pressed={followUp} onClick={() => setFollowUp(true)}>Ask a follow-up</button></div>
+        <div className="fwb-actions"><Button type="button" aria-pressed={!followUp} onClick={() => setFollowUp(false)}>Branch this reply</Button>
+          <Button type="button" aria-pressed={followUp} onClick={() => setFollowUp(true)}>Ask a follow-up</Button></div>
         <label htmlFor={ideaId}>{followUp ? 'Follow-up question' : 'New direction'}</label>
-        <div className="fwb-inline"><input id={ideaId} placeholder={followUp ? 'Ask about this version…' : 'e.g. Remote walkthrough'} maxLength={180}
+        <div className="fwb-inline"><Input id={ideaId} placeholder={followUp ? 'Ask about this version…' : 'e.g. Remote walkthrough'} maxLength={180}
           value={idea} onChange={event => setIdea(event.target.value)} />
-          <button className="fwb-primary" disabled={!idea.trim()}>{followUp ? 'Send follow-up' : 'Create branch'}</button></div>
+          <Button type="submit" className="fwb-primary" disabled={!idea.trim()}>{followUp ? 'Send follow-up' : 'Create branch'}</Button></div>
       </form>
     </div>
-  </section>
+  </Card>
 }

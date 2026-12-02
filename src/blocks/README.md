@@ -26,3 +26,15 @@ CHROMIUM_PATH=/usr/bin/chromium node src/blocks/browser-check.mjs
 - `branch-history` 把版本树改为提示下方可收起的浮动面板，Escape 可收起并把焦点还给入口。先派生回复，再点 **Ask a follow-up** 新建对话轮次；回到准确的父版本后，仅能看到挂在该版本下的后续问题。刷新当前标签保留消息、版本和当前位置。
 
 同一浏览器用例覆盖以上两条完整操作链和 390px 页面。两项都仅在当前浏览器标签中保存记录。
+
+## ReUI 与设备端工作流复核
+
+六个入口都从共享 ReUI 的 `Card` 和 `Button` 组合，文本输入使用 `Input`、`Textarea`，审批和工作流的状态使用 `Badge`。生产画面沿用各入口的布局。浏览器检查同时遍历六个入口的卡片与按钮，验证真实的组件标记、键盘提交和 390px 布局。
+
+| 入口 | 对照及实现 | 复验与剩余范围 |
+| --- | --- | --- |
+| [审批](https://caovc.github.io/pro-aisdk/#approval-queue) | 公开画面在场景选择和用户消息下直接显示审批卡，结果筛选现收在记录视图。同意保存会创建一篇设备草稿，高影响操作会归档示例文档。IndexedDB 将决定及文档更改放入同一个事务，以请求键避免重放产生额外文档。同一浏览器的其他标签也可读取记录。 | 依次拒绝、批准归档、等待超时、保存自定义草稿，在另一标签重开记录检查文档及决定。草稿编辑留在本标签，服务端鉴权、共享账户审计和第三方工具执行仍待接入。[公开预览](https://www.aisdkagents.com/ai-components/tool-call-approval) |
+| [工作流](https://caovc.github.io/pro-aisdk/#workflow-run) | 对照公开画布上方的条件节点和下方主链，扩大点阵画布、绘制回路线、合并缩放及锁定控件。输入支持多行“工作区、负责人、任务”。阶段输出根据实际内容显示组数、缺失负责人及交接清单。 | 输入两个工作区并留空一个负责人，检查补签后的姓名和另一个原负责人。取消、刷新、从检查点继续，窄屏滚动到末节点并打开详情。断开期间保留本标签的最后检查点。任意拓扑、后台计算及跨设备工作流仍待接入。[公开预览](https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow) |
+| [结构化输出](https://caovc.github.io/pro-aisdk/#structured-output) | 该原创解析器仅有相邻公开参考。字段可配置为文本、有限数值、布尔值和枚举。每个输入块生成一条类型化记录，多条输入导出 JSON 数组。首次提取后对继续编辑的内容实时重新验证。 | 验证数字 0 和布尔值 false 的 JSON 类型；输入错误在具体记录、字段定位，错误批次整体不能复制。模型生成 JSON token 的增量处理与嵌套字段仍待接入。[相邻示例](https://www.aisdkagents.com/patterns/basics-generate-object-openai) |
+
+运行 `node --test src/blocks/*.test.ts` 验证审批、分组、Schema 和批量解析。按上面的 Chromium 命令复测六个入口可重现页面操作。
