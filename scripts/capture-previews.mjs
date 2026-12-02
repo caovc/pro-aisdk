@@ -25,7 +25,9 @@ if (requested.size) {
 }
 
 async function setDemoState(id, view) {
-  if (id === 'openai-image-loader') {
+  if (id === 'markdown-parser-export' || id === 'xlsx-csv-export') {
+    await view.locator('.au-export-card').first().waitFor()
+  } else if (id === 'openai-image-loader') {
     await view.getByRole('region', {name:'Automatic reveal'}).getByText('Image ready').waitFor()
   } else if (id === 'point-and-ask') {
     await view.locator('[data-fact=pickup]').click()
