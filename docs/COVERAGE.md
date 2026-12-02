@@ -64,6 +64,8 @@ Fieldwork 的付费功能对应项使用原创排版、文案、示例数据与�
 | [多媒体组件](../src/media-patterns/README.md) | 4 |
 | [工作区、协作与账号](../src/workspace-patterns/README.md) | 38 |
 
+近期对 16 个已有入口再次进行逐图和操作复核，包括两张地图、图形工作流、PDF、分支会话与两个模板。每一行记录改动前的画面、已验证的新操作和剩余差距。[本轮逐项复核](visual/maps-graphs-workspaces.md)
+
 ## 状态定义
 
 - `source-only` 表示可查阅或下载获许可的源文件，实际宿主运行与功能验收仍待完成。

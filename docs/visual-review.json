@@ -186,14 +186,12 @@
         "visibleControls": [
           "Sources used · 1",
           "1",
+          "1",
           "When is orientation?",
           "What should I bring to a field visit?",
-          "How are notes handed off?",
-          "Search notebook"
+          "How are notes handed off?"
         ],
-        "visibleHeadings": [
-          "Intake notebook"
-        ],
+        "visibleHeadings": [],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -202,18 +200,19 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
-      "visualDifference": "参考在完整答复上方显示来源入口，本站采用短摘录、编号引用与折叠来源，正文长度及查询栏密度不同。",
+      "visualDifference": "本站从一段摘要变成多段可回溯答复，折叠来源在正文之上。公开图使用另一套文档、较长的组织方式及工具栏。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
-      "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。",
-      "implementationGap": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。",
+      "evidence": "提交问题后按段落检索；点击任一编号引文会打开相应资料并高亮原文段落。继续追问可沿用上轮来源，在同一标签刷新后可重访记录。",
+      "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。",
+      "implementationGap": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "approval-queue",
@@ -320,16 +319,14 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Short pilot",
-          "Parallel review",
-          "Previous",
-          "Next",
-          "Regenerate reply",
-          "Branch history"
+          "← Previous turn · Start with the pilot",
+          "Branch history · 2/2",
+          "1. Where should the field team begin?",
+          "2. How should we run the first field pilot?",
+          "1 Short pilot",
+          "2 Parallel review"
         ],
-        "visibleHeadings": [
-          "Alternative replies"
-        ],
+        "visibleHeadings": [],
         "mobileViewport": {
           "width": 390,
           "height": 844,
@@ -337,18 +334,19 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考用浮层表示多级消息分支，本站将分支历史放在较窄的侧栏，另有变体按钮与创建分支的表单。",
+      "visualDifference": "公开示例把多轮对话作为主视图并在其上浮出历史树；本站现也能还原“某一版本下面的追问”，示例对话、可选版本及树的密度仍不同。",
       "notesFile": "visual/families/workflows.md",
-      "evidence": "回复与展开的编号版本树并列。保留前后导航、从当前回复派生子分支，增加回到父回复和为当前层生成并列回复。打开第二条回复，创建子分支，回到父级后重新生成，再从树上检查子分支。",
-      "remaining": "多条用户消息的分支绑定、真实流式生成及持久化。",
-      "implementationGap": "多条用户消息的分支绑定、真实流式生成及持久化。",
+      "evidence": "在当前回复下创建追问，换到另一版回复时只显示该版本的后代；通过树浮层重新选择父回答，按 Escape 关闭，刷新后仍能恢复本标签页中的分支。",
+      "remaining": "补充真实模型流式生成、账户级持久化和跨设备同步。",
+      "implementationGap": "补充真实模型流式生成、账户级持久化和跨设备同步。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
         "firstGalleryCommit": "e61ff34",
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "structured-output",
@@ -2582,12 +2580,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Source sentence",
-          "Place labeled envelopes on the table by noon. Leave two seed packets beside the ",
-          "Target language",
-          "Spanish French",
-          "Run workflow",
-          "Improve translation Fill the terms missing from the draft. Waiting"
+          "Improve translation Fill the terms missing from the draft. Waiting",
+          "Accept input Record the request for this run. Waiting",
+          "Draft translation Use the local translation fixture. Waiting",
+          "Evaluate terms Compare the draft with the target glossary. Waiting",
+          "Quality gate Check whether every glossary term is present. Waiting",
+          "Handoff Present the final result. Waiting"
         ],
         "visibleHeadings": [
           "Evaluate and improve",
@@ -2600,11 +2598,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "两边都显示从主链分出的修订步骤，本站在图上方常驻工作流输入和运行按钮，默认图较紧凑。",
+      "visualDifference": "评估与修订在上方形成独立回路，流程图现在位于表单上方。公开图留白更多，本站增加了有文字的画布按钮和节点检查区。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "节点在宽画布上横向连接，另有一层评估分支。 横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。",
-      "remaining": "接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。",
-      "implementationGap": "横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。",
+      "evidence": "切换语言并执行两次样句，分别验证直接通过和返回优化再评分。可缩放至 200%、拖动或键盘平移、一次适配整图，锁定后仍可运行流程。",
+      "remaining": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。",
+      "implementationGap": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2615,7 +2613,8 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "free-wdk-workflows-orchestrator-worfklow",
@@ -2638,12 +2637,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Work request",
-          "Create a check-in guide Update the shift roster Archive the old signup note",
-          "Run workflow",
           "Accept input Record the request for this run. Waiting",
           "Coordinator Map requests to worker queues. Waiting",
-          "Prepare new material Draft a new item from the request. Waiting"
+          "Prepare new material Draft a new item from the request. Waiting",
+          "Plan modifications Describe the change to an existing item. Waiting",
+          "Review retirement Check what should be archived. Waiting",
+          "Handoff Present the final result. Waiting"
         ],
         "visibleHeadings": [
           "Plan and delegate",
@@ -2657,11 +2656,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考画布较宽，本站将任务输入放在并行分派图上方，节点标签及任务数量使用本站示例。",
+      "visualDifference": "已直接画出协调器与三个工作节点之间的连接，并汇合至结果；公开图操作区更稀疏，本站保留任务输入和检查面板。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "横向流程中有多个并列子节点，再合并到右侧节点。 宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。",
-      "remaining": "部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。",
-      "implementationGap": "宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。",
+      "evidence": "为协调器输入不同增改删任务并查看派发、各工作节点输出和合并结果，未分类行等待澄清；用鼠标和手机触控平移，适配后能看到全部节点。",
+      "remaining": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。",
+      "implementationGap": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2672,7 +2671,8 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "free-wdk-workflows-parallel-worfklow",
@@ -2695,12 +2695,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Snippet to review",
-          "function count(entries) { return entries.filter(item => item.active).sort().leng",
-          "Run workflow",
           "Accept input Record the request for this run. Waiting",
           "Input boundaries Check how incoming values are handled. Waiting",
-          "Efficiency Look for repeated scans or sorts. Waiting"
+          "Efficiency Look for repeated scans or sorts. Waiting",
+          "Maintainability Review naming and documentation. Waiting",
+          "Combine findings Join the review notes in a stable order. Waiting",
+          "Handoff Present the final result. Waiting"
         ],
         "visibleHeadings": [
           "Review in parallel",
@@ -2714,11 +2714,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考默认以大画布突出多个分支，本站将三条并行审核支路和工作请求放在同一卡内。",
+      "visualDifference": "三条独立的进入与汇合路径变得可见，画布与输入区分开。公开图有更大的绘图区、较轻的节点边框与图标工具。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "流程从起点分成多个平行节点，再汇聚为一次输出。 多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。",
-      "remaining": "验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。",
-      "implementationGap": "多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。",
+      "evidence": "编辑样例代码，同时启动三项本地检查，逐项打开节点输出并在结果处核对汇总。放大后可拖动图，锁定可阻止节点获取焦点。",
+      "remaining": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。",
+      "implementationGap": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2729,7 +2729,8 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "free-wdk-workflows-routing-worfklow",
@@ -2752,12 +2753,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Visitor question",
-          "Can I get a refund for a workshop ticket?",
-          "Run workflow",
           "Accept input Record the request for this run. Waiting",
           "Classify question Identify category and complexity. Waiting",
-          "General questions Answer event and collection questions. Waiting"
+          "General questions Answer event and collection questions. Waiting",
+          "Returns Handle refund and cancellation questions. Waiting",
+          "Technical support Offer help with access and upload issues. Waiting",
+          "Handoff Present the final result. Waiting"
         ],
         "visibleHeadings": [
           "Classify and route",
@@ -2771,11 +2772,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考把路由链放在宽画布内，本站显示分类条件、可运行请求及各分支的本地状态。",
+      "visualDifference": "分类、三种处理器和共同结果同时在图上呈现。本站仍会展示可编辑问题和详细状态，公开图留给节点之间的空间更大。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "分类节点引出多条备选路径，再回到收敛节点。 分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。",
-      "remaining": "接入模型分类和真实处理器，覆盖误分、无匹配以及重试。",
-      "implementationGap": "分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。接入模型分类和真实处理器，覆盖误分、无匹配以及重试。",
+      "evidence": "分别提交一般、退款和上传问题，分类器只执行选中分支，另外两支显示跳过。在放大的手机视口滑动查看分支，适配可回到全图。",
+      "remaining": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。",
+      "implementationGap": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2786,7 +2787,8 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "free-wdk-workflows-sequential-worfklow",
@@ -2809,12 +2811,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Event brief",
-          "A neighborhood seed exchange at the library courtyard",
-          "Include a registration instruction in the first draft",
-          "on",
-          "Run workflow",
-          "Revise the notice Add an action and rerun the check. Waiting"
+          "Revise the notice Add an action and rerun the check. Waiting",
+          "Accept input Record the request for this run. Waiting",
+          "Draft notice Write the first notice from the brief. Waiting",
+          "Inspect notice Check the content and call to action. Waiting",
+          "Quality gate Route to handoff or revision. Waiting",
+          "Handoff Present the final result. Waiting"
         ],
         "visibleHeadings": [
           "Draft, check, publish",
@@ -2827,11 +2829,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "双方都有线性主链和可选修订，本站另有输入及操作区；初始选中和节点命名依原创工作流设置。",
+      "visualDifference": "主链上方独立呈现修订回路，可平移缩放检查走向。本站保留文字状态与节点检查，公开参考的工具更小、画布更宽。",
       "notesFile": "visual/free-workflows.md",
-      "evidence": "主链由多张横向连接的步骤卡组成，上方还有附属节点。 横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。",
-      "remaining": "接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
-      "implementationGap": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
+      "evidence": "运行两种初始输入，分别验证略过修订及进入修订后回到检查。在运行中停止并重新开始，锁定画布时仍可操作表单。",
+      "remaining": "接入 DevKit 持久阶段输出和模型，验证运行中断后的恢复与重放。",
+      "implementationGap": "接入 DevKit 持久阶段输出和模型，验证运行中断后的恢复与重放。",
       "hostRequirements": [
         "OPENAI_API_KEY"
       ],
@@ -2842,7 +2844,8 @@
         "surfaceAtBaseline": "licensed-source-guide",
         "handoff": "EARLY-BLOCKS.md",
         "interactivePreviewCommit": "30abcf8"
-      }
+      },
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "ai-elements-plan",
@@ -11675,7 +11678,10 @@
         "visibleControls": [
           "Diagram",
           "Source",
-          "Download Mermaid source"
+          "Download Mermaid source",
+          "Download SVG",
+          "From source Top to bottom Left to right",
+          "Fit width 100% 125% 150%"
         ],
         "visibleHeadings": [
           "Flow diagram"
@@ -11687,11 +11693,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站现在将复用的节点连为有方向的 SVG 图。参考默认展示纵向、多层分支，本站默认展示横排的四节点流程；复杂 Mermaid 布局仍待核验。",
+      "visualDifference": "本站已展示纵向层次与双分支，和公开图的节点分型一致。复杂图的连线绕行和不同节点间距仍有差异。",
       "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Diagram and source views with linked nodes. Edit a flowchart edge, verify its directional connector and shared node, and download Mermaid source.",
-      "remaining": "补充完整 Mermaid 语法、图形布局和 SVG 导出。",
-      "implementationGap": "补充完整 Mermaid 语法、图形布局和 SVG 导出。"
+      "evidence": "载入含菱形判断、带标签分支和汇合的纵向图，切换布局与缩放；在源代码中加入环或非法语法，再解析下载的独立 SVG。",
+      "remaining": "仅支持 Mermaid 流程图语法子集。子图、任意样式、其他图类和密集图的避障连线待补。",
+      "implementationGap": "仅支持 Mermaid 流程图语法子集。子图、任意样式、其他图类和密集图的避障连线待补。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "agent-map-artifact",
@@ -11716,13 +11723,14 @@
         "visibleControls": [
           "Map",
           "Source",
+          "Export coordinates",
           "1",
           "2",
-          "3",
-          "Export coordinates"
+          "3"
         ],
         "visibleHeadings": [
-          "Courtyard route map"
+          "Courtyard route map",
+          "Map layers"
         ],
         "mobileViewport": {
           "width": 390,
@@ -11731,11 +11739,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图包含街道底图和覆盖区域，本站以原创简图上的线路和编号路点表示位置。",
+      "visualDifference": "公开图在街道地图上叠加区域和线路，本站已具有可操作的相同信息层级，底图是自绘的局部场地而非真实地理街区。",
       "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Route map with a source view. Select a marker, inspect its note and export coordinates.",
-      "remaining": "接入地图瓦片、地理编码和实际路线规划。",
-      "implementationGap": "接入地图瓦片、地理编码和实际路线规划。"
+      "evidence": "独立切换原创场地底图、两个出入区域和步行路线，用拖动或键盘平移、缩放和重置。选择路点后让其居中，修改坐标，校验输入边界与导出的点位。",
+      "remaining": "本地二维坐标系仍需接入地理瓦片、地理编码及真实线路规划，区域多边形尚不能编辑。",
+      "implementationGap": "本地二维坐标系仍需接入地理瓦片、地理编码及真实线路规划，区域多边形尚不能编辑。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "agent-canvas-draw-artifact",
@@ -12465,8 +12474,8 @@
           "Approved",
           "Escalated",
           "Failed",
-          "Order form Receive request Order FW-118 Waiting",
-          "Condition Inspect edition 120 of 480 sheets Waiting",
+          "Order form Receive request FW-118 · 120 sheets Waiting",
+          "Condition Inspect edition 480 sheets available Waiting",
           "Action Reserve paper Paper ledger Waiting"
         ],
         "visibleHeadings": [
@@ -12479,11 +12488,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站现将可选择的决定与行动分支绘成连线图。公开默认展示费用、时长和退款结果，本站展示原创的印刷检查情境。",
+      "visualDifference": "公开图直接显示动作参数和耗时；本站有相应的条件、输入值和本地执行结果，围绕自有印刷订单场景展开。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "Connected decision and action nodes with selectable outcomes. Inspect a branch and replay its decision and resulting action.",
-      "remaining": "补充嵌套条件，并由运行时投递执行事件。",
-      "implementationGap": "补充嵌套条件，并由运行时投递执行事件。"
+      "evidence": "调整样例的订单数量、库存、是否需要签核及分支去向，运行成功、转交与失败场景；在节点中查看运行结果，刷新后仍能读取最近一次完成记录。",
+      "remaining": "条件和动作局限于订单 schema；外部工作流事件及通用条件编辑仍需接入。",
+      "implementationGap": "条件和动作局限于订单 schema；外部工作流事件及通用条件编辑仍需接入。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "workflow-canvas",
@@ -12509,8 +12519,8 @@
           "Approved",
           "Escalated",
           "Failed",
-          "Order form Receive request Order FW-118 Waiting",
-          "Condition Inspect edition 120 of 480 sheets Waiting",
+          "Order form Receive request FW-118 · 120 sheets Waiting",
+          "Condition Inspect edition 480 sheets available Waiting",
           "Action Reserve paper Paper ledger Waiting"
         ],
         "visibleHeadings": [
@@ -12523,11 +12533,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站现有分叉的节点和可缩放画布。公开展示更宽的连续阶段，本站默认选择具体步骤并在图下提供详情。",
+      "visualDifference": "本站在连续阶段、明确分支和汇合结果方面更接近公开工作区；节点类型、允许的线路和操作数量仍由示例限制。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "A horizontal connected sequence and compact execution controls. Add workflow steps, inspect nodes and run a local trace.",
-      "remaining": "支持自由连线、平移及可持久化的图执行。",
-      "implementationGap": "支持自由连线、平移及可持久化的图执行。"
+      "evidence": "拖动节点或使用方向键移动，修改两个分支的去向，增添复核节点，缩放和平移后运行至结果节点。刷新后核对布局、规则和最近完成的运行。",
+      "remaining": "仅支持两个有类型的分支端口、三种动作和最多八个附加复核。自由拓扑、服务端持久调度和多人协作待接入。",
+      "implementationGap": "仅支持两个有类型的分支端口、三种动作和最多八个附加复核。自由拓扑、服务端持久调度和多人协作待接入。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "step-picker",
@@ -16479,16 +16490,15 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
+          "Download PDF",
           "Previous page",
           "Next page",
-          "Zoom 75% 100% 125%",
-          "75% 100% 125%",
-          "Download PDF",
-          "Find in document"
+          "75% 100% 125% 150%",
+          "Page 1",
+          "Page 2"
         ],
         "visibleHeadings": [
-          "Field station PDF",
-          "Autumn access survey"
+          "Field station PDF"
         ],
         "mobileViewport": {
           "width": 390,
@@ -16497,11 +16507,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图有可视页面缩略图和带网格的 PDF 页面，本站侧栏用页号与文字说明，正文采用本站排版。",
+      "visualDifference": "公开图侧栏和主体均展示实际页面，本站也能看见同一文档的页面与缩略图。文档图文、页宽、工具栏密度仍不同。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Paged document with navigation and highlighted source text. Fieldwork pages, finds and highlights sample paragraphs, changes zoom and downloads the original three-page PDF.",
-      "remaining": "支持任意 PDF 的解析、批注与 OCR。",
-      "implementationGap": "支持任意 PDF 的解析、批注与 OCR。"
+      "evidence": "使用 PDF.js 读取三页本站 PDF 并生成页面与缩略图，用键盘和页签翻页，搜索后选中命中页，检查页内高亮。缩放到 125%，下载并重新打开文件。",
+      "remaining": "可读文本搜索限前 80 页；当前支持 12 MB 以内本地 PDF，扫描件 OCR、可保存批注及大文档索引待补。",
+      "implementationGap": "可读文本搜索限前 80 页；当前支持 12 MB 以内本地 PDF，扫描件 OCR、可保存批注及大文档索引待补。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "read-aloud",
@@ -16568,12 +16579,12 @@
       "localCapture": {
         "status": "rendered-in-chromium",
         "visibleControls": [
-          "Find an entity",
           "Nearby entities",
           "North trail",
           "Radio kits",
           "Field station",
-          "Survey crew"
+          "Survey crew",
+          "Boathouse"
         ],
         "visibleHeadings": [
           "Fieldwork knowledge graph",
@@ -16586,11 +16597,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图展示较密的彩色节点群及类别图例，本站默认使用较小的节点集与侧边详情。",
+      "visualDifference": "原先五个同色节点已扩展为分类着色并相互连接的网络，公开图仍有较密的实体、不同的位置与信息栏比例。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Entity graph with search, zoom, vicinity filter and detail card. Fieldwork applies those controls to original connected fixtures.",
-      "remaining": "接入图谱生成、布局持久化与外部来源。",
-      "implementationGap": "接入图谱生成、布局持久化与外部来源。"
+      "evidence": "检查 14 个本地实体形成的网络；方向键按空间移动焦点，回车打开实体，按类型及相邻关系过滤，再缩放、居中并打开关联笔记。",
+      "remaining": "接入实体与关系摄取、外部资料连接器和可保存的布局。",
+      "implementationGap": "接入实体与关系摄取、外部资料连接器和可保存的布局。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "line-items",
@@ -16851,11 +16863,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图用真实街道和地点图片标注行程，本站以原创示意线路、编号路点和纯文字时间表代替。",
+      "visualDifference": "本站以原创 Canvas 地形、行程卡和高亮路段取代简单编号示意。公开图是密集街道和地点照片，本站以稀疏步道和路点为主。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Day choices, map pins and a stop list. Fieldwork selects an original schematic route or stop, zooms and exports the itinerary.",
-      "remaining": "接入地图瓦片、地理编码及真实路线规划。",
-      "implementationGap": "接入地图瓦片、地理编码及真实路线规划。"
+      "evidence": "切换日期和地图路点，读取停靠时间、路面和分段公里数；键盘平移后重新居中。下载文字行程并解析含路线及路点的 GeoJSON。",
+      "remaining": "示例路线和距离基于自有坐标；实时地图瓦片、地理编码及真实导航待接入。",
+      "implementationGap": "示例路线和距离基于自有坐标；实时地图瓦片、地理编码及真实导航待接入。",
+      "comparisonNotes": "visual/maps-graphs-workspaces.md"
     },
     {
       "localId": "claude-recipe-tool",

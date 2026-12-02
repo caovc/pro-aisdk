@@ -22,3 +22,11 @@ CHROMIUM_PATH=/usr/bin/chromium node scripts/capture-previews.mjs http://127.0.0
 ```
 
 并排图显示公开目录的默认画面。要验证状态转换，可在本站详情打开 Compare 中的原站详情地址，再操作本地示例。记录能复核的具体状态和仍待补齐的差异。目录图中未展示的状态需要另外取得可观察证据。
+
+## 重新生成最早的 51 个 Blocks 对照
+
+分别构建提交 `3179609` 和当前版本，各启动一个本地静态预览。以下示例使用两个不同的端口。脚本根据历史清单逐项从两个站点截图，写入 51 页 PDF 与精选对照图。PDF 中的链接可打开在线演示、公开参考及接手清单。
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium node scripts/capture-history.mjs http://127.0.0.1:4173/pro-aisdk/ http://127.0.0.1:4174/pro-aisdk/
+```

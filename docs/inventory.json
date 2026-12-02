@@ -523,12 +523,12 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。 向量检索、基于证据的合成回答、跨对话上下文与持久存储。",
+      "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "retrieval-notebook": {
-          "observed": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
-          "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。"
+          "observed": "提交问题后按段落检索；点击任一编号引文会打开相应资料并高亮原文段落。继续追问可沿用上轮来源，在同一标签刷新后可重访记录。",
+          "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。"
         }
       }
     },
@@ -1448,7 +1448,7 @@
         "agent-mermaid-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充完整 Mermaid 语法、图形布局和 SVG 导出。"
+      "remaining": "仅支持 Mermaid 流程图语法子集。子图、任意样式、其他图类和密集图的避障连线待补。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-map-artifact",
@@ -1460,7 +1460,7 @@
         "agent-map-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "接入地图瓦片、地理编码和实际路线规划。"
+      "remaining": "本地二维坐标系仍需接入地理瓦片、地理编码及真实线路规划，区域多边形尚不能编辑。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-canvas-draw-artifact",
@@ -1621,7 +1621,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "具备本地文本索引；待实现不同文件格式、索引持久化及入库错误管理。",
+      "remaining": "本地文本可以限制到指定代理的资料范围。后台文件摄取、多格式解析、持久索引及入库错误恢复待接入。",
       "section": "Tools & Utilities"
     },
     {
@@ -1646,12 +1646,12 @@
         "retrieval-notebook",
         "knowledge-workbench"
       ],
-      "remaining": "支持本地关键词检索及引文；缺少持久化向量检索与模型基于上下文回答。",
+      "remaining": "两个入口都有浏览器内的文档检索与引文。共享持久化向量检索、真实模型基于上下文回答及权限隔离仍需服务端接入。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "retrieval-notebook": {
-          "observed": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
-          "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。"
+          "observed": "提交问题后按段落检索；点击任一编号引文会打开相应资料并高亮原文段落。继续追问可沿用上轮来源，在同一标签刷新后可重访记录。",
+          "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。"
         }
       }
     },
@@ -1966,7 +1966,13 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "横向节点图保留单独的评估和改进分支，选择语言和样句后可见第一次与修订后两次检查结果。接入 Workflow DevKit、远端模型和持久化重试，核验跨进程恢复。"
+      "remaining": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。",
+      "earlyBlockChecks": {
+        "free-wdk-workflows-evaluator-workflow": {
+          "observed": "切换语言并执行两次样句，分别验证直接通过和返回优化再评分。可缩放至 200%、拖动或键盘平移、一次适配整图，锁定后仍可运行流程。",
+          "remaining": "确定性术语评分仍需接入真实模型，部署 Workflow DevKit 并验证重试及跨进程恢复。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-orchestrator-worfklow",
@@ -1979,7 +1985,13 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "宽画布上从协调节点分派到三个工作节点再汇总。编辑新增、更新或归档指令后可检查实际采用的分支。部署真实协调器和幂等子任务；与评估器同装前核对两个 MIT 包的目标文件冲突。"
+      "remaining": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。",
+      "earlyBlockChecks": {
+        "free-wdk-workflows-orchestrator-worfklow": {
+          "observed": "为协调器输入不同增改删任务并查看派发、各工作节点输出和合并结果，未分类行等待澄清；用鼠标和手机触控平移，适配后能看到全部节点。",
+          "remaining": "接入持久化协调器、可重试的幂等子任务，并核对其 MIT 包与评估器写入相同目标文件的问题。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-parallel-worfklow",
@@ -1992,7 +2004,13 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "多个检查节点在同一输入后并行运行，显示各自的证据，然后汇合为一次结果。验证 DevKit 真实并发、分支超时、失败隔离和可恢复聚合。"
+      "remaining": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。",
+      "earlyBlockChecks": {
+        "free-wdk-workflows-parallel-worfklow": {
+          "observed": "编辑样例代码，同时启动三项本地检查，逐项打开节点输出并在结果处核对汇总。放大后可拖动图，锁定可阻止节点获取焦点。",
+          "remaining": "以 DevKit 及真实模型验证并发、分支超时、失败隔离和恢复聚合。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-routing-worfklow",
@@ -2005,7 +2023,13 @@
       ],
       "section": "Workflows",
       "license": "MIT",
-      "remaining": "分类后只运行选中的处理分支，其他节点显示跳过，图上可查看各节点记录。接入模型分类和真实处理器，覆盖误分、无匹配以及重试。"
+      "remaining": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。",
+      "earlyBlockChecks": {
+        "free-wdk-workflows-routing-worfklow": {
+          "observed": "分别提交一般、退款和上传问题，分类器只执行选中分支，另外两支显示跳过。在放大的手机视口滑动查看分支，适配可回到全图。",
+          "remaining": "接入模型分类、真实处理器与服务端重试，验证无法分类、错分和升级处理。"
+        }
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-sequential-worfklow",
@@ -2018,13 +2042,17 @@
         "dispatch-room",
         "free-wdk-workflows-sequential-worfklow"
       ],
-      "remaining": "横向主链带条件修订节点，开启缺少细节的场景后可看见重新检查；进行中的本地运行可停止。接入 DevKit 的持久阶段输出、真实模型及故障后的继续执行。",
+      "remaining": "本地工作流可逐步执行并检查分支。三种演示仍需接入持久化 DevKit 执行、真实模型及故障后恢复。",
       "section": "Workflows",
       "license": "MIT",
       "earlyBlockChecks": {
         "workflow-run": {
           "observed": "增加可横向滚动的工作流图、可见的条件修订分支、缩放和阶段检查。保留开始、取消、重跑和交接总结。勾选缺少细节，运行并查看质量门和修订输出，再重跑并取消。",
           "remaining": "基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。"
+        },
+        "free-wdk-workflows-sequential-worfklow": {
+          "observed": "运行两种初始输入，分别验证略过修订及进入修订后回到检查。在运行中停止并重新开始，锁定画布时仍可操作表单。",
+          "remaining": "接入 DevKit 持久阶段输出和模型，验证运行中断后的恢复与重放。"
         }
       }
     },
@@ -2244,7 +2272,7 @@
         "pdf-viewer"
       ],
       "section": "Answers",
-      "remaining": "支持任意 PDF 的解析、批注与 OCR。"
+      "remaining": "可读文本搜索限前 80 页；当前支持 12 MB 以内本地 PDF，扫描件 OCR、可保存批注及大文档索引待补。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/follow-up-suggestions",
@@ -2316,7 +2344,7 @@
         "knowledge-graph"
       ],
       "section": "Answers",
-      "remaining": "接入图谱生成、布局持久化与外部来源。"
+      "remaining": "接入实体与关系摄取、外部资料连接器和可保存的布局。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/report-output",
@@ -2395,11 +2423,11 @@
         "retrieval-notebook"
       ],
       "section": "Answers",
-      "remaining": "可展开样本来源；待补真实文档的段落定位、格式和不存在来源时的处理。",
+      "remaining": "本地示例能按段落定位和高亮。仍需支持外部文档格式、权限检查及缺失来源的恢复。",
       "earlyBlockChecks": {
         "retrieval-notebook": {
-          "observed": "来源入口折叠于回答顶部，正文引用可直接展开并选中证据，建议查询和输入区独立。可重访之前的问题。依次打开编号引用、提交建议问题，再展开“Earlier questions”。",
-          "remaining": "向量检索、基于证据的合成回答、跨对话上下文与持久存储。"
+          "observed": "提交问题后按段落检索；点击任一编号引文会打开相应资料并高亮原文段落。继续追问可沿用上轮来源，在同一标签刷新后可重访记录。",
+          "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。"
         }
       }
     },
@@ -2438,11 +2466,11 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "可查看父子分支、位置及前后导航并从选中回复创建新分支。流式分支生成、与真实会话绑定和持久化待实现。",
+      "remaining": "本地可按父消息及回复版本分叉，当前标签页刷新后恢复。两个演示仍需接入真实模型流式生成、账户级存储及跨设备同步。",
       "earlyBlockChecks": {
         "branch-history": {
-          "observed": "回复与展开的编号版本树并列。保留前后导航、从当前回复派生子分支，增加回到父回复和为当前层生成并列回复。打开第二条回复，创建子分支，回到父级后重新生成，再从树上检查子分支。",
-          "remaining": "多条用户消息的分支绑定、真实流式生成及持久化。"
+          "observed": "在当前回复下创建追问，换到另一版回复时只显示该版本的后代；通过树浮层重新选择父回答，按 Escape 关闭，刷新后仍能恢复本标签页中的分支。",
+          "remaining": "补充真实模型流式生成、账户级持久化和跨设备同步。"
         }
       }
     },
@@ -2831,7 +2859,7 @@
         "workflow-step"
       ],
       "section": "Configuration",
-      "remaining": "补充嵌套条件，并由运行时投递执行事件。"
+      "remaining": "条件和动作局限于订单 schema；外部工作流事件及通用条件编辑仍需接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-canvas",
@@ -2843,7 +2871,7 @@
         "workflow-canvas"
       ],
       "section": "Configuration",
-      "remaining": "支持自由连线、平移及可持久化的图执行。"
+      "remaining": "仅支持两个有类型的分支端口、三种动作和最多八个附加复核。自由拓扑、服务端持久调度和多人协作待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-picker",
@@ -3626,7 +3654,7 @@
         "claude-map-itinerary-tool"
       ],
       "section": "Results",
-      "remaining": "接入地图瓦片、地理编码及真实路线规划。"
+      "remaining": "示例路线和距离基于自有坐标；实时地图瓦片、地理编码及真实导航待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-recipe-tool",
@@ -4896,7 +4924,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "浏览器内文本导入及检索；尚缺向量数据库、代理发布和跨会话服务管理。"
+      "remaining": "接入后台资料摄取、向量索引、实际模型、服务端授权与部署。"
     },
     {
       "url": "https://www.aisdkagents.com/templates/better-auth-postgres",
@@ -4907,7 +4935,7 @@
       "localIds": [
         "team-chat"
       ],
-      "remaining": "浏览器工作区与对话历史；尚缺认证、跨用户权限隔离、PostgreSQL 和订阅集成。"
+      "remaining": "模板可编辑、复制和导出当前回复的产物，并在本机保存。真实身份认证、租户服务端授权、PostgreSQL、订阅及跨设备同步仍待接入。"
     }
   ]
 }
