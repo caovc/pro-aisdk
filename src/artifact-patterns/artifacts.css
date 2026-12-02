@@ -34,8 +34,9 @@
 .fwt-code { margin: 0; padding: .58rem; max-width: 100%; min-width: 0; overflow: auto; border-radius: .4rem; background: #27233a; color: #f8f5ff; font: .82rem/1.45 var(--mono); white-space: pre-wrap; }
 .fwt-code small { display: inline-block; min-width: 2rem; color: #ccc5de; }
 .fwt-diagram-scroll { overflow: auto; min-width: 0; max-height: min(66vh, 35rem); border: 1px solid var(--line); border-radius: .45rem; background: #fcfbff; }
-.fwt-diagram-scroll > div { margin-inline: auto; }
-.fwt-diagram-map { display: block; width: 100%; height: auto; }
+.fwt-diagram-engine { position: absolute; width: 1024px; height: 768px; left: 0; top: 0; visibility: hidden; pointer-events: none; border: 0; clip-path: inset(100%); max-width: 100%; }
+.fwt-diagram-image { display: block; max-width: none; height: auto; margin-inline: auto; }
+.fwt-diagram-scroll > p { padding: .6rem; }
 .fwt-diagram-options small { margin-inline-start: auto; color: var(--muted); }
 .fwt-actions button.fwt-export { margin-inline-start: auto; }
 .fwt-drawing, .fwt-raster { width: 100%; display: block; max-width: 100%; border: 1px solid var(--line); border-radius: .4rem; }
@@ -77,3 +78,8 @@ details.fwt-email-output > form { margin-top: .6rem; }
 .fwt-email-body p { font-size: .9rem; line-height: 1.5; }
 .fwt-email-action { width: fit-content; padding: .38rem .62rem; border-radius: .3rem; background: var(--accent-soft); color: var(--accent); font-size: .82rem; }
 .fwt-email-body .fwt-email-signoff { color: var(--muted); }
+.fwt-content .fwt-map-vertex { position: absolute; z-index: 2; display: grid; place-items: center; padding: 0; min-width: 1.45rem; min-height: 1.45rem; border: 2px solid #4b258e; border-radius: .25rem; background: white; color: #42216f; font: 650 .78rem system-ui,sans-serif; transform: translate(-50%,-50%); touch-action: none; cursor: move; }
+.fwt-content .fwt-map-vertex[aria-pressed=true] { background: #4b258e; color: white; }
+.fwt-area-coordinates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+.fwt-area-editor p { font-size: .82rem; }
+.fwt-area-editor details form { padding-block: .5rem; }

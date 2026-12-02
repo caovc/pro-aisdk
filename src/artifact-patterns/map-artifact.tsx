@@ -1,15 +1,12 @@
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
 import { saveFile } from './files'
+import { AreaEditor, persistAreas, readAreas, type Area, type Vertex } from './map-areas'
 import { Artifact } from './surface'
 
 const mapSeed = [
   { name: 'Library entrance', x: 20, y: 70, note: 'Main check-in point' },
   { name: 'Sorting table', x: 47, y: 41, note: 'Label and sort packets' },
   { name: 'Tool station', x: 79, y: 62, note: 'Shared gloves and trays' },
-]
-const areas = [
-  { name: 'Garden exchange', points: '31,24 57,27 59,51 31,52', label: [34, 32] },
-  { name: 'Workshop yard', points: '65,49 87,44 91,70 65,76', label: [69, 68] },
 ]
 const blocks = [
   [5, 8, 3, 4], [23, 7, 6, 3], [60, 5, 4, 3], [83, 11, 3, 4],
@@ -63,6 +60,12 @@ export function MapArtifact() {
   const [source, setSource] = useState(JSON.stringify(mapSeed, null, 2))
   const [points, setPoints] = useState(mapSeed)
   const [selected, setSelected] = useState(0)
+  const [areas, setAreas] = useState(readAreas)
+  const [draft, setDraft] = useState<Area[] | null>(null)
+  const [activeArea, setActiveArea] = useState(0)
+  const [vertex, setVertex] = useState(0)
+  const vertexDrag = useRef<{ pointer: number; vertex: number } | null>(null)
+  const map = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState<'Map' | 'Source'>('Map')
   const [error, setError] = useState('')
   const [view, setView] = useState(fullView)
@@ -86,6 +89,14 @@ export function MapArtifact() {
     } catch (error) {
       setError(error instanceof SyntaxError ? 'Enter valid JSON.' : error instanceof Error ? error.message : 'Check the point data.')
     }
+  }
+  function moveVertex(event: PointerEvent<HTMLButtonElement>) {
+    if (vertexDrag.current?.pointer !== event.pointerId || !draft || !map.current) return
+    const rect = map.current.getBoundingClientRect()
+    const coordinate = (n: number) => Math.max(0, Math.min(100, Number(n.toFixed(2))))
+    const point: Vertex = [coordinate(left + (event.clientX - rect.left) / rect.width * size), coordinate(top + (event.clientY - rect.top) / rect.height * size)]
+    const index = vertexDrag.current.vertex
+    setDraft(draft.map((area, i) => i === activeArea ? { ...area, vertices: area.vertices.map((v, j) => j === index ? point : v) } : area))
   }
   function changeZoom(direction: number) {
     setView(current => constrain({ ...current, zoomIndex: Math.max(0, Math.min(zoomSteps.length - 1, current.zoomIndex + direction)) }))
@@ -120,7 +131,7 @@ export function MapArtifact() {
       <button type="submit" className="fwt-primary">Apply points</button>
     </form> : <>
       <div className="fwt-map-shell">
-        <div className="fwt-map" data-pannable={view.zoomIndex > 0} tabIndex={0} role="region" aria-label="Courtyard map" aria-describedby={helpId}
+        <div ref={map} className="fwt-map" data-pannable={view.zoomIndex > 0} tabIndex={0} role="region" aria-label="Courtyard map" aria-describedby={helpId}
           onKeyDown={mapKeys}
           onPointerDown={event => {
             if (view.zoomIndex === 0 || !event.isPrimary || event.button !== 0 || (event.target as HTMLElement).closest('button')) return
@@ -131,12 +142,22 @@ export function MapArtifact() {
           onLostPointerCapture={() => { drag.current = null }} >
           <svg viewBox={`${left} ${top} ${size} ${size}`} preserveAspectRatio="none" aria-hidden="true">
             {layers['Site plan'] ? <SitePlan /> : null}
-            {layers['Access areas'] ? <g data-map-layer="Access areas">{areas.map(area => <g key={area.name}>
-              <polygon points={area.points} fill="#8caadb" fillOpacity=".35" stroke="#5679aa" strokeWidth=".5" />
-              <text x={area.label[0]} y={area.label[1]} fill="#244c75" fontFamily="system-ui,sans-serif" fontSize="2.15">{area.name}</text>
+            {layers['Access areas'] ? <g data-map-layer="Access areas">{(draft ?? areas).map((area, i) => <g key={i}>
+              <polygon points={area.vertices.map(v => v.join(',')).join(' ')} fill="#6698eb" fillOpacity=".34" stroke={draft && activeArea === i ? '#4b258e' : '#507bc3'} strokeWidth=".42" />
+              <text x={area.vertices.reduce((sum, v) => sum + v[0], 0) / area.vertices.length} y={area.vertices.reduce((sum, v) => sum + v[1], 0) / area.vertices.length} textAnchor="middle" fill="#263c53" fontFamily="system-ui,sans-serif" fontSize="2.05">{area.name}</text>
             </g>)}</g> : null}
-            {layers['Walking route'] ? <polyline data-map-layer="Walking route" points={points.map(point => `${point.x},${point.y}`).join(' ')} fill="none" stroke="#6949ac" strokeWidth="2.8" vectorEffect="non-scaling-stroke" strokeDasharray="7 4" strokeLinejoin="round" /> : null}
+            {layers['Walking route'] ? <polyline data-map-layer="Walking route" points={points.map(point => `${point.x},${point.y}`).join(' ')} fill="none" stroke="#6949ac" strokeWidth="2.8" vectorEffect="non-scaling-stroke" strokeLinejoin="round" /> : null}
           </svg>
+          {draft?.[activeArea]?.vertices.map(([x, y], i) => {
+            const px = (x - left) * zoom, py = (y - top) * zoom
+            if (px < 0 || px > 100 || py < 0 || py > 100) return null
+            return <button key={i} type="button" className="fwt-map-vertex" aria-label={`Edit vertex ${i + 1}`} aria-pressed={i === vertex}
+              style={{ left: `clamp(10px, ${px}%, calc(100% - 10px))`, top: `clamp(10px, ${py}%, calc(100% - 10px))` }}
+              onClick={() => setVertex(i)} onPointerDown={event => {
+                if (!event.isPrimary || event.button !== 0) return
+                setVertex(i); vertexDrag.current = { pointer: event.pointerId, vertex: i }; event.currentTarget.setPointerCapture(event.pointerId)
+              }} onPointerMove={moveVertex} onLostPointerCapture={() => { vertexDrag.current = null }}>{i + 1}</button>
+          })}
           {points.map((point, index) => {
             const x = (point.x - left) * zoom
             const y = (point.y - top) * zoom
@@ -157,9 +178,12 @@ export function MapArtifact() {
       <fieldset className="fwt-map-layers">
         <legend>Map layers</legend>
         {(Object.keys(layers) as (keyof typeof layers)[]).map(layer => <label key={layer} className="fwt-check">
-          <input type="checkbox" checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer}
+          <input type="checkbox" disabled={draft !== null && layer === 'Access areas'} checked={layers[layer]} onChange={event => setLayers({ ...layers, [layer]: event.target.checked })} />{layer}
         </label>)}
       </fieldset>
+      {draft ? <AreaEditor areas={draft} active={activeArea} select={setActiveArea} vertex={vertex} selectVertex={setVertex} update={setDraft}
+        save={() => { setAreas(draft); persistAreas(draft); setDraft(null) }} cancel={() => setDraft(null)} />
+        : <button type="button" onClick={() => { setDraft(areas); setActiveArea(0); setVertex(0); setLayers({ ...layers, 'Access areas': true }) }}>Edit access areas</button>}
       <div className="fwt-box fwt-map-stops">
         <div className="fwt-actions" role="group" aria-label="Route stops">
           {points.map((point, index) => <button key={index} type="button" aria-label={`Center on ${point.name}`} aria-pressed={index === selected} onClick={() => {
