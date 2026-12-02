@@ -1,3 +1,5 @@
+import { EvidenceSearch } from './evidence-search'
+import { assessClaim, evidenceBook, factSheet, relevantFacts, type Fact } from './evidence'
 import { MerchantStatement, VendorQuery } from './finance-demos'
 import { NativeSelect } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
@@ -182,16 +184,20 @@ function answerJSON(answer: string, confidence: number, source: string) {
 
 export function OutputVerifier() {
   const [question, setQuestion] = useState<string>(verifierSamples[0].question)
-  const [json, setJson] = useState(answerJSON(verifierSamples[0].answer, 0.9, 'R3'))
+  const [json, setJson] = useState(answerJSON(verifierSamples[0].answer, 0.97, 'R1'))
   const [allowed, setAllowed] = useState('R1, R2')
   const [retried, setRetried] = useState(false)
+  const [sourceText,setSourceText] = useState(factSheet)
+  let facts: Fact[] = [], sourceError = ''
+  try { facts = evidenceBook(sourceText) } catch(error) { sourceError = error instanceof Error ? error.message : 'Invalid reference library.' }
   const catalog = allowed.split(',').map((source) => source.trim()).filter(Boolean)
   const issues = verifyOutput(json, catalog)
   const checked = issues.length ? undefined : JSON.parse(json) as { answer: string; confidence: number; sources: string[] }
-  const sample = verifierSamples.find((item) => item.question === question.trim())
+  const sample = relevantFacts(question,facts.filter(f => catalog.includes(f.id))).find(item => item.coverage >= .75)?.fact
+  const supported = checked && assessClaim(question,checked.answer,checked.sources,facts)
   const confidence = checked?.confidence
-  const display = confidence !== undefined && confidence >= 0.9
-  const canRetry = !!sample && catalog.includes(sample.source) && !display && !retried
+  const display = !!supported && confidence !== undefined && confidence >= 0.9
+  const canRetry = !!sample && !display && !retried
   const selectSample = (preset: typeof verifierSamples[number], valid: boolean) => {
     setQuestion(preset.question)
     setJson(answerJSON(preset.answer, valid ? 0.96 : 0.9, valid ? preset.source : 'R3'))
@@ -210,6 +216,8 @@ export function OutputVerifier() {
         <summary>Edit response JSON and source IDs</summary>
         <div>
           <label>Available source IDs<Input value={allowed} onChange={(event) => { setAllowed(event.currentTarget.value); setRetried(false) }} /></label>
+          <label>Reference library CSV<Textarea aria-label="Reference library CSV" rows={4} value={sourceText} onChange={event => {setSourceText(event.target.value);setRetried(false)}}/></label>
+          {sourceError && <p role="alert">{sourceError}</p>}
           <label>Assistant response JSON<Textarea className="decision-json" rows={6} value={json} onChange={(event) => { setJson(event.currentTarget.value); setRetried(false) }} /></label>
         </div>
       </details>
@@ -221,12 +229,14 @@ export function OutputVerifier() {
         <div><strong>Declared confidence</strong><small>{Math.round(confidence * 100)}% · need 90%</small></div>
         <meter min={0} max={1} low={0.9} high={1} optimum={1} value={confidence} aria-label="Declared confidence" />
       </div> : null}
+      {checked && !supported && <p role="status">The cited text does not support this answer to the question.</p>}
+      {supported && display && <details className="decision-details"><summary>Check supporting passage</summary><blockquote>{supported.answer}<cite>{supported.id} · {supported.question}</cite></blockquote></details>}
       {issues.length ? <ul className="decision-issues">{issues.map((issue) => <li key={issue}>{issue}</li>)}</ul> : null}
       {canRetry && sample ? <Button variant="outline" type="button" className="decision-primary" onClick={() => {
-        setJson(answerJSON(sample.answer, 0.96, sample.source))
+        setJson(answerJSON(sample.answer, 0.96, sample.id))
         setRetried(true)
       }}>Try source-backed draft</Button> : null}
-      <small>Checks output structure, source IDs and the confidence declared in the response.</small>
+      <small>A displayed answer must pass the confidence gate and match a relevant passage from its cited sources.</small>
     </Panel>
   </Sheet>
 }
@@ -237,7 +247,7 @@ const traceSamples = [
   { name: 'Exhausted budget', task: 'Find the off-site archive schedule', calls: ['catalog.search archive', 'document.read desk-hours', 'document.read volunteer-guide', 'document.read loan-rules', 'document.read visitor-hours', 'record.answer Call the archive manager for its schedule.'] },
 ] as const
 
-export function LoopBreaker() {
+function TraceEditor() {
   const [sample, setSample] = useState(0)
   const [log, setLog] = useState('catalog.search hours\ndocument.read visitor-hours')
   const [next, setNext] = useState('catalog.search hours')
@@ -262,7 +272,7 @@ export function LoopBreaker() {
     setNext(fixture[trace.length] ?? fixture[0])
   }
 
-  return <Sheet>
+  return <>
     <Panel title="Run trace">
       <p className="decision-context">{traceSamples[sample].task}</p>
       <div className="decision-actions" role="group" aria-label="Trace examples">
@@ -297,7 +307,7 @@ export function LoopBreaker() {
       {result.cycle.length ? <p>Repeated sequence · {result.cycle.join(' → ')}</p> : null}
       {calls.length ? <ol className="decision-trace" aria-label="Executed calls">{calls.map((call, index) => <li key={index}>{call}</li>)}</ol> : null}
     </Panel>
-  </Sheet>
+  </>
 }
 
 const inbox = [
@@ -490,5 +500,16 @@ export function TableQuery() {
     </NativeSelect></header>
     <div hidden={dataset !== 'vendor'} className="decision-dataset"><VendorQuery/></div>
     <div hidden={dataset !== 'stock'} className="decision-dataset"><StockQuery/></div>
+  </Sheet>
+}
+
+export function LoopBreaker() {
+  const [mode,setMode] = useState('evidence')
+  return <Sheet><header className="decision-ledger-head"><div><h3>Evidence loop</h3><p>Check after every lookup whether the available notes answer the task.</p></div>
+    <NativeSelect aria-label="Run mode" value={mode} onChange={e => setMode(e.target.value)}>
+      <option value="evidence">Evidence search</option><option value="trace">Tool trace</option>
+    </NativeSelect></header>
+    <div hidden={mode !== 'evidence'} className="decision-dataset"><EvidenceSearch/></div>
+    <div hidden={mode !== 'trace'} className="decision-dataset"><TraceEditor/></div>
   </Sheet>
 }
