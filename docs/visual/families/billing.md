@@ -1,0 +1,12 @@
+# Checkout, invoice and usage components
+
+Chromium rendered the four public light previews and the corresponding local routes. All four local screens were also inspected at 390px. The application uses its own copy and fixture data. The comparison used public preview images for layout and controls. Authentication and paid checkout states remain outside the observed screens.
+
+| Route | Public visual reference | Local implementation and browser evidence | Remaining gap |
+| --- | --- | --- | --- |
+| `checkout-summary` | Seat stepper, green credit, dashed total separator, promotion at left and blue checkout action at right. [Checkout summary](https://www.aisdkagents.com/ai-components/checkout-summary) | Local estimate places promotion and review on the same row. Reviewed a three-seat estimate, reloaded, downloaded its JSON and checked the 5,612-cent total. | Tax authority, provider-validated coupons and payment instruments. |
+| `upgrade-paywall` | Compact offer over a muted composer, cadence switch, marked benefits, usage bar and blue action. [Upgrade paywall](https://www.aisdkagents.com/ai-components/upgrade-paywall) | Matched the offer controls and blue action. Imported usage drives the usage bar. Draft, plan preview and completed action persisted across reload. | Server-controlled access and hosted checkout. |
+| `invoice-history` | Expandable monthly statements with state, colored proportion bar, model breakdown and download control. [Invoice history](https://www.aisdkagents.com/ai-components/invoice-history) | Used matching row swatches and segments for sample and imported data. Two model rows totaling USD 1.008000 generated a $1.01 monthly statement. Browser verified the PDF text and JSON rows after reconciliation. | Hosted billing feed and official tax invoices. The local import and reconciliation controls extend the public resting view. |
+| `usage-meter` | Scenario pills above a compact usage card, near-limit amber bar, reset date and blue upgrade action. [Usage meter](https://www.aisdkagents.com/ai-components/usage-meter) | Verified sample scenarios and actual monthly token totals imported concurrently from two tabs. The meter reported the plan/credit boundary, outstanding overage and monthly UTC reset. | Provider push events, multi-device persistence and server enforcement. Local imports appear beneath the meter. |
+
+[File formats and test commands](../../../src/billing-ui/README.md)

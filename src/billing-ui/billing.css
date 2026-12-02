@@ -44,7 +44,7 @@
 .bill-ui .bill-invoice-bar b{margin-left:auto}
 .bill-ui .bill-detail{display:grid;gap:.4rem;margin:.6rem .6rem .25rem}
 .bill-ui .bill-composition{display:flex;overflow:hidden;border-radius:5px;height:.4rem;margin:.3rem 0}
-.bill-ui .bill-composition i:nth-child(1){background:#8063bc}.bill-ui .bill-composition i:nth-child(2){background:#6ba29a}.bill-ui .bill-composition i:nth-child(3){background:#d8a16c}
+
 .bill-ui .bill-invoice-line{display:grid;grid-template-columns:1fr auto 4.4rem;gap:.3rem;font-size:.83rem}
 .bill-ui .bill-invoice-line b{text-align:right}
 .bill-ui .bill-detail .bill-row{font-size:.8rem}
@@ -58,3 +58,8 @@
 .bill-ui .bill-meter.is-credit{--bill-color:#96603d}
 .bill-ui .bill-footer{justify-content:center;margin-top:.9rem}
 @container(max-width:340px){.bill-ui .bill-dialog .bill-head{gap:.2rem}.bill-ui .bill-head .bill-switch button{padding:.25rem .45rem}.bill-ui .bill-invoice-line{grid-template-columns:1fr auto 3.6rem}}
+.bill-ui{--bill-accent:#2259df}.bill-ui .bill-card{box-shadow:0 1px 3px #18142509;gap:.65rem}.bill-ui .bill-tally>strong,.bill-ui .bill-meter-value strong{font-weight:600}.bill-ui .bill-meter.is-near{--bill-color:#d8530e}.bill-ui .bill-import{border-top:1px solid var(--bill-line);margin-top:.8rem;padding:.5rem .3rem}.bill-import>div{display:grid;gap:.4rem;margin-top:.5rem}.bill-import input[type=file]{max-width:100%;font-size:.75rem}.bill-sources{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.65rem}.bill-sources .bill-switch{margin:0}.bill-ui .bill-quotes .bill-row{padding-top:.4rem}.bill-ui .bill-ledger-select{margin-bottom:.65rem}.bill-ui .bill-month{display:flex;align-items:center;gap:.4rem}.bill-month select{max-width:8rem}.bill-ui .bill-invoice-line>span{overflow-wrap:anywhere}.bill-ui .bill-primary:hover{background:#1b4bc9}.bill-ui .bill-card>.bill-primary{justify-self:end}
+.bill-ui .bill-checkout-footer{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:.5rem}.bill-ui .bill-checkout-footer details{align-self:center}.bill-ui .bill-checkout-footer details[open]{width:100%}.bill-ui .bill-checkout-footer .bill-primary,.bill-ui .bill-upgrade{border-radius:1.1rem;white-space:nowrap}.bill-ui .bill-upgrade{background:var(--bill-accent);border-color:var(--bill-accent);color:white}.bill-ui .bill-credit{color:#167348}.bill-ui .bill-dialog ul{display:grid;gap:.18rem;padding:0;list-style:none}.bill-ui .bill-dialog li:before{content:'✓';color:var(--bill-accent);font-weight:700;margin-right:.45rem}.bill-ui .bill-invoice-line>span:before{content:'';width:.44rem;height:.44rem;border-radius:.09rem;display:inline-block;background:#307ee5;margin-right:.35rem}.bill-ui .bill-print>div{display:grid;gap:.5rem;margin-top:.5rem}
+
+.bill-ui [data-swatch="0"]{--swatch:#307ee5}.bill-ui [data-swatch="1"]{--swatch:#f47e48}.bill-ui [data-swatch="2"]{--swatch:#24a57a}.bill-ui [data-swatch="3"]{--swatch:#e9ac30}.bill-ui .bill-composition i[data-swatch],.bill-ui .bill-invoice-line[data-swatch]>span:before{background:var(--swatch)}
+.bill-ui .bill-invoice-line[data-swatch]{grid-template-columns:minmax(0,1fr) auto minmax(3.7rem,auto)}.bill-ui .bill-invoice-line b{overflow-wrap:anywhere}
