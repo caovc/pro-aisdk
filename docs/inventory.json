@@ -51,7 +51,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。"
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-openai",
@@ -64,7 +64,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。 目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "earlyBlockChecks": {
         "free-basics-transcribe-openai": {
           "observed": "选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。",
@@ -180,7 +180,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。"
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-fal",
@@ -193,7 +193,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。接入实际 Fal 模型，测试异步作业、取消和无图返回。"
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-grok",
@@ -206,7 +206,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。验证实际 Grok Imagine 生成、服务端限制与错误流程。"
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-google",
@@ -219,7 +219,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。用真实 Google 模型验证图像、排队状态和异常响应。"
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-speech-elevenlabs",
@@ -232,7 +232,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。验证 ElevenLabs 语音授权、自然发音与服务端限额。"
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-transcribe-elevenlabs",
@@ -245,7 +245,7 @@
       ],
       "section": "Media",
       "license": "MIT",
-      "remaining": "选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。 预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "earlyBlockChecks": {
         "free-basics-transcribe-elevenlabs": {
           "observed": "选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。",
@@ -475,7 +475,7 @@
       "localIds": [
         "stream-chat"
       ],
-      "remaining": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。 真实模型、流式传输、外部检索和工具事件。",
+      "remaining": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "stream-chat": {
@@ -1370,7 +1370,7 @@
         "agent-docx-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充富文本格式和模板，接入提供商起草内容。"
+      "remaining": "Word 高级模板、复杂富文本、嵌入图片、表格以及真实模型输出质量尚需验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pdf-artifact",
@@ -1382,7 +1382,7 @@
         "agent-pdf-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充复杂排版和 Unicode 字体，并接入模型生成的正文。"
+      "remaining": "现有直接下载使用基础 PDF 字体，复杂排版、嵌入 Unicode 字体与真实供应商模型验证仍开放。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-slides-artifact",
@@ -1394,7 +1394,7 @@
         "agent-slides-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充 PPTX 输出、幻灯片主题和生成。"
+      "remaining": "富媒体、动画、桌面 PowerPoint 的全面兼容性及模型真实输出质量需要验证。GitHub Pages 本身无法托管模型服务。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-text-artifact",
@@ -1424,7 +1424,7 @@
         "agent-document-editor"
       ],
       "section": "Artifacts",
-      "remaining": "补充富文本、批注、模型修订和持久化版本记录。"
+      "remaining": "远端版本库、实时多人编辑和完整富文本互换尚未实现；带密钥模型的实际输出仍需单独验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-code-artifact",
@@ -1448,7 +1448,7 @@
         "agent-mermaid-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "仅支持 Mermaid 流程图语法子集。子图、任意样式、其他图类和密集图的避障连线待补。"
+      "remaining": "文档内配置、外部资源和第三方插件受渲染沙箱限制。未穷举上游所有图种、超大图性能和复杂布局。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-map-artifact",
@@ -1460,7 +1460,7 @@
         "agent-map-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "本地二维坐标系仍需接入地理瓦片、地理编码及真实线路规划，区域多边形尚不能编辑。"
+      "remaining": "演示自带原创场地和小型路径网络。全球地理编码和瓦片需要提供兼容服务，线上可用性与授权取决于配置。交通限制、分时路权、多模式导航尚未实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-canvas-draw-artifact",
@@ -1621,7 +1621,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "本地文本可以限制到指定代理的资料范围。后台文件摄取、多格式解析、持久索引及入库错误恢复待接入。",
+      "remaining": "仍需外部文档连接器和多格式解析、跨设备持久向量库、学习型语义嵌入、管理权限及代理部署。实时第三方模型需服务端密钥。",
       "section": "Tools & Utilities"
     },
     {
@@ -1646,7 +1646,7 @@
         "retrieval-notebook",
         "knowledge-workbench"
       ],
-      "remaining": "两个入口都有浏览器内的文档检索与引文。共享持久化向量检索、真实模型基于上下文回答及权限隔离仍需服务端接入。",
+      "remaining": "仍需外部文档连接器和多格式解析、跨设备持久向量库、学习型语义嵌入、管理权限及代理部署。实时第三方模型需服务端密钥。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -2042,7 +2042,7 @@
         "dispatch-room",
         "free-wdk-workflows-sequential-worfklow"
       ],
-      "remaining": "本地工作流可逐步执行并检查分支。三种演示仍需接入持久化 DevKit 执行、真实模型及故障后恢复。",
+      "remaining": "任意图拓扑、外部评估、后台持久执行与跨设备工作流。 目前持久检查点属于当前浏览器，仍需托管后台队列、分布式重试、工具事件与跨工作机恢复；调用第三方模型需本地 Gateway 密钥。",
       "section": "Workflows",
       "license": "MIT",
       "earlyBlockChecks": {
@@ -2114,7 +2114,7 @@
         "slash-command-menu"
       ],
       "section": "Composer",
-      "remaining": "列表按命令类别分组并记录当次会话最近使用；三项本地命令可实际执行。宿主工具分派、跨会话历史和失败处理待接入。"
+      "remaining": "跨设备命令目录及远程执行待接服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/context-picker",
@@ -2126,7 +2126,7 @@
         "context-picker"
       ],
       "section": "Composer",
-      "remaining": "选择来源后出现可移除的标签，提交保留来源标识及 token 预算。真实文档、权限过滤和模型 tokenizer 待接入。"
+      "remaining": "服务端资料发现、动态分词及账号同步尚待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -2138,7 +2138,7 @@
         "voice-dictation"
       ],
       "section": "Composer",
-      "remaining": "接入真实音频转写，并验证文本持久化。"
+      "remaining": "逐字实时转写和静态 Pages 云端推理待接入；有密钥的本地 Gateway 可转写录音。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prompt-enhancer",
@@ -2224,7 +2224,7 @@
         "attachments-tray"
       ],
       "section": "Composer",
-      "remaining": "按类型展示文件卡片，可解码图片缩略图，区分处理中、可用和读取失败，只发送就绪项。远端上传进度、重试与持久化附件待接入。"
+      "remaining": "实际服务端上传、失败后的远端重传和跨设备恢复待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-input",
@@ -2236,7 +2236,7 @@
         "claude-input"
       ],
       "section": "Composer",
-      "remaining": "接入文件上传处理、语音输入及实时答复。"
+      "remaining": "图片作为本地预览，模型请求仅含附件文字节选；该输入框没有内置语音，Pages 静态环境不能运行私钥模型。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-chat-image",
@@ -2248,7 +2248,7 @@
         "openai-chat-image"
       ],
       "section": "Composer",
-      "remaining": "接入托管视觉模型与生成式图像编辑。"
+      "remaining": "目前模型处理文本生图；托管图像理解、对上传图片的模型编辑以及静态站服务器仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/research-report",
@@ -2260,7 +2260,7 @@
         "research-report"
       ],
       "section": "Answers",
-      "remaining": "接入实时研究、真实来源解析及打印排版。"
+      "remaining": "研究资料为本站原创样例；外部资料采集、动态模型研究和实时引用校验待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/pdf-viewer",
@@ -2272,7 +2272,7 @@
         "pdf-viewer"
       ],
       "section": "Answers",
-      "remaining": "可读文本搜索限前 80 页；当前支持 12 MB 以内本地 PDF，扫描件 OCR、可保存批注及大文档索引待补。"
+      "remaining": "OCR 按页运行，仅附英语模型；识别文字在当前会话保留。手写批注、荧光笔和嵌入识别层仍待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/follow-up-suggestions",
@@ -2284,7 +2284,7 @@
         "follow-up-suggestions"
       ],
       "section": "Answers",
-      "remaining": "可将建议加入本地对话；模型生成建议和完整流式对话待验证。"
+      "remaining": "开放领域生成和跨设备会话仍需模型与存储。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/code-block",
@@ -2296,7 +2296,7 @@
         "code-block"
       ],
       "section": "Answers",
-      "remaining": "支持代码显示、折叠和复制；多语言解析、超大文件及流式边界待验证。"
+      "remaining": "当前着色器面向 JS/TS，其他语言显示纯文本，超大文件没有虚拟化。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/read-aloud",
@@ -2308,7 +2308,7 @@
         "read-aloud"
       ],
       "section": "Answers",
-      "remaining": "接入任意文字的语音生成。"
+      "remaining": "系统朗读依赖浏览器提供的声音；可下载语音需要本地 Gateway 和有效凭据，静态站不托管模型。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/limit-reached",
@@ -2332,7 +2332,7 @@
         "knowledge-sources"
       ],
       "section": "Answers",
-      "remaining": "可查阅本地样例来源；知识库添加、索引状态和远程检索尚缺。"
+      "remaining": "远端授权、协同更新、语义向量检索和超过本地配额的数据源尚待连接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/knowledge-graph",
@@ -2344,7 +2344,7 @@
         "knowledge-graph"
       ],
       "section": "Answers",
-      "remaining": "接入实体与关系摄取、外部资料连接器和可保存的布局。"
+      "remaining": "远端图源需允许匿名 HTTPS/CORS；认证数据库连接器、实时订阅和协同编辑待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/report-output",
@@ -2356,7 +2356,7 @@
         "report-output"
       ],
       "section": "Answers",
-      "remaining": "可录入分类与反馈；后台审核队列、留存和权限尚待接入。"
+      "remaining": "集中审核、用户鉴权与跨设备队列需服务端。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-compare",
@@ -2368,7 +2368,7 @@
         "model-compare"
       ],
       "section": "Answers",
-      "remaining": "支持本地结果对照和偏好选择；同一提示触发多个模型并发请求尚待实现。"
+      "remaining": "费用和延时为公开标识的本地示例指标，生产计量需模型回执。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/interrupted-reply",
@@ -2381,7 +2381,7 @@
         "interrupted-reply"
       ],
       "section": "Answers",
-      "remaining": "可保留并继续本地样例回复；真实网络断线重连与服务端续传待验证。",
+      "remaining": "同一服务器流的断点续传需要服务端恢复协议。",
       "earlyBlockChecks": {
         "stream-chat": {
           "observed": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。",
@@ -2399,7 +2399,7 @@
         "model-unavailable"
       ],
       "section": "Answers",
-      "remaining": "可选择备选模型；真实提供商容量探测与退避重试待实现。"
+      "remaining": "实际服务的 Retry-After 与模型健康状态需接入供应商。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-answer",
@@ -2411,7 +2411,7 @@
         "ai-answer"
       ],
       "section": "Answers",
-      "remaining": "可查看示例回答的引用；流式回答与真实检索证据尚待整合。"
+      "remaining": "流式与错误来自示例数据，生产回答需要模型及检索。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-viewer",
@@ -2441,7 +2441,7 @@
         "message-actions"
       ],
       "section": "Answers",
-      "remaining": "两段回答均有独立的复制、编辑、重新生成、投票与模型标签。真实生成、服务端反馈和跨会话同步待接入。"
+      "remaining": "账号级审核队列及真实模型重生成仍需服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/selection-actions",
@@ -2466,7 +2466,7 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "本地可按父消息及回复版本分叉，当前标签页刷新后恢复。两个演示仍需接入真实模型流式生成、账户级存储及跨设备同步。",
+      "remaining": "可控组件接受调用方的分支树；本演示的历史样本固定。",
       "earlyBlockChecks": {
         "branch-history": {
           "observed": "在当前回复下创建追问，换到另一版回复时只显示该版本的后代；通过树浮层重新选择父回答，按 Escape 关闭，刷新后仍能恢复本标签页中的分支。",
@@ -2642,7 +2642,7 @@
         "free-chat-thread"
       ],
       "section": "Screens",
-      "remaining": "原创线程及 MIT 线程均已运行，可展开本地工具结果、显示表格并提交追问。真实流式会话、持久历史和断线恢复待验收。",
+      "remaining": "远程工具调用、模型生成和跨设备历史仍需服务。",
       "license": "MIT"
     },
     {
@@ -2859,7 +2859,7 @@
         "workflow-step"
       ],
       "section": "Configuration",
-      "remaining": "条件和动作局限于订单 schema；外部工作流事件及通用条件编辑仍需接入。"
+      "remaining": "可直接运行五种本地节点。嵌套/数组负载、托管身份和真实模型或外部工作流事件仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-canvas",
@@ -2871,7 +2871,7 @@
         "workflow-canvas"
       ],
       "section": "Configuration",
-      "remaining": "仅支持两个有类型的分支端口、三种动作和最多八个附加复核。自由拓扑、服务端持久调度和多人协作待接入。"
+      "remaining": "Pages 使用本地执行；SQLite 后台和共享草稿要启动本机 4319 服务。托管身份、字符级多人协同、真实外部活动和嵌套/数组负载仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-picker",
@@ -3027,7 +3027,7 @@
         "embed-configurator"
       ],
       "section": "Deploy",
-      "remaining": "发布可托管的小部件，验证跨域安装和配置。"
+      "remaining": "生成配置随 iframe URL 发布；修改已安装网站需更新代码。集中管理、远程会话及模型服务仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-widget",
@@ -3039,7 +3039,7 @@
         "embed-widget"
       ],
       "section": "Deploy",
-      "remaining": "接入实际响应及服务端会话持久化。"
+      "remaining": "回复使用本地工作室规则。浏览器限制第三方存储时只能保留本次会话。服务端模型及跨设备会话仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/test-run-panel",
@@ -3063,7 +3063,7 @@
         "review-queue"
       ],
       "section": "Evals",
-      "remaining": "接入共享审核队列、任务分配和评分持久化。"
+      "remaining": "评分保存在当前浏览器。跨设备队列分配、团队聚合仍依赖服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-scorecard",
@@ -3147,7 +3147,7 @@
         "quality-drop"
       ],
       "section": "Evals",
-      "remaining": "接入线上回归检测，验证提供商侧真实回滚。"
+      "remaining": "支持已有评分 JSON。本地回滚恢复示例状态；实时遥测订阅和供应商回滚 API 尚待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/change-impact",
@@ -3279,7 +3279,7 @@
         "run-recovery"
       ],
       "section": "Progress",
-      "remaining": "接入持久化检查点，核验外部投递幂等性。"
+      "remaining": "本地 outbox 已原子记录投递。外部消息服务发件、消费确认和跨设备投递保障仍需接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-run-tree",
@@ -3485,7 +3485,7 @@
         "decision-inbox"
       ],
       "section": "Approvals",
-      "remaining": "逐项展示待决请求、风险和参数，可导航并记录决定。真实任务归属、并发决定和持久化待接入。"
+      "remaining": "远端审批身份、服务端来源和跨设备并发审计仍需接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-call-approval",
@@ -3497,7 +3497,7 @@
         "approval-queue"
       ],
       "section": "Approvals",
-      "remaining": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。 服务端鉴权、真实执行、持久审计和幂等重试。",
+      "remaining": "服务端身份验证、账户级跨设备审计及第三方工具调用。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
@@ -3558,7 +3558,7 @@
         "schedule-card"
       ],
       "section": "Approvals",
-      "remaining": "已显示本地日历推算的下次日期，支持手动运行和记录历史。真实跨时区调度、服务端执行和持久化历史待接入。"
+      "remaining": "后台调度器和跨设备任务记录仍需部署。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-plan",
@@ -3654,7 +3654,7 @@
         "claude-map-itinerary-tool"
       ],
       "section": "Results",
-      "remaining": "示例路线和距离基于自有坐标；实时地图瓦片、地理编码及真实导航待接入。"
+      "remaining": "街图、道路和地名搜索依赖公开服务。交通变化、步行/公交路径和离线地图库仍待实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/claude-recipe-tool",
@@ -3714,7 +3714,7 @@
         "file-diff"
       ],
       "section": "Code",
-      "remaining": "可逐文件折叠、查看增删小计与新旧行号、复制单个文件差异。真实 Git 版本、应用补丁与持久化历史待接入。"
+      "remaining": "远端仓库读取和提交、二进制、仅重命名及合并冲突的 combined diff 尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/terminal-result",
@@ -3750,7 +3750,7 @@
         "commit-history"
       ],
       "section": "Code",
-      "remaining": "接入实际 Git 历史或持久化的数据源。"
+      "remaining": "匿名 GitHub API 受限流。私有仓库认证、服务端同步与远程写入待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/command-bar",
@@ -4530,7 +4530,7 @@
         "spend-breakdown"
       ],
       "section": "Usage & billing",
-      "remaining": "可查看四天或十天的分组趋势与汇总。使用真实消费数据后验证账期边界、费用归集和账单对账。"
+      "remaining": "真实账单和账号目录仍需接供应商。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/invoice-history",
@@ -4901,7 +4901,7 @@
       "localIds": [
         "supply-shop"
       ],
-      "remaining": "商品过滤、购物车与估价可本地使用；缺少多代理商品检索、账号订单与真实交易。"
+      "remaining": "商品与数量均为独立演示库存，仍需实际商户目录、第三方商品检索与推荐、支付及履约；未公开永续托管购物服务。"
     },
     {
       "url": "https://www.aisdkagents.com/templates/sub-agent-starter",
@@ -4913,7 +4913,7 @@
         "dispatch-room",
         "support-desk"
       ],
-      "remaining": "固定阶段交接与本地工单可体验；尚缺动态代理路由、上下文转交与服务端工具。"
+      "remaining": "目前持久检查点属于当前浏览器，仍需托管后台队列、分布式重试、工具事件与跨工作机恢复；调用第三方模型需本地 Gateway 密钥。 此处是相邻用途的原创示例。尚无真实工单系统连接、队列分派和远端客服记录。"
     },
     {
       "url": "https://www.aisdkagents.com/templates/ai-agent-platform",
@@ -4924,7 +4924,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "接入后台资料摄取、向量索引、实际模型、服务端授权与部署。"
+      "remaining": "仍需外部文档连接器和多格式解析、跨设备持久向量库、学习型语义嵌入、管理权限及代理部署。实时第三方模型需服务端密钥。"
     },
     {
       "url": "https://www.aisdkagents.com/templates/better-auth-postgres",
@@ -4935,7 +4935,7 @@
       "localIds": [
         "team-chat"
       ],
-      "remaining": "模板可编辑、复制和导出当前回复的产物，并在本机保存。真实身份认证、租户服务端授权、PostgreSQL、订阅及跨设备同步仍待接入。"
+      "remaining": "自托管 API 已支持多个账号共享空间、可撤销邀请、读者和编辑者权限。仍需托管部署、邮箱验证、SSO、订阅计费及中断后续传模型回复。公开 Pages 支持离线备份迁移。"
     }
   ]
 }

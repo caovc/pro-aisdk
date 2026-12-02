@@ -23,3 +23,11 @@ SMOKE_BASE_PATH=/pro-aisdk/ node scripts/check-composition.mjs
 ```
 
 设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
+
+### 旧模块的复测记录
+
+- 会话与运营目录 33 个入口全部迁移，含回答分支、带引用的对话、文件差异、重试、举报和审核。[回答组件](visual/families/answers.md) · [会话与运营组件](visual/families/conversation.md)
+- 28 个显示演示与 36 个工作区演示均有单独的桌面/手机交互记录，涵盖 PDF OCR、批注写回、关系图导入、工作流恢复及可嵌入聊天。[显示演示](../src/display-patterns/README.md) · [工作区](../src/agent-workspace/README.md)
+- 21 个产物演示复用了相同的 ReUI 卡片、工具栏和表单；地图、图表、演示文稿与编辑器各自验证导出、编辑或恢复。[产物](../src/artifact-patterns/README.md)
+- 七个模板的输入表单、消息操作和产物区复用 ReUI。在 Pages 及配置了配套服务的环境中分别验证对应流程。[模板浏览器验收](../src/templates/README.md)
+- 最早发布的六个对话和工作流演示均重做，覆盖原有 URL、已保存分支、资料引用、审批和运行恢复。其余早期 Block 同样进入全站 397 项检查。[首发对话与工作流](../src/blocks/README.md) · [51 个历史入口](EARLY-BLOCKS.md)

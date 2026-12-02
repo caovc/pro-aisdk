@@ -134,11 +134,11 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
-      "visualDifference": "参考以宽大的空会话区和底部输入栏开场；本站有对应的会话区和居中建议，底部多出本地资料检索及回复预设。",
-      "notesFile": "visual/families/workflows.md",
-      "evidence": "拆分可滚动会话区及底部输入区，建议按钮聚焦输入，Ctrl/⌘+Enter 发送。停止后续写保留已有文本，重试从头生成，检索开关能展开本地来源。点击“Draft a field update”，发送后依次停止、续写、重试。",
-      "remaining": "真实模型、流式传输、外部检索和工具事件。",
-      "implementationGap": "真实模型、流式传输、外部检索和工具事件。",
+      "visualDifference": "根据公开卡片居中三枚原创小符号、三条文字建议和底部独立输入框，右下角改为发送图标。本站可选择本地工作预设并提供模型连接说明。",
+      "notesFile": "../src/blocks/README.md",
+      "evidence": "在生产构建真实执行 AI SDK 流式文本、中止、断点续写和重试；searchNotebook 工具事件返回原文来源。通过现有 HTTP 服务验证历史传递、测试模型回复、503 报错和重试恢复。",
+      "remaining": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。",
+      "implementationGap": "真实提供方凭证下的端到端验证、外部检索及托管 API。Pages 使用确定性本地模型和三份示例资料。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -285,11 +285,11 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
-      "visualDifference": "两边都能看到普通、高风险、计时和记录四类场景；本站增加分立的结果状态栏，并使用原创校样归档请求。",
-      "notesFile": "visual/families/workflows.md",
-      "evidence": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
-      "remaining": "服务端鉴权、真实执行、持久审计和幂等重试。",
-      "implementationGap": "服务端鉴权、真实执行、持久审计和幂等重试。",
+      "visualDifference": "默认只显示场景、用户请求与审批卡，结果筛选收进记录；本站仍有独立编辑、拒绝理由与计时入口。",
+      "notesFile": "../src/blocks/README.md",
+      "evidence": "拒绝并保存理由、归档示例、计时过期、批准并保存自定义草稿，在第二个标签从设备记录中读取同一篇草稿。IndexedDB 将决定和实际文档改动放在一个事务，以请求键防止重放。",
+      "remaining": "服务端身份验证、账户级跨设备审计及第三方工具调用。",
+      "implementationGap": "服务端身份验证、账户级跨设备审计及第三方工具调用。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -378,10 +378,10 @@
       },
       "inspection": "local-inspected-no-reference",
       "adjacentExample": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
-      "visualDifference": "原创本地记录解析器采用输入与结果双栏。无直接对应的公开目录项，因此不评判同一产品画面的相似程度。",
-      "notesFile": "visual/families/workflows.md",
-      "evidence": "保持原创的三字段解析和校验，桌面分栏展示输入与结果，明确列出字段需求。可查看结果卡、展开 JSON 并复制。分别提交默认记录和无效优先级，再重置样例。",
-      "remaining": "可配置或多记录 schema、模型输出和流式校验。",
+      "visualDifference": "原创入口；相邻公开例图是多条紧凑记录。本站的输入和结果分栏，各条类型化输出分别显示。",
+      "notesFile": "../src/blocks/README.md",
+      "evidence": "编辑 schema 为 station、count 和 active，输入两条记录，复制结果保留 0 与 false 的类型；输入错误实时定位至字段和所在记录，整批禁止复制。",
+      "remaining": "嵌套 schema、真实模型生成数据及模型 token 增量校验。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -389,7 +389,7 @@
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
       },
-      "implementationGap": "可配置或多记录 schema、模型输出和流式校验。"
+      "implementationGap": "嵌套 schema、真实模型生成数据及模型 token 增量校验。"
     },
     {
       "localId": "workflow-run",
@@ -430,11 +430,11 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
-      "visualDifference": "参考为较宽的节点画布，本站默认同时显示条件修订分支、缩放工具和当前阶段检查区。",
-      "notesFile": "visual/families/workflows.md",
-      "evidence": "增加可横向滚动的工作流图、可见的条件修订分支、缩放和阶段检查。保留开始、取消、重跑和交接总结。勾选缺少细节，运行并查看质量门和修订输出，再重跑并取消。",
-      "remaining": "基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。",
-      "implementationGap": "基于真实执行的阶段输出、持久工作流、外部评估和任意图编辑。",
+      "visualDifference": "公开画面是宽点阵画布、主链与上方修订回路；本站用同一层级和可点缩放控件，仍保留卡外输入和阶段明细。",
+      "notesFile": "../src/blocks/README.md",
+      "evidence": "在 390px 缩放到 125% 并滚至末节点。提交 Radio 和 Survey 两组任务，空负责人由 Lina 补上，另一任务保留 June；取消、刷新并从检查点继续后产出实际交接表。",
+      "remaining": "任意图拓扑、外部评估、后台持久执行与跨设备工作流。",
+      "implementationGap": "任意图拓扑、外部评估、后台持久执行与跨设备工作流。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -1368,9 +1368,9 @@
       "inspection": "inspected-pair",
       "visualDifference": "两边都提供脚本、声音选择和生成，本站还可在三个自有文本样本间切换。",
       "notesFile": "visual/free-audio.md",
-      "evidence": "朗读文本占据上方输入区域，下方并列音色选择与生成按钮。 文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。",
-      "remaining": "接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。",
-      "implementationGap": "文本框下并列音色选择与生成，预置文本和自定脚本能得到可播放、下载的本地音频。接入 OpenAI 语音、限流器与自然发音，覆盖多语种和真实失败。",
+      "evidence": "浏览器使用本地样例和自定义文稿生成可下载语音。本地模型模式通过服务器启用 OpenAI，支持取消及下载返回的媒体。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "OPENAI_API_KEY",
         "UPSTASH_REDIS_REST_URL",
@@ -1425,9 +1425,9 @@
       "inspection": "inspected-pair",
       "visualDifference": "公开图的播放器和转写操作在一栏中。本站以自有样例录音、可定位的幅值波形及预备文本完成本地流程。",
       "notesFile": "visual/free-audio.md",
-      "evidence": "选取原创录音，在同一个播放区查看时长及真实幅值波形，点击定位、切换速度、下载并显示预备的转写。",
-      "remaining": "目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。",
-      "implementationGap": "目前覆盖三条原创录音和预备文字；接入实际模型并验证任意新音频、鉴权和故障。",
+      "evidence": "浏览器可播放、定位和下载自有录音。本地模型模式将上传的录音原始字节交给 OpenAI 转录，接收文字及识别语言。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "OPENAI_API_KEY",
         "UPSTASH_REDIS_REST_URL",
@@ -1810,11 +1810,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考为居中标题和提示框，本站另有原创场景类别、比例选项及程序化渲染说明。",
+      "visualDifference": "公开图是居中标题和独立输入卡片；本站保留同样的分离布局和输入框右下角提交。",
       "notesFile": "visual/free-images.md",
-      "evidence": "居中模型标题、描述与预填图像提示词输入框，右下显示字数与提交。 浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。",
-      "remaining": "使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。",
-      "implementationGap": "浅色独立标题面板下有提示词、计数、比例和生成按钮。浏览器按提示词绘制可以下载的山水构图。使用实际 OpenAI 图像服务测试结果、审核错误与失败重试。",
+      "evidence": "浏览器用 ReUI 编辑提示并生成可下载的本地 PNG。本地模型模式通过服务器启用 OpenAI，支持取消及下载返回的媒体。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1865,11 +1865,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考使用白色中心标题区，本站使用独立的淡紫标题栏和可调画幅的表单。",
+      "visualDifference": "公开图是居中标题和独立输入卡片；本站保留同样的分离布局和输入框右下角提交。",
       "notesFile": "visual/free-images.md",
-      "evidence": "居中用途说明下面是预填文本提示词和圆形提交按钮。 紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。",
-      "remaining": "接入实际 Fal 模型，测试异步作业、取消和无图返回。",
-      "implementationGap": "紫色标题区与表单独立；可改变输入、色调和比例，将本地分层图像导出 PNG。接入实际 Fal 模型，测试异步作业、取消和无图返回。",
+      "evidence": "浏览器用 ReUI 编辑提示并生成可下载的本地 PNG。本地模型模式通过服务器启用 FLUX，支持取消及下载返回的媒体。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1920,11 +1920,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开首图默认在一张带图标的白色提示卡中，本站采用夜景预设、蓝灰标题栏及比例选择器。",
+      "visualDifference": "公开图将标题与提示置于紧凑卡片，本站将图标、说明和带计数的编辑区组合在同一面板。",
       "notesFile": "visual/free-images.md",
-      "evidence": "左对齐标题、小标签和嵌在白色面板内的提示词编辑框。 标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。",
-      "remaining": "验证实际 Grok Imagine 生成、服务端限制与错误流程。",
-      "implementationGap": "标题和编辑器置于同一冷色面板，默认夜景。修改关键词和输出比例能得到不同的程序化 PNG。验证实际 Grok Imagine 生成、服务端限制与错误流程。",
+      "evidence": "浏览器用 ReUI 编辑提示并生成可下载的本地 PNG。本地模型模式通过服务器启用 Grok，支持取消及下载返回的媒体。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1975,11 +1975,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考首屏主要是提示词和发送，本站将本地色彩场景、画幅选择及预置提示分行呈现。",
+      "visualDifference": "公开图将标题与提示置于紧凑卡片，本站将图标、说明和带计数的编辑区组合在同一面板。",
       "notesFile": "visual/free-images.md",
-      "evidence": "浅色面板的标题在左上，预填提示词框内有字数与蓝色箭头。 薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。",
-      "remaining": "用真实 Google 模型验证图像、排队状态和异常响应。",
-      "implementationGap": "薄荷色标题、提示框、字数和提交动作同处一张卡，可按提示生成有柔和轮廓的海岸等画面。用真实 Google 模型验证图像、排队状态和异常响应。",
+      "evidence": "浏览器用 ReUI 编辑提示并生成可下载的本地 PNG。本地模型模式通过服务器启用 Gemini，支持取消及下载返回的媒体。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -2032,9 +2032,9 @@
       "inspection": "inspected-pair",
       "visualDifference": "公开图以脚本和提供商声音设置开场，本站用原创文本、示例声音和较宽的生成按钮。",
       "notesFile": "visual/free-audio.md",
-      "evidence": "上方为多行文本，下方并列音色选择和蓝色生成按钮。 文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。",
-      "remaining": "验证 ElevenLabs 语音授权、自然发音与服务端限额。",
-      "implementationGap": "文本预设、音色下拉与生成按钮组成短表单。可试听本地音色，生成自定脚本的 WAV 并下载。验证 ElevenLabs 语音授权、自然发音与服务端限额。",
+      "evidence": "浏览器使用本地样例和自定义文稿生成可下载语音。本地模型模式通过服务器启用 ElevenLabs，支持取消及下载返回的媒体。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "ELEVENLABS_API_KEY"
       ],
@@ -2087,9 +2087,9 @@
       "inspection": "inspected-pair",
       "visualDifference": "参考在短波形下方有转写操作，本站的独立播放器可在原创样本间切换、变速和下载。",
       "notesFile": "visual/free-audio.md",
-      "evidence": "选择原创录音，在波形上定位并检查播放时长，使用设置切换速度、下载录音，再显示该样本的转写。",
-      "remaining": "预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。",
-      "implementationGap": "预备文本限三份自有录音；需接入 ElevenLabs 服务并验证其他音频、语言及真实错误。",
+      "evidence": "浏览器可播放、定位和下载自有录音。本地模型模式将上传的录音原始字节交给 ElevenLabs 转录，接收文字及识别语言。",
+      "remaining": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
+      "implementationGap": "真实提供商调用仍需服务器 AI_GATEWAY_API_KEY，待实测计费账户的质量和提供商错误；GitHub Pages 运行本地演示。",
       "hostRequirements": [
         "ELEVENLABS_API_KEY"
       ],
@@ -3586,9 +3586,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a compact prompt and an answer with a metric table. Fieldwork renders a disclosed tool result, a three-row checks table and an inline prompt with a local follow-up.",
-      "remaining": "Live tools and models, plus multiline composition in this route.",
-      "implementationGap": "原创线程及 MIT 线程均已运行，可展开本地工具结果、显示表格并提交追问。真实流式会话、持久历史和断线恢复待验收。"
+      "evidence": "用 Shift+Enter 输入多行且维持草稿，Enter 提交并在已有校验表对话中追加完整答复。",
+      "remaining": "远程工具调用、模型生成和跨设备历史仍需服务。",
+      "implementationGap": "远程工具调用、模型生成和跨设备历史仍需服务。",
+      "visualDifference": "原站输入区位于完整回答及表格下方；旧站单行输入，本轮补了多行编辑和键盘约定。"
     },
     {
       "localId": "prompt-input",
@@ -3793,9 +3794,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card lists knowledge items alongside indexing progress. Local disclosures show source excerpts and destination links.",
-      "remaining": "Indexing, failing source state and ingest actions in this route.",
-      "implementationGap": "可查阅本地样例来源；知识库添加、索引状态和远程检索尚缺。"
+      "evidence": "知识卡现在可导入 Markdown、文本、CSV 与 JSON，按实际读取字节展示进度，失败文件显示逐项原因。本地索引可搜索、标亮匹配、移除并在刷新后恢复。",
+      "remaining": "远端授权、协同更新、语义向量检索和超过本地配额的数据源尚待连接。",
+      "implementationGap": "远端授权、协同更新、语义向量检索和超过本地配额的数据源尚待连接。",
+      "visualDifference": "原站卡片有添加、索引进度与失败状态，旧站只有两个静态来源。新版从选中的本地文件真实生成内容和状态。"
     },
     {
       "localId": "attachments-tray",
@@ -3834,9 +3836,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows file tiles with thumbnails and ready/uploading/error states. Fieldwork shows decoded local image previews, file-checking status, removable errors and a sent preview containing only ready files.",
-      "remaining": "Upload persistence and remote retry.",
-      "implementationGap": "按类型展示文件卡片，可解码图片缩略图，区分处理中、可用和读取失败，只发送就绪项。远端上传进度、重试与持久化附件待接入。"
+      "evidence": "用键盘方向键切换草稿与待发送标签，选中状态与对应 panel 同步，两视图保留相同附件状态。",
+      "remaining": "实际服务端上传、失败后的远端重传和跨设备恢复待接入。",
+      "implementationGap": "实际服务端上传、失败后的远端重传和跨设备恢复待接入。",
+      "visualDifference": "原站标签将包含失败状态的草稿和已完成附件分开，旧站采用平铺按钮，现用 ReUI 标签栏与可访问面板。"
     },
     {
       "localId": "message-actions",
@@ -3875,9 +3878,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card places a response action row inside the thread. Fieldwork attaches copy, edit, replacement draft, independent feedback and model label to each response in a two-turn conversation.",
-      "remaining": "Live regeneration, reporting and durable feedback.",
-      "implementationGap": "两段回答均有独立的复制、编辑、重新生成、投票与模型标签。真实生成、服务端反馈和跨会话同步待接入。"
+      "evidence": "在指定回复上编辑内容、投票和打开摘录举报表单。刷新后该回复仍保留修改、选择的模型版本、票和举报原因；更换样例回复重置票与举报。",
+      "remaining": "账号级审核队列及真实模型重生成仍需服务。",
+      "implementationGap": "账号级审核队列及真实模型重生成仍需服务。",
+      "visualDifference": "公开回复下有逐条反馈和举报，本轮将原本仅在内存中的反馈及缺失的举报接进该条回复。"
     },
     {
       "localId": "context-window",
@@ -3999,9 +4003,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a time-series chart and grouping controls. Fieldwork includes stacked daily totals with selectable period, workload or model grouping and drill-down totals.",
-      "remaining": "Billing data, custom date ranges and user grouping.",
-      "implementationGap": "可查看四天或十天的分组趋势与汇总。使用真实消费数据后验证账期边界、费用归集和账单对账。"
+      "evidence": "按起止日期截取样本支出，按用户、模型或工作分组；图表、明细筛选和总额使用相同记录。逆序日期提示并清空明细。",
+      "remaining": "真实账单和账号目录仍需接供应商。",
+      "implementationGap": "真实账单和账号目录仍需接供应商。",
+      "visualDifference": "公开图提供用户分组及多种期间，旧版仅两个固定期间和两类分组。"
     },
     {
       "localId": "decision-inbox",
@@ -4040,9 +4045,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card highlights one decision, risk context and structured inputs. The local inbox now focuses a request, shows impact and arguments, and supports navigation, approval, decline and history.",
-      "remaining": "Server-provided requests and durable decisions.",
-      "implementationGap": "逐项展示待决请求、风险和参数，可导航并记录决定。真实任务归属、并发决定和持久化待接入。"
+      "evidence": "多条审批可以独立处理，已处理结果和未决余量在刷新后保持，同浏览器其他标签页接收 storage 变更。",
+      "remaining": "远端审批身份、服务端来源和跨设备并发审计仍需接入。",
+      "implementationGap": "远端审批身份、服务端来源和跨设备并发审计仍需接入。",
+      "visualDifference": "公开画面在当前请求、相邻请求和剩余计数间切换，旧版刷新后已决定的项会回到待办。"
     },
     {
       "localId": "edit-before-run",
@@ -4163,9 +4169,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card centers the next occurrence, run history, pause and manual run. Fieldwork now computes the next calendar day for the configured zone and shows local history with a manual run entry.",
-      "remaining": "Background execution, persistent history and daylight-saving gap policy.",
-      "implementationGap": "已显示本地日历推算的下次日期，支持手动运行和记录历史。真实跨时区调度、服务端执行和持久化历史待接入。"
+      "evidence": "手工运行、暂停、频率和时区变更在刷新后保留，纽约夏令时跳过不存在的本地时刻；重复时刻只取第一次。",
+      "remaining": "后台调度器和跨设备任务记录仍需部署。",
+      "implementationGap": "后台调度器和跨设备任务记录仍需部署。",
+      "visualDifference": "公开卡展示下一次执行和历史，旧版刷新后历史清空，跳时或重叠时可能展示实际不存在或重复的执行。"
     },
     {
       "localId": "connector-sync",
@@ -4284,9 +4291,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows several file sections and contextual code. Fieldwork shows expandable file cards and counts, numbered context and changes, and per-file unified diff copy.",
-      "remaining": "Git-backed multi-hunk ingestion, acceptance and persistence.",
-      "implementationGap": "可逐文件折叠、查看增删小计与新旧行号、复制单个文件差异。真实 Git 版本、应用补丁与持久化历史待接入。"
+      "evidence": "真实导入 Git 或普通 unified 文本补丁，按源条目还原多个文件、hunk、前后行号和末尾换行标记。接受选中的文件后刷新仍恢复，下载内容只含接受的文件，损坏的补丁保留之前的审阅。",
+      "remaining": "远端仓库读取和提交、二进制、仅重命名及合并冲突的 combined diff 尚未接入。",
+      "implementationGap": "远端仓库读取和提交、二进制、仅重命名及合并冲突的 combined diff 尚未接入。",
+      "visualDifference": "公开画面显示每份文件独立的上下文、行号和接受操作。旧版只能查看预置的单一连续区段，新版可处理导入文件的多个不连续区段。"
     },
     {
       "localId": "message-queue",
@@ -4457,9 +4465,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card groups recent, agent and chat commands. Fieldwork groups commands and session recents and runs local summary, checklist and term-comparison commands.",
-      "remaining": "Remote commands and persisted recents.",
-      "implementationGap": "列表按命令类别分组并记录当次会话最近使用；三项本地命令可实际执行。宿主工具分派、跨会话历史和失败处理待接入。"
+      "evidence": "选择本地命令、执行文本操作、刷新后在 Recent 分组恢复最近三项选择。",
+      "remaining": "跨设备命令目录及远程执行待接服务。",
+      "implementationGap": "跨设备命令目录及远程执行待接服务。",
+      "visualDifference": "原站菜单在同一组内排列最近命令和其他类别，旧版只保留当次挂载历史；新版在设备上下次打开仍能重现。"
     },
     {
       "localId": "context-picker",
@@ -4500,9 +4509,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/conversation.md",
-      "evidence": "The card searches documents and pages with selection and token budgeting. Fieldwork keeps budget totals and removable source chips, then records context IDs and tokens in a local composer submission.",
-      "remaining": "Server discovery and tokenization, plus pagination.",
-      "implementationGap": "选择来源后出现可移除的标签，提交保留来源标识及 token 预算。真实文档、权限过滤和模型 tokenizer 待接入。"
+      "evidence": "搜索或在资料页间翻页，勾选异页来源后返回仍保留来源标签、预算与取消选择操作。",
+      "remaining": "服务端资料发现、动态分词及账号同步尚待接入。",
+      "implementationGap": "服务端资料发现、动态分词及账号同步尚待接入。",
+      "visualDifference": "原站将搜索、来源选项、已选标签及预算排在一起，旧站数据过少且无分页；现可翻页并跨页选择。"
     },
     {
       "localId": "prompt-enhancer",
@@ -4618,10 +4628,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card combines an answer, citation cards and follow-up actions. Local inline citations expose source excerpts.",
-      "remaining": "Stream/error states, standalone source rail and answer action integration.",
-      "implementationGap": "可查看示例回答的引用；流式回答与真实检索证据尚待整合。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "切换流式、完整和错误示例。点来源卡或正文编号打开引文和外链，重试保留到达顺序，支持复制、反馈和两条按主题回答的追问。",
+      "remaining": "流式与错误来自示例数据，生产回答需要模型及检索。",
+      "implementationGap": "流式与错误来自示例数据，生产回答需要模型及检索。",
+      "visualDifference": "公开卡片顶部有状态选择、横排来源，底部有反馈、重试和追问。旧版仅在正文中提供来源编号。"
     },
     {
       "localId": "message-branches",
@@ -4655,10 +4666,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows nested version choices and provenance. Local previous/next controls change a single response version.",
-      "remaining": "Multi-level tree and model provenance.",
-      "implementationGap": "可查看父子分支、位置及前后导航并从选中回复创建新分支。流式分支生成、与真实会话绑定和持久化待实现。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "带模型标记的三层历史可以直接选到孙回复，前后按钮在该节点的同级版本间切换。",
+      "remaining": "可控组件接受调用方的分支树；本演示的历史样本固定。",
+      "implementationGap": "可控组件接受调用方的分支树；本演示的历史样本固定。",
+      "visualDifference": "公开历史菜单按层级编号、展示模型和选中路径。旧版只有平铺的三种草稿。"
     },
     {
       "localId": "code-block",
@@ -4692,10 +4704,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows file metadata, highlighting, partial folds and marked lines. Local code highlights a TypeScript excerpt with copy and fold.",
-      "remaining": "Filename, marked lines, partial folds and incremental stream.",
-      "implementationGap": "支持代码显示、折叠和复制；多语言解析、超大文件及流式边界待验证。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "17 行 TypeScript 文件从前 9 行展开，保留整段开关与复制，支持按字符流入、自动换行、定位 3 个标记行。",
+      "remaining": "当前着色器面向 JS/TS，其他语言显示纯文本，超大文件没有虚拟化。",
+      "implementationGap": "当前着色器面向 JS/TS，其他语言显示纯文本，超大文件没有虚拟化。",
+      "visualDifference": "公开代码卡带文件名，可展开剩余行，并可查看流式和带标记行的示例。旧版将五行代码整体折叠。"
     },
     {
       "localId": "interrupted-reply",
@@ -4728,10 +4741,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows interrupted text with multiple stop reasons. The local reply retains its prefix and resumes it as a local example.",
-      "remaining": "Additional stop reasons and resumable remote streaming.",
-      "implementationGap": "可保留并继续本地样例回复；真实网络断线重连与服务端续传待验证。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "三种原因各有说明，继续时逐段追加剩余正文，完整保留前缀，完成后可重置。",
+      "remaining": "同一服务器流的断点续传需要服务端恢复协议。",
+      "implementationGap": "同一服务器流的断点续传需要服务端恢复协议。",
+      "visualDifference": "公开预览分为手动停止、断线及长度受限三种状态，在未完文本下操作。旧版只有单个暂停状态和延时跳转。"
     },
     {
       "localId": "model-unavailable",
@@ -4766,10 +4780,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows reason-specific model retry and cooldown. The local demo chooses and applies a fallback model.",
-      "remaining": "Reason variants, timed retry and provider error integration.",
-      "implementationGap": "可选择备选模型；真实提供商容量探测与退避重试待实现。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "繁忙和超时可立即重试；限流要等倒数结束，也可切换备用模型继续。倒数自动恢复并显示结果。",
+      "remaining": "实际服务的 Retry-After 与模型健康状态需接入供应商。",
+      "implementationGap": "实际服务的 Retry-After 与模型健康状态需接入供应商。",
+      "visualDifference": "公开卡片提供繁忙、限流及无响应三个原因和倒数。旧页面先展示模型菜单，欠缺时间反馈。"
     },
     {
       "localId": "report-output",
@@ -4802,10 +4817,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card pairs response context with reason choices. The local form selects a category, records notes and confirms local submission.",
-      "remaining": "Modal presentation, finer reason hierarchy and review backend.",
-      "implementationGap": "可录入分类与反馈；后台审核队列、留存和权限尚待接入。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "选择类别与细分原因，填写备注；行内和原生模态视图共享草稿，Escape 回到触发按钮。提交后刷新仍可读到本设备上最近一次报告。",
+      "remaining": "集中审核、用户鉴权与跨设备队列需服务端。",
+      "implementationGap": "集中审核、用户鉴权与跨设备队列需服务端。",
+      "visualDifference": "公开卡片带问题回复摘录、单选原因、重置和对话框入口。旧版在折叠区选择单层原因。"
     },
     {
       "localId": "model-compare",
@@ -4839,10 +4855,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card compares parallel outputs with latency and cost. The local demo displays latency and records a response preference.",
-      "remaining": "Cost display, streaming, partial failures and model rerun.",
-      "implementationGap": "支持本地结果对照和偏好选择；同一提示触发多个模型并发请求尚待实现。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "三种本地模型按不同节奏显示回复；单列失败可以独立重试，其他列及偏好保持可操作。在手机宽度依次排列。",
+      "remaining": "费用和延时为公开标识的本地示例指标，生产计量需模型回执。",
+      "implementationGap": "费用和延时为公开标识的本地示例指标，生产计量需模型回执。",
+      "visualDifference": "公开比较卡为三列响应并列，标有延时、费用和单模型失败。旧版两个回答只给出延时。"
     },
     {
       "localId": "follow-up-suggestions",
@@ -4877,10 +4894,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card follows an answer with clickable prompts and a freeform follow-up field. Local suggestions append to the transcript.",
-      "remaining": "Freeform input and generated assistant reply in this route.",
-      "implementationGap": "可将建议加入本地对话；模型生成建议和完整流式对话待验证。"
+      "notesFile": "visual/families/answers.md",
+      "evidence": "点击建议或键入提问并按 Enter 会追加完整问答。按发布检查、责任人及回滚主题检索本地答复；未知主题会要求澄清。",
+      "remaining": "开放领域生成和跨设备会话仍需模型与存储。",
+      "implementationGap": "开放领域生成和跨设备会话仍需模型与存储。",
+      "visualDifference": "公开布局将原始问题、回答、逐行建议及自由输入放在同一处。旧版点击建议只追加一条用户消息。"
     },
     {
       "localId": "eval-case-editor",
@@ -11473,11 +11491,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "两边均有输入与输出区域，本站输入以标题和结构化草稿开始，未复现聊天输入区域和原预览比例。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Draft generator paired with Word preview/download. Change the title, generate the preview and download DOCX.",
-      "remaining": "补充富文本格式和模板，接入提供商起草内容。",
-      "implementationGap": "补充富文本格式和模板，接入提供商起草内容。"
+      "visualDifference": "公开预览将 Word 内容与生成输入并列。本站保留左右编辑和预览，新增与 PDF 一致的本地模型生成及采用入口。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "本地 Gateway 可将简报转换为可审阅的流式正文，再采用、编辑、生成预览并导出原生 Word 文档。浏览器验证原有导出仍可实际打开读取。",
+      "remaining": "Word 高级模板、复杂富文本、嵌入图片、表格以及真实模型输出质量尚需验证。",
+      "implementationGap": "Word 高级模板、复杂富文本、嵌入图片、表格以及真实模型输出质量尚需验证。"
     },
     {
       "localId": "agent-pdf-artifact",
@@ -11516,11 +11534,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图有会话式创建入口，本站首屏直接展示标题、草稿和空 PDF 预览。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "PDF draft generation plus page preview/download. Change document title and download a PDF containing the updated text.",
-      "remaining": "补充复杂排版和 Unicode 字体，并接入模型生成的正文。",
-      "implementationGap": "补充复杂排版和 Unicode 字体，并接入模型生成的正文。"
+      "visualDifference": "公开图由生成输入和 PDF 预览组成。本站保留可编辑标题、正文和独立预览区，在工具区新增主动选择的模型草拟。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "本地 Gateway 的模型文本流可生成 PDF 正文草稿，采用后仍可编辑再导出。浏览器通过受控 AI SDK UIMessageStream，读取下载 PDF 并核对流式返回的正文。",
+      "remaining": "现有直接下载使用基础 PDF 字体，复杂排版、嵌入 Unicode 字体与真实供应商模型验证仍开放。",
+      "implementationGap": "现有直接下载使用基础 PDF 字体，复杂排版、嵌入 Unicode 字体与真实供应商模型验证仍开放。"
     },
     {
       "localId": "agent-slides-artifact",
@@ -11561,11 +11579,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考包含侧栏、页缩略导航和较大的画布，本站以页标题列表与简化幻灯片预览展示。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Slide index, current slide, navigation and editing. Move to another slide, edit its title and download a standalone HTML deck.",
-      "remaining": "补充 PPTX 输出、幻灯片主题和生成。",
-      "implementationGap": "补充 PPTX 输出、幻灯片主题和生成。"
+      "visualDifference": "公开图含五列编号行、单页白底画布、编辑和预览切换、上下页与页码。本站按此改为左索引右画布，手机使用双列索引以节省高度。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "五页缩略索引、拖动及按钮排序、主题、可编辑大纲生成、全屏式键盘演示、刷新恢复，以及 HTML/PPTX 下载均可用。下载的六页中英混排 PPTX 已经 python-pptx 打开核对文本、LibreOffice 渲染为六页 PDF。本地 Gateway 可生成待确认的大纲。",
+      "remaining": "富媒体、动画、桌面 PowerPoint 的全面兼容性及模型真实输出质量需要验证。GitHub Pages 本身无法托管模型服务。",
+      "implementationGap": "富媒体、动画、桌面 PowerPoint 的全面兼容性及模型真实输出质量需要验证。GitHub Pages 本身无法托管模型服务。"
     },
     {
       "localId": "agent-document-editor",
@@ -11605,11 +11623,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图正文像排版后的文档页，本站默认显示标题、原始多行文本、查找替换和版本控件。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Document canvas with editing and revision controls. Replace text, save a version and restore the original revision.",
-      "remaining": "补充富文本、批注、模型修订和持久化版本记录。",
-      "implementationGap": "补充富文本、批注、模型修订和持久化版本记录。"
+      "visualDifference": "公开图将可阅读文档置于中央并在外围提供编辑和历史入口。本站从默认表单改为阅读画布，结构沿用原创活动简报。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "默认阅读页显示标题、段落、加粗和项目列表。编辑区支持选中标记格式、替换、注释、定位与解决。草稿和最多 50 次修订含对应注释可刷新恢复，浏览器实测还原已解决的注释。配置本地 Gateway 后可先预览模型草稿再采用。",
+      "remaining": "远端版本库、实时多人编辑和完整富文本互换尚未实现；带密钥模型的实际输出仍需单独验证。",
+      "implementationGap": "远端版本库、实时多人编辑和完整富文本互换尚未实现；带密钥模型的实际输出仍需单独验证。"
     },
     {
       "localId": "agent-code-artifact",
@@ -11693,12 +11711,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站已展示纵向层次与双分支，和公开图的节点分型一致。复杂图的连线绕行和不同节点间距仍有差异。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "载入含菱形判断、带标签分支和汇合的纵向图，切换布局与缩放；在源代码中加入环或非法语法，再解析下载的独立 SVG。",
-      "remaining": "仅支持 Mermaid 流程图语法子集。子图、任意样式、其他图类和密集图的避障连线待补。",
-      "implementationGap": "仅支持 Mermaid 流程图语法子集。子图、任意样式、其他图类和密集图的避障连线待补。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "visualDifference": "公开卡片中央为紧凑纵向图、细连接线、菱形与分叉。本站用正式 Mermaid 自动排布，默认窄幅纵向并适配画布，仍使用自有流程示例。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "官方 Mermaid 12.4.1 在隔离 iframe 渲染，支持子图、样式、循环、不同方向、序列图及原生布局，按画布宽高适配。实测导出 SVG 的实际节点、箭头、子图和序列文本，同时验证无效源码与 390px 画布缩放。",
+      "remaining": "文档内配置、外部资源和第三方插件受渲染沙箱限制。未穷举上游所有图种、超大图性能和复杂布局。",
+      "implementationGap": "文档内配置、外部资源和第三方插件受渲染沙箱限制。未穷举上游所有图种、超大图性能和复杂布局。",
+      "comparisonNotes": "visual/families/artifacts.md"
     },
     {
       "localId": "agent-map-artifact",
@@ -11739,12 +11757,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图在街道地图上叠加区域和线路，本站已具有可操作的相同信息层级，底图是自绘的局部场地而非真实地理街区。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "独立切换原创场地底图、两个出入区域和步行路线，用拖动或键盘平移、缩放和重置。选择路点后让其居中，修改坐标，校验输入边界与导出的点位。",
-      "remaining": "本地二维坐标系仍需接入地理瓦片、地理编码及真实线路规划，区域多边形尚不能编辑。",
-      "implementationGap": "本地二维坐标系仍需接入地理瓦片、地理编码及真实线路规划，区域多边形尚不能编辑。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "visualDifference": "公开预览在浅色街区底图上并排显示蓝色区域和紫色路线。本站降低原创底图饱和度，扩大两个并排区域，保留可选择的路点与图层控制，并另设真实经纬度模式。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "地图区域可拖动顶点、数值微调、插入或删除边界点、校验自交、撤销草稿、JSON 导入导出及刷新恢复。Geographic 工作区投影 WGS84 GeoJSON，在连通路径上按地表距离计算最短路线并导出。XYZ 瓦片、署名与地址查询使用受控 HTTP 服务完成交互测试。",
+      "remaining": "演示自带原创场地和小型路径网络。全球地理编码和瓦片需要提供兼容服务，线上可用性与授权取决于配置。交通限制、分时路权、多模式导航尚未实现。",
+      "implementationGap": "演示自带原创场地和小型路径网络。全球地理编码和瓦片需要提供兼容服务，线上可用性与授权取决于配置。交通限制、分时路权、多模式导航尚未实现。",
+      "comparisonNotes": "visual/families/artifacts.md"
     },
     {
       "localId": "agent-canvas-draw-artifact",
@@ -12488,12 +12506,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图直接显示动作参数和耗时；本站有相应的条件、输入值和本地执行结果，围绕自有印刷订单场景展开。",
+      "visualDifference": "条件和结果现在直接显示在节点内部，被跳过节点淡化；本地印刷订单取代原展示例，编辑器和运行日志在图下方。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "调整样例的订单数量、库存、是否需要签核及分支去向，运行成功、转交与失败场景；在节点中查看运行结果，刷新后仍能读取最近一次完成记录。",
-      "remaining": "条件和动作局限于订单 schema；外部工作流事件及通用条件编辑仍需接入。",
-      "implementationGap": "条件和动作局限于订单 schema；外部工作流事件及通用条件编辑仍需接入。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "evidence": "Chromium 1280px 和 390px 核对公开节点图。修改库存与签核，验证批准、挂起、无效三条本地执行记录。自定义 JSON 图可按任意标量字段判断，新增、重连和删除节点，刷新已暂停的运行后继续。",
+      "remaining": "可直接运行五种本地节点。嵌套/数组负载、托管身份和真实模型或外部工作流事件仍缺。",
+      "implementationGap": "可直接运行五种本地节点。嵌套/数组负载、托管身份和真实模型或外部工作流事件仍缺。",
+      "comparisonNotes": "../src/agent-workspace/README.md"
     },
     {
       "localId": "workflow-canvas",
@@ -12533,12 +12551,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站在连续阶段、明确分支和汇合结果方面更接近公开工作区；节点类型、允许的线路和操作数量仍由示例限制。",
+      "visualDifference": "已有横向连接、端口、节点状态和选中输出。公开图工具栏在更大的点阵画布内，本站在画布下方提供编辑控件。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "拖动节点或使用方向键移动，修改两个分支的去向，增添复核节点，缩放和平移后运行至结果节点。刷新后核对布局、规则和最近完成的运行。",
-      "remaining": "仅支持两个有类型的分支端口、三种动作和最多八个附加复核。自由拓扑、服务端持久调度和多人协作待接入。",
-      "implementationGap": "仅支持两个有类型的分支端口、三种动作和最多八个附加复核。自由拓扑、服务端持久调度和多人协作待接入。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "evidence": "1360px 原站公开缩略图与本站桌面、390px 实拍对照。实测动态添加节点、重连真假分支、合流、失联端口校验、平移、缩放及刷新续跑。两个独立浏览器创建共享草稿并验证版本冲突保留修改；SQLite 服务经进程重启续跑，关标签后任务继续。",
+      "remaining": "Pages 使用本地执行；SQLite 后台和共享草稿要启动本机 4319 服务。托管身份、字符级多人协同、真实外部活动和嵌套/数组负载仍缺。",
+      "implementationGap": "Pages 使用本地执行；SQLite 后台和共享草稿要启动本机 4319 服务。托管身份、字符级多人协同、真实外部活动和嵌套/数组负载仍缺。",
+      "comparisonNotes": "../src/agent-workspace/README.md"
     },
     {
       "localId": "step-picker",
@@ -13106,11 +13124,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "双方均有颜色样本、配置区和右侧消息预览；本站用较短的原创开场语和独立 JSON 区展示配置。",
+      "visualDifference": "保留设置与右侧即时聊天预览，窄屏堆叠。本站额外提供可复制 iframe 安装代码与独立预览链接。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "Appearance and greeting settings sit beside a widget preview. Edit widget identity, greeting, placement and color beside a live preview.",
-      "remaining": "发布可托管的小部件，验证跨域安装和配置。",
-      "implementationGap": "发布可托管的小部件，验证跨域安装和配置。"
+      "evidence": "重新对照原站公开配置卡、桌面和 390px 本站预览。刷新保留名称、首条消息、颜色和摆放位置；生成 iframe HTML 后在另一 HTTP origin 真实嵌入。验证引号、&、尖括号以普通配置文本安全展示，iframe 正确指向 Pages 子路径的 embed.html。",
+      "remaining": "生成配置随 iframe URL 发布；修改已安装网站需更新代码。集中管理、远程会话及模型服务仍待接入。",
+      "implementationGap": "生成配置随 iframe URL 发布；修改已安装网站需更新代码。集中管理、远程会话及模型服务仍待接入。"
     },
     {
       "localId": "embed-widget",
@@ -13150,11 +13168,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站预览已有圆形启动器、悬浮面板与底部建议。公开图使用较高的聊天区域和不同默认消息。",
+      "visualDifference": "公开缩略图中的紧凑浮动聊天、关闭按钮、底部输入和启动圆钮已在图库与独立入口共享；使用原创对话文案。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "A compact conversation floats next to a launcher. Open a compact help widget and send questions about an edition.",
-      "remaining": "接入实际响应及服务端会话持久化。",
-      "implementationGap": "接入实际响应及服务端会话持久化。"
+      "evidence": "生产构建包含独立 embed.html。用另一端口网站装入导出 iframe，在 390px 点击物流问题，刷新宿主后对话仍可读并可清除。验证真实 ReUI 卡片、按钮和输入，独立入口只渲染聊天与启动器。",
+      "remaining": "回复使用本地工作室规则。浏览器限制第三方存储时只能保留本次会话。服务端模型及跨设备会话仍缺。",
+      "implementationGap": "回复使用本地工作室规则。浏览器限制第三方存储时只能保留本次会话。服务端模型及跨设备会话仍缺。"
     },
     {
       "localId": "test-run-panel",
@@ -13233,11 +13251,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图在对话上下文中呈现较长回答和工具动作，本站默认回答较短，在底部保留跳过、失败和通过。",
+      "visualDifference": "保留卡内进度与键盘评分按钮；本站使用数量更少、文案更短的工作室样本。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "One review card pairs grading actions with progress. Grade assistant responses using P, F or S and inspect the results.",
-      "remaining": "接入共享审核队列、任务分配和评分持久化。",
-      "implementationGap": "接入共享审核队列、任务分配和评分持久化。"
+      "evidence": "复核公开评分卡并在 Chromium 用 P/F/S 提交，第一次打分后刷新仍处于第 2 项，完成后可重置。",
+      "remaining": "评分保存在当前浏览器。跨设备队列分配、团队聚合仍依赖服务。",
+      "implementationGap": "评分保存在当前浏览器。跨设备队列分配、团队聚合仍依赖服务。"
     },
     {
       "localId": "quality-drop",
@@ -13277,11 +13295,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开趋势是连续折线及按影响排序的相关更改，本站以离散柱形和可展开异常答案呈现。",
+      "visualDifference": "已用两段真实分值折线替换柱图，呈现基准、改变位置、低分问题和原因；使用原创工作室数据。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "Score changes, a small trend chart and a rollback action. Compare evaluation scores, inspect a likely change and roll back the local model.",
-      "remaining": "接入线上回归检测，验证提供商侧真实回滚。",
-      "implementationGap": "接入线上回归检测，验证提供商侧真实回滚。"
+      "evidence": "重新实拍公开折线与本地 1360px、390px。导入评分 90/92/45 的 JSON 后算出基准 91、末项低 46 分；点击第三项可定位原因，刷新后导入仍在，错误 JSON 获得提示。",
+      "remaining": "支持已有评分 JSON。本地回滚恢复示例状态；实时遥测订阅和供应商回滚 API 尚待接入。",
+      "implementationGap": "支持已有评分 JSON。本地回滚恢复示例状态；实时遥测订阅和供应商回滚 API 尚待接入。"
     },
     {
       "localId": "judge-sampling",
@@ -13629,11 +13647,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图展示每个失败步骤的上下文菜单和耗时，本站将故障摘要、目标渠道和恢复按钮组成单卡。",
+      "visualDifference": "已组合失败原因、折叠响应、已完成步骤、待办与主操作区。本站默认展开目的地输入，并使用原创工作室派发文案。",
       "notesFile": "../src/agent-workspace/README.md",
-      "evidence": "A failed step, editable recovery field and resume action. Correct a failed destination and resume or restart from a checkpoint.",
-      "remaining": "接入持久化检查点，核验外部投递幂等性。",
-      "implementationGap": "接入持久化检查点，核验外部投递幂等性。"
+      "evidence": "1360px 及 390px 对照公开恢复卡，修复手机外壳后实测卡片宽 332px。浏览器验证修改目的地、从第 4 步续跑、刷新读取回执、过期后重新生成摘要，并验证两个标签并发重试只写入一条 IndexedDB outbox 记录。",
+      "remaining": "本地 outbox 已原子记录投递。外部消息服务发件、消费确认和跨设备投递保障仍需接入。",
+      "implementationGap": "本地 outbox 已原子记录投递。外部消息服务发件、消费确认和跨设备投递保障仍需接入。"
     },
     {
       "localId": "agents-screen",
@@ -16289,11 +16307,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考初始截图已显示正在输入的文本、音量和计时；本站以空白可编辑文本区和开始按钮进入。",
+      "visualDifference": "公开画面是输入、波形和操作同一行，桌面改成紧凑输入条，音源选择置于其下；小屏保留换行和可编辑草稿。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Voice capture and a prompt with sample or microphone. Fieldwork replays editable sample words or records actual local microphone audio, then submits text.",
-      "remaining": "接入真实音频转写，并验证文本持久化。",
-      "implementationGap": "接入真实音频转写，并验证文本持久化。"
+      "evidence": "录制真实麦克风片段，浏览器上传本次录音到本地 Gateway 转写端点，将返回文字插入已有草稿；刷新保留编辑。浏览器使用采集设备和可重复的提供商响应。",
+      "remaining": "逐字实时转写和静态 Pages 云端推理待接入；有密钥的本地 Gateway 可转写录音。",
+      "implementationGap": "逐字实时转写和静态 Pages 云端推理待接入；有密钥的本地 Gateway 可转写录音。"
     },
     {
       "localId": "voice-session",
@@ -16373,11 +16391,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图将附加操作及模型选择收纳在输入边框内，本站将这些控件列在输入范围下方，同一工具栏内。",
+      "visualDifference": "保留输入框、附件、档位和建议主题；附件预览和模型草稿按需展开，使用自有文案。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "A composer with model choice, attach and topic starters. Fieldwork prefills a chosen task, records the filename/model and submits the local draft.",
-      "remaining": "接入文件上传处理、语音输入及实时答复。",
-      "implementationGap": "接入文件上传处理、语音输入及实时答复。"
+      "evidence": "选入本地文本、Markdown、CSV、JSON 或图片，预览内容。三种提示风格和附件文字可以送入本地 AI SDK Gateway 并接收流式草稿，采用后显示为本次答复。",
+      "remaining": "图片作为本地预览，模型请求仅含附件文字节选；该输入框没有内置语音，Pages 静态环境不能运行私钥模型。",
+      "implementationGap": "图片作为本地预览，模型请求仅含附件文字节选；该输入框没有内置语音，Pages 静态环境不能运行私钥模型。"
     },
     {
       "localId": "openai-chat-image",
@@ -16417,11 +16435,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图下方有多张不同主题的竖版灵感卡，本站首屏为两张独立调色的横向风景示例。",
+      "visualDifference": "保留提示输入和视觉建议卡，卡片高度跟随内容。额外模型控件收在折叠面板，样图为本站生成素材。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Image composer and a gallery of ideas. Fieldwork pages and selects ideas, loads a user photo, synthesizes an illustration or grades the photo, and exports PNG.",
-      "remaining": "接入托管视觉模型与生成式图像编辑。",
-      "implementationGap": "接入托管视觉模型与生成式图像编辑。"
+      "evidence": "先检查上传照片及本地处理，再以本地 Gateway 生成图像，载入真实图像响应并下载原字节。回归使用可重复的提供商 HTTP 响应。",
+      "remaining": "目前模型处理文本生图；托管图像理解、对上传图片的模型编辑以及静态站服务器仍待接入。",
+      "implementationGap": "目前模型处理文本生图；托管图像理解、对上传图片的模型编辑以及静态站服务器仍待接入。"
     },
     {
       "localId": "research-report",
@@ -16463,11 +16481,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图类似较宽的报告正文页，本站使用常驻章节索引、指标行与紧凑摘要正文。",
+      "visualDifference": "参考的报告正文和来源摘要对应本站的章节导航、指标和证据表。纸面输出为独立排版，截图的原站商业数据未复用。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Article with section navigation, findings, metrics, source links and replay. Fieldwork moves between sections, expands source notes, replays the local report and copies or downloads Markdown.",
-      "remaining": "接入实时研究、真实来源解析及打印排版。",
-      "implementationGap": "接入实时研究、真实来源解析及打印排版。"
+      "evidence": "三组原创资料可展开核对，包括七组等待时间前后对比；Markdown 带出处，独立 HTML 和打印专用视图包含完整记录与 A4 版式。",
+      "remaining": "研究资料为本站原创样例；外部资料采集、动态模型研究和实时引用校验待接入。",
+      "implementationGap": "研究资料为本站原创样例；外部资料采集、动态模型研究和实时引用校验待接入。"
     },
     {
       "localId": "pdf-viewer",
@@ -16507,12 +16525,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图侧栏和主体均展示实际页面，本站也能看见同一文档的页面与缩略图。文档图文、页宽、工具栏密度仍不同。",
+      "visualDifference": "参考的左侧缩略栏、单页阅读区、缩放和来源高亮已具备。本站以独立样本文档呈现，新添扫描和批注控件；窄屏把缩略栏移动到页面上方。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "使用 PDF.js 读取三页本站 PDF 并生成页面与缩略图，用键盘和页签翻页，搜索后选中命中页，检查页内高亮。缩放到 125%，下载并重新打开文件。",
-      "remaining": "可读文本搜索限前 80 页；当前支持 12 MB 以内本地 PDF，扫描件 OCR、可保存批注及大文档索引待补。",
-      "implementationGap": "可读文本搜索限前 80 页；当前支持 12 MB 以内本地 PDF，扫描件 OCR、可保存批注及大文档索引待补。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "evidence": "在不含文字层的原创扫描 PDF 上运行本地英语 OCR，以 blue lantern 搜索并定位对应图像行。上传、创建/修改/删除标准 PDF 文本注释，下载和重开后验证。嵌入文本搜索覆盖全部页。",
+      "remaining": "OCR 按页运行，仅附英语模型；识别文字在当前会话保留。手写批注、荧光笔和嵌入识别层仍待实现。",
+      "implementationGap": "OCR 按页运行，仅附英语模型；识别文字在当前会话保留。手写批注、荧光笔和嵌入识别层仍待实现。",
+      "comparisonNotes": "../src/display-patterns/README.md"
     },
     {
       "localId": "read-aloud",
@@ -16552,11 +16570,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "两边都有消息和底部播放条，但本站直接显示整段文字，并将语速与声音选择器常驻在一行。",
+      "visualDifference": "参考以单行时间轴位于对话下方，本站保持同类结构；自定义朗读放进可展开的 ReUI 表单。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Spoken response with timeline, speed and voice controls. Fieldwork plays two local speech tracks, allows pause/seek/speed changes, and can reload after an audio error.",
-      "remaining": "接入任意文字的语音生成。",
-      "implementationGap": "接入任意文字的语音生成。"
+      "evidence": "两条自有语音支持播放、暂停、定位和变速；新增任意文本朗读，列出浏览器系统语音并监听真实播放、暂停、结束或引擎错误事件。 本地 AI Gateway 可将自定义文本生成为可下载音频；回归核对服务器响应和导出文件的每个字节。",
+      "remaining": "系统朗读依赖浏览器提供的声音；可下载语音需要本地 Gateway 和有效凭据，静态站不托管模型。",
+      "implementationGap": "系统朗读依赖浏览器提供的声音；可下载语音需要本地 Gateway 和有效凭据，静态站不托管模型。"
     },
     {
       "localId": "knowledge-graph",
@@ -16597,12 +16615,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "原先五个同色节点已扩展为分类着色并相互连接的网络，公开图仍有较密的实体、不同的位置与信息栏比例。",
+      "visualDifference": "参考为有分类图例的关系画布和侧边资料卡。本站共享这套结构，默认图谱为 14 个原创实体，另将外部图源和布局编辑放在折叠面板。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "检查 14 个本地实体形成的网络；方向键按空间移动焦点，回车打开实体，按类型及相邻关系过滤，再缩放、居中并打开关联笔记。",
-      "remaining": "接入实体与关系摄取、外部资料连接器和可保存的布局。",
-      "implementationGap": "接入实体与关系摄取、外部资料连接器和可保存的布局。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "evidence": "检验本地 JSON 与 HTTPS 图源导入、类别重建、无效引用拒绝、键盘节点选择、位置调整、刷新恢复和 JSON 导出。浏览器外部图源测试使用可重复的 HTTP 响应。",
+      "remaining": "远端图源需允许匿名 HTTPS/CORS；认证数据库连接器、实时订阅和协同编辑待接入。",
+      "implementationGap": "远端图源需允许匿名 HTTPS/CORS；认证数据库连接器、实时订阅和协同编辑待接入。",
+      "comparisonNotes": "../src/display-patterns/README.md"
     },
     {
       "localId": "line-items",
@@ -16863,12 +16881,12 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "本站以原创 Canvas 地形、行程卡和高亮路段取代简单编号示意。公开图是密集街道和地点照片，本站以稀疏步道和路点为主。",
+      "visualDifference": "参考在实地地图旁显示行程详情。本站默认使用原创场地地形和编号路点，可切换到所选站点的 OpenStreetMap；车辆路径绘制在独立坐标画布上。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "切换日期和地图路点，读取停靠时间、路面和分段公里数；键盘平移后重新居中。下载文字行程并解析含路线及路点的 GeoJSON。",
-      "remaining": "示例路线和距离基于自有坐标；实时地图瓦片、地理编码及真实导航待接入。",
-      "implementationGap": "示例路线和距离基于自有坐标；实时地图瓦片、地理编码及真实导航待接入。",
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "evidence": "GeoJSON 坐标和路径往返、切换真实街图、定位所选站点、查询驾车路网、添加地名查询结果均可操作。浏览器回归使用稳定服务响应；另向真实 OSRM、Nominatim 和 OpenStreetMap 端点发请求均返回 200。",
+      "remaining": "街图、道路和地名搜索依赖公开服务。交通变化、步行/公交路径和离线地图库仍待实现。",
+      "implementationGap": "街图、道路和地名搜索依赖公开服务。交通变化、步行/公交路径和离线地图库仍待实现。",
+      "comparisonNotes": "../src/display-patterns/README.md"
     },
     {
       "localId": "claude-recipe-tool",
@@ -17128,11 +17146,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图含分叉的提交轨迹与状态，本站用可展开的提交行及筛选控件，未展示同样的连线拓扑。",
+      "visualDifference": "参考的分支时间线和可展开提交记录对应本站的默认本地示例；公共仓库连接面板展开后显示真实提交，保留独立来源与回链。",
       "notesFile": "../src/display-patterns/README.md",
-      "evidence": "Branch timeline and simulated changes. Fieldwork filters by branch, expands commit details and appends a local sample commit.",
-      "remaining": "接入实际 Git 历史或持久化的数据源。",
-      "implementationGap": "接入实际 Git 历史或持久化的数据源。"
+      "evidence": "GitHub 公共仓库真实接口可按仓库、分支或版本分页载入，查看作者、日期和完整提交，跨刷新保留当前页；测试从接口响应核验回链。",
+      "remaining": "匿名 GitHub API 受限流。私有仓库认证、服务端同步与远程写入待接入。",
+      "implementationGap": "匿名 GitHub API 受限流。私有仓库认证、服务端同步与远程写入待接入。"
     },
     {
       "localId": "marketing-feature-code-block",
