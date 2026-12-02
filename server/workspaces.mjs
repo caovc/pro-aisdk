@@ -1,5 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
+import { initConfirmations, toolConfirmations } from './tool-confirmations.mjs'
 import { createServer } from 'node:http'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -38,6 +39,7 @@ export function openWorkspaces(path) {
   initThreadLibrary(db)
   initLibraryRequests(db)
   initWritingCopies(db)
+  initConfirmations(db)
   return db
 }
 export function createInvite(db) {
@@ -151,6 +153,8 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
         result = publishThread(db,session?.name,await readBody(req))
       } else if (/^thread-library\/[0-9a-f-]{36}$/.test(route) && ['GET','DELETE'].includes(req.method)) {
         result = sharedThread(db,session?.name,route.slice('thread-library/'.length),req.method==='DELETE')
+      } else if (/^tool-confirmations\/[a-z0-9][a-z0-9_.-]{2,39}$/.test(route) && ['GET','POST'].includes(req.method)) {
+        result = toolConfirmations(db, session?.name, route.slice('tool-confirmations/'.length), req.method === 'POST' ? await readBody(req) : undefined)
       } else if (['writing/history','writing/preferences'].includes(route) && ['GET','PUT'].includes(req.method)) {
         const kind = route.slice('writing/'.length)
         result = req.method === 'GET' ? readWritingCopy(db,session?.name,kind) : writeWritingCopy(db,session?.name,kind,await readBody(req))
