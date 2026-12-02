@@ -4386,7 +4386,7 @@
         "run-receipt"
       ],
       "section": "Logs & traces",
-      "remaining": "已汇总样例运行和已完成请求的用量、费用与耗时；需接入真实 SDK 用量，并核对缓存/推理 token 的分档计费与账单。"
+      "remaining": "需要接入已授权供应商的计费查询与账单核验。未提供价格时显示成本未报告。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trace-viewer",
@@ -4398,7 +4398,7 @@
         "trace-viewer"
       ],
       "section": "Logs & traces",
-      "remaining": "可检查本地样例跨度和调用详情；跨进程追踪采集、关联和增量更新待接入。"
+      "remaining": "还需 OTLP 或其他分布式追踪源、多级任意树和媒体附件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-log",
@@ -4410,7 +4410,7 @@
         "run-log"
       ],
       "section": "Logs & traces",
-      "remaining": "可按状态、任务或耗时检索样本运行并展开步骤；真实任务日志的增量流、断线重连和留存规则待实现。"
+      "remaining": "共享账号存储、跨设备留存及服务端分页待接。当前每个标签页最多保留 30 条浏览器请求。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/request-log",
@@ -4422,7 +4422,7 @@
         "request-log"
       ],
       "section": "Logs & traces",
-      "remaining": "可检查样本请求记录；服务端请求采集、校验、隐私脱敏和长期检索待接入。"
+      "remaining": "任意模型调用的统一采集、服务端留存、分页及通用请求重放待接。当前支持两个项目自有端点和许可字段。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/rate-limit-status",
@@ -4434,7 +4434,7 @@
         "rate-limit-status"
       ],
       "section": "API",
-      "remaining": "可测试各提供商的本地滚动请求与 token 限额；真实响应头、并发配额和服务端退避待接入。"
+      "remaining": "真实账户供应商需提供其响应头，跨实例配额需共享服务。Pages 支持粘贴头及样例窗口，HTTP 限流诊断使用本地服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/api-key-manager",

@@ -5710,9 +5710,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
-      "evidence": "Cost headline and proportional usage breakdown with step rows. Cost, token and duration metrics with per-call proportional cost meters and JSON export.",
-      "remaining": "Cached/reasoning token classes, actual prices and streaming usage.",
-      "implementationGap": "已汇总样例运行和已完成请求的用量、费用与耗时；需接入真实 SDK 用量，并核对缓存/推理 token 的分档计费与账单。"
+      "evidence": "Chromium 导入含 200 输入、88 输出、20 缓存读取、5 缓存写入和 30 推理 token 的 SDK/Gateway 形状 JSON，核对 0.02400 美元及导出字段；样例 FW-217 导出 3,382 token。",
+      "remaining": "需要接入已授权供应商的计费查询与账单核验。未提供价格时显示成本未报告。",
+      "implementationGap": "需要接入已授权供应商的计费查询与账单核验。未提供价格时显示成本未报告。",
+      "visualDifference": "对照公开成本卡调整分段色条与逐调用成本行，本地样例首屏保留三列指标，导入后展示五类 token。"
     },
     {
       "localId": "trace-viewer",
@@ -5753,9 +5754,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
-      "evidence": "Aligned span waterfall with active frame and lower inspector. Row tracks scale to run duration; a selected span opens the marked inspector.",
-      "remaining": "Nested tree, payload tabs, provider trace ingestion.",
-      "implementationGap": "可检查本地样例跨度和调用详情；跨进程追踪采集、关联和增量更新待接入。"
+      "evidence": "浏览器实际 GET 自有 JSON 后切换到追踪页，逐层选取 Receive headers 与 Read response body，在下方切换载荷并核对 Content-Type、原文件标题及耗时。",
+      "remaining": "还需 OTLP 或其他分布式追踪源、多级任意树和媒体附件。",
+      "implementationGap": "还需 OTLP 或其他分布式追踪源、多级任意树和媒体附件。",
+      "visualDifference": "对照公开瀑布图将选择行、条和耗时横向对齐，下方独立展示输入输出；当前真实采集展示请求及两项子跨度。"
     },
     {
       "localId": "run-log",
@@ -5797,9 +5799,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
-      "evidence": "Filterable run list and selected-run detail beside it. Expandable rows reveal steps, token totals and estimated cost without leaving the list.",
-      "remaining": "Adjacent desktop waterfall and live run capture.",
-      "implementationGap": "可按状态、任务或耗时检索样本运行并展开步骤；真实任务日志的增量流、断线重连和留存规则待实现。"
+      "evidence": "从请求日志实际创建记录，运行页搜索 gallery 并刷新，保留一条匹配记录和两段子耗时。再验证状态过滤、排序控件和桌面/390px 布局。",
+      "remaining": "共享账号存储、跨设备留存及服务端分页待接。当前每个标签页最多保留 30 条浏览器请求。",
+      "implementationGap": "共享账号存储、跨设备留存及服务端分页待接。当前每个标签页最多保留 30 条浏览器请求。",
+      "visualDifference": "按公开列表与选中运行双栏构图实现桌面列表和右侧瀑布图；手机改为上下阅读。默认示例数量较少。"
     },
     {
       "localId": "request-log",
@@ -5841,9 +5844,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
-      "evidence": "Status and latency rows with an expandable failed request. Status markers align right and failed responses use a distinct color; activating a row reveals recorded details.",
-      "remaining": "Raw redacted request/response views and transport integration.",
-      "implementationGap": "可检查样本请求记录；服务端请求采集、校验、隐私脱敏和长期检索待接入。"
+      "evidence": "实际获取站内原创建例 JSON，检查 Request/Response 视图并导出状态、路径、响应体。另对 localhost 诊断服务产生的 429 按提供方与错误筛选，展开核对 Retry-After。",
+      "remaining": "任意模型调用的统一采集、服务端留存、分页及通用请求重放待接。当前支持两个项目自有端点和许可字段。",
+      "implementationGap": "任意模型调用的统一采集、服务端留存、分页及通用请求重放待接。当前支持两个项目自有端点和许可字段。",
+      "visualDifference": "对照公开状态与延迟列表，在表内展开首个错误，分开原始请求与响应视图。筛选栏保留明确文字说明。"
     },
     {
       "localId": "rate-limit-status",
@@ -5884,9 +5888,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
-      "evidence": "Provider rows with request/token usage and a retry window. Side-by-side quota matrix across providers, local requests and controllable rolling clock.",
-      "remaining": "Header-derived limits, retry countdown and actual backoff.",
-      "implementationGap": "可测试各提供商的本地滚动请求与 token 限额；真实响应头、并发配额和服务端退避待接入。"
+      "evidence": "实际本地 HTTP 在两个成功请求后返回 429，按钮锁定，选择到期重试后只发送一次并得到 200；浏览器另核对粘贴响应头的 7/80 请求和 65/1000 token 余额。",
+      "remaining": "真实账户供应商需提供其响应头，跨实例配额需共享服务。Pages 支持粘贴头及样例窗口，HTTP 限流诊断使用本地服务。",
+      "implementationGap": "真实账户供应商需提供其响应头，跨实例配额需共享服务。Pages 支持粘贴头及样例窗口，HTTP 限流诊断使用本地服务。",
+      "visualDifference": "对照公开的限流、接近上限与正常三种状态，加入倒计时及双列余量表；本地额外保留受控时钟和头导入面板。"
     },
     {
       "localId": "members-table",
