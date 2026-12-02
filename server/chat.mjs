@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { configuredJev, runJev } from './jev.mjs'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { recordingDiagnostics } from './recording-diagnostics.mjs'
@@ -28,19 +29,20 @@ function textMessages(body) {
   if (result.at(-1).role === 'user') return result
 }
 
-export function createChatServer(model, inferMedia, basicsModels = {default:model}, webOptions) {
+export function createChatServer(model, inferMedia, basicsModels = {default:model}, webOptions, jevModel = configuredJev()) {
   const handleMedia = mediaHandler(inferMedia)
   const runWebTool = createWebTools(webOptions)
   const diagnose = recordingDiagnostics()
   let active = 0
   return createServer(async (req, res) => {
     if (req.url?.startsWith('/api/media/')) return handleMedia(req, res)
+    const jev = req.url === '/api/chat/jev'
     const webTool = req.url === '/api/chat/web-tools'
     const control = req.url?.match(/^\/api\/chat\/controls\/([a-z]+)$/)?.[1]
     const basics = req.url === '/api/chat/basics'
     const lifecycle = req.url === '/api/chat/tool-lifecycle'
     const diagnostics = req.url === '/api/chat/diagnostics'
-    if (req.url !== '/api/chat' && !diagnostics && !control && !lifecycle && !basics && !webTool) return reject(res, 404, 'Unknown route.')
+    if (req.url !== '/api/chat' && !diagnostics && !control && !lifecycle && !basics && !webTool && !jev) return reject(res, 404, 'Unknown route.')
     if (!diagnostics && req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
     try {
       if (!localHost.test(new URL('http://' + req.headers.host).hostname) ||
@@ -50,7 +52,7 @@ export function createChatServer(model, inferMedia, basicsModels = {default:mode
     } catch { return reject(res, 403, 'Invalid request origin.') }
     if (diagnostics) return diagnose(req, res)
     if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return reject(res, 415, 'Expected JSON.')
-    if (!model && !control && !lifecycle && !basics && !webTool) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
+    if (!model && !control && !lifecycle && !basics && !webTool && !jev) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
     if (active >= 2) return reject(res, 429, 'Two replies are running. Try again shortly.')
     active++
     const abort = new AbortController()
@@ -69,12 +71,15 @@ export function createChatServer(model, inferMedia, basicsModels = {default:mode
       catch { return reject(res, 400, 'Could not parse the JSON request.') }
       if (basics) return await sendBasics(body,basicsModels,res,abort.signal)
       if (lifecycle) return await sendLifecycle(body,res,abort.signal)
-      if (control || webTool) {
+      if (control || webTool || jev) {
         try {
-          const result = webTool ? await runWebTool(body,abort.signal) : await executeControl(control, body, model, abort.signal)
+          let result
+          if (jev) result = await runJev(body, jevModel, abort.signal)
+          else if (webTool) result = await runWebTool(body, abort.signal)
+          else result = await executeControl(control, body, model, abort.signal)
           if (res.destroyed) return
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
-          return res.end(JSON.stringify({result}))
+          return res.end(JSON.stringify(jev ? result : {result}))
         } catch (issue) { if (!res.destroyed) return reject(res, issue.status || 502, issue.message) }
         return
       }
