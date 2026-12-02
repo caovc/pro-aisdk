@@ -457,7 +457,7 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
+      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
       "section": "Human-in-the-Loop",
       "earlyBlockChecks": {
         "approval-queue": {
@@ -505,7 +505,7 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
+      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
       "section": "Human-in-the-Loop",
       "earlyBlockChecks": {
         "approval-queue": {
@@ -907,7 +907,7 @@
       "localIds": [
         "approval-queue"
       ],
-      "remaining": "支持本地参数审阅、修改与单次决定；服务端待决调用、授权执行、恢复及持久化审计待验收。",
+      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
       "section": "Human-in-the-Loop",
       "earlyBlockChecks": {
         "approval-queue": {
@@ -3497,7 +3497,7 @@
         "approval-queue"
       ],
       "section": "Approvals",
-      "remaining": "服务端身份验证、账户级跨设备审计及第三方工具调用。",
+      "remaining": "设备和自托管账号模式下均已验收重复批准只产生一个自有工具结果、只读角色限制、决定原因及恢复。第三方工具调用和托管部署尚待接入。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
@@ -3528,7 +3528,7 @@
         "edit-before-run"
       ],
       "section": "Approvals",
-      "remaining": "结构化输入支持校验并记录本地批准或拒绝。服务端授权、真实工具执行及持久化审计待接入。",
+      "remaining": "共享审批入口已通过服务端授权、并发单次执行与持久回执验收。独立的结构化参数编辑入口仍需接入该服务；第三方工具执行与托管部署待验。",
       "earlyBlockChecks": {
         "approval-queue": {
           "observed": "加入四个场景入口，高风险的本地归档需要显式确认，计时场景自动开启 15 秒。请求、参数与记录在独立视觉区。可拒绝并填写理由，再打开“High impact”验证批准门槛，最后点击“Timed”等待过期并检查“Records”。",
@@ -4230,7 +4230,7 @@
         "plan-picker"
       ],
       "section": "Billing",
-      "remaining": "可比较额度并计算按比例升级或续期生效的差价；真实结账、税费、优惠及账单核对待接入。"
+      "remaining": "金额以美分在本地估算，真实税费、支付授权、发票号、供应商按比例计费及对账仍需外部接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-banner",
@@ -4242,7 +4242,7 @@
         "trial-banner"
       ],
       "section": "Billing",
-      "remaining": "可调样例时钟并查看试用与付款方式状态；真实订阅试用期、付款方式验证和到期通知待接入。"
+      "remaining": "试用时钟由访客推进，支付方式是本地标记。接入真实卡、支付授权与提供商试用通知仍需要外部账户和服务端。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-ended",
@@ -4254,7 +4254,7 @@
         "trial-ended"
       ],
       "section": "Billing",
-      "remaining": "可从本地试用结束状态延期或选套餐并恢复草稿；真实续费、权限同步和跨设备草稿恢复待接入。"
+      "remaining": "浏览器保存在途草稿和本地消息；真实 AI 会话、跨设备历史和提供商续时授权仍需接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subscription-status",
@@ -4266,7 +4266,7 @@
         "subscription-status"
       ],
       "section": "Billing",
-      "remaining": "支持预览暂停日期并撤回预定变更；实际计费平台状态、webhook 和事件对账待接入。"
+      "remaining": "本地账本依靠可推进的 UTC 时钟。闭页自动调度、跨设备鉴权、提供商续费与 webhook 对账仍需服务器。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/downgrade-impact",
@@ -4278,7 +4278,7 @@
         "downgrade-impact"
       ],
       "section": "Billing",
-      "remaining": "可计算用量和席位差额、选择保留成员；真实配额、执行时的权限约束和跨账期生效待接入。"
+      "remaining": "编辑席位、代理和额度在本浏览器执行本地规则。真实组织成员、云端代理运维、服务端强制授权与账单供应商仍需接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cancel-flow",
@@ -4290,7 +4290,7 @@
         "cancel-flow"
       ],
       "section": "Billing",
-      "remaining": "可按原因查看挽留选项并撤销预定取消；实际账单取消、幂等事件处理和组织成员通知待接入。"
+      "remaining": "保留报价采用规则匹配。真实挽留谈判、客服处理、支付退款和服务端注销仍需外部接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/share-thread",
