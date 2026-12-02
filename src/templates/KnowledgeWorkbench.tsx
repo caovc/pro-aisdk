@@ -1,3 +1,4 @@
+import { GatewayDraft } from './GatewayDraft'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -335,6 +336,13 @@ export function KnowledgeWorkbench() {
                 <p className="lab-question">{t.question}</p>
                 <small>{t.agent}</small>
                 <p className="lab-test-answer">{t.answer}</p>
+                {t.evidence.length > 0 && t.evidence.every(hit => current.sources.includes(hit.source)) &&
+                  <GatewayDraft key={current.id + '/' + i} label="Synthesize cited answer"
+                    prompt={'Use only these cited passages to answer the question. Keep source names in brackets.\nQuestion: ' +
+                      t.question.slice(0,700) + '\n' + t.evidence.map(hit => '[' + hit.source.slice(0,100) + '] ' + hit.sentence.slice(0,900)).join('\n')}
+                    accept={answer => setConversations(previous => ({...previous,
+                      [current.id]:previous[current.id].map((turn,n) => n === i ? {...turn,answer} : turn),
+                    }))} />}
                 {t.evidence.map((r) => (
                   <div className="lab-citation-row" key={r.source + r.index}>
                     <Button variant="outline"

@@ -1,3 +1,4 @@
+import { GatewayDraft } from './GatewayDraft'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -122,6 +123,13 @@ export function DispatchRoom() {
           ) : (
             <p>Run the planner to prepare the handoff.</p>
           )}
+          {pieces.Planner && !pieces.Writer && !paused && <GatewayDraft label="Delegate writing to a model"
+            prompt={'Draft the requested brief using the planner handoff. Request: ' + task.slice(0,700) + '\nPlanner: ' + pieces.Planner.slice(0,2800)}
+            accept={result => {
+              setPieces(previous => ({...previous, Writer:result}))
+              setFocus('Writer')
+              record('Writer completed using the configured model')
+            }} />}
           {canReview && !finished && (
             <label>
               Review decision

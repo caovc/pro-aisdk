@@ -192,3 +192,8 @@
 
 .lab-template .lab-account-card { gap:.4rem; }
 .lab-template input[type=checkbox] { height:auto; }
+
+.lab-template .lab-model-draft { margin:.45rem 0 .8rem; font-size:.82rem; }
+.lab-template .lab-model-draft summary { cursor:pointer; }
+.lab-template .lab-model-draft p { margin:.4rem 0; overflow-wrap:anywhere; }
+.lab-template .lab-model-text { white-space:pre-wrap; }

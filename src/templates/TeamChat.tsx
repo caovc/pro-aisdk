@@ -1,3 +1,4 @@
+import { GatewayDraft } from './GatewayDraft'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -333,6 +334,11 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
               <p className="lab-question">{v.question}</p>
               <small>{team} assistant</small>
               <p className="lab-answer">{v.answer}</p>
+              <GatewayDraft key={team + '/' + active.id + '/' + i} label="Model reply"
+                prompt={'Write a helpful reply for the ' + team + ' workspace. Request: ' + v.question}
+                accept={answer => persist(threads.map(t => t.id !== active.id ? t : {
+                  ...t, turns:t.turns.map((turn,n) => n === i ? { ...turn, answer } : turn),
+                }))} />
               <Button variant="outline"
                 className="lab-attachment"
                 onClick={() => openArtifact(i)}
