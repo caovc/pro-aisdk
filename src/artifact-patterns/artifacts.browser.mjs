@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import JSZip from 'jszip'
 import { createServer } from 'vite'
@@ -31,6 +32,20 @@ try {
     const file = await pending
     assert.ok(file.suggestedFilename().endsWith(extension))
     return readFile(await file.path())
+  }
+
+  async function pdfText(bytes) {
+    const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs')
+    const task = getDocument({ data: Uint8Array.from(bytes), useSystemFonts: false, verbosity: 0 })
+    const doc = await task.promise
+    try {
+      const pages = []
+      for (let i = 1; i <= doc.numPages; i++) {
+        const page = await doc.getPage(i), content = await page.getTextContent()
+        pages.push({ text: content.items.map(item => item.str ?? '').join(' '), view: page.view })
+      }
+      return pages
+    } finally { await task.destroy() }
   }
 
   let p = await open('json-render-email')
@@ -91,8 +106,7 @@ try {
   await p.getByLabel('Document title').fill('New PDF title')
   await click(p, 'Build document')
   await text(p, 'New PDF title')
-  const pdf = (await download(p, 'Download PDF', '.pdf')).toString()
-  assert.ok(pdf.startsWith('%PDF-1.4') && pdf.includes('New PDF title'))
+  assert.match((await pdfText(await download(p, 'Download PDF', '.pdf')))[0].text, /New PDF title/)
 
   await page.route('**/api/chat', async route => {
     const request = route.request().postDataJSON()
@@ -108,7 +122,41 @@ try {
   await click(p, 'Use draft')
   assert.match(await p.getByLabel('Draft notes').inputValue(), /printed inventory/)
   await click(p, 'Build document')
-  assert.match((await download(p, 'Download PDF', '.pdf')).toString(), /printed inventory/)
+  assert.match((await pdfText(await download(p, 'Download PDF', '.pdf')))[0].text, /printed inventory/)
+  await p.getByLabel('Document title').fill('Café · План')
+  await p.getByLabel('Draft notes').fill('Тетрадь. Позднее. Résumé.')
+  await click(p, 'Build document')
+  const multilingual = await pdfText(await download(p, 'Download PDF', '.pdf'))
+  assert.match(multilingual[0].text, /План/)
+  assert.match(multilingual[0].text, /Тетрадь/)
+  assert.match(multilingual[0].text, /Résumé/)
+  await p.getByLabel('Document title').fill('田日口')
+  await p.getByLabel('Draft notes').fill(Array.from({ length: 72 }, (_, i) => '田日口 · Entry ' + (i + 1)).join('\n'))
+  await click(p, 'Build document')
+  await click(p, 'Download PDF')
+  await p.getByRole('alert').getByText(/Choose a local font covering/).waitFor()
+  await p.getByText('PDF layout and font', { exact: true }).click()
+  await p.getByLabel('Paper size').selectOption('A4')
+  await p.getByLabel('Embed a local font').setInputFiles(fileURLToPath(new URL('./fixtures/fieldwork-grid.ttf', import.meta.url)))
+  const withFont = await download(p, 'Download PDF', '.pdf')
+  const pages = await pdfText(withFont)
+  assert.ok(pages.length > 1)
+  assert.ok(Math.abs(pages[0].view[2] - 595.28) < .1)
+  assert.match(pages[0].text.replaceAll(' ', ''), /田日口/)
+  assert.match(pages.at(-1).text, /Entry 72/)
+  const { PDFDocument, PDFName, PDFDict, PDFRawStream, decodePDFRawStream } = await import('pdf-lib')
+  const generated = await PDFDocument.load(withFont)
+  assert.ok(generated.context.enumerateIndirectObjects().some(([, obj]) => obj instanceof PDFDict && (obj.has(PDFName.of('FontFile2')) || obj.has(PDFName.of('FontFile3')))))
+  await p.getByLabel('Embed a local font').setInputFiles(fileURLToPath(new URL('./fixtures/fieldwork-grid.otf', import.meta.url)))
+  const withOutlines = await download(p, 'Download PDF', '.pdf')
+  const outlinePages = await pdfText(withOutlines)
+  assert.match(outlinePages[0].text.replaceAll(' ', ''), /田日口/)
+  const outlinePdf = await PDFDocument.load(withOutlines)
+  const cffStream = outlinePdf.context.enumerateIndirectObjects().map(([, obj]) => obj)
+    .find(obj => obj instanceof PDFRawStream && obj.dict.get(PDFName.of('Subtype')) === PDFName.of('CIDFontType0C'))
+  assert.ok(cffStream)
+  assert.ok([1, 2, 3, 4].includes(decodePDFRawStream(cffStream).decode()[3]), 'CFF header records the offset size in bytes')
+  if (process.env.ARTIFACT_PDF_OUTPUT) await import('node:fs/promises').then(fs => fs.writeFile(process.env.ARTIFACT_PDF_OUTPUT, withFont))
   await page.unroute('**/api/chat')
 
   p = await open('agent-slides-artifact')
@@ -367,7 +415,7 @@ try {
   await p.getByLabel('PDF JSON').fill('{"title":"Adjusted layout","sections":[{"heading":"Open","text":"Collect a spare key."}]}')
   await click(p, 'Render PDF layout')
   await text(p, 'Adjusted layout')
-  assert.match((await download(p, 'Download PDF', '.pdf')).toString(), /Collect a spare key/)
+  assert.match((await pdfText(await download(p, 'Download PDF', '.pdf')))[0].text, /Collect a spare key/)
 
   p = await open('json-render-image')
   await p.getByLabel('Card JSON').fill('{"title":"New title","caption":"Meet at noon","color":"#19431a"}')

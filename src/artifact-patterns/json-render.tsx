@@ -3,7 +3,8 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { pdf, saveFile, xml } from './files'
+import { saveFile, xml } from './files'
+import { PdfDownload } from './pdf-download'
 import { Artifact } from './surface'
 import emailPhoto from '../templates/media/supply-studio.webp?inline'
 
@@ -166,7 +167,7 @@ export function JsonPdf() {
       {error ? <p role="alert">{error}</p> : null}<Button size="sm" type="submit" className="fwt-primary">Render PDF layout</Button>
     </form><article className="fwt-paper" aria-label="PDF page preview"><h4>{document.title}</h4>
       {document.sections.map((section, index) => <section key={index}><strong>{section.heading}</strong><p className="fwt-prose">{section.text}</p></section>)}
-      <Button variant="outline" size="sm" type="button" onClick={() => saveFile('checklist.pdf', pdf(document.title, document.sections.map(section => section.heading + '\n' + section.text).join('\n\n')))}>Download PDF</Button>
+      <PdfDownload filename="checklist.pdf" title={document.title} sections={document.sections} />
     </article>
   </div></Artifact>
 }

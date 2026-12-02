@@ -3,8 +3,9 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { pdf, saveFile, wordDocument } from './files'
+import { saveFile, wordDocument } from './files'
 import { Artifact } from './surface'
+import { PdfDownload } from './pdf-download'
 import { AssistantDraft } from './assistant-draft'
 
 const titleSeed = 'Seed exchange briefing'
@@ -26,8 +27,8 @@ function DocumentBuilder({ kind }: { kind: 'Word' | 'PDF' }) {
     </form>
     <section className="fwt-paper" aria-label={kind + ' preview'}>{preview ? <>
       <h4>{preview.title}</h4><p className="fwt-prose">{preview.body}</p>
-      <Button variant="outline" size="sm" type="button" onClick={() => saveFile(kind === 'Word' ? 'briefing.docx' : 'briefing.pdf',
-        kind === 'Word' ? wordDocument(preview.title, preview.body) : pdf(preview.title, preview.body))}>Download {kind === 'Word' ? 'DOCX' : 'PDF'}</Button>
+      {kind === 'Word' ? <Button variant="outline" size="sm" onClick={() => saveFile('briefing.docx', wordDocument(preview.title, preview.body))}>Download DOCX</Button>
+        : <PdfDownload filename="briefing.pdf" title={preview.title} sections={[{ text: preview.body }]} />}
     </> : <p>Build a document to see the preview.</p>}</section>
   </div><AssistantDraft instruction={'Draft the body of a concise ' + kind + ' document using plain paragraphs. Respond only with document text.'} apply={value => setBody(value.slice(0, 7000))} /></Artifact>
 }
