@@ -1,3 +1,4 @@
+import { LiveContext } from './live-context'
 import { Textarea } from '../ui/textarea'
 import { Button } from '../ui/button'
 import { useState } from 'react'
@@ -90,18 +91,24 @@ export function ContextPickerDemo() {
   const [selected, setSelected] = useState(['brief'])
   const [draft,setDraft] = useState('')
   const [packet,setPacket] = useState('')
-  return <ContextPicker items={contextItems} selected={selected} onChange={setSelected} tokenLimit={8000}>
+  const [measured,setMeasured] = useState(false)
+  const selectedTokens = contextItems.filter(item=>selected.includes(item.id)).reduce((sum,item)=>sum+item.tokens,0)
+  const tabs = <div className="aui-segmented" role="group" aria-label="Context sources">
+    <Button variant="outline" aria-pressed={!measured} onClick={()=>setMeasured(false)}>Sample catalog</Button>
+    <Button variant="outline" aria-pressed={measured} onClick={()=>setMeasured(true)}>My files and queue</Button></div>
+  if (measured) return <div className="aui-stack">{tabs}<LiveContext/></div>
+  return <div className="aui-stack">{tabs}<ContextPicker items={contextItems} selected={selected} onChange={ids=>{setSelected(ids);setPacket('')}} tokenLimit={8000}>
     <form className="cm-draft" onSubmit={event=>{
       event.preventDefault()
-      if (!draft.trim()) return
+      if (!draft.trim() || selectedTokens>8000) return
       const included = contextItems.filter(item=>selected.includes(item.id))
       setPacket(JSON.stringify({prompt:draft.trim(),context:included.map(item=>item.id),tokens:included.reduce((total,item)=>total+item.tokens,0)},null,2))
     }}>
-      <Textarea aria-label="Prompt with context" placeholder="Ask about the selected sources…" rows={2} value={draft} onChange={event=>setDraft(event.currentTarget.value)}/>
-      <div className="cm-footer"><small>{selected.length} selected</small><Button variant="outline" type="submit" disabled={!draft.trim()}>Build request</Button></div>
+      <Textarea aria-label="Prompt with context" placeholder="Ask about the selected sources…" rows={2} value={draft} onChange={event=>{setDraft(event.currentTarget.value);setPacket('')}}/>
+      <div className="cm-footer"><small>{selected.length} selected</small><Button variant="outline" type="submit" disabled={!draft.trim() || selectedTokens>8000}>Build request</Button></div>
     </form>
     {packet && <details className="cm-json" open><summary>Prepared request</summary><pre>{packet}</pre></details>}
-  </ContextPicker>
+  </ContextPicker></div>
 }
 
 export function ModeDemo() {

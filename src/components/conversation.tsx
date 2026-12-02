@@ -430,7 +430,7 @@ export function TokenMeter({ segments, limit, variant = 'bar', model }: {
     'aria-valuetext': valueText,
     'data-over': overBudget,
   }
-  const warning = overBudget ? <p className="aui-warning" role="status">Over budget by {numberFormat.format(total - budget)} tokens.</p> : null
+  const warning = overBudget ? <p className="aui-warning" role="status">Over budget by {numberFormat.format(total - budget)} {total - budget === 1 ? 'token' : 'tokens'}.</p> : null
 
   if (variant === 'matrix') {
     let cumulative = 0

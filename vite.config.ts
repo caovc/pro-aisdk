@@ -59,6 +59,7 @@ function galleryIndexes(): Plugin {
 
 export default defineConfig({
   base: './',
+  optimizeDeps: { include: ['gpt-tokenizer/encoding/cl100k_base', 'gpt-tokenizer/encoding/o200k_base'] },
   build: { rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), widget: fileURLToPath(new URL('./embed.html', import.meta.url)), thread: fileURLToPath(new URL('./thread.html', import.meta.url)) } } },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [galleryCatalog(), galleryIndexes(), tailwindcss()],

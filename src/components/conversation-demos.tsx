@@ -1,3 +1,4 @@
+import { LiveContext } from './live-context'
 import { KnowledgeSources } from './knowledge-sources'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs'
 import { Button } from '../ui/button'
@@ -435,7 +436,7 @@ const contextScenarios = [
 ] as const
 
 export function ContextDemo() {
-  const [scenario, setScenario] = useState<typeof contextScenarios[number]['id']>('active')
+  const [scenario, setScenario] = useState<typeof contextScenarios[number]['id'] | 'measured'>('active')
   const [attachments, setAttachments] = useState<number>(contextScenarios[1].attachments)
   const [history, setHistory] = useState<number>(contextScenarios[1].history)
   const [status, setStatus] = useState('')
@@ -461,8 +462,9 @@ export function ContextDemo() {
             }}
           >{example.label}</Button>
         ))}
+        <Button variant="outline" aria-pressed={scenario==='measured'} onClick={()=>setScenario('measured')}>Measure my context</Button>
       </div>
-      <Card className="aui-panel aui-stack aui-context-panel">
+      {scenario==='measured' ? <LiveContext/> : <Card className="aui-panel aui-stack aui-context-panel">
         <TokenMeter variant="matrix" model="Demo model · 64K" limit={contextLimit} segments={[
           { label: 'Instructions', tokens: 3600 },
           { label: 'Tools', tokens: 8100 },
@@ -496,8 +498,8 @@ export function ContextDemo() {
             setStatus('')
           }} />
         </details>
-      </Card>
-      <p className="aui-demo-status" role="status">{status}</p>
+      </Card>}
+      {scenario!=='measured' && <p className="aui-demo-status" role="status">{status}</p>}
     </div>
   )
 }
