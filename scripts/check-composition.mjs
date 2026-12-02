@@ -55,7 +55,8 @@ try {
     assert.deepEqual(entries.map(x => x.id), recorded.map(x => x.id), 'Every old and new route must be in the ReUI ledger.')
     for (const [i, entry] of entries.entries()) {
       for (const key of ['slots', 'mobileSlots']) {
-        assert.ok(entry[key].some(slot => recorded[i][key].includes(slot)), entry.id + ' lost its recorded ReUI composition on ' + key)
+        const missing = recorded[i][key].filter(slot => !entry[key].includes(slot))
+        assert.deepEqual(missing, [], entry.id + ' no longer renders recorded ReUI primitives on ' + key + ': ' + missing.join(', '))
       }
     }
   }

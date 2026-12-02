@@ -12,6 +12,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -38,5 +42,5 @@ jobs:
       - run: node tests/browser.mjs
       - name: Exercise feature workflows on the Pages build
         env:
-          FAMILY_SCOPE: ${{ inputs.full_browser_checks && 'all' || 'representative' }}
+          FAMILY_SCOPE: ${{ (github.event_name != 'workflow_dispatch' || inputs.full_browser_checks) && 'all' || 'representative' }}
         run: node tests/browser-families.mjs

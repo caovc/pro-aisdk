@@ -15,14 +15,14 @@
 
 ### 如何复核
 
-`scripts/check-composition.mjs` 在生产构建逐个打开目录入口，查找基础组件自身发出的 `data-reui` 和 `data-slot`。查找范围限定为当前演示，对免费 Block 还会排除外层安装面板。记录首屏可见的组合和已渲染的交互控件；折叠、对话框和后续交互状态另由模块测试验证。自动采样能证明组件实际渲染，视觉相似度与业务行为另有记录。
+`scripts/check-composition.mjs` 在生产构建逐个打开目录入口，查找基础组件自身发出的 `data-reui` 和 `data-slot`。查找范围限定为当前演示，对免费 Block 还会排除外层安装面板。登记首屏已经渲染的组件种类。每个路由必须在两个视口分别保留已登记的每种基础组件。改变组合时，在生产构建重新采样并审查该路由的差异。折叠、对话框和后续交互状态由对应模块测试验证。自动采样能证明组件实际渲染，视觉相似度与业务行为另有记录。
 
 ```sh
 npm run build -- --base /pro-aisdk/
 SMOKE_BASE_PATH=/pro-aisdk/ node scripts/check-composition.mjs
 ```
 
-GitHub Actions 在推送及拉取请求构建中运行此检查，手动全量模式另外执行各业务流程。设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
+GitHub Actions 在推送和拉取请求的生产构建上执行两种视口的逐路由检查，并运行已登记的完整业务浏览器测试。手动触发时可取消全量模式，单独运行代表性业务流程。设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
 
 ### 旧模块的复测记录
 
