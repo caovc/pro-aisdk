@@ -118,3 +118,12 @@ details.fwt-email-output > form { margin-top: .6rem; }
 .fwt-artifact[data-workspace=true] .fwt-head h3 { font-size: 1.04rem; }
 .fwt-artifact[data-workspace=true] .fwt-actions button[aria-pressed=true] { color: var(--ink); background: var(--surface-subtle); border-color: var(--line); box-shadow: 0 1px 3px #211d3012; }
 .fwt-map g[data-map-layer="Site plan"] { filter: saturate(.35); opacity: .84; }
+
+.fwt-reading { min-height: 20rem; padding: clamp(1rem,4vw,3rem); margin: 0; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); font-size: .94rem; line-height: 1.6; }
+.fwt-reading h4 { font-size: 1.35rem; }
+.fwt-reading h5 { margin: 1.2rem 0 .35rem; font-size: 1rem; }
+.fwt-reading p { margin: .45rem 0; }
+.fwt-reading ul { margin: .35rem 0; padding-inline-start: 1.4rem; list-style: disc; }
+.fwt-annotation { display: grid; gap: .3rem; }
+.fwt-annotation blockquote { margin: 0; padding-inline-start: .5rem; border-inline-start: 2px solid var(--accent); font-size: .82rem; }
+.fwt-assistant > :is(div,p) { padding-block: .5rem; }

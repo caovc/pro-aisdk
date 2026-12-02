@@ -5,6 +5,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { pdf, saveFile, wordDocument } from './files'
 import { Artifact } from './surface'
+import { AssistantDraft } from './assistant-draft'
 
 const titleSeed = 'Seed exchange briefing'
 const bodySeed = 'Purpose: share seeds and help new gardeners get started.\n\nSet up the sorting table and sign-in desk by 10 am.\nLabel all packets with the seed name and collection date.'
@@ -28,48 +29,13 @@ function DocumentBuilder({ kind }: { kind: 'Word' | 'PDF' }) {
       <Button variant="outline" size="sm" type="button" onClick={() => saveFile(kind === 'Word' ? 'briefing.docx' : 'briefing.pdf',
         kind === 'Word' ? wordDocument(preview.title, preview.body) : pdf(preview.title, preview.body))}>Download {kind === 'Word' ? 'DOCX' : 'PDF'}</Button>
     </> : <p>Build a document to see the preview.</p>}</section>
-  </div></Artifact>
+  </div><AssistantDraft instruction={'Draft the body of a concise ' + kind + ' document using plain paragraphs. Respond only with document text.'} apply={value => setBody(value.slice(0, 7000))} /></Artifact>
 }
 
 export function WordArtifact() { return <DocumentBuilder kind="Word" /> }
 export function PdfArtifact() { return <DocumentBuilder kind="PDF" /> }
 
-export function DocumentEditor() {
-  const [title, setTitle] = useState(titleSeed)
-  const [body, setBody] = useState(bodySeed)
-  const [history, setHistory] = useState([{ title: titleSeed, body: bodySeed }])
-  const [find, setFind] = useState('')
-  const [replacement, setReplacement] = useState('')
-  const [message, setMessage] = useState('')
-  const last = history.at(-1)
-  const changed = title !== last?.title || body !== last.body
-  return <Artifact title="Document revision desk">
-    <label>Title<Input value={title} onChange={event => setTitle(event.target.value)} /></label>
-    <label>Document text<Textarea rows={8} value={body} onChange={event => setBody(event.target.value)} /></label>
-    <form className="fwt-split" onSubmit={event => {
-      event.preventDefault()
-      if (!find) return
-      const count = body.split(find).length - 1
-      setBody(body.replaceAll(find, () => replacement))
-      setMessage(`Replaced ${count} ${count === 1 ? 'match' : 'matches'}.`)
-    }}>
-      <label>Find text<Input value={find} onChange={event => setFind(event.target.value)} /></label>
-      <label>Replace with<Input value={replacement} onChange={event => setReplacement(event.target.value)} /></label>
-      <Button variant="outline" size="sm" type="submit" disabled={!find}>Replace in document</Button>
-    </form>
-    <div className="fwt-actions">
-      <Button variant="outline" size="sm" type="button" disabled={!changed} onClick={() => { setHistory(items => [...items, { title, body }]); setMessage('Revision saved.') }}>Save revision</Button>
-      <Button variant="outline" size="sm" type="button" onClick={() => saveFile('workshop-notes.md', `# ${title}\n\n${body}`, 'text/markdown')}>Download Markdown</Button>
-    </div>
-    <details className="fwt-box"><summary>History · {history.length} {history.length === 1 ? 'revision' : 'revisions'}</summary>
-      <ol>{history.map((item, index) => <li key={index}><Button variant="outline" size="sm" type="button" onClick={() => {
-        setTitle(item.title); setBody(item.body); setMessage(`Restored revision ${index + 1}.`)
-      }}>Restore revision {index + 1}</Button></li>)}</ol>
-    </details>
-    <p role="status">{message}</p>
-  </Artifact>
-}
-
+export { DocumentEditor } from './document-editor'
 export { SlidesArtifact } from './slides'
 
 const snippets = {

@@ -4,6 +4,7 @@ import { Input } from '../ui/input'
 import { Textarea } from '../ui/textarea'
 import { saveFile, xml } from './files'
 import { Artifact } from './surface'
+import { AssistantDraft } from './assistant-draft'
 
 type Slide = { title: string; notes: string }
 const seed: Slide[] = [
@@ -153,6 +154,7 @@ export function SlidesArtifact() {
       <label>Slide outline<Textarea rows={5} maxLength={18000} placeholder={'# Slide title\n- First point\n- Second point'} value={outline} onChange={e => setOutline(e.target.value)} /></label>
       <Button variant="outline" size="sm" type="submit" disabled={!outline.trim()}>Append slides</Button>
     </form></details>
+    <AssistantDraft instruction="Draft a slide outline. Use one # title line per slide, followed by short lines starting with a dash. Return only the outline." apply={value => { setOutline(value); setMessage('Outline ready. Open Generate from outline to review and append the slides.') }} />
     <p role="status">{message}</p>
     <dialog ref={dialog} className="fwt-presentation" aria-label="Slide presentation" onKeyDown={event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); setSelected(i => Math.max(0, Math.min(slides.length - 1, i + (event.key === 'ArrowRight' ? 1 : -1)))) }

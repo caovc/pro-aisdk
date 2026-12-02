@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
+import JSZip from 'jszip'
 import { createServer } from 'vite'
 
 const server = process.env.SMOKE_SITE_URL ? null : await createServer({ server: { host: '127.0.0.1', port: 0 } })
@@ -83,7 +84,8 @@ try {
   await p.getByLabel('Document title').fill('Updated notice')
   await click(p, 'Build document')
   await text(p, 'Updated notice')
-  assert.equal((await download(p, 'Download DOCX', '.docx')).subarray(0, 2).toString(), 'PK')
+  const word = await JSZip.loadAsync(await download(p, 'Download DOCX', '.docx'))
+  assert.match(await word.file('word/document.xml').async('string'), /<w:t[^>]*>Updated notice<\/w:t>/)
 
   p = await open('agent-pdf-artifact')
   await p.getByLabel('Document title').fill('New PDF title')
@@ -91,6 +93,23 @@ try {
   await text(p, 'New PDF title')
   const pdf = (await download(p, 'Download PDF', '.pdf')).toString()
   assert.ok(pdf.startsWith('%PDF-1.4') && pdf.includes('New PDF title'))
+
+  await page.route('**/api/chat', async route => {
+    const request = route.request().postDataJSON()
+    assert.match(request.messages.at(-1).text, /neighborhood library/)
+    const chunks = [{ type: 'start', messageId: 'artifact-reply' }, { type: 'text-start', id: 'r' },
+      { type: 'text-delta', id: 'r', delta: 'Bring a printed inventory to the reading room.' }, { type: 'text-end', id: 'r' }, { type: 'finish' }]
+    await route.fulfill({ contentType: 'text/event-stream', headers: { 'x-vercel-ai-ui-message-stream': 'v1' },
+      body: chunks.map(v => 'data: ' + JSON.stringify(v) + '\n\n').join('') + 'data: [DONE]\n\n' })
+  })
+  await p.getByText('Draft with a model', { exact: true }).click()
+  await p.getByLabel('Brief for the model').fill('Write guidance for the neighborhood library.')
+  await click(p, 'Generate draft')
+  await click(p, 'Use draft')
+  assert.match(await p.getByLabel('Draft notes').inputValue(), /printed inventory/)
+  await click(p, 'Build document')
+  assert.match((await download(p, 'Download PDF', '.pdf')).toString(), /printed inventory/)
+  await page.unroute('**/api/chat')
 
   p = await open('agent-slides-artifact')
   await click(p, 'Next slide')
@@ -111,7 +130,6 @@ try {
   await click(p, 'Append slides')
   await p.getByText('Added 1 slides from the outline.').waitFor()
   const presentationBytes = await download(p, 'Download PowerPoint', '.pptx')
-  const { default: JSZip } = await import('jszip')
   const presentationArchive = await JSZip.loadAsync(presentationBytes)
   const lastSlide = await presentationArchive.file('ppt/slides/slide6.xml').async('string')
   assert.match(lastSlide, /交流日/)
@@ -125,6 +143,8 @@ try {
   assert.match((await download(p, 'Download HTML deck', '.html')).toString(), /A new slide title/)
 
   p = await open('agent-document-editor')
+  await p.getByRole('article', { name: 'Document preview' }).getByRole('heading', { name: 'Before opening' }).waitFor()
+  await click(p, 'Edit document')
   await p.getByLabel('Find text').fill('10 am')
   await p.getByLabel('Replace with').fill('11 am')
   await click(p, 'Replace in document')
@@ -134,6 +154,26 @@ try {
   await p.getByText('History · 2 revisions', { exact: true }).click()
   await click(p, 'Restore revision 1')
   assert.match(await p.getByLabel('Document text').inputValue(), /10 am/)
+
+  const editableText = p.getByLabel('Document text')
+  const phrase = 'sign-in desk'
+  await editableText.evaluate((field, phrase) => { const offset = field.value.indexOf(phrase); field.focus(); field.setSelectionRange(offset, offset + phrase.length) }, phrase)
+  await p.getByLabel('Annotation', { exact: true }).fill('Confirm desk hours.')
+  await click(p, 'Add annotation')
+  const annotations = p.getByRole('region', { name: 'Document annotations' })
+  await annotations.getByText('Confirm desk hours.').waitFor()
+  await click(annotations, 'Locate passage')
+  assert.equal(await editableText.evaluate(field => field.value.slice(field.selectionStart, field.selectionEnd)), phrase)
+  await click(p, 'Bold')
+  assert.match(await editableText.inputValue(), /\*\*sign-in desk\*\*/)
+  await click(p, 'Save revision')
+  await page.reload()
+  await p.getByRole('article', { name: 'Document preview' }).locator('strong').getByText(phrase).waitFor()
+  await annotations.getByText('Confirm desk hours.').waitFor()
+  await click(annotations, 'Resolve annotation')
+  await p.getByText('History · 3 revisions', { exact: true }).click()
+  await click(p, 'Restore revision 3')
+  await annotations.getByText('Confirm desk hours.').waitFor()
 
   p = await open('agent-code-artifact')
   await p.getByRole('combobox', { name: /Language/ }).selectOption('Python')
