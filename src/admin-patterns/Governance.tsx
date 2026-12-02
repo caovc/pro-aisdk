@@ -1,3 +1,5 @@
+import { NativeSelect } from '../ui/native-select'
+import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { useState } from 'react'
@@ -70,18 +72,18 @@ export function ModelAccess() {
     <Panel
       title="Model access"
       aside={
-        <small>
+        <Badge variant="secondary">
           {allowed.length} of {models.length} enabled
-        </small>
+        </Badge>
       }
     >
       <label>
         Default for new chats
-        <select value={defaultModel} onChange={(e) => setDefault(e.target.value)}>
+        <NativeSelect value={defaultModel} onChange={(e) => setDefault(e.target.value)}>
           {allowed.map((name) => (
             <option key={name}>{name}</option>
           ))}
-        </select>
+        </NativeSelect>
       </label>
       {models.map(([name, price]) => (
         <Row
