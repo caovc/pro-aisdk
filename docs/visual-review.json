@@ -200,11 +200,11 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
-      "visualDifference": "本站从一段摘要变成多段可回溯答复，折叠来源在正文之上。公开图使用另一套文档、较长的组织方式及工具栏。",
-      "notesFile": "visual/families/workflows.md",
-      "evidence": "提交问题后按段落检索；点击任一编号引文会打开相应资料并高亮原文段落。继续追问可沿用上轮来源，在同一标签刷新后可重访记录。",
-      "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。",
-      "implementationGap": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。",
+      "visualDifference": "原站以资料折叠区、带引文的段落与底部输入框呈现；本站的账户传递面板默认折叠，在手机上也能展开资料和保存记录。",
+      "notesFile": "../src/blocks/README.md",
+      "evidence": "在首个账户会话搜索走访资料并保存；390px 独立会话载入同一问题与来源。错误类型文件被拒绝，合法 JSON 可跨设备传递，保存采用 SQLite 修订检查。",
+      "remaining": "嵌入检索、基于证据的真实模型生成、线上账户服务托管。",
+      "implementationGap": "嵌入检索、基于证据的真实模型生成、线上账户服务托管。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -212,7 +212,7 @@
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "../src/blocks/README.md"
     },
     {
       "localId": "approval-queue",
@@ -334,11 +334,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开示例把多轮对话作为主视图并在其上浮出历史树；本站现也能还原“某一版本下面的追问”，示例对话、可选版本及树的密度仍不同。",
-      "notesFile": "visual/families/workflows.md",
-      "evidence": "在当前回复下创建追问，换到另一版回复时只显示该版本的后代；通过树浮层重新选择父回答，按 Escape 关闭，刷新后仍能恢复本标签页中的分支。",
-      "remaining": "补充真实模型流式生成、账户级持久化和跨设备同步。",
-      "implementationGap": "补充真实模型流式生成、账户级持久化和跨设备同步。",
+      "visualDifference": "原站是多轮对话加历史树。本站保留对应树形浮层及父版本选择，在消息区下方增加收起的账户/文件面板；390px 可完整浏览与操作。",
+      "notesFile": "../src/blocks/README.md",
+      "evidence": "两个独立浏览器共用真实账户，保存新增父子分支；第一端提交新版本后第二端过期保存返回冲突并保留本地改动。下载分支 JSON、载入账号新版，撤销后恢复分支，并验证导入同类型文件。",
+      "remaining": "公开 Pages 的账户服务托管、同时编辑的实时合并及真实模型生成分支。",
+      "implementationGap": "公开 Pages 的账户服务托管、同时编辑的实时合并及真实模型生成分支。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",
@@ -346,7 +346,7 @@
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
       },
-      "comparisonNotes": "visual/maps-graphs-workspaces.md"
+      "comparisonNotes": "../src/blocks/README.md"
     },
     {
       "localId": "structured-output",

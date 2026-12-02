@@ -523,7 +523,7 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "当前是本地词项检索和规则写出的文字；仍需真实嵌入、模型基于证据的回答、长对话和后端存储。",
+      "remaining": "嵌入检索、基于证据的真实模型生成、线上账户服务托管。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -2466,7 +2466,7 @@
         "message-branches"
       ],
       "section": "Answers",
-      "remaining": "可控组件接受调用方的分支树；本演示的历史样本固定。",
+      "remaining": "公开 Pages 的账户服务托管、同时编辑的实时合并及真实模型生成分支。 可控组件接受调用方的分支树；本演示的历史样本固定。",
       "earlyBlockChecks": {
         "branch-history": {
           "observed": "在当前回复下创建追问，换到另一版回复时只显示该版本的后代；通过树浮层重新选择父回答，按 Escape 关闭，刷新后仍能恢复本标签页中的分支。",
