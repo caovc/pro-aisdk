@@ -1,0 +1,21 @@
+.jev-preview{width:100%;min-width:0;display:grid;align-content:start;position:relative;color:#22252a;background:#fff;border-radius:10px;overflow:hidden;padding:clamp(10px,3vw,24px) 0 10px}
+.jev-controls{width:min(100% - 28px,25rem);margin:auto}.jev-controls header{display:flex;align-items:center;gap:8px}.jev-controls h3,.jev-preview h4,.jev-preview p{margin:0}
+.jev-controls header>span{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#242528;color:white}
+.jev-controls h3{font-size:17px}.jev-controls>p,.jev-settings p,.jev-decision small{font-size:12px;color:#65686e;line-height:1.55}.jev-controls>p{margin:6px 0 14px}
+.jev-shell,.jev-input,.jev-ticket,.jev-review p,.jev-queues p{border:1px solid #eaeaec;border-radius:12px;box-shadow:0 2px 7px #22222208;background:#fff}
+.jev-shell{padding:7px;background:#fafafa}.jev-input{display:flex;gap:4px;align-items:center;padding:4px;background:white}.jev-input input{flex:1;min-width:0;border:0;background:transparent;padding:5px 8px}
+.jev-input button,.jev-chips button,.jev-preview .jev-decision button{min-height:0;height:auto;min-width:0;border:0;background:transparent;color:inherit;padding:4px 6px;font-size:12px}
+.jev-input button[type=submit]{background:#5772be;color:white;border-radius:50%;width:25px;height:25px}.jev-input button:disabled{opacity:.45}.jev-chips{display:flex;flex-wrap:wrap;gap:5px;padding:5px}
+.jev-chips button{border-radius:7px;border:1px solid #e7e7e8;background:#fff;font-size:11px}.jev-chips button[aria-pressed=true]{background:#eaecef}
+.jev-settings,.jev-custom,.jev-search-status,.jev-route-result{font-size:12px}.jev-settings,.jev-search-status,.jev-route-result{padding:6px 14px;color:#63676b}.jev-settings summary,.jev-custom summary{cursor:pointer}.jev-custom{margin-top:5px;color:#64666a}.jev-settings label{display:flex;gap:6px;align-items:center;margin-top:8px}
+.jev-gate-view{display:grid;justify-items:center;align-content:center;min-height:16rem;padding:15px 8px}.jev-gate-doors{display:flex;align-items:stretch;gap:3px;perspective:700px;width:min(80%,235px);height:86px}
+.jev-gate-doors i,.jev-gate-doors b{background:#f2f2f3;border:1px solid #d2d3d6}.jev-gate-doors i{width:50%;border-radius:6px;transition:transform .43s,background .3s;transform-origin:left center}.jev-gate-doors i:nth-child(3){transform-origin:right center}.jev-gate-doors b{width:5px;border-radius:4px;background:#dcdedf}
+.jev-gate-doors[data-state=run] i{transform:rotateY(-72deg);background:#e4f2e7}.jev-gate-doors[data-state=run] i:nth-child(3){transform:rotateY(72deg)}.jev-gate-doors[data-state=hold] i{background:#f2e4e2;animation:jev-hold .35s}
+@keyframes jev-hold{25%,75%{translate:-2px}50%{translate:2px}}
+.jev-ticket{font-size:12px;max-width:88%;margin-top:12px;padding:5px 9px;overflow-wrap:anywhere}.jev-decision{display:grid;justify-items:center;gap:4px;margin-top:6px;font-size:12px}.jev-decision meter{width:10rem}.jev-preview .jev-decision button{border:1px solid #ddd;margin:3px}
+.jev-router-board{margin-top:14px}.jev-router-board h4{font-size:11px;color:#737379}.jev-review,.jev-queues section{display:grid;align-content:start;gap:5px;padding:9px;min-width:0}.jev-review{width:min(100% - 28px,25rem);min-height:56px;margin:auto}.jev-queues{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dddfe1}.jev-queues section{min-height:61px;background:#f7f7f8}.jev-review p,.jev-queues p{font-size:12px;padding:6px 9px;overflow-wrap:anywhere}
+.jev-route-result,.jev-route-result>div{display:flex;flex-wrap:wrap;gap:7px}.jev-route-result>div{width:100%}
+.jev-pile{position:relative;height:clamp(210px,33vw,295px);overflow:hidden}.jev-pile>button{position:absolute;display:inline-grid;place-items:center;min-width:0;min-height:0;width:auto;height:auto;padding:0;border:0;background:transparent;line-height:1;font-size:clamp(23px,3.6vw,42px);transition:left .45s,top .45s,transform .45s;user-select:none}.jev-pile [data-match=true]{z-index:1}
+@media(prefers-reduced-motion:reduce){.jev-pile>button,.jev-gate-doors i{transition:none;animation:none!important}}
+
+.jev-inspect{padding:3px 14px;font-size:12px;color:#575c61}

@@ -11,7 +11,8 @@ type BlockPreview = ComponentType<{slug: string}>
 const families = {
   chat: ['chat-gpt', 'chat-claude', 'chat-grok', 'basics-generate-text', 'basics-stream-text'],
   structured: ['basics-stream-object', 'basics-generate-object-openai', 'basics-generate-object-claude',
-    'basics-generate-object-google', 'jev-action-gate', 'jev-confidence-router', 'jev-search-filter'],
+    'basics-generate-object-google'],
+  jev: ['jev-action-gate','jev-confidence-router','jev-search-filter'],
   images: ['basics-generate-image-openai', 'basics-generate-image-fal', 'basics-generate-image-grok', 'basics-generate-image-google'],
   audio: ['basics-generate-speech-openai', 'basics-transcribe-openai', 'basics-generate-speech-elevenlabs', 'basics-transcribe-elevenlabs'],
   web: ['basics-tool-search-exa', 'basics-tool-search-firecrawl', 'basics-tool-scrape-cheerio', 'basics-tool-scrape-jina', 'basics-tool-scrape-markdown-new'],
@@ -22,6 +23,7 @@ const families = {
 const modules: Record<keyof typeof families, BlockPreview> = {
   chat: lazy(() => import('./previews/chat')),
   structured: lazy(() => import('./previews/structured')),
+  jev: lazy(() => import('./jev/JevPreview')),
   images: lazy(() => import('./previews/images')),
   audio: lazy(() => import('./previews/audio')),
   web: lazy(() => import('./previews/web')),
@@ -56,6 +58,7 @@ function FreeBlock({ item, View }: { item: Item; View: BlockPreview }) {
 }
 
 const descriptions: Record<string, string> = {
+  jev: 'Evaluate a command, route a message or filter a catalog.',
   chat: 'Compose a message and explore the reply with a local transport.',
   structured: 'Edit the inputs and inspect the resulting fields and decisions.',
   images: 'Change the prompt and settings, render a local image and download the result.',

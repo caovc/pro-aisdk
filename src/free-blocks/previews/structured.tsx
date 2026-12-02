@@ -1,11 +1,10 @@
-import { Input } from '../../ui/input'
 import { Button } from '../../ui/button'
 import { simulateReadableStream } from 'ai'
 import { BasicSettings } from './basic-settings'
 import { useBasicRun } from './basic-run'
 import { Textarea } from '../../ui/textarea'
 import type { Recipe, ModelProfile } from './basic-generation'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { fixtureModel } from '../../agent-controls/model'
 import './structured.css'
 
@@ -94,87 +93,7 @@ function Drinks({slug}:{slug:RecipeMode}) {
   </section>
 }
 
-const gateExamples=['Count the print proofs','Replace the final layout','Archive the client folder']
-function Gate(){
-  const [draft,setDraft]=useState('')
-  const [decision,setDecision]=useState<{text:string;probability:number;status:'passed'|'held'|'approved'|'dismissed'}>()
-  function evaluate(text:string){
-    if(!text.trim()) return
-    const probability=/\b(replace|overwrite|delete|archive|publish|send|remove)\b/i.test(text) ? .12 :
-      /^(count|list|read|inspect|show)\b/i.test(text.trim()) ? .96 : .51
-    setDecision({text,probability,status:probability>=.9 ? 'passed' : 'held'})
-  }
-  return <section className="fs-preview fs-gate"><header><h3>Action gate</h3><small>Local score fixture · approval floor 90%</small></header>
-    <div className="fs-presets">{gateExamples.map(item=><Button variant="outline" key={item} onClick={()=>{setDraft(item);evaluate(item)}}>{item}</Button>)}</div>
-    <form onSubmit={e=>{e.preventDefault();evaluate(draft)}}><label>Proposed action<Input value={draft} maxLength={200} onChange={e=>setDraft(e.target.value)} placeholder="Describe a studio action"/></label><Button type="submit" disabled={!draft.trim()}>Evaluate</Button></form>
-    <div className="fs-gate-stage" data-open={decision?.status==='passed'||decision?.status==='approved'} aria-hidden="true"><i/><em/><i/></div>
-    <div className="fs-gate-readout" role="status"><strong>{decision ? {passed:'Cleared by the gate',held:'Held for review',approved:'Approved locally',dismissed:'Dismissed'}[decision.status] : 'Awaiting an action'}</strong>
-      {decision && <><p>{decision.text}</p><meter min="0" max="1" value={decision.probability} aria-label="Local safety score"/><small>{Math.round(decision.probability*100)}% estimated safe · 90% required</small></>}
-    </div>
-    {decision?.status==='held' && <div className="fs-presets"><Button variant="outline" onClick={()=>setDecision({...decision,status:'approved'})}>Approve locally</Button><Button variant="outline" onClick={()=>setDecision({...decision,status:'dismissed'})}>Dismiss</Button></div>}
-  </section>
-}
-
-const teams=['Billing','Technical','Account','Other'] as const
-const vocab=[/\b(bill|invoice|charge|refund|payment)\w*/gi,/\b(bug|error|integration|outage|crash)\w*/gi,/\b(login|profile|password|sign[ -]?in|account)\w*/gi,/\b(general|feedback|suggestion|newsletter)\w*/gi]
-const messages=['Refund a duplicate charge','The integration crashes','My account has a billing error']
-type Ticket={id:number;message:string;queue:string;confidence:number;probability:number}
-function Router(){
-  const [draft,setDraft]=useState('')
-  const [tickets,setTickets]=useState<Ticket[]>([])
-  const serial=useRef(0)
-  function deliver(message:string){
-    if(!message.trim()) return
-    const counts=vocab.map(re=>message.match(re)?.length ?? 0)
-    const total=counts.reduce((a,b)=>a+b,0)
-    const best=Math.max(...counts),index=counts.indexOf(best)
-    const probability=total ? best/total : 0
-    const confidence=total ? Math.min(.99,.46+.44*probability+.03*best) : .2
-    const ticket={id:++serial.current,message,confidence,probability,queue:confidence>=.6 && probability>=.7 ? teams[index] : 'Review'}
-    setTickets(previous=>[...previous,ticket])
-  }
-  const latest=tickets.at(-1)
-  return <section className="fs-preview fs-router"><header><h3>Confidence router</h3><small>Local scoring fixture · four destination queues</small></header>
-    <div className="fs-presets">{messages.map(message=><Button variant="outline" key={message} onClick={()=>setDraft(message)}>{message}</Button>)}</div>
-    <form onSubmit={e=>{e.preventDefault();deliver(draft)}}><label>Incoming message<Input value={draft} maxLength={200} placeholder="Describe the request…" onChange={e=>setDraft(e.target.value)}/></label><Button type="submit" disabled={!draft.trim()}>Route</Button></form>
-    <div className="fs-review"><strong>Human review</strong>{tickets.filter(ticket=>ticket.queue==='Review').map(ticket=><p key={ticket.id}>{ticket.message}</p>)}</div>
-    <div className="fs-boards">{teams.map(team=><section key={team} aria-label={team}><h4>{team}</h4>{tickets.filter(ticket=>ticket.queue===team).map(ticket=><p key={ticket.id}>{ticket.message}</p>)}</section>)}</div>
-    {latest && <small role="status">{latest.queue} · {Math.round(latest.confidence*100)}% confidence · {Math.round(latest.probability*100)}% selected share</small>}
-  </section>
-}
-
-const stock=[
- ['✂️','Scissors','tools cut craft'],['🧵','Thread','tools sewing craft'],['🔔','Bell','sound music metal'],['🎺','Trumpet','sound music brass'],
- ['🥨','Pretzel','food snack bakery'],['🍊','Orange','food fruit sweet'],['🍐','Pear','food fruit sweet'],['🧁','Cupcake','food sweet bakery'],
- ['🧤','Gloves','wear clothing hands'],['🧢','Cap','wear clothing head'],['🧣','Scarf','wear clothing neck'],
- ['⚾','Baseball','sport ball'],['🎾','Tennis ball','sport ball'],['🔨','Hammer','tools metal'],['🧀','Cheese','food dairy'],['👕','Shirt','wear clothing'],
-]
-const filters=['Food','Tools','Sound','Wear','Sport','Sweet']
-function Search(){
-  const [query,setQuery]=useState('')
-  const [detail,setDetail]=useState('')
-  const terms=(query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(term=>!['things','something','items','which','that','are','the','for','make','used','with','can','you','a','in','of'].includes(term))
-  function score(item:string[]){
-    if(!terms.length) return 0
-    const text=(item[1]+' '+item[2]).toLowerCase()
-    return terms.filter(term=>text.includes(term)).length/terms.length
-  }
-  const matches=stock.filter(item=>score(item)>=.7)
-  function update(value:string){setQuery(value);setDetail('')}
-  return <section className="fs-preview fs-search"><header><h3>Search the item shelf</h3><small>Local tag evaluator · 70% match floor</small></header>
-    <label>Search this catalog<Input type="search" value={query} maxLength={180} placeholder="Try something sweet…" onChange={e=>update(e.target.value)}/></label>
-    <div className="fs-presets">{filters.map(filter=><Button variant="ghost" key={filter} aria-pressed={query===filter} onClick={()=>update(filter)}>{filter}</Button>)}</div>
-    <div className="fs-shelf" aria-label="Catalog items">{stock.map(item=><Button variant="ghost" key={item[1]} type="button" aria-label={item[1]} aria-pressed={detail===item[1]}
-      data-match={!query.trim()||matches.includes(item)} onClick={()=>setDetail(item[1])}><span aria-hidden="true">{item[0]}</span><small>{item[1]}</small></Button>)}</div>
-    <p role="status">{query.trim() ? matches.length+' of '+stock.length+' match' : stock.length+' items on the shelf'}
-      {detail && ' · '+detail+' · '+Math.round(score(stock.find(item=>item[1]===detail)!)*100)+'% match'}</p>
-  </section>
-}
-
 export default function StructuredPreview({slug}:{slug:string}){
   if(Object.hasOwn(recipeModes,slug)) return <Drinks key={slug} slug={slug as RecipeMode}/>
-  if(slug==='jev-action-gate')return <Gate/>
-  if(slug==='jev-confidence-router')return <Router/>
-  if(slug==='jev-search-filter')return <Search/>
   return null
 }
