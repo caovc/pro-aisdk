@@ -81,7 +81,7 @@
     "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-text.json",
     "sha256": "35ab5fd1d6af8f3ee168204335db81e3be2bfb18ae42be477f9d0c31f433f25d",
     "kind": "Next.js source",
-    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "notes": "The MIT source is adapted for a Next.js App Router host using AI SDK 6. The server reads AI_GATEWAY_API_KEY. Optional AI_GATEWAY_MODEL and AI_GATEWAY_BASE_URL select a deployment.",
     "environment": [
       "AI_GATEWAY_API_KEY"
     ],
@@ -89,7 +89,8 @@
       "app/page.tsx",
       "app/layout.tsx",
       "components/basic-generate-text-form.tsx",
-      "app/api/generate-text/route.ts"
+      "app/api/generate-text/route.ts",
+      "lib/basics-gateway.ts"
     ]
   },
   {
@@ -99,7 +100,7 @@
     "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-text.json",
     "sha256": "918d52495da1f01524c8ef08fd6bfd3f6fa9628676db6e985d693c3dfff74e43",
     "kind": "Next.js source",
-    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "notes": "The MIT source is adapted for a Next.js App Router host using AI SDK 6. The server reads AI_GATEWAY_API_KEY. Optional AI_GATEWAY_MODEL and AI_GATEWAY_BASE_URL select a deployment.",
     "environment": [
       "AI_GATEWAY_API_KEY"
     ],
@@ -107,7 +108,8 @@
       "app/page.tsx",
       "app/layout.tsx",
       "components/basic-stream-text-form.tsx",
-      "app/api/stream-text/route.ts"
+      "app/api/stream-text/route.ts",
+      "lib/basics-gateway.ts"
     ]
   },
   {
@@ -117,7 +119,7 @@
     "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-object.json",
     "sha256": "b40dbb40fd390923ede794a40b429d927a279c53a2fb11444b98a971e4e405fa",
     "kind": "Next.js source",
-    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "notes": "The MIT source is adapted for a Next.js App Router host using AI SDK 6. The server reads AI_GATEWAY_API_KEY. Optional AI_GATEWAY_MODEL and AI_GATEWAY_BASE_URL select a deployment.",
     "environment": [
       "AI_GATEWAY_API_KEY"
     ],
@@ -126,7 +128,8 @@
       "app/layout.tsx",
       "components/basic-stream-object-form.tsx",
       "app/api/stream-object/route.ts",
-      "app/api/stream-object/schema.ts"
+      "app/api/stream-object/schema.ts",
+      "lib/basics-gateway.ts"
     ]
   },
   {
@@ -136,7 +139,7 @@
     "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-openai.json",
     "sha256": "1201232f95fdf1c23a9e6ba542f0ca0ffd05ee500bb4b036ff6384ff4919f9e4",
     "kind": "Next.js source",
-    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "notes": "The MIT source is adapted for a Next.js App Router host using AI SDK 6. The server reads AI_GATEWAY_API_KEY. Optional AI_GATEWAY_MODEL and AI_GATEWAY_BASE_URL select a deployment.",
     "environment": [
       "AI_GATEWAY_API_KEY"
     ],
@@ -145,7 +148,8 @@
       "app/layout.tsx",
       "components/basic-generate-object-form.tsx",
       "app/api/generate-object/route.ts",
-      "app/api/generate-object/schema.ts"
+      "app/api/generate-object/schema.ts",
+      "lib/basics-gateway.ts"
     ]
   },
   {
@@ -155,7 +159,7 @@
     "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-claude.json",
     "sha256": "f406cc643d3c94ed88e956e6a7ec00f7660c2b79083560fd3ff1bc8ea47de1a2",
     "kind": "Next.js source",
-    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "notes": "The MIT source is adapted for a Next.js App Router host using AI SDK 6. The server reads AI_GATEWAY_API_KEY. Optional AI_GATEWAY_MODEL and AI_GATEWAY_BASE_URL select a deployment.",
     "environment": [
       "AI_GATEWAY_API_KEY"
     ],
@@ -164,7 +168,8 @@
       "app/layout.tsx",
       "components/basic-generate-object-form.tsx",
       "app/api/generate-object/route.ts",
-      "app/api/generate-object/schema.ts"
+      "app/api/generate-object/schema.ts",
+      "lib/basics-gateway.ts"
     ]
   },
   {
@@ -174,7 +179,7 @@
     "source": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-google.json",
     "sha256": "051880ed295bc99171adff96949a0e09f3956d0fd189cc712682386d4f567aa0",
     "kind": "Next.js source",
-    "notes": "The source installs into a Next.js App Router project with shadcn/ui configured.",
+    "notes": "The MIT source is adapted for a Next.js App Router host using AI SDK 6. The server reads AI_GATEWAY_API_KEY. Optional AI_GATEWAY_MODEL and AI_GATEWAY_BASE_URL select a deployment.",
     "environment": [
       "AI_GATEWAY_API_KEY"
     ],
@@ -183,7 +188,8 @@
       "app/layout.tsx",
       "components/basic-generate-object-form.tsx",
       "app/api/generate-object/route.ts",
-      "app/api/generate-object/schema.ts"
+      "app/api/generate-object/schema.ts",
+      "lib/basics-gateway.ts"
     ]
   },
   {

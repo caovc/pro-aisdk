@@ -4,8 +4,8 @@
   "title": "OpenAI Structured Output",
   "type": "registry:block",
   "dependencies": [
-    "@ai-sdk/react",
-    "ai",
+    "@ai-sdk/react@3.0.344",
+    "ai@6.0.341",
     "lucide-react",
     "next",
     "react",
@@ -28,7 +28,7 @@
       "path": "app/layout.tsx",
       "target": "app/layout.tsx",
       "type": "registry:page",
-      "content": "import { Inter_Tight } from \"next/font/google\";\nimport type { ReactNode } from \"react\";\n\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nconst inter = Inter_Tight({ subsets: [\"latin\"] });\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body\n        className={cn(\"flex min-h-svh flex-col antialiased\", inter.className)}\n      >\n        <TooltipProvider delay={0}>{children}</TooltipProvider>\n      </body>\n    </html>\n  );\n}\n"
+      "content": "import \"./globals.css\";\nimport type { ReactNode } from \"react\";\n\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\n\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body\n        className=\"flex min-h-svh flex-col antialiased\"\n      >\n        <TooltipProvider delayDuration={0}>{children}</TooltipProvider>\n      </body>\n    </html>\n  );\n}\n"
     },
     {
       "path": "components/basic-generate-object-form.tsx",
@@ -40,7 +40,7 @@
       "path": "app/api/generate-object/route.ts",
       "target": "app/api/generate-object/route.ts",
       "type": "registry:file",
-      "content": "import { gateway, generateText, Output } from \"ai\";\n\nimport { cocktailsListSchema } from \"./schema\";\n\n// Allow streaming responses up to 30 seconds\nexport const maxDuration = 30;\n\nexport async function POST(req: Request) {\n  const { prompt }: { prompt: string } = await req.json();\n\n  const result = await generateText({\n    model: gateway(\"openai/gpt-5-nano\"),\n    output: Output.object({ schema: cocktailsListSchema }),\n    prompt: `Generate a list of cocktails in this context:${prompt}`,\n    providerOptions: {\n      openai: {\n        reasoningEffort: \"low\",\n      },\n    },\n  });\n\n  return Response.json(result.output);\n}\n"
+      "content": "import { generateText, Output } from \"ai\";\nimport { basicsModel, invalidPrompt, requestPrompt } from \"@/lib/basics-gateway\";\nimport { cocktailsListSchema } from \"./schema\";\n\nexport const maxDuration = 30;\n\nexport async function POST(request: Request) {\n  const prompt = await requestPrompt(request);\n  if (!prompt) return invalidPrompt();\n\n  const result = await generateText({\n    model: basicsModel(\"openai/gpt-5-nano\"),\n    abortSignal: request.signal,\n    output: Output.object({ schema: cocktailsListSchema }),\n    prompt: `Generate a list of cocktails in this context: ${prompt}`,\n    providerOptions: { openai: { reasoningEffort: \"low\" } },\n  });\n\n  return Response.json(result.output);\n}\n"
     },
     {
       "path": "app/api/generate-object/schema.ts",
@@ -49,10 +49,46 @@
       "content": "import { z } from \"zod\";\n\n// define a schema for the notifications\nexport const cocktailsListSchema = z.object({\n  cocktails: z.array(\n    z.object({\n      ingredients: z.array(z.string().describe(\"Ingredient of a cocktail.\")),\n      instructions: z.string().describe(\"Instructions to make a cocktail.\"),\n      name: z.string().describe(\"Name of a cocktail.\"),\n    })\n  ),\n});\n"
     },
     {
+      "type": "registry:file",
+      "path": "lib/basics-gateway.ts",
+      "target": "lib/basics-gateway.ts",
+      "content": "import { createGateway } from \"ai\";\n\nconst gateway = createGateway({ baseURL: process.env.AI_GATEWAY_BASE_URL });\n\nexport function basicsModel(fallback: string) {\n  return gateway(process.env.AI_GATEWAY_MODEL || fallback);\n}\n\nexport async function requestPrompt(request: Request): Promise<string | null> {\n  try {\n    const body: unknown = await request.json();\n    const value = typeof body === \"string\" ? body\n      : body && typeof body === \"object\" && \"prompt\" in body ? body.prompt : null;\n    return typeof value === \"string\" && value.trim() && value.trim().length <= 4000\n      ? value.trim() : null;\n  } catch {\n    return null;\n  }\n}\n\nexport const invalidPrompt = () => Response.json(\n  { error: \"Enter a prompt between 1 and 4,000 characters.\" }, { status: 400 }\n);\n"
+    },
+    {
       "path": "licenses/free-blocks/basics-generate-object-openai.txt",
       "target": "licenses/free-blocks/basics-generate-object-openai.txt",
       "type": "registry:file",
       "content": "MIT License\n\nCopyright (c) aisdkagents.com\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-openai.json\nTerms: https://www.aisdkagents.com/terms\n"
     }
-  ]
+  ],
+  "meta": {
+    "fieldwork": {
+      "originalRegistry": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-openai.json",
+      "originalSha256": "1201232f95fdf1c23a9e6ba542f0ca0ffd05ee500bb4b036ff6384ff4919f9e4",
+      "license": "MIT",
+      "adaptedBy": "Fieldwork AI Patterns",
+      "testedHost": "Next.js 16 App Router with AI SDK 6",
+      "changes": [
+        "Gateway configuration and prompt validation",
+        "Supported SDK request and response methods",
+        "Use host typography and Radix tooltip props",
+        "Remove brand artwork and paid registry dependencies"
+      ],
+      "originalDependencies": [
+        "@ai-sdk/react",
+        "ai",
+        "lucide-react",
+        "next",
+        "react",
+        "zod"
+      ],
+      "originalRegistryDependencies": [
+        "alert",
+        "item",
+        "scroll-area",
+        "tooltip",
+        "https://www.aisdkagents.com/r/styles/new-york-v4/starter-prompts-horizontal.json"
+      ]
+    }
+  }
 }
