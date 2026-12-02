@@ -12,3 +12,8 @@ declare module 'virtual:public-previews' {
   const previews: Record<string, string>
   export default previews
 }
+
+declare module 'virtual:gallery-catalog' {
+  const groups: { title: string; entries: { id: string; title: string; description: string; directory: string }[] }[]
+  export default groups
+}

@@ -6,7 +6,7 @@ import './ledger.css'
 const reviewsById = new Map(visualReview.entries.map(row => [row.localId, row]))
 const docs = 'https://github.com/caovc/pro-aisdk/blob/main/docs/'
 const entries = inventory.entries
-const statuses = [...new Set(entries.map(item => item.status))]
+const statuses = [...new Set(['partial', 'open', 'source-only', ...entries.map(item => item.status)])]
 const accessLevels = [...new Set(entries.map(item => item.access))]
 const handoff = docs + 'COVERAGE.md'
 const names: Record<string,string> = {
@@ -15,7 +15,7 @@ const names: Record<string,string> = {
   'outside-free-filter': 'Outside free filter', partial: 'Partial', 'source-only': 'Source only', open: 'Open',
 }
 const meanings: Record<string,string> = {
-  partial: 'Some behavior is implemented. Open the status for the remaining work.',
+  partial: 'A local demonstration is available.',
   'source-only': 'Licensed source is available. Runtime validation is pending.',
   open: 'Implementation and acceptance checks are pending.',
 }
@@ -79,7 +79,9 @@ export default function ProjectNotes() {
           const review = reviewsById.get(id)
           if (!review?.publicReferences.some(ref => ref.detail === item.url && ref.relation === 'primary')) return null
           return <section className="ledger-review" key={id}><strong>Visual check · {review.title}</strong>
-            <p>{review.evidence}</p><p><b>Remaining</b> · {review.remaining}</p>
+            <p>{review.evidence}</p>
+            {'visualDifference' in review && typeof review.visualDifference === 'string' && <p><b>Visual difference</b> · <span lang="zh-CN">{review.visualDifference}</span></p>}
+            <p><b>Remaining</b> · {review.remaining}</p>
             <a href={docs + review.notesFile}>Comparison notes ↗</a></section>
         })}
       </details></td>

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { catalog, groups, type CatalogEntry } from './library'
+import { catalog, groups, type GalleryEntry } from './gallery-index'
 import { GalleryTopics, entryMatchesTopic } from './GalleryTopics'
 
 const featured = ['prompt-input', 'message-queue', 'mode-switcher', 'mention-menu', 'slash-command-menu', 'context-picker',
@@ -10,12 +10,12 @@ const gallery = [...catalog].sort((a, b) => {
   const rankB = rank.get(b.id) ?? (b.directory.startsWith('free') ? featured.length + 1 : featured.length)
   return rankA - rankB
 })
-function isGuide(entry: CatalogEntry) {
+function isGuide(entry: GalleryEntry) {
   return entry.directory === 'live'
 }
 const guideCount = gallery.filter(isGuide).length
 
-function Thumbnail({ entry, priority }: { entry: CatalogEntry; priority: boolean }) {
+function Thumbnail({ entry, priority }: { entry: GalleryEntry; priority: boolean }) {
   if (isGuide(entry)) {
     return <div className="code-print" aria-hidden="true">
       <div className="print-title"><span className="file-icon">{'{ }'}</span>Local development server</div>

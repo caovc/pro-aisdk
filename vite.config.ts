@@ -1,3 +1,4 @@
+import { galleryCatalog } from './build/gallery-catalog'
 import tailwindcss from '@tailwindcss/vite'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -58,6 +59,6 @@ function galleryIndexes(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [galleryIndexes(), tailwindcss()],
+  plugins: [galleryCatalog(), galleryIndexes(), tailwindcss()],
   server: { proxy: { '/api/chat': 'http://127.0.0.1:4317' } },
 })

@@ -140,8 +140,9 @@ async function verifyGallery(page, url) {
 async function verifyIndex(page, url, galleryLinks) {
   const index = page.getByRole('complementary', { name: 'Library index' })
   const main = page.getByRole('main')
-  const preview = main.getByRole('button', { name: 'Preview', exact: true })
-  const usage = main.getByRole('button', { name: 'Usage', exact: true })
+  const viewSwitch = main.locator('.demo-toolbar .view-switch')
+  const preview = viewSwitch.getByRole('button', { name: 'Preview', exact: true })
+  const usage = viewSwitch.getByRole('button', { name: 'Usage', exact: true })
   await openEntry(page, url, galleryLinks[0])
   await index.getByRole('link').first().waitFor()
   const links = await index.getByRole('link').evaluateAll(elements => elements.map(element => ({
@@ -153,7 +154,7 @@ async function verifyIndex(page, url, galleryLinks) {
 
   for (const { name, href } of links) {
     assert.match(href, /^#[a-z0-9]+(?:-[a-z0-9]+)*$/, `${name} appears at a shareable URL`)
-    const link = index.getByRole('link', { name, exact: true })
+    const link = index.locator('a[href="' + href + '"]')
     await link.click()
     await entryHeading(page, name).waitFor()
     assert.equal(new URL(page.url()).hash, href)
@@ -161,13 +162,13 @@ async function verifyIndex(page, url, galleryLinks) {
     assert.equal(await preview.getAttribute('aria-pressed'), 'true')
     assert.ok(await main.locator('.preview').isVisible())
     await usage.click()
-    await main.getByRole('heading', { name: 'Usage', exact: true }).waitFor()
+    await main.locator('.use').getByRole('heading', { name: 'Usage', exact: true }).waitFor()
     assert.equal(await usage.getAttribute('aria-pressed'), 'true')
     assert.ok(await main.getByRole('link', { name: 'Browse source' }).isVisible())
     assert.equal(await main.locator('.preview').isVisible(), false)
     await preview.click()
     assert.ok(await main.locator('.preview').isVisible())
-    assert.equal(await main.getByRole('heading', { name: 'Usage', exact: true }).count(), 0)
+    assert.equal(await main.locator('.use').getByRole('heading', { name: 'Usage', exact: true }).count(), 0)
   }
 
   const filter = index.getByRole('searchbox', { name: 'Filter library' })
