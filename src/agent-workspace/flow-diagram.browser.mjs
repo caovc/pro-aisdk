@@ -89,12 +89,38 @@ try {
         .waitFor()
       await demo.getByText('Trace available', { exact: true }).waitFor()
       await button('Reset workflow').click()
+      await button('Custom graph').click()
+      const studio = demo.getByRole('article')
+      await studio.getByLabel('Input JSON').fill('{"copies": 760, "paper": "recycled"}')
+      await studio.getByLabel('New node type').selectOption('note')
+      await button('Add node').click()
+      await studio.getByLabel('Node name').fill('Bind proof')
+      await studio.getByLabel('Journal text').fill('Proof is ready for binding.')
+      await studio.getByLabel('Next node').selectOption('receipt')
+      await studio.getByRole('button', {name:/Set field Request review/}).click()
+      await studio.getByLabel('Next node').selectOption({label:'Bind proof'})
+      assert.equal(await button('Run graph').getAttribute('data-slot'), 'button')
+      assert.equal(await studio.getByRole('status').getAttribute('data-slot'), 'badge')
+      await button('Run graph').click()
+      await button('Pause run').click()
+      await page.reload()
+      await button('Resume run').click()
+      await studio.getByText('complete', {exact:true}).waitFor()
+      const events = studio.getByRole('list', {name:'Graph execution events'})
+      await events.getByText(/Proof is ready for binding/).waitFor()
+      assert.deepEqual(JSON.parse(await studio.getByLabel('Current output fields').textContent()), {copies:760,paper:'recycled',queue:'editorial'})
+      await studio.getByRole('button', {name:/Journal Bind proof/}).click()
+      await button('Remove node').click()
+      await button('Run graph').click()
+      await events.getByText(/Request review has an unconnected output/).waitFor()
+      await button('Edition example').click()
+      await page.evaluate(() => Object.keys(localStorage).filter(key=>key.includes('.graph.v1.') && key.endsWith('.studio')).forEach(key=>localStorage.removeItem(key)))
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       console.log(
         id +
           ' ' +
           width +
-          'px · edited conditional routing, execution journal, zoom and restoration verified',
+          'px · wired custom nodes, checkpoint recovery, invalid ports, edition outcomes and zoom verified',
       )
     }
   }

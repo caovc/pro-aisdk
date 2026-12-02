@@ -1,4 +1,7 @@
+import { Button } from '../ui/button'
+import { Badge } from '../ui/badge'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { GraphStudio } from './graph-studio'
 import { Panel, Segments } from './ui'
 import {
   actionNames,
@@ -14,6 +17,7 @@ import './workflow-specific.css'
 type Run = {
   plan: ReturnType<typeof planEdition>
   index: number
+  elapsed: number[]
   state: 'running' | 'stopped' | 'complete'
 }
 type Card = { id: string; kind: string; title: string; value: string; detail: string }
@@ -36,6 +40,19 @@ function loadReceipt(key: string) {
 }
 export function FlowDiagram({ single = false }: { single?: boolean }) {
   const storage = 'fieldwork.edition.graph.v1.' + (single ? 'step' : 'canvas')
+  const [mode, setMode] = useState<'Edition example' | 'Custom graph'>(() => {
+    try { return localStorage.getItem(storage + '.mode') === 'custom' ? 'Custom graph' : 'Edition example' }
+    catch { return 'Edition example' }
+  })
+  return <div className="aw-demo aw-wide-demo aw-workflow">
+    {mode === 'Custom graph' ? <GraphStudio storage={storage + '.studio'} /> : <EditionDiagram storage={storage} single={single} />}
+    <Segments label="Workflow editor" values={['Edition example', 'Custom graph'] as const} value={mode} onChange={next => {
+      setMode(next)
+      try { localStorage.setItem(storage + '.mode', next === 'Custom graph' ? 'custom' : 'edition') } catch { /* Session-only mode. */ }
+    }} />
+  </div>
+}
+function EditionDiagram({ storage, single }: { storage: string; single: boolean }) {
   const [settings, setSettings] = useState(() => loadEdition(storage))
   const [receipt, setReceipt] = useState(() => loadReceipt(storage + '.receipt'))
   const [focus, setFocus] = useState('decision'),
@@ -63,13 +80,15 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
   useEffect(() => write(storage, settings), [settings, storage])
   useEffect(() => {
     if (!run || run.state !== 'running') return
+    const started = performance.now()
     const timer = window.setTimeout(() => {
+      const elapsed = [...run.elapsed, Math.round(performance.now() - started)]
       if (run.index + 1 < run.plan.events.length) {
-        setRun({ ...run, index: run.index + 1 })
+        setRun({ ...run, elapsed, index: run.index + 1 })
         return
       }
       const record = run.plan.events.map((event) => event.text)
-      setRun({ ...run, state: 'complete' })
+      setRun({ ...run, elapsed, state: 'complete' })
       setReceipt(record)
       write(storage + '.receipt', record)
     }, 360)
@@ -232,6 +251,10 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
             : index === run.index && running
               ? 'Running'
               : 'Processed'
+    const summary = item.id === 'decision'
+      ? (settings.quantity || '—') + ' requested / ' + settings.stock + ' available'
+      : item.id === 'input' ? 'Order FW-118'
+      : state === 'Processed' ? active.events[index]?.text : undefined
     const pt = settings.positions[item.id] || origin
     return (
       <button
@@ -278,10 +301,14 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
         <span className="aw-graph-kicker">
           <i aria-hidden="true" />
           {item.kind}
+          {run?.elapsed[index] !== undefined && <time title="Elapsed time in the local playback">{run.elapsed[index]} ms</time>}
         </span>
         <strong>{item.title}</strong>
         <span className="aw-graph-value">{item.value}</span>
-        <span className="aw-graph-state">{state}</span>
+        <span className="aw-graph-readout">
+          {summary && <span>{summary}</span>}
+          <span className="aw-graph-state">{state}</span>
+        </span>
       </button>
     )
   }
@@ -304,12 +331,12 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
     viewport.current?.scrollTo({ left: 0, top: 0 })
   }
   return (
-    <div className="aw-demo aw-wide-demo aw-workflow">
+    <>
       <Segments label="Run path" values={presets} value={predicted.outcome} onChange={preset} />
       <Panel
         title={single ? 'Workflow step' : 'Edition workflow'}
         aside={
-          <small className="aw-graph-trace">
+          <Badge variant={run?.state === 'complete' ? 'success-light' : 'secondary'} className="aw-graph-trace">
             {running
               ? 'Running'
               : run?.state === 'complete'
@@ -317,7 +344,7 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
                 : run?.state === 'stopped'
                   ? 'Stopped'
                   : 'Ready'}
-          </small>
+          </Badge>
         }
       >
         <div
@@ -467,23 +494,23 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
         </details>
         <div className="aw-tools aw-graph-tools">
           {!single && (
-            <button
+            <Button size="sm" variant="outline"
               disabled={running || settings.reviews >= 8}
               onClick={() => update({ reviews: settings.reviews + 1 })}
             >
               Add step
-            </button>
+            </Button>
           )}
-          <button disabled={zoom <= 75} onClick={() => setZoom((v) => Math.max(75, v - 25))}>
+          <Button size="sm" variant="outline" disabled={zoom <= 75} onClick={() => setZoom((v) => Math.max(75, v - 25))}>
             Zoom out
-          </button>
+          </Button>
           <span className="aw-graph-percent">{zoom}%</span>
-          <button disabled={zoom >= 200} onClick={() => setZoom((v) => Math.min(200, v + 25))}>
+          <Button size="sm" variant="outline" disabled={zoom >= 200} onClick={() => setZoom((v) => Math.min(200, v + 25))}>
             Zoom in
-          </button>
-          <button onClick={fit}>Fit</button>
+          </Button>
+          <Button size="sm" variant="outline" onClick={fit}>Fit</Button>
           {!single && settings.reviews > 0 && (
-            <button
+            <Button size="sm" variant="outline"
               disabled={running}
               onClick={() => {
                 update({ reviews: settings.reviews - 1 })
@@ -491,9 +518,9 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
               }}
             >
               Remove last step
-            </button>
+            </Button>
           )}
-          <button
+          <Button size="sm" variant="outline"
             disabled={running}
             onClick={() => {
               setSettings(defaults)
@@ -505,7 +532,7 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
             }}
           >
             Reset workflow
-          </button>
+          </Button>
         </div>
         <div className="aw-row">
           <small>
@@ -513,16 +540,16 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
               ? 'Step ' + (run.index + 1) + ' of ' + run.plan.events.length
               : 'Select a node to inspect it.'}
           </small>
-          <button
+          <Button size="sm" variant="default"
             className="aw-primary"
             onClick={() =>
               running && run
                 ? setRun({ ...run, state: 'stopped' })
-                : setRun({ plan: planEdition(settings), state: 'running', index: 0 })
+                : setRun({ plan: planEdition(settings), state: 'running', index: 0, elapsed: [] })
             }
           >
             {running ? 'Stop' : 'Run example'}
-          </button>
+          </Button>
         </div>
         {run && (
           <ol className="aw-run-log" aria-label="Execution events">
@@ -542,6 +569,6 @@ export function FlowDiagram({ single = false }: { single?: boolean }) {
           </details>
         )}
       </Panel>
-    </div>
+    </>
   )
 }

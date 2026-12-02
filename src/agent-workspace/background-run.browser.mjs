@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+
+const url = new URL(process.env.SMOKE_SITE_URL || process.argv[2] || 'http://127.0.0.1:5173/')
+url.hash = 'workflow-canvas'
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined})
+try {
+  const session = await browser.newContext({ viewport: {width:1280,height:900} })
+  const first = await session.newPage()
+  const second = await browser.newPage({viewport:{width:390,height:844}})
+  const button = (page, name) => page.getByRole('button',{name,exact:true})
+  async function open(page) {
+    await page.goto(url.href)
+    await button(page,'Custom graph').click()
+    await page.getByText('Shared draft',{exact:true}).click()
+  }
+  await open(first)
+  await open(second)
+  await button(first,'Create shared draft').click()
+  await first.getByText('Published revision 1.').waitFor()
+  const code = await first.getByLabel('Draft code').inputValue()
+  await second.getByLabel('Draft code').fill(code)
+  await button(second,'Load draft').click()
+  await second.getByText('Loaded revision 1.').waitFor()
+  await first.getByLabel('Input JSON').fill('{"copies":680}')
+  await button(first,'Publish changes').click()
+  await first.getByText('Published revision 2.').waitFor()
+  await second.getByLabel('Input JSON').fill('{"copies":300}')
+  await button(second,'Publish changes').click()
+  await second.getByText(/newer revision exists/).waitFor()
+  assert.equal(await second.getByLabel('Input JSON').inputValue(),'{"copies":300}')
+  await button(second,'Load draft').click()
+  await second.getByText('Loaded revision 2.').waitFor()
+  assert.equal(await second.getByLabel('Input JSON').inputValue(),'{"copies":680}')
+  await first.getByText('Background execution',{exact:true}).click()
+  await button(first,'Start background run').click()
+  await first.getByText('Background job running',{exact:true}).waitFor()
+  await first.close()
+  const restored = await session.newPage()
+  await restored.goto(url.href)
+  await restored.getByText('Background execution',{exact:true}).click()
+  await restored.getByText('Background job complete',{exact:true}).waitFor()
+  const output=JSON.parse(await restored.getByLabel('Background output').textContent())
+  assert.deepEqual(output,{copies:680,queue:'editorial'})
+  assert.ok(await second.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  console.log('Two editors published, detected a revision conflict and recovered a background run after closing the tab.')
+} finally { await browser.close() }
