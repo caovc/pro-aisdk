@@ -82,3 +82,16 @@ test('trial conversion occurs at expiry and a workspace can only use its extensi
   assert.equal(recoverTrial(again,'Trial'),again)
   assert.equal(recoverTrial(again,'Free').draft,a.draft)
 })
+
+import {agents, runTeamAgent} from './ledger.ts'
+test('resource execution enforces actual seat, agent and token limits and supports a restored team',()=>{
+  const a=newAccount(true)
+  const small=advance(schedule(a,{kind:'plan',plan:'Free',cadence:'monthly',keep:['Lee']}),a.end)
+  assert.equal(runTeamAgent(small,'Dara',agents[0]),small)
+  assert.equal(runTeamAgent(small,'Lee',agents[1]),small)
+  const first=runTeamAgent(small,'Lee',agents[0])
+  assert.equal(first.usage,5000)
+  assert.equal(runTeamAgent(first,'Lee',agents[0]),first)
+  const restored=schedule(first,{kind:'plan',plan:'Collective',cadence:'monthly',keep:members})
+  assert.equal(runTeamAgent(restored,'Dara',agents[3]).usage,10000)
+})

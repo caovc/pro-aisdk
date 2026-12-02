@@ -1,9 +1,9 @@
 export type Plan = 'Free'|'Studio'|'Collective'
 export type Cadence = 'monthly'|'yearly'
-export const limits:Record<Plan,{monthly:number;yearly:number;seats:number;tokens:number}>={
-  Free:{monthly:0,yearly:0,seats:1,tokens:8000},
-  Studio:{monthly:2400,yearly:24000,seats:3,tokens:80000},
-  Collective:{monthly:6000,yearly:60000,seats:8,tokens:240000},
+export const limits:Record<Plan,{monthly:number;yearly:number;seats:number;agents:number;tokens:number}>={
+  Free:{monthly:0,yearly:0,seats:1,agents:1,tokens:8000},
+  Studio:{monthly:2400,yearly:24000,seats:3,agents:2,tokens:80000},
+  Collective:{monthly:6000,yearly:60000,seats:8,agents:4,tokens:240000},
 }
 export const plans = Object.keys(limits) as Plan[]
 export const DAY=86400000

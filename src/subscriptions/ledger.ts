@@ -1,12 +1,13 @@
 import { DAY, limits, monthAfter, periodEnd, quote, sampleStart, type Cadence, type Plan } from './plans.ts'
 
 export const members = ['Lee', 'Ari', 'Jo', 'Ira', 'Dara']
+export const agents = ['Report editor','Topic monitor','Source checker','Weekly digest']
 export type Change =
   | {kind:'pause'; months:number}
-  | {kind:'cancel'}
+  | {kind:'cancel'; reason?:string; note?:string}
   | {kind:'plan'; plan:Plan; cadence:Cadence; keep?:string[]}
   | {kind:'discount'}
-export type Receipt = {time:number; label:string; cents?:number}
+export type Receipt = {time:number; label:string; cents?:number; note?:string}
 export type Account = {
   now:number; start:number; end:number; plan:Plan; cadence:Cadence
   status:'Active'|'Paused'|'Cancelled'; resumes:number|null
@@ -19,8 +20,8 @@ export function newAccount(team=false):Account {
     editors:team?[...members]:members.slice(0,3),usage:team?92000:58000,receipts:[]}
 }
 
-function log(a:Account,time:number,label:string,cents?:number):Account {
-  return {...a,receipts:[...a.receipts,{time,label,cents}].slice(-48)}
+function log(a:Account,time:number,label:string,cents?:number,note?:string):Account {
+  return {...a,receipts:[...a.receipts,{time,label,cents,note}].slice(-48)}
 }
 
 export function schedule(a:Account,change:Change):Account {
@@ -31,10 +32,17 @@ export function schedule(a:Account,change:Change):Account {
     if(keep && (!keep.includes(members[0]) || new Set(keep).size!==keep.length ||
       keep.length>limits[plan].seats || keep.some(m=>!members.includes(m))))return a
     const q=quote(a.plan,plan,a.cadence,cadence,a.start,a.end,a.now)
-    if(q.immediate)return log({...a,plan},a.now,'Plan changed to '+plan,q.dueNow)
+    if(q.immediate)return log({...a,plan,editors:keep??a.editors},a.now,'Plan changed to '+plan,q.dueNow)
   }
   if(change.kind==='pause' && ![1,2,3].includes(change.months))return a
-  return log({...a,pending:change},a.now,'Scheduled '+change.kind)
+  const note=change.kind==='cancel'?[change.reason,change.note].filter(Boolean).join(' · '):undefined
+  return log({...a,pending:change},a.now,'Scheduled '+change.kind,undefined,note)
+}
+
+export function runTeamAgent(a:Account,member:string,agent:string):Account {
+  if(a.status!=='Active'||!a.editors.includes(member)||!agents.slice(0,limits[a.plan].agents).includes(agent)
+    ||a.usage+5000>limits[a.plan].tokens)return a
+  return log({...a,usage:a.usage+5000},a.now,member+' ran '+agent)
 }
 
 export function undo(a:Account) {

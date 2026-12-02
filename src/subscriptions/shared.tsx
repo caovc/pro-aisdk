@@ -21,7 +21,7 @@ export function BillingDetails({account,update}:{account:Account;update:Update})
     <p>{dateLabel(account.now)} UTC · {account.status} · {account.plan} {account.cadence}</p>
     <label>Advance billing date<Input type="date" min={today} max="2040-01-01" value={date||today} onChange={e=>setDate(e.target.value)}/></label>
     <div className="sub-actions"><Button variant="outline" size="sm" disabled={date<=today||date>'2040-01-01'} onClick={()=>update(a=>advance(a,Date.parse(date+'T00:00:00Z')))}>Apply date</Button>
-    {boundary!==null && <Button variant="outline" size="sm" onClick={()=>update(a=>advance(a,boundary))}>Advance to {dateLabel(boundary)}</Button>}</div>
-    {!!account.receipts.length && <ol className="sub-activity" aria-label="Local billing activity">{[...account.receipts].reverse().map((r,i)=><li key={i}><time>{dateLabel(r.time)}</time> <span>{r.label}</span> {r.cents!==undefined&&<b>{price(r.cents)}</b>}</li>)}</ol>}
+    {boundary!==null && iso(boundary)<='2040-01-01' && <Button variant="outline" size="sm" onClick={()=>update(a=>advance(a,boundary))}>Advance to {dateLabel(boundary)}</Button>}</div>
+    {!!account.receipts.length && <ol className="sub-activity" aria-label="Local billing activity">{[...account.receipts].reverse().map((r,i)=><li key={i}><time>{dateLabel(r.time)}</time> <span>{r.label}{r.note&&<small className="sub-receipt-note">{r.note}</small>}</span> {r.cents!==undefined&&<b>{price(r.cents)}</b>}</li>)}</ol>}
   </details>
 }
