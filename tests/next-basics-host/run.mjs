@@ -145,7 +145,7 @@ try{
     const streaming=slug.includes('stream-'), structured=slug.includes('object')
     let prompt='Prepare the studio spritz'
     try{
-      const pageResponse=await page.goto(next.origin,{waitUntil:'networkidle',timeout:90_000})
+      const pageResponse=await page.goto(next.origin,{waitUntil:'domcontentloaded',timeout:90_000})
       assert.equal(pageResponse.status(),200)
       const api=next.origin+'/api/'+(streaming?'stream':'generate')+'-'+(structured?'object':'text')
       for(const body of ['   ','x'.repeat(4001)]){
