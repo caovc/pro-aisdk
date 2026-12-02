@@ -2453,7 +2453,7 @@
         "selection-actions"
       ],
       "section": "Answers",
-      "remaining": "浏览器工具栏锚定原生文本选区并随滚动或缩放定位，支持规则改写与撤销。跨块富文本选择、向会话检索、解释或引用仍待接入。"
+      "remaining": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/message-branches",
@@ -2691,7 +2691,7 @@
         "prose-diff"
       ],
       "section": "Writing",
-      "remaining": "差异置于首屏并显示字数；支持逐处或整篇裁决、前后项导航与撤销。流式修订、富文本格式及共享审阅待接入。"
+      "remaining": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inline-prompt",
@@ -2703,7 +2703,7 @@
         "inline-prompt"
       ],
       "section": "Writing",
-      "remaining": "指令面板锚定光标或选区，支持快捷编辑指令、预览与撤销。富文本宿主、模型任意指令、生成取消与编辑冲突待验证。"
+      "remaining": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ghost-completion",
@@ -2715,7 +2715,7 @@
         "ghost-completion"
       ],
       "section": "Writing",
-      "remaining": "支持整段或按词接受、本地取消与撤销。真实低延迟模型输出、并发请求取消和多语种质量待验证。"
+      "remaining": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/document-history",
@@ -2727,7 +2727,7 @@
         "document-history"
       ],
       "section": "Writing",
-      "remaining": "快照含模拟作者、UTC 时间与内容差异，新增手工版本标明当前用户，可恢复或撤销。服务端作者身份、持久版本库与编辑冲突待接入。"
+      "remaining": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-server-list",
@@ -4062,7 +4062,7 @@
         "custom-instructions"
       ],
       "section": "Personalization",
-      "remaining": "可用预设建议补充指导并在浏览器保存启用状态与偏好。账户级同步、真实服务端提示注入和访问权限待接入。"
+      "remaining": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/skill-library",

@@ -6175,10 +6175,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a revision rail and diff before restore. Local snapshots include author and UTC time, with comparison, restore and undo. Newly saved snapshots show the actual save time.",
-      "remaining": "Authenticated attribution and persisted revision history.",
-      "implementationGap": "快照含模拟作者、UTC 时间与内容差异，新增手工版本标明当前用户，可恢复或撤销。服务端作者身份、持久版本库与编辑冲突待接入。"
+      "notesFile": "../src/writing/README.md",
+      "evidence": "Chromium 实测保存、刷新恢复、还原和撤销、同一设备双标签冲突保留草稿和另存、两个浏览器账号同步及独立账号隔离。",
+      "remaining": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。",
+      "implementationGap": "支持显式账号版本传输；实时协同编辑未实现，单文档上限 160 版，每版 4,000 个 UTF-16 单元。Pages 体验账号操作需要另部署工作区服务。",
+      "visualDifference": "公开缩略图和本地桌面/手机核对了紧凑版本行、署名时间、还原按钮和变更标记。采用原创路线文案和可折叠编辑区。"
     },
     {
       "localId": "prose-diff",
@@ -6219,10 +6220,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card has tracked text and controls to choose a change. Fieldwork shows the annotated draft and word counts before the editable passages, with previous/next, per-change or whole-passage decisions and undo.",
-      "remaining": "Streamed proposals and rich-text formatting.",
-      "implementationGap": "差异置于首屏并显示字数；支持逐处或整篇裁决、前后项导航与撤销。流式修订、富文本格式及共享审阅待接入。"
+      "notesFile": "../src/writing/README.md",
+      "evidence": "Chromium 实测场景与回放、逐处接受和拒绝、整批决策与撤销、格式预览、真实 Gateway 传输注入测试模型提案。",
+      "remaining": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。",
+      "implementationGap": "编辑器处理纯文本，渲染选定 Markdown（标题、列表、粗体、强调、代码）；超大差异使用整段替换。付费模型端到端输出未验证。",
+      "visualDifference": "已在公开图、本地桌面和手机核对工具行及正文内红绿行内变更。采用原创文案，底部可展开源文本和格式面板。"
     },
     {
       "localId": "selection-actions",
@@ -6263,10 +6265,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a floating action strip for a highlighted answer passage. Fieldwork positions rewrite choices at the textarea selection and updates their position on scroll or resize, with preview, discard, apply and undo.",
-      "remaining": "Ask/explain/quote forwarding into chat and provider-backed rewriting.",
-      "implementationGap": "浏览器工具栏锚定原生文本选区并随滚动或缩放定位，支持规则改写与撤销。跨块富文本选择、向会话检索、解释或引用仍待接入。"
+      "notesFile": "../src/writing/README.md",
+      "evidence": "Chromium 验证手动圈选和一键选首句、浮动操作、摘引至输入框、依据草稿提问、解释、改写预览、应用和撤销，移动工具栏边界通过。Gateway 引用问答传输已测。",
+      "remaining": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。",
+      "implementationGap": "离线问答按原文句子匹配；模型依赖单独的服务，未在商业模型下评价回答质量。",
+      "visualDifference": "公开图与本地桌面、手机比对了选区旁操作栏及下方提问框，封面实际选中首句；采用原创稿件和独立操作名称。"
     },
     {
       "localId": "inline-prompt",
@@ -6305,10 +6308,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows a text instruction with quick rewrite choices for a passage. Fieldwork positions a popup near the selection or cursor, with three quick rules and literal insertion.",
-      "remaining": "Rich-text selection and model execution.",
-      "implementationGap": "指令面板锚定光标或选区，支持快捷编辑指令、预览与撤销。富文本宿主、模型任意指令、生成取消与编辑冲突待验证。"
+      "notesFile": "../src/writing/README.md",
+      "evidence": "Chromium 验证选区指令、缩短和语气建议、光标插入、模型自由指令、预览应用、撤销与其他段落保留；目录封面使用真实键盘选区。",
+      "remaining": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。",
+      "implementationGap": "离线指令限内置编辑和字面替换；自由指令需要连接 Gateway，付费模型输出未验证。",
+      "visualDifference": "比对了桌面和手机中的随光标指令弹框、语气按钮与选段；原创建议和对比确认区。"
     },
     {
       "localId": "ghost-completion",
@@ -6348,10 +6352,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows muted continuation and keyboard hints. Fieldwork supports one word with Alt+Right or a button, the remainder with Tab, and dismissal with Escape.",
-      "remaining": "Model-backed suggestions beyond the three local suffix cases.",
-      "implementationGap": "支持整段或按词接受、本地取消与撤销。真实低延迟模型输出、并发请求取消和多语种质量待验证。"
+      "notesFile": "../src/writing/README.md",
+      "evidence": "Chromium 验证 Tab 接受、Alt+右方向键单词接受、Esc 关闭、撤销、段落之间依据上文补全、保留后文及流式模型生成。",
+      "remaining": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。",
+      "implementationGap": "离线补全使用本稿前句与预置提示；光标在后文前方时独立展示候选。商业模型输出与延迟未验证。",
+      "visualDifference": "比对公开缩略图与本地桌面、手机的灰色行内续写、编辑框和键盘提示，另提供按钮使触屏可用。"
     },
     {
       "localId": "custom-instructions",
@@ -6393,10 +6398,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "The card shows an enabled toggle, quick choices, freeform guidance and an example. Fieldwork has editable guidance chips and persists the toggle, tone, audience, format and guidance.",
-      "remaining": "Account-level synchronization and prompt injection through a provider integration.",
-      "implementationGap": "可用预设建议补充指导并在浏览器保存启用状态与偏好。账户级同步、真实服务端提示注入和访问权限待接入。"
+      "notesFile": "../src/writing/README.md",
+      "evidence": "Chromium 验证保存、暂停、重载、语气和格式示例、两个浏览器同账号传输、两个账号隔离、陈旧更新阻止覆盖；Gateway 确实收到保存后的指导和问题。",
+      "remaining": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。",
+      "implementationGap": "离线示例覆盖语气和格式；自由指导启用模型时生效。账号同步为手动，Pages 需另部署账号和模型服务。",
+      "visualDifference": "比对了公开图、桌面及手机的开关、指令编辑与样例区域，窄屏纵向排列，使用原创建议和路线任务。"
     },
     {
       "localId": "file-import",
