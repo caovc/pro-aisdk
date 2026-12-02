@@ -160,6 +160,9 @@
   cursor: pointer;
 }
 .adm .adm-list-button {
+  height: auto;
+  min-height: 2rem;
+  white-space: normal;
   display: block;
   width: 100%;
   text-align: left;
@@ -195,7 +198,7 @@
 .adm .adm-mail {
   display: grid;
   align-items: center;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.35rem;
 }
 .adm .adm-mail button {

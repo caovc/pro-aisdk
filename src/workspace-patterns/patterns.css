@@ -35,7 +35,7 @@
 .fww-list { padding:0; list-style:none; display:grid; gap:.35rem; }
 .fww-list>li { padding:.35rem 0; border-bottom:1px solid var(--line,#e4e5e7); }
 .fww-list>li:last-child { border-bottom:0; }
-.fww-card button.fww-list-button,.fww-dialog .fww-list-button { width:100%; text-align:start; display:flex; align-items:baseline; justify-content:space-between; gap:.45rem; }
+.fww-card button.fww-list-button,.fww-dialog .fww-list-button { height:auto; min-height:2rem; white-space:normal; width:100%; text-align:start; display:flex; align-items:baseline; justify-content:space-between; gap:.45rem; }
 .fww-channel-tree ul { padding-inline-start:.7rem; }
 .fww-channel-tree li { padding:0; border:0; }
 .fww-segments,.fww-tabs { display:flex; gap:.25rem; flex-wrap:wrap; align-items:center; padding:.22rem; border-radius:8px; background:var(--surface-subtle,#f7f7f9); }
