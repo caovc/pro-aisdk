@@ -1,15 +1,9 @@
+import { isConversation, type Branch, type Turn, type Conversation } from './branch-data'
 import { Input } from '../ui/input'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useTabMemory } from './tab-memory'
-
-interface Branch {
-  id: number
-  label: string
-  body: string
-  parentId?: number
-}
 
 const branchSeed: Branch[] = [
   { id: 1, label: 'Short pilot', body: 'Start with a single location and collect notes from three visits. Review the first day’s results before expanding.' },
@@ -30,19 +24,11 @@ function BranchIndex({ items, parentId, selected, onSelect }: {
   </li>)}</ol> : null
 }
 
-interface Turn {
-  prompt: string
-  replyTo?: { turn: number; branch: number }
-  branches: Branch[]
-  selected: number
-}
-
 const firstTurn: Turn = {
   prompt: 'How should we run the first field pilot?',
   branches: branchSeed,
   selected: 1,
 }
-interface Conversation { turns: Turn[]; current: number }
 const initial: Conversation = {
   turns: [
     { prompt: 'Where should the field team begin?', selected: 1, branches: [
@@ -51,21 +37,6 @@ const initial: Conversation = {
     ] },
     { ...firstTurn, replyTo: { turn: 0, branch: 1 } },
   ], current: 1,
-}
-
-function isConversation(value: unknown): value is Conversation {
-  const data = value as Conversation | null
-  if (!data || !Array.isArray(data.turns) || !Number.isInteger(data.current) ||
-    data.current < 0 || data.current >= data.turns.length) return false
-  return data.turns.every((turn, index) => {
-    if (!turn || typeof turn.prompt !== 'string' || !Array.isArray(turn.branches) || !turn.branches.length) return false
-    if (turn.replyTo && (!Number.isInteger(turn.replyTo.turn) || turn.replyTo.turn < 0 || turn.replyTo.turn >= index ||
-      !data.turns[turn.replyTo.turn].branches.some(branch => branch.id === turn.replyTo?.branch))) return false
-    return turn.branches.every((branch, i) => branch && branch.id === i + 1 &&
-      typeof branch.label === 'string' && typeof branch.body === 'string' &&
-      (branch.parentId === undefined || Number.isInteger(branch.parentId) && branch.parentId > 0 && branch.parentId < branch.id)) &&
-      turn.branches.some(branch => branch.id === turn.selected)
-  })
 }
 
 export function BranchHistory() {

@@ -66,3 +66,9 @@ export function answerPassages(question: string, id: string) {
   const selected = ranked.slice(0, 2).map(item => item.index)
   return { source, evidence, selected }
 }
+
+export function validHistory(value: unknown): value is NotebookExchange[] {
+  return Array.isArray(value) && value.length > 0 && value.every(item => item && typeof item.question === 'string' &&
+    (item.context === undefined || typeof item.context === 'string') && Array.isArray(item.sourceIds) &&
+    item.sourceIds.every((id: unknown) => sources.some(source => source.id === id)))
+}

@@ -2,17 +2,11 @@ import { Input } from '../ui/input'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { answerPassages, retrieve, sources, type NotebookExchange } from './notebook'
+import { answerPassages, retrieve, validHistory, type NotebookExchange } from './notebook'
 import { useTabMemory } from './tab-memory'
 
 const prompts = ['When is orientation?', 'What should I bring to a field visit?', 'How are notes handed off?']
 const initialQuestions = [retrieve(prompts[0])]
-
-function validHistory(value: unknown): value is NotebookExchange[] {
-  return Array.isArray(value) && value.length > 0 && value.every(item => item && typeof item.question === 'string' &&
-    (item.context === undefined || typeof item.context === 'string') && Array.isArray(item.sourceIds) &&
-    item.sourceIds.every((id: unknown) => sources.some(source => source.id === id)))
-}
 
 function NotebookAnswer({ exchange }: { exchange: NotebookExchange }) {
   const results = exchange.sourceIds.map(id => answerPassages(exchange.question, id))
