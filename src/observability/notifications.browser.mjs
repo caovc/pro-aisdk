@@ -36,7 +36,30 @@ try {
   await open('notification-preferences')
   await field('Evaluation finished: Email').check()
   await field('Workspace changes: In-app').check()
+  // Keep a real IndexedDB writer active in another tab during reload. The
+  // preferences must stay non-interactive until the persisted record is read.
+  await other.goto(new URL('#notification-center',site).href)
+  await other.evaluate(async()=>{
+    await new Promise((resolve,reject)=>{
+      const open=indexedDB.open('fieldwork.planning.v1')
+      open.onerror=()=>reject(open.error)
+      open.onsuccess=()=>{
+        const db=open.result,tx=db.transaction('records','readwrite'),store=tx.objectStore('records')
+        let held=true
+        window.releaseNotificationRead=()=>{held=false}
+        tx.oncomplete=()=>db.close()
+        function keepActive() {
+          const read=store.get('observability-quality-v1')
+          read.onsuccess=()=>{resolve();if(held)keepActive()}
+        }
+        keepActive()
+      }
+    })
+  })
   await page.reload()
+  await section('Loading saved notifications…').waitFor()
+  assert.equal(await field('Workspace changes: In-app').count(),0)
+  await other.evaluate(()=>window.releaseNotificationRead())
   assert.ok(await field('Workspace changes: In-app').isChecked())
   await open('eval-run-history')
   await section('Evaluate a new run').click()

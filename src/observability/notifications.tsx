@@ -16,8 +16,12 @@ const stamp=(iso:string,zone:string)=>new Intl.DateTimeFormat('en',{dateStyle:'m
 const day=(iso:string,zone:string)=>new Intl.DateTimeFormat('en',{dateStyle:'long',timeZone:zone}).format(new Date(iso))
 const zones=[...new Set(['UTC',...Intl.supportedValuesOf('timeZone')])]
 
+function ReadingNotifications({title}:{title:string}) {
+  return <Notebook title={title} context="This device"><p role="status">Loading saved notifications…</p></Notebook>
+}
+
 export function NotificationCenter() {
-  const [state,change]=useDelivery()
+  const [state,change,ready]=useDelivery()
   const [folder,setFolder]=useState<Folder>('Inbox'), [expanded,setExpanded]=useState<string>()
   const [message,setMessage]=useState(''), [open,setOpen]=useState(true)
   const popoverId=useId(), panel=useRef<HTMLDivElement>(null), trigger=useRef<HTMLButtonElement>(null)
@@ -40,6 +44,7 @@ export function NotificationCenter() {
   function update(ids:string[],field:'unread'|'archived',value:boolean,result:string) {
     change(current=>updateNotices(current,ids,field,value));setMessage(result)
   }
+  if(!ready)return <ReadingNotifications title="Workspace inbox"/>
   return <Notebook title="Workspace inbox" context={unread+' unread'}><div className="fwo-notice-trigger">
     <Button ref={trigger} aria-controls={popoverId} aria-haspopup="dialog" variant="outline" aria-expanded={open} onClick={()=>setOpen(!open)}>Notifications <b>{unread}</b></Button>
   </div>{open&&<div ref={panel} id={popoverId} role="dialog" aria-label="Notifications" className="fwo-inbox"><div className="fwo-folders">
@@ -65,7 +70,7 @@ export function NotificationCenter() {
 }
 
 export function NotificationPreferences() {
-  const [state,change]=useDelivery(), [topic,setTopic]=useState<Topic>(topics[0]), [message,setMessage]=useState('')
+  const [state,change,ready]=useDelivery(), [topic,setTopic]=useState<Topic>(topics[0]), [message,setMessage]=useState('')
   function toggle(item:Topic,channel:Channel) {
     change(current=>{
       const enabled=current.preferences[item]
@@ -82,6 +87,7 @@ export function NotificationPreferences() {
       change(current=>routeEvent(current,event,now))
     }
   }
+  if(!ready)return <ReadingNotifications title="Event delivery preferences"/>
   return <Notebook title="Event delivery preferences" context="This device"><table className="fwo-matrix fwo-channels"><thead><tr><th>Event</th>{channels.map(channel=><th key={channel}>{channel}</th>)}</tr></thead><tbody>
     {topics.map((item,index)=><tr key={item}><th>{item}<small>{['Run captured','Quality rule triggered','Audit entry recorded'][index]}</small></th>{channels.map(channel=><td key={channel}>
       <input type="checkbox" aria-label={item+': '+channel} checked={state.preferences[item].includes(channel)} onChange={()=>toggle(item,channel)}/></td>)}</tr>)}
@@ -110,7 +116,7 @@ function Clock({state,change}:{state:Delivery;change:(fn:(s:Delivery)=>Delivery)
 }
 
 export function QuietHours() {
-  const [state,change]=useDelivery(), s=state.schedule, [error,setError]=useState('')
+  const [state,change,ready]=useDelivery(), s=state.schedule, [error,setError]=useState('')
   const [live,setLive]=useState(Date.now)
   useEffect(()=>{
     if(state.clock)return
@@ -125,6 +131,7 @@ export function QuietHours() {
     const at=new Date().toISOString()
     change(current=>changeSchedule(current,patch,at));setError('')
   }
+  if(!ready)return <ReadingNotifications title="Quiet hours schedule"/>
   return <Notebook title="Quiet hours schedule" context={s.zone}><div className="fwo-row-head">
     <p className="fwo-headline">{held?'Delivery paused':'Available'}<small>{held?'Until '+stamp(held,s.zone):s.enabled?s.start+' – '+s.end+' · '+s.zone:'Schedule off'}</small></p>
     <Button variant="outline" size="sm" onClick={()=>set({pauseUntil:s.pauseUntil&&Date.parse(s.pauseUntil)>now?null:new Date(now+3600000).toISOString()})}>{s.pauseUntil&&Date.parse(s.pauseUntil)>now?'Resume one-hour pause':'Pause for 1 hour'}</Button></div>
