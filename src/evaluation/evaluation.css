@@ -29,3 +29,13 @@
 .eval-track{height:2px;background:#d6d6da;position:relative}.eval-track i{position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
 .eval-pair small{text-align:right;white-space:nowrap}.evaluation pre{white-space:pre-wrap;overflow-wrap:anywhere}.evaluation output:empty{display:none}
 .evaluation .cn-tabs-content{display:grid;gap:.55rem}.evaluation .cn-tabs-content[hidden]{display:none}
+
+.eval-pass-line{display:block;border-top:1px dashed #668574;padding-top:.3rem;color:#405f4a}
+.eval-level-fields{display:grid;grid-template-columns:1fr 4.5rem;align-items:center;gap:.5rem}
+.eval-level{display:grid;gap:.25rem}.evaluation dl[aria-label]{border-top:1px solid #e7e8e7;padding-top:.4rem}
+.evaluation[data-embedded=true]{box-shadow:none;border:0;border-radius:0;background:transparent;padding-inline:0}.eval-stage:has(.evaluation[data-embedded=true]){background:#fff;border-radius:0;border-block:1px solid #dfdfe3}
+
+.eval-confidence{position:relative;height:.3rem;background:#e5e5e7;margin:.65rem .3rem}
+.eval-band,.eval-confidence i{position:absolute;top:50%;transform:translateY(-50%)}.eval-band{height:.65rem;background:#edc9b6;border-radius:.3rem}
+.eval-confidence i{width:.5rem;height:.5rem;background:#766d69;border-radius:50%;transform:translate(-50%,-50%)}.eval-confidence i:last-child{background:#ad582d}
+.evaluation[data-view=compare] .cn-tabs-list{max-width:100%;flex-wrap:wrap;height:auto}
