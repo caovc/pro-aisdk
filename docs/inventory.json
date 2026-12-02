@@ -422,7 +422,7 @@
         "eve-approval-operations-agent"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "公开操作卡与审批策略并排。本站按金额阈值、每次审批或会话一次等规则决定本地操作是否待批。接入已认证的真实操作、会话策略和持久审计，验证幂等执行。"
+      "remaining": "本地审计和去重已实现；生产身份边界、真实业务操作、外部回执和服务端重试仍需后端。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-routing",
@@ -494,7 +494,7 @@
         "ai-elements-plan"
       ],
       "section": "Chat UIs",
-      "remaining": "本地支持调整计划步骤和导出；尚需接入服务端生成的增量计划、跨会话保存及并发编辑。"
+      "remaining": "同一浏览器的协同依靠 IndexedDB 和标签广播；跨设备编辑、远程身份和模型实时推送仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-confirmation",
@@ -542,7 +542,7 @@
         "ai-elements-task-demo"
       ],
       "section": "Chat UIs",
-      "remaining": "任务状态受前置任务约束；真实任务流、多用户更新和失败恢复待接入。"
+      "remaining": "同源浏览器事务执行依赖约束；跨设备的服务端任务分配、成员目录和推送仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-queue",
@@ -554,7 +554,7 @@
         "ai-elements-queue"
       ],
       "section": "Chat UIs",
-      "remaining": "支持队列调整与取消重试；持久化队列、实际执行和进程重启后的恢复待接入。"
+      "remaining": "所有页面均关闭时没有后台工作进程。外部任务实际执行、取消确认协议和跨设备监控仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-agents-parallel-processing",
@@ -590,7 +590,7 @@
         "ai-human-in-the-loop-agentic-context-builder"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "参考把网站分析结果嵌进对话。本站从可编辑项目请求开始，经本地资料和用户回答形成可复核草稿。接入真实站点分析、模型和可恢复的人类答复流程，补验资料引用。"
+      "remaining": "接受已提取页面资料并在同源标签中保留上下文；动态模型提问、远程数据源和真实多 agent 编排仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-chart",
@@ -896,7 +896,7 @@
         "ai-workflow-basic"
       ],
       "section": "Workflows",
-      "remaining": "单一 URL 输入和开始操作构成公开起点。本站可从样例网址触发本地分析并检查阶段结果。用线上网页验证下载、解析、超时及任务恢复。"
+      "remaining": "跨域页面需要站点开放读取或手动导入 HTML。登录后抓取、服务端抓取、真实模型分析与后台调度仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-tool-approval",
@@ -926,7 +926,7 @@
         "ai-human-in-the-loop-inquire-multiple-choice"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "可验证选项并继续本地流程；尚需将回答提交到等待中的服务端代理调用，并防止重复执行。"
+      "remaining": "记录位于浏览器。真实响应者身份和外部 agent 续跑尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-inquire-text",
@@ -938,7 +938,7 @@
         "ai-human-in-the-loop-inquire-text"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "可校验文本并继续或跳过本地流程；实际代理恢复点、持久化和重复提交处理待补。"
+      "remaining": "外部 agent 消费回执、服务端身份验证及跨设备访问仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-api-input-lifecycle-hooks",
@@ -1118,7 +1118,7 @@
         "agent-agent-workflow"
       ],
       "section": "Workflows",
-      "remaining": "参考以水平节点展示研究链。本站从问题、样例查询与研究设置进入多阶段卡片并展示输出。接入真实检索、模型及并发任务，增加可操作画布与跨进程运行历史。"
+      "remaining": "已有资料的确定性检索不包含联网搜索、嵌入、真实模型调用或托管追踪。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-hil-plan",
@@ -1130,7 +1130,7 @@
         "agent-hil-plan"
       ],
       "section": "Human-in-the-Loop",
-      "remaining": "本地计划可编辑、批准和执行；尚需真实工具与模型、审批身份验证以及跨进程中断恢复。"
+      "remaining": "草案生成仍为确定性模板。跨设备审批、服务端调度、真实模型生成和工具执行仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-usecase-marketing-plan-implement",
