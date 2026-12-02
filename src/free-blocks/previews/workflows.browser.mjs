@@ -59,8 +59,11 @@ try {
           await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - delta, y }] })
           await setTimeout(35)
         }
-        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        // Release a stationary finger after the drag so the next tap is a toolbar
+        // action rather than a gesture that stops native momentum scrolling.
         await page.waitForFunction(() => document.querySelector('.fwk-canvas-viewport').scrollLeft > 20)
+        await setTimeout(250)
+        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
       } finally {
         await session.detach()
       }
@@ -76,7 +79,7 @@ try {
     }
 
     await activate('Lock view')
-    assert.equal(await action('Lock view').getAttribute('aria-pressed'), 'true')
+    await controls.getByRole('button', { name: 'Lock view', pressed: true }).waitFor()
     for (const name of ['Zoom in', 'Zoom out', 'Fit view']) assert.ok(await action(name).isDisabled(), slug + ' locks ' + name)
     assert.ok(await viewport.evaluate(element => element.inert && getComputedStyle(element).overflow === 'hidden'))
     assert.ok(await viewport.locator('.fwk-node').first().evaluate(node => {
@@ -85,11 +88,13 @@ try {
     }), slug + ' lock keeps the diagram out of the focus order')
     assert.ok(await actions(panel, 'Run workflow').isEnabled())
     await activate('Lock view')
-    assert.equal(await action('Lock view').getAttribute('aria-pressed'), 'false')
+    await controls.getByRole('button', { name: 'Lock view', pressed: false }).waitFor()
     await activate('Zoom out')
     await canvas.getByText('100%', { exact: true }).waitFor()
     await activate('Zoom in')
+    await canvas.getByText('125%', { exact: true }).waitFor()
     await activate('Fit view')
+    await canvas.getByText('125%', { exact: true }).waitFor({ state: 'hidden' })
     const fitted = await viewport.evaluate(element => ({
       fits: element.scrollWidth <= element.clientWidth + 1 && element.scrollHeight <= element.clientHeight + 1,
       x: element.scrollLeft, y: element.scrollTop,

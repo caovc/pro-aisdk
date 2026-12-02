@@ -76,6 +76,7 @@
 .fwk-preview .fwk-canvas-controls button {
   min-inline-size: 2rem;
   min-block-size: 2rem;
+  touch-action: manipulation;
 }
 
 .fwk-preview .fwk-canvas-controls button[aria-pressed="true"] {
