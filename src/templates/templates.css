@@ -141,3 +141,35 @@
 @container(max-width:540px){.lab-template .lab-shop{grid-template-columns:1fr}.lab-template .lab-shop-shelf{border-left:0;border-top:1px solid var(--lab-line)}}
 .lab-template .lab-shop-asks{display:flex;flex-wrap:wrap;gap:.35rem}
 .lab-template .lab-shop-asks button{border-radius:1rem;font-size:.76rem}
+.lab-template .lab-chat-shell{grid-template-columns:minmax(8rem,.65fr) minmax(0,2fr)}
+.lab-template .lab-chat-shell.has-artifact{grid-template-columns:minmax(7rem,.64fr) minmax(0,1.1fr) minmax(0,1.22fr)}
+.lab-template .lab-chat-main,.lab-template .lab-chat-artifact,.lab-template .lab-agent-config,.lab-template .lab-agent-test{min-width:0}
+.lab-template .lab-attachment{display:flex;align-items:center;gap:.55rem;text-align:left;margin:.35rem 0 .8rem;width:max-content;max-width:100%;min-width:0}
+.lab-template .lab-attachment strong,.lab-template .lab-attachment small{display:block;overflow-wrap:anywhere}
+.lab-template .lab-file-icon,.lab-template .lab-agent-icon{display:grid;place-items:center;flex:0 0 1.8rem;height:1.8rem;background:var(--accent-soft,#f2edfc);color:var(--accent,#6a4cac);border-radius:.4rem}
+.lab-template .lab-chat-artifact{padding:1rem;background:#fafafa;border-left:1px solid var(--lab-line);overflow-wrap:anywhere}
+.lab-template .lab-chat-artifact header,.lab-template .lab-agent-test header{display:flex;align-items:center;gap:.5rem}
+.lab-template .lab-chat-artifact header{justify-content:space-between}
+.lab-template .lab-view-toggle,.lab-template .lab-workspace-nav{display:flex;flex-wrap:wrap;gap:.3rem}
+.lab-template .lab-view-toggle{margin:.75rem 0}
+.lab-template :is(.lab-view-toggle,.lab-workspace-nav) [aria-pressed=true]{border-color:var(--accent,#6950ae);background:var(--accent-soft,#f2edfb)}
+.lab-template .lab-chat-artifact textarea{min-height:13rem;font-family:ui-monospace,monospace}
+.lab-template .lab-chat-artifact pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#e6e3eb;background:#252633;border-radius:.45rem;padding:.75rem;font-size:.8rem}
+.lab-template .lab-chat-artifact article{padding:.65rem;background:white;border:1px solid var(--lab-line);border-radius:.4rem}
+.lab-template .lab-chat-artifact article h3{font-size:1rem;margin:.2rem 0}.lab-template .lab-chat-artifact .lab-check-line{font-size:.85rem}
+.lab-template .lab-workspace-nav{display:none;padding:.6rem;border-bottom:1px solid var(--lab-line)}
+.lab-template .lab-agent-workspace{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.lab-template .lab-agent-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin-top:.5rem}
+.lab-template .lab-agent-config .lab-actions{margin:.5rem 0}
+.lab-template .lab-agent-config .lab-sources>.lab-heading:first-child{margin-bottom:.3rem}
+.lab-template .lab-source-title{border-top:1px solid var(--lab-line);padding-top:.65rem;margin-top:.5rem}
+.lab-template .lab-agent-options fieldset{margin:0;padding:.6rem;border:1px solid var(--lab-line)}
+.lab-template .lab-agent-options legend,.lab-template .lab-citation-row{font-size:.78rem}
+.lab-template .lab-agent-test{display:flex;flex-direction:column;gap:.75rem;background:#f6f6f9}
+.lab-template .lab-agent-test form{margin-top:auto}
+.lab-template .lab-test-log{max-height:23rem;overflow:auto;min-height:0}
+.lab-template .lab-test-welcome{max-width:28ch;margin:1.3rem 0 .5rem;color:var(--lab-mute)}
+.lab-template .lab-test-answer{white-space:pre-line;margin:.3rem 0}
+.lab-template .lab-test-log>div{margin-bottom:.85rem}
+@container(max-width:620px){.lab-template .lab-chat-shell.has-artifact{grid-template-columns:minmax(0,1fr)}.lab-template .has-artifact .lab-chat-main,.lab-template .has-artifact .lab-rail{display:none}.lab-template .lab-chat-artifact{border:0}.lab-template .lab-workspace-nav{display:flex}.lab-template .lab-agent-workspace{grid-template-columns:1fr}.lab-template .lab-agent-workspace[data-pane="Configure"] .lab-agent-test,.lab-template .lab-agent-workspace[data-pane="Test chat"] .lab-agent-config{display:none}.lab-template .lab-agent-test{min-height:22rem;border:0}}
+@container(max-width:490px){.lab-template .lab-chat-shell{grid-template-columns:1fr}}

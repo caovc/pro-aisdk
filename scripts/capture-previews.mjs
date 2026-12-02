@@ -41,6 +41,9 @@ async function setDemoState(id, view) {
     await view.getByRole('textbox', { name: 'Message' }).fill('Prepare the first proof')
     await view.getByRole('button', { name: 'Send message' }).click()
     await view.getByRole('log').getByText('Prepare the first proof', {exact: true}).waitFor()
+    await view.getByRole('button', { name: 'Open artifact for reply 1', exact: true }).click()
+    await view.getByRole('complementary', {name: 'Conversation artifact'}).getByRole('heading', {name: 'studio-checklist.md'}).waitFor()
+
   } else if (id === 'prompt-input') {
     await view.getByRole('textbox').fill('Summarize the three changes in the handoff notes.')
   } else if (id === 'report-output') {

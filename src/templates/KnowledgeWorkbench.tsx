@@ -1,65 +1,232 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Template } from './common'
-type Source = { name: string; body: string }
-type Passage = { source: string; sentence: string; index: number; matches: string[] }
-const initial: Source[] = [
-  {
-    name: 'Studio handbook',
-    body: 'The print room opens at noon on Tuesdays. Aprons hang beside the south entrance. Book the etching press at reception.',
-  },
-]
-const ignored = new Set(['the', 'what', 'which', 'when', 'does', 'that', 'are', 'and', 'for', 'how'])
-function passages(s: Source) {
-  return s.body
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map((x) => x.trim())
-    .filter(Boolean)
-}
-function rank(sources: Source[], query: string) {
-  const tokens = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(
-    (w) => w.length > 1 && !ignored.has(w),
-  )
-  return sources
-    .flatMap((s) =>
-      passages(s).map((sentence, index) => ({
-        source: s.name,
-        sentence,
-        index,
-        matches: tokens.filter((w) => sentence.toLowerCase().includes(w)),
-      })),
-    )
-    .filter((p) => p.matches.length)
-    .sort((a, b) => b.matches.length - a.matches.length)
-    .slice(0, 3)
-}
+import {
+  initialWorkspace,
+  knowledgeKey,
+  loadKnowledge,
+  passages,
+  rank,
+  type Agent,
+  type Passage,
+  type Workspace,
+} from './knowledge-model'
+
+type TestTurn = { question: string; answer: string; agent: string; evidence: Passage[] }
 export function KnowledgeWorkbench() {
-  const [sources, setSources] = useState(initial),
-    [name, setName] = useState(''),
+  const [workspace, setWorkspace] = useState(loadKnowledge)
+  const current = workspace.agents.find((a) => a.id === workspace.selected)!
+  const [draft, setDraft] = useState<Agent>(current),
+    [newAgent, setNewAgent] = useState(false),
+    [mobile, setMobile] = useState('Configure')
+  const [name, setName] = useState(''),
     [body, setBody] = useState(''),
-    [query, setQuery] = useState('When does the print room open?')
-  const [result, setResult] = useState<Passage[] | null>(null),
-    [reference, setReference] = useState<{ source: string; index?: number } | null>(null),
-    [error, setError] = useState('')
-  const active = sources.find((s) => s.name === reference?.source)
-  function add() {
+    [query, setQuery] = useState('When does the print room open?'),
+    [error, setError] = useState(''),
+    [notice, setNotice] = useState('')
+  const [conversations, setConversations] = useState<Record<string, TestTurn[]>>({})
+  const [reference, setReference] = useState<{ source: string; index?: number; matches?: string[] } | null>(
+      null,
+    ),
+    fileSequence = useRef(0)
+  const active = workspace.sources.find((s) => s.name === reference?.source),
+    turns = conversations[current.id] ?? [],
+    dirty = newAgent || JSON.stringify(current) !== JSON.stringify(draft)
+  const valid =
+    !!draft.name.trim() &&
+    !!draft.fallback.trim() &&
+    draft.sources.length > 0 &&
+    !workspace.agents.some(
+      (a) => a.id !== draft.id && a.name.toLowerCase() === draft.name.trim().toLowerCase(),
+    )
+  function persist(next: Workspace, message: string) {
+    setWorkspace(next)
+    try {
+      localStorage.setItem(knowledgeKey, JSON.stringify(next))
+      setNotice(message)
+    } catch {
+      setNotice('Storage unavailable. Changes are available in this tab.')
+    }
+  }
+  function switchAgent(id: string) {
+    const next = workspace.agents.find((a) => a.id === id)!
+    setDraft(next)
+    setNewAgent(false)
+    setReference(null)
+    persist({ ...workspace, selected: id }, '')
+  }
+  function save() {
+    if (!valid) return
+    const agent = { ...draft, name: draft.name.trim(), fallback: draft.fallback.trim() }
+    persist(
+      {
+        ...workspace,
+        agents: newAgent
+          ? [...workspace.agents, agent]
+          : workspace.agents.map((a) => (a.id === agent.id ? agent : a)),
+        selected: agent.id,
+      },
+      'Agent configuration saved.',
+    )
+    setDraft(agent)
+    setNewAgent(false)
+    setReference(null)
+  }
+  function addDocument() {
     const source = { name: name.trim(), body: body.trim() }
-    setSources((v) => [...v, source])
+    if (!source.name || !source.body || workspace.sources.some((s) => s.name === source.name)) return
+    const saved = { ...current, sources: [...current.sources, source.name] }
+    persist(
+      {
+        ...workspace,
+        sources: [...workspace.sources, source],
+        agents: dirty ? workspace.agents : workspace.agents.map((a) => (a.id === current.id ? saved : a)),
+      },
+      dirty ? 'Document indexed. Save the draft to enable this source.' : 'Document indexed for ' + current.name + '.',
+    )
+    setDraft({ ...draft, sources: [...draft.sources, source.name] })
     setBody('')
     setName('')
-    setResult(null)
-    setReference({ source: source.name })
     setError('')
+    setReference({ source: source.name })
+    fileSequence.current++
+  }
+  function test() {
+    const text = query.trim()
+    if (!text) return
+    const matches = rank(
+      workspace.sources.filter((s) => current.sources.includes(s.name)),
+      text,
+    )
+    const evidence = current.style === 'Concise answer' ? matches.slice(0, 1) : matches
+    const answer = !evidence.length
+      ? current.fallback
+      : current.style === 'Concise answer'
+        ? evidence[0].sentence
+        : evidence.map((r) => '“' + r.sentence + '”').join('\n')
+    const turn = { question: text, answer, agent: current.name, evidence }
+    setConversations((v) => ({ ...v, [current.id]: [...(v[current.id] ?? []), turn] }))
+    setReference(null)
   }
   return (
     <Template title="Reference shelf" label="Knowledge workbench">
-      <div className="lab-config">
-        <section>
+      <nav className="lab-workspace-nav" aria-label="Workspace pane">
+        {['Configure', 'Test chat'].map((v) => (
+          <button key={v} aria-pressed={mobile === v} onClick={() => setMobile(v)}>
+            {v}
+          </button>
+        ))}
+      </nav>
+      <div className="lab-config lab-agent-workspace" data-pane={mobile}>
+        <section className="lab-agent-config" aria-label="Agent configuration">
           <div className="lab-sources">
             <div className="lab-heading">
-              <h4>Knowledge base</h4>
-              <small>{sources.length} indexed</small>
+              <small>Workspace agents</small>
+              <button
+                onClick={() => {
+                  setDraft({
+                    ...initialWorkspace.agents[0],
+                    id: crypto.randomUUID(),
+                    name: '',
+                    sources: [...current.sources],
+                  })
+                  setNewAgent(true)
+                  setNotice('')
+                }}
+              >
+                New agent
+              </button>
             </div>
-            {sources.map((s) => (
+            <label>
+              Active agent
+              <select
+                aria-label="Active agent"
+                value={current.id}
+                onChange={(e) => switchAgent(e.target.value)}
+              >
+                {workspace.agents.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <h4>{newAgent ? 'Create agent' : 'Agent settings'}</h4>
+            <div className="lab-agent-fields">
+              <label>
+                Agent name
+                <input
+                  value={draft.name}
+                  maxLength={48}
+                  onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                />
+              </label>
+              <label>
+                Answer style
+                <select
+                  aria-label="Answer style"
+                  value={draft.style}
+                  onChange={(e) => setDraft({ ...draft, style: e.target.value as Agent['style'] })}
+                >
+                  <option>Concise answer</option>
+                  <option>Quoted evidence</option>
+                </select>
+              </label>
+            </div>
+            <details className="lab-agent-options">
+              <summary>Source access and no-match reply</summary>
+              <label>
+                No-match reply
+                <input
+                  value={draft.fallback}
+                  maxLength={240}
+                  onChange={(e) => setDraft({ ...draft, fallback: e.target.value })}
+                />
+              </label>
+              <fieldset>
+                <legend>Searchable sources</legend>
+                {workspace.sources.map((source) => (
+                  <label key={source.name} className="lab-option">
+                    <input
+                      type="checkbox"
+                      checked={draft.sources.includes(source.name)}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          sources: e.target.checked
+                            ? [...draft.sources, source.name]
+                            : draft.sources.filter((n) => n !== source.name),
+                        })
+                      }
+                    />
+                    {source.name}
+                  </label>
+                ))}
+              </fieldset>
+            </details>
+            <div className="lab-actions">
+              <button disabled={!dirty || !valid} onClick={save}>
+                Save configuration
+              </button>
+              {dirty && (
+                <button
+                  onClick={() => {
+                    setDraft(current)
+                    setNewAgent(false)
+                  }}
+                >
+                  Discard changes
+                </button>
+              )}
+            </div>
+            {dirty && !valid && (
+              <small>Choose a unique name, a fallback reply and at least one source.</small>
+            )}
+            <small role="status">{notice}</small>
+            <div className="lab-heading lab-source-title">
+              <h4>Knowledge base</h4>
+              <small>{workspace.sources.length} indexed</small>
+            </div>
+            {workspace.sources.map((s) => (
               <button
                 key={s.name}
                 className="lab-row"
@@ -76,7 +243,8 @@ export function KnowledgeWorkbench() {
                 type="file"
                 accept=".txt,.md,text/plain,text/markdown"
                 onChange={async (e) => {
-                  const file = e.target.files?.[0]
+                  const seq = ++fileSequence.current,
+                    file = e.target.files?.[0]
                   if (!file) return
                   setError('')
                   if (file.size > 100000) {
@@ -84,10 +252,13 @@ export function KnowledgeWorkbench() {
                     return
                   }
                   try {
-                    setBody(await file.text())
-                    setName(file.name)
+                    const content = await file.text()
+                    if (seq === fileSequence.current) {
+                      setBody(content)
+                      setName(file.name)
+                    }
                   } catch {
-                    setError('The file could not be read.')
+                    if (seq === fileSequence.current) setError('The file could not be read.')
                   }
                 }}
               />
@@ -97,66 +268,99 @@ export function KnowledgeWorkbench() {
           <div className="lab-pane">
             <label>
               Document name
-              <input value={name} onChange={(e) => setName(e.target.value)} />
+              <input
+                value={name}
+                onChange={(e) => {
+                  fileSequence.current++
+                  setName(e.target.value)
+                }}
+              />
             </label>
             <label>
               Document text
-              <textarea value={body} onChange={(e) => setBody(e.target.value)} />
+              <textarea
+                value={body}
+                onChange={(e) => {
+                  fileSequence.current++
+                  setBody(e.target.value)
+                }}
+              />
             </label>
             <button
-              disabled={!name.trim() || !body.trim() || sources.some((s) => s.name === name.trim())}
-              onClick={add}
+              disabled={
+                !name.trim() || !body.trim() || workspace.sources.some((s) => s.name === name.trim())
+              }
+              onClick={addDocument}
             >
               Index document
             </button>
           </div>
         </section>
-        <aside className="lab-test">
-          <h4>Test retrieval</h4>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              setResult(rank(sources, query))
-              setReference(null)
-            }}
-          >
-            <label>
-              Question
-              <input
-                aria-label="Question"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setResult(null)
-                  setReference(null)
-                }}
-              />
-            </label>
-            <button className="lab-primary" disabled={!query.trim()}>
-              Retrieve passages
-            </button>
-          </form>
-          {result && (
-            <div aria-live="polite">
-              {result.length ? (
-                result.map((r) => (
-                  <blockquote key={r.source + r.index}>
-                    <p>{r.sentence}</p>
+        <aside className="lab-test lab-agent-test" aria-label="Agent test chat">
+          <header>
+            <span className="lab-agent-icon" aria-hidden="true">
+              ✧
+            </span>
+            <div>
+              <h4>{current.name}</h4>
+              <small>
+                Test chat · {current.sources.length} {current.sources.length === 1 ? 'source' : 'sources'}
+              </small>
+            </div>
+          </header>
+          {!turns.length && (
+            <p className="lab-test-welcome">
+              Ask a question about the enabled sources to inspect the answer and its citations.
+            </p>
+          )}
+          <div className="lab-test-log" role="log" aria-label="Test conversation">
+            {turns.map((t, i) => (
+              <div key={i}>
+                <p className="lab-question">{t.question}</p>
+                <small>{t.agent}</small>
+                <p className="lab-test-answer">{t.answer}</p>
+                {t.evidence.map((r) => (
+                  <div className="lab-citation-row" key={r.source + r.index}>
                     <button
                       className="lab-cite"
                       aria-label={'Inspect citation ' + r.source + ', passage ' + (r.index + 1)}
-                      onClick={() => setReference({ source: r.source, index: r.index })}
+                      onClick={() => setReference({ source: r.source, index: r.index, matches: r.matches })}
                     >
                       [{r.source}]
                     </button>
                     <small> · Passage {r.index + 1}</small>
-                  </blockquote>
-                ))
-              ) : (
-                <p>No matching passages. Try a word from the documents.</p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              test()
+            }}
+          >
+            <label>
+              Question
+              <input aria-label="Question" value={query} onChange={(e) => setQuery(e.target.value)} />
+            </label>
+            <div className="lab-actions">
+              <button className="lab-primary" disabled={!query.trim()}>
+                Retrieve passages
+              </button>
+              {turns.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConversations({ ...conversations, [current.id]: [] })
+                    setReference(null)
+                  }}
+                >
+                  Clear test chat
+                </button>
               )}
             </div>
-          )}
+          </form>
         </aside>
       </div>
       {active && (
@@ -175,14 +379,7 @@ export function KnowledgeWorkbench() {
               </li>
             ))}
           </ol>
-          {reference?.index !== undefined && (
-            <small>
-              Matched terms:{' '}
-              {result
-                ?.find((r) => r.source === active.name && r.index === reference.index)
-                ?.matches.join(', ')}
-            </small>
-          )}
+          {reference?.matches && <small>Matched terms: {reference.matches.join(', ')}</small>}
         </section>
       )}
     </Template>

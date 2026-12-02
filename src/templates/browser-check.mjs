@@ -48,7 +48,7 @@ const checks = {
     assert.match(text, /Release the checked brief/)
     await s.getByText('Source check completed after retry').waitFor()
   },
-  'knowledge-workbench': async ({ s, b, label }) => {
+  'knowledge-workbench': async ({ p, s, b, label }) => {
     await label('Import text file').setInputFiles({
       name: 'workshop.txt',
       mimeType: 'text/plain',
@@ -65,10 +65,49 @@ const checks = {
       'Indigo linen is on the upper shelf.',
     )
     await s.getByText('Matched terms: indigo').waitFor()
+    await b('New agent').click()
+    await label('Agent name').fill('Linen reader')
+    await label('Answer style').selectOption('Quoted evidence')
+    await s.getByText('Source access and no-match reply',{exact:true}).click()
+    await label('No-match reply').fill('No matching shelf reference.')
+    await label('Studio handbook').uncheck()
+    await b('Save configuration').click()
+    await label('Question').fill('When does the print room open?')
+    await b('Retrieve passages').click()
+    await s.getByRole('log').getByText('No matching shelf reference.',{exact:true}).waitFor()
+    await p.reload()
+    assert.equal(await label('Agent name').inputValue(),'Linen reader')
+    await p.setViewportSize({width:390,height:844})
+    await b('Test chat').click()
+    await label('Question').fill('indigo')
+    await b('Retrieve passages').click()
+    await s.getByRole('log').getByText('“Indigo linen is on the upper shelf.”',{exact:true}).waitFor()
+    await b('Inspect citation workshop.txt, passage 2').click()
+    assert.equal(await s.locator('.lab-source-reader mark').innerText(),'Indigo linen is on the upper shelf.')
+    await b('Configure').click()
+    await label('Active agent').selectOption('studio-guide')
+    await b('Test chat').click()
+    assert.equal(await s.getByRole('log').innerText(),'')
+
   },
   'team-chat': async ({ p, s, b, label }) => {
     await label('Message').fill('Review the blue proof')
     await b('Send message').click()
+    await b('Open artifact for reply 1').click()
+    const inspector=s.getByRole('complementary',{name:'Conversation artifact'})
+    await inspector.getByRole('heading',{name:'studio-checklist.md'}).waitFor()
+    await b('Edit artifact').click()
+    await label('Artifact content').fill('# Blue print order\n\nBring two proofs.')
+    await p.context().grantPermissions(['clipboard-read','clipboard-write'])
+    await b('Copy artifact').click()
+    assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'# Blue print order\n\nBring two proofs.')
+    const exported=p.waitForEvent('download')
+    await b('Download artifact').click()
+    const artifactFile=await exported
+    assert.equal(artifactFile.suggestedFilename(),'studio-checklist.md')
+    assert.match(await readFile(await artifactFile.path(),'utf8'),/Bring two proofs/)
+    await b('Close artifact').click()
+
     await label('Workspace').selectOption('Reading room')
     assert(!(await s.getByText('Review the blue proof', { exact: true }).count()))
     await label('Workspace').selectOption('Print studio')
@@ -86,6 +125,21 @@ const checks = {
     await b('Enter workspace').click()
     await s.getByRole('log').getByText('Review the blue proof', { exact: true }).waitFor()
     assert(!(await s.getByText('Check the river sheet', { exact: true }).count()))
+    await p.setViewportSize({width:390,height:844})
+    await b('Open artifact for reply 1').click()
+    await inspector.getByRole('heading',{name:'Blue print order'}).waitFor()
+    assert(!(await label('Message').isVisible()))
+    await b('Close artifact').click()
+    await label('Message').fill('Prepare the JSON schema')
+    await b('Send message').click()
+    await b('Open artifact for reply 2').click()
+    const json=JSON.parse(await s.getByLabel('JSON artifact').innerText())
+    assert.equal(json.workspace,'Print studio')
+    assert.equal(json.request,'Prepare the JSON schema')
+    await b('Close artifact').click()
+    await label('Workspace').selectOption('Reading room')
+    assert(!(await b('Open artifact for reply 1').count()))
+
   },
   'support-desk': async ({ s, b }) => {
     await b('Draft from handbook').click()

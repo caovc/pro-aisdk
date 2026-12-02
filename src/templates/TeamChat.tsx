@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Template, downloadText } from './common'
+import { ConversationArtifact, createChatArtifact, type ChatArtifact } from './ConversationArtifact'
 
 const teams = ['Print studio', 'Reading room'] as const
-type Turn = { question: string; answer: string }
+type Turn = { question: string; answer: string; artifact?: ChatArtifact }
 type Thread = { id: string; name: string; turns: Turn[] }
 type Threads = Record<string, Thread[]>
 const storageKey = 'fieldwork.team-chat.v1'
@@ -181,8 +182,40 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
   const [selected, select] = useState('welcome')
   const [draft, setDraft] = useState('')
   const [notice, setNotice] = useState('')
+  const [inspection, setInspection] = useState<{ team: string; thread: string; turn: number } | null>(null)
   const threads = groups[team]
   const active = threads.find((t) => t.id === selected) ?? threads[0]
+  const artifactIndex = inspection?.team === team && inspection.thread === active.id ? inspection.turn : -1
+  const artifact = active.turns[artifactIndex]?.artifact
+  function openArtifact(i: number) {
+    const turn = active.turns[i]
+    if (!turn.artifact) {
+      const generated = createChatArtifact(turn.question, team)
+      persist(
+        threads.map((t) =>
+          t.id !== active.id
+            ? t
+            : { ...t, turns: t.turns.map((v, n) => (n === i ? { ...v, artifact: generated } : v)) },
+        ),
+      )
+    }
+    setInspection({ team, thread: active.id, turn: i })
+  }
+  function updateArtifact(body: string) {
+    if (!artifact) return
+    persist(
+      threads.map((t) =>
+        t.id !== active.id
+          ? t
+          : {
+              ...t,
+              turns: t.turns.map((v, i) =>
+                i === artifactIndex ? { ...v, artifact: { ...artifact, body } } : v,
+              ),
+            },
+      ),
+    )
+  }
   function persist(next: Thread[]) {
     const updated = { ...groups, [team]: next }
     setGroups(updated)
@@ -218,7 +251,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
     setDraft('')
   }
   return (
-    <div className="lab-split">
+    <div className={'lab-split lab-chat-shell ' + (artifact ? 'has-artifact' : '')}>
       <aside className="lab-rail">
         <button className="lab-profile" aria-label="Switch profile" onClick={onAccount}>
           <span className="lab-avatar">{profile.name.slice(0, 1).toUpperCase()}</span>
@@ -233,6 +266,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
             aria-label="Workspace"
             value={team}
             onChange={(e) => {
+              setInspection(null)
               setTeam(e.target.value)
               select('welcome')
               setDraft('')
@@ -250,6 +284,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
             key={t.id}
             aria-pressed={active.id === t.id}
             onClick={() => {
+              setInspection(null)
               select(t.id)
               setDraft('')
             }}
@@ -261,6 +296,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
           onClick={() => {
             const id = crypto.randomUUID()
             persist([...threads, { id, name: 'New conversation', turns: [] }])
+            setInspection(null)
             select(id)
             setDraft('')
           }}
@@ -268,7 +304,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
           New conversation
         </button>
       </aside>
-      <div className="lab-pane">
+      <div className="lab-pane lab-chat-main">
         <h3>{active.name}</h3>
         <div className="lab-dialogue" role="log" aria-label="Conversation">
           {active.turns.map((v, i) => (
@@ -276,6 +312,24 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
               <p className="lab-question">{v.question}</p>
               <small>{team} assistant</small>
               <p className="lab-answer">{v.answer}</p>
+              <button
+                className="lab-attachment"
+                onClick={() => openArtifact(i)}
+                aria-label={'Open artifact for reply ' + (i + 1)}
+              >
+                <span className="lab-file-icon" aria-hidden="true">
+                  ▤
+                </span>
+                <span>
+                  <strong>
+                    {v.artifact?.filename ??
+                      (/\b(json|schema|code)\b/i.test(v.question)
+                        ? 'studio-task.json'
+                        : 'studio-checklist.md')}
+                  </strong>
+                  <small>{v.artifact ? 'Saved artifact' : 'Open generated draft'}</small>
+                </span>
+              </button>
             </div>
           ))}
         </div>
@@ -312,6 +366,14 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
         )}
         <small role="status">{notice}</small>
       </div>
+      {artifact && (
+        <ConversationArtifact
+          key={active.id + '-' + artifactIndex}
+          artifact={artifact}
+          onChange={updateArtifact}
+          close={() => setInspection(null)}
+        />
+      )}
     </div>
   )
 }

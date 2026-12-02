@@ -8,8 +8,8 @@ export function Template({ title, label, children }: {title: string; label: stri
   </section>
 }
 
-export function downloadText(filename: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }))
+export function downloadText(filename: string, text: string, mime = 'text/markdown') {
+  const url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }))
   const anchor = document.createElement('a')
   anchor.href = url
   anchor.download = filename
