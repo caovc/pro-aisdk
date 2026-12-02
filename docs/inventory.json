@@ -335,36 +335,48 @@
       "group": "block",
       "label": "Eve Long-Term Memory Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "eve-memory-agent"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "没有 Eve 的持久化服务、会话压缩或服务端身份校验。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent",
       "group": "block",
       "label": "Eve Triage Orchestrator Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "eve-triage-orchestrator-agent"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "本地规则和专员不会在真实客服队列创建工单。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent",
       "group": "block",
       "label": "Eve Scheduled Digest Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "eve-scheduled-digest-agent"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "时钟由操作推进，未接入后台定时器或消息推送。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-simple-agent",
       "group": "block",
       "label": "Eve Simple Tool Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "eve-simple-agent"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "测站读数是固定示例，不包含在线天气与 Eve 服务端文件。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/eve-approval-operations-agent",
@@ -383,9 +395,12 @@
       "group": "block",
       "label": "Agent Routing Pattern",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "ai-agents-routing"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "路由规则和回答生成由本地工具负责。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-email",
@@ -485,9 +500,12 @@
       "group": "block",
       "label": "Parallel Processing Pattern",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "ai-agents-parallel-processing"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "没有多模型并发推理或外部市场资料。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-artifact-table",
@@ -581,45 +599,60 @@
       "group": "block",
       "label": "Cheerio Web Scraper",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "cheerio-scraper"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "使用浏览器惰性 DOM 解析，只接受三个本地来源。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jina-scraper",
       "group": "block",
       "label": "Jina AI Web Scraper",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jina-scraper"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "未接入 Jina Reader、远程页面解析或网络清洗。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-new-scraper",
       "group": "block",
       "label": "Cloudflare Markdown.new Web Scraper",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "markdown-new-scraper"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "未接入 Cloudflare 的远程转换服务。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-websearch",
       "group": "block",
       "label": "Web Search Tool",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "ai-websearch"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "没有在线索引或最新新闻。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-pdf-ingest",
       "group": "block",
       "label": "PDF Analysis Tool",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "ai-pdf-ingest"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "处理至多 60 页；扫描图片 OCR 和模型问答尚未实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-image",
@@ -686,63 +719,84 @@
       "group": "block",
       "label": "Multi-Step Tool Pattern",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "ai-chat-agent-multi-step-tool-pattern"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "检索范围仅限随站发布的文档。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-orchestrater-pattern",
       "group": "block",
       "label": "Orchestrator-Worker Pattern",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "ai-chat-agent-orchestrater-pattern"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "任务拆分采用分隔符，不会自动生成软件或部署任务。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-evaluator-optimizer-pattern",
       "group": "block",
       "label": "Evaluator-Optimizer Pattern",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "ai-chat-agent-evaluator-optimizer-pattern"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "仅演示三个固定指标和一轮修订。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-claude",
       "group": "block",
       "label": "Claude Web Search Tool",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-websearch-claude"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "引文来自固定语料的摘要，没有 Claude 搜索。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-exa",
       "group": "block",
       "label": "Exa Web Search Tool",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-websearch-exa"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "未连接 Exa 或外部语义索引。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-exa-2",
       "group": "block",
       "label": "@exalabs webSearch Tool",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-websearch-exa-2"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "只有本地关键词检索，未调用 Exa 的高亮 API。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/tool-websearch-firecrawl",
       "group": "block",
       "label": "Firecrawl Scrape Tool Chat",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-websearch-firecrawl"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "没有在线爬取、跨页面队列或 Firecrawl 凭证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-workflow-basic",
@@ -917,9 +971,12 @@
       "group": "block",
       "label": "Tool Context: experimental_context",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-api-experimental-context-tools"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "选择器模拟租户，尚无认证或权限服务。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/examples-chat-base-clone",
@@ -947,9 +1004,12 @@
       "group": "block",
       "label": "Sub-Agent Orchestrator",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "sub-agent-orchestrator"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "研究范围、并发度和模型回复均有本地边界。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-agent-workflow",
@@ -1070,9 +1130,12 @@
       "group": "block",
       "label": "Just Bash Skills Agent",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-pattern-just-bash"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "仅有三个文档操作，未提供 shell 解释器或宿主文件系统。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/example-agent-reddit-validation",
@@ -1289,9 +1352,12 @@
       "group": "block",
       "label": "Markdown multi-format file export",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "markdown-parser-export"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "尚未覆盖 PDF、HTML、DOCX 或完整 CommonMark AST。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/csv-tsv-json-export",
@@ -1310,27 +1376,36 @@
       "group": "block",
       "label": "XLSX → CSV export",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "xlsx-csv-export"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "不重算公式，不保留工作簿样式或处理旧 XLS。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-gateway-cache-openai",
       "group": "block",
       "label": "OpenAI Prompt Caching (AI Gateway)",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-gateway-cache-openai"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-gateway-cache-anthropic",
       "group": "block",
       "label": "Anthropic Cache Control (AI Gateway)",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Agent Patterns"
+      "status": "partial",
+      "localIds": [
+        "agent-gateway-cache-anthropic"
+      ],
+      "section": "Agent Patterns",
+      "remaining": "未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-ingest",
@@ -1349,9 +1424,12 @@
       "group": "block",
       "label": "Supermemory Tools",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "tool-memory-supermemory"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "未连接 Supermemory，也没有跨设备同步或嵌入检索。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-chat",
@@ -1371,18 +1449,24 @@
       "group": "block",
       "label": "Local Image Ingest",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "local-image-ingest"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "未生成视觉模型描述或向量嵌入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-image-search",
       "group": "block",
       "label": "Local Image Search",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "local-image-search"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "没有 CLIP 类相似度，不支持以图搜图。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/local-rag-chunk-compare",
@@ -1437,9 +1521,12 @@
       "group": "block",
       "label": "Jev Sub-agent Delegation",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-sub-agent-delegation"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "分数来自词表，不是 JEV 的概率或真实的子模型调用。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-best-of-n-judge",
@@ -1458,18 +1545,24 @@
       "group": "block",
       "label": "Jev Infinite FAQ",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-infinite-faq"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "只有四项原创知识，没有持续生成或远程知识库。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-tool-permissions",
       "group": "block",
       "label": "Jev Tool Permissions",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-tool-permissions"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "此页面不对真实后端执行授权，也未采用 JEV 概率。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-json-render",
@@ -1485,18 +1578,24 @@
       "group": "block",
       "label": "Code Mode Compare",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "code-mode-compare"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "不运行任意代码，不测量供应商延迟、费用或计费令牌数。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-aeo-audit",
       "group": "block",
       "label": "Jev AEO Audit",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-aeo-audit"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "以可检查规则评分，没有 JEV 的模型判断或品牌对比面板。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-email-tags",
@@ -1527,36 +1626,48 @@
       "group": "block",
       "label": "Jev Memory",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-memory"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "人工审核和浏览器存储替代模型筛选及托管记忆服务。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-web-context",
       "group": "block",
       "label": "Jev + Web Context",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-web-context"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "无外部搜索和模型重写，仅展示三页静态材料。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-evals",
       "group": "block",
       "label": "Jev Evals",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-evals"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "规则比较不等价于 JEV 的灵活判分；候选回复为样本。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-semantic-clustering",
       "group": "block",
       "label": "Jev Semantic Clustering",
       "access": "pro",
-      "status": "open",
-      "localIds": [],
-      "section": "Tools & Utilities"
+      "status": "partial",
+      "localIds": [
+        "jev-semantic-clustering"
+      ],
+      "section": "Tools & Utilities",
+      "remaining": "采用原创词典，没有模型嵌入或开放主题发现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/jev-entity-resolution",
@@ -2743,54 +2854,72 @@
       "group": "component",
       "label": "Agent inbox",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Inbox"
+      "status": "partial",
+      "localIds": [
+        "agent-inbox"
+      ],
+      "section": "Inbox",
+      "remaining": "Server threads, scheduled wake-up and external agent events remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-thread",
       "group": "component",
       "label": "Agent thread",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Inbox"
+      "status": "partial",
+      "localIds": [
+        "agent-thread"
+      ],
+      "section": "Inbox",
+      "remaining": "Server-backed tool results, live messages and durable history remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inbox-views",
       "group": "component",
       "label": "Inbox views",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Inbox"
+      "status": "partial",
+      "localIds": [
+        "inbox-views"
+      ],
+      "section": "Inbox",
+      "remaining": "Real mailbox synchronization and saved server filters remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/waiting-on",
       "group": "component",
       "label": "Waiting on",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Inbox"
+      "status": "partial",
+      "localIds": [
+        "waiting-on"
+      ],
+      "section": "Inbox",
+      "remaining": "Live agent resumption, assignment and durable deadlines remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ask-and-wait",
       "group": "component",
       "label": "Ask and wait",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Inbox"
+      "status": "partial",
+      "localIds": [
+        "ask-and-wait"
+      ],
+      "section": "Inbox",
+      "remaining": "Actual delivery, eventual replies, tool wake-up and persistence remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/inbox-screen",
       "group": "component",
       "label": "Inbox screen",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Inbox"
+      "status": "partial",
+      "localIds": [
+        "inbox-screen"
+      ],
+      "section": "Inbox",
+      "remaining": "Multi-user synchronization and AI SDK streaming remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/file-import",
@@ -2881,9 +3010,12 @@
       "group": "component",
       "label": "Agent gate",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "agent-gate"
+      ],
+      "section": "Approvals",
+      "remaining": "Agent tool approval, provider setup and scheduler integration remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/decision-inbox",
@@ -2914,9 +3046,12 @@
       "group": "component",
       "label": "Generative form",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "generative-form"
+      ],
+      "section": "Approvals",
+      "remaining": "General schema-driven rendering and provider streaming remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/edit-before-run",
@@ -2936,9 +3071,12 @@
       "group": "component",
       "label": "Guardrail notice",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "guardrail-notice"
+      ],
+      "section": "Approvals",
+      "remaining": "Policy enforcement, reviewer queues and real guardrail data parts remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/schedule-card",
@@ -2957,18 +3095,24 @@
       "group": "component",
       "label": "Agent plan",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "agent-plan"
+      ],
+      "section": "Approvals",
+      "remaining": "Real tool events, background execution and durable recovery remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cursor-questions-panel",
       "group": "component",
       "label": "Cursor-style questions panel",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Approvals"
+      "status": "partial",
+      "localIds": [
+        "cursor-questions-panel"
+      ],
+      "section": "Approvals",
+      "remaining": "Live tool-call serialization and durable sessions remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/line-items",
@@ -3686,63 +3830,84 @@
       "group": "component",
       "label": "API key manager",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "api-key-manager"
+      ],
+      "section": "API",
+      "remaining": "Provider BYOK, secret storage and authorization remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quickstart",
       "group": "component",
       "label": "Quickstart",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "quickstart"
+      ],
+      "section": "API",
+      "remaining": "Live credentials, SDK responses and terminal request detection remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/endpoint-bar",
       "group": "component",
       "label": "Endpoint bar",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "endpoint-bar"
+      ],
+      "section": "API",
+      "remaining": "HTTP transport and streaming remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/schema-fields",
       "group": "component",
       "label": "Schema fields",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "schema-fields"
+      ],
+      "section": "API",
+      "remaining": "General JSON Schema ingestion and arbitrary recursive schemas remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/response-examples",
       "group": "component",
       "label": "Response examples",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "response-examples"
+      ],
+      "section": "API",
+      "remaining": "SDK error normalization and generation from schemas remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/api-reference-nav",
       "group": "component",
       "label": "API reference nav",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "api-reference-nav"
+      ],
+      "section": "API",
+      "remaining": "Generated navigation from a live OpenAPI or tool schema remains open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/copy-page-menu",
       "group": "component",
       "label": "Copy page menu",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "API"
+      "status": "partial",
+      "localIds": [
+        "copy-page-menu"
+      ],
+      "section": "API",
+      "remaining": "External assistant handoff and a site-wide reference index remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/spend-breakdown",
@@ -3785,90 +3950,120 @@
       "group": "component",
       "label": "Budget alerts",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "budget-alerts"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Multiple independently scheduled alerts, delivery and server enforcement remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/spend-limits",
       "group": "component",
       "label": "Spend limits",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "spend-limits"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Real-time owner attribution and atomic cap enforcement require a usage service."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/plan-compare",
       "group": "component",
       "label": "Plan compare",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "plan-compare"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Historical usage and provider proration remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/payment-method",
       "group": "component",
       "label": "Payment method",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "payment-method"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Real card collection, expiry and provider retry events remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/credit-top-up",
       "group": "component",
       "label": "Credit top-up",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "credit-top-up"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Actual purchases, refund handling and payment reconciliation remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/top-spenders",
       "group": "component",
       "label": "Top spenders",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "top-spenders"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Live cost attribution and arbitrary reporting periods remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/seat-usage",
       "group": "component",
       "label": "Seat usage",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "seat-usage"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Actual member deactivation, billing changes and reinstatement require a backend."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cost-anomaly",
       "group": "component",
       "label": "Cost anomaly",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Usage & billing"
+      "status": "partial",
+      "localIds": [
+        "cost-anomaly"
+      ],
+      "section": "Usage & billing",
+      "remaining": "Historical baselines, anomaly alerts and multi-dimension causal analysis remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-retention",
       "group": "component",
       "label": "Data retention",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "data-retention"
+      ],
+      "section": "Governance",
+      "remaining": "Scheduled deletion, legal holds and backups remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-access",
       "group": "component",
       "label": "Model access",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "model-access"
+      ],
+      "section": "Governance",
+      "remaining": "A live model catalog and request enforcement remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/audit-log",
@@ -3887,45 +4082,60 @@
       "group": "component",
       "label": "Moderation queue",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "moderation-queue"
+      ],
+      "section": "Governance",
+      "remaining": "Real takedowns, moderation audit logs and reviewer permissions remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-data-policy",
       "group": "component",
       "label": "Workspace data policy",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "workspace-data-policy"
+      ],
+      "section": "Governance",
+      "remaining": "Provider-side guarantees, authorization and policy propagation remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trust-center",
       "group": "component",
       "label": "Trust center",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "trust-center"
+      ],
+      "section": "Governance",
+      "remaining": "Real certifications, NDA access and legal signatures remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subprocessor-list",
       "group": "component",
       "label": "Subprocessor list",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "subprocessor-list"
+      ],
+      "section": "Governance",
+      "remaining": "Real supplier inventories and notifications remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/data-region",
       "group": "component",
       "label": "Data region",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Governance"
+      "status": "partial",
+      "localIds": [
+        "data-region"
+      ],
+      "section": "Governance",
+      "remaining": "Server migration, downtime and residency guarantees remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/role-editor",
@@ -3944,27 +4154,36 @@
       "group": "component",
       "label": "Domain verification",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Identity"
+      "status": "partial",
+      "localIds": [
+        "domain-verification"
+      ],
+      "section": "Identity",
+      "remaining": "Real DNS polling, public-suffix validation and account enrollment remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/sso-setup",
       "group": "component",
       "label": "SSO setup",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Identity"
+      "status": "partial",
+      "localIds": [
+        "sso-setup"
+      ],
+      "section": "Identity",
+      "remaining": "Provider metadata fetching, cryptographic validation and real authentication remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/scim-provisioning",
       "group": "component",
       "label": "SCIM provisioning",
       "access": "outside-free-filter",
-      "status": "open",
-      "localIds": [],
-      "section": "Identity"
+      "status": "partial",
+      "localIds": [
+        "scim-provisioning"
+      ],
+      "section": "Identity",
+      "remaining": "Directory synchronization, credential storage and role reconciliation remain open."
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/marketing-feature-code-block",

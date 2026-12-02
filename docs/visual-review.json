@@ -12,29 +12,29 @@
     "target": "main.detail-main .preview"
   },
   "summary": {
-    "routes": 172,
+    "routes": 245,
     "kind": {
-      "block": 77,
-      "component": 95
+      "block": 114,
+      "component": 131
     },
     "localSurface": {
-      "interactive-original": 137,
+      "interactive-original": 210,
       "local-server-setup": 1,
       "interactive-original-with-licensed-package": 30,
       "interactive-licensed-component": 4
     },
     "inspection": {
-      "inspected-pair": 169,
+      "inspected-pair": 242,
       "local-inspected-no-reference": 2,
       "inspected-setup-guide": 1
     },
     "referenceVisual": {
       "public-detail-preview-and-thumbnail": 17,
-      "public-gallery-thumbnail": 153,
+      "public-gallery-thumbnail": 226,
       "no-direct-reference": 2
     },
-    "mappedRoutes": 170,
-    "uniquePublicDetails": 168
+    "mappedRoutes": 243,
+    "uniquePublicDetails": 241
   },
   "entries": [
     {
@@ -7460,6 +7460,3097 @@
       "evidence": "四种场景切换用量条、百分比、余额和升级入口。本站区分套餐内额度与信用余额，耗尽后阻止本地操作。",
       "remaining": "连接真实消耗事件、计费周期和服务端配额，验证并发计量。",
       "implementationGap": "四种场景切换用量条、百分比、余额和升级入口。本站区分套餐内额度与信用余额，耗尽后阻止本地操作。连接真实消耗事件、计费周期和服务端配额，验证并发计量。"
+    },
+    {
+      "localId": "eve-memory-agent",
+      "title": "Tenant memory notebook",
+      "kind": "block",
+      "localRoute": "#eve-memory-agent",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/eve-memory-agent",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/eve-memory-agent-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Workspace Studio A Studio B",
+          "Studio A Studio B",
+          "Fact to remember",
+          "The next proof uses recycled paper.",
+          "Remember",
+          "Recall query"
+        ],
+        "visibleHeadings": [
+          "Tenant memory notebook",
+          "Workspace facts"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "租户记忆卡、事实与验证记录。 在两个工作区各自写入、检索、删除事实。localStorage 按租户隔离，在页面刷新后保留。",
+      "remaining": "没有 Eve 的持久化服务、会话压缩或服务端身份校验。",
+      "implementationGap": "没有 Eve 的持久化服务、会话压缩或服务端身份校验。"
+    },
+    {
+      "localId": "eve-triage-orchestrator-agent",
+      "title": "Triage orchestrator",
+      "kind": "block",
+      "localRoute": "#eve-triage-orchestrator-agent",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/eve-triage-orchestrator-agent-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "New ticket",
+          "Invoice charged twice",
+          "Triage ticket"
+        ],
+        "visibleHeadings": [
+          "Triage orchestrator"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "工单分诊、专员列表及验证列。 输入账单或配送工单，经 SDK 分类和派发工具得到专员名称、任务及原始执行记录。",
+      "remaining": "本地规则和专员不会在真实客服队列创建工单。",
+      "implementationGap": "本地规则和专员不会在真实客服队列创建工单。"
+    },
+    {
+      "localId": "eve-scheduled-digest-agent",
+      "title": "Scheduled digest operations",
+      "kind": "block",
+      "localRoute": "#eve-scheduled-digest-agent",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/eve-scheduled-digest-agent-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Delivery hour 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 ",
+          "00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13",
+          "Add studio event",
+          "Advance one hour"
+        ],
+        "visibleHeadings": [
+          "Scheduled studio digest"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "定时摘要、主动投递与运行证据。 添加事件、选择投递小时并推进时钟；到点生成摘要并清空已投递项。",
+      "remaining": "时钟由操作推进，未接入后台定时器或消息推送。",
+      "implementationGap": "时钟由操作推进，未接入后台定时器或消息推送。"
+    },
+    {
+      "localId": "eve-simple-agent",
+      "title": "Single-tool weather agent",
+      "kind": "block",
+      "localRoute": "#eve-simple-agent",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/eve-simple-agent",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/eve-simple-agent-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Station",
+          "Harbor",
+          "Get reading"
+        ],
+        "visibleHeadings": [
+          "Single-tool weather agent"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "天气 agent、工具文件列表和验证输出。 输入 Harbor、Hilltop 或未知测站；真实 ToolLoopAgent 调用本地天气工具并展示返回值。",
+      "remaining": "测站读数是固定示例，不包含在线天气与 Eve 服务端文件。",
+      "implementationGap": "测站读数是固定示例，不包含在线天气与 Eve 服务端文件。"
+    },
+    {
+      "localId": "ai-agents-routing",
+      "title": "Request routing",
+      "kind": "block",
+      "localRoute": "#ai-agents-routing",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-agents-routing",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-agents-routing-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Customer request",
+          "Track my delivery",
+          "Route request"
+        ],
+        "visibleHeadings": [
+          "Request routing"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "输入建议、路由卡、专业回答和底部输入框。 根据请求分到设计、账务、配送等队列，依次返回路由决策和对应处理建议。",
+      "remaining": "路由规则和回答生成由本地工具负责。",
+      "implementationGap": "路由规则和回答生成由本地工具负责。"
+    },
+    {
+      "localId": "ai-agents-parallel-processing",
+      "title": "Parallel review",
+      "kind": "block",
+      "localRoute": "#ai-agents-parallel-processing",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-agents-parallel-processing",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-agents-parallel-processing-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Feature proposal",
+          "Offer next-day proof delivery with live tracking",
+          "Run parallel review"
+        ],
+        "visibleHeadings": [
+          "Parallel review"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "产品构想的示例问题和并行分析聊天输入。 输入一个构想，同时运行市场、产品、运营三个 SDK 工具并汇总独立结果。",
+      "remaining": "没有多模型并发推理或外部市场资料。",
+      "implementationGap": "没有多模型并发推理或外部市场资料。"
+    },
+    {
+      "localId": "ai-chat-agent-multi-step-tool-pattern",
+      "title": "Multi-step source research",
+      "kind": "block",
+      "localRoute": "#ai-chat-agent-multi-step-tool-pattern",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-chat-agent-multi-step-tool-pattern-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Research term",
+          "proof",
+          "Research notes"
+        ],
+        "visibleHeadings": [
+          "Multi-step source research"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "搜索过程时间线、已完成工具及最终回答。 以关键词检索三个来源、读取命中文档，再取出发现；每一步可展开检查，执行中可停止。",
+      "remaining": "检索范围仅限随站发布的文档。",
+      "implementationGap": "检索范围仅限随站发布的文档。"
+    },
+    {
+      "localId": "ai-chat-agent-orchestrater-pattern",
+      "title": "Orchestrator and workers",
+      "kind": "block",
+      "localRoute": "#ai-chat-agent-orchestrater-pattern",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-chat-agent-orchestrater-pattern",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-chat-agent-orchestrater-pattern-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Work brief",
+          "Design the cover; print the proof; ship the parcel",
+          "Delegate work"
+        ],
+        "visibleHeadings": [
+          "Orchestrator and workers"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "用户简报、可展开的工作节点和编排结果。 以分号或换行划分任务，动态建立最多八个 worker，并将执行建议合成清单。",
+      "remaining": "任务拆分采用分隔符，不会自动生成软件或部署任务。",
+      "implementationGap": "任务拆分采用分隔符，不会自动生成软件或部署任务。"
+    },
+    {
+      "localId": "ai-chat-agent-evaluator-optimizer-pattern",
+      "title": "Draft evaluator and optimizer",
+      "kind": "block",
+      "localRoute": "#ai-chat-agent-evaluator-optimizer-pattern",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-chat-agent-evaluator-optimizer-pattern",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-chat-agent-evaluator-optimizer-pattern-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Draft proposal",
+          "Produce a proof of the new edition",
+          "Review and improve"
+        ],
+        "visibleHeadings": [
+          "Draft evaluator and optimizer"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "原始任务、评审和改进的分阶段工具记录。 检查草稿负责人、截止日期和验收标准，补全缺失项后重新评分并输出修订稿。",
+      "remaining": "仅演示三个固定指标和一轮修订。",
+      "implementationGap": "仅演示三个固定指标和一轮修订。"
+    },
+    {
+      "localId": "agent-api-experimental-context-tools",
+      "title": "Scoped tool context",
+      "kind": "block",
+      "localRoute": "#agent-api-experimental-context-tools",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/agent-api-experimental-context-tools",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/agent-api-experimental-context-tools-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Press room",
+          "Bindery",
+          "Read workspace schedule"
+        ],
+        "visibleHeadings": [
+          "Scoped schedule tool"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "工作区身份选择、工具上下文和输入动作。 切换印刷间或装订间；真正的 SDK experimental_context 在相同空参数调用中返回不同排班。",
+      "remaining": "选择器模拟租户，尚无认证或权限服务。",
+      "implementationGap": "选择器模拟租户，尚无认证或权限服务。"
+    },
+    {
+      "localId": "sub-agent-orchestrator",
+      "title": "Research sub-agents",
+      "kind": "block",
+      "localRoute": "#sub-agent-orchestrator",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/sub-agent-orchestrator",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/sub-agent-orchestrator-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Research term",
+          "binding",
+          "Delegate research"
+        ],
+        "visibleHeadings": [
+          "Research sub-agents"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "可展开的委派输入和子 agent 研究结果。 根据问题检索本地来源，最多两个子工具并行提取摘要，合并后显示独立执行记录。",
+      "remaining": "研究范围、并发度和模型回复均有本地边界。",
+      "implementationGap": "研究范围、并发度和模型回复均有本地边界。"
+    },
+    {
+      "localId": "agent-pattern-just-bash",
+      "title": "Local skill notebook",
+      "kind": "block",
+      "localRoute": "#agent-pattern-just-bash",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/agent-pattern-just-bash",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/agent-pattern-just-bash-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "list",
+          "read binding.html",
+          "count edition.html",
+          "Notebook action",
+          "list",
+          "Run"
+        ],
+        "visibleHeadings": [
+          "Studio skill notebook"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "命令式输入、技能目录和文本回复。 列出文档、读取正文、统计字数，逐条保留操作及结果。",
+      "remaining": "仅有三个文档操作，未提供 shell 解释器或宿主文件系统。",
+      "implementationGap": "仅有三个文档操作，未提供 shell 解释器或宿主文件系统。"
+    },
+    {
+      "localId": "agent-gateway-cache-openai",
+      "title": "Shared prompt prefix cache",
+      "kind": "block",
+      "localRoute": "#agent-gateway-cache-openai",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/agent-gateway-cache-openai",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/agent-gateway-cache-openai-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Cacheable system context",
+          "Studio catalog. Ivory proof paper is supplied in A4 and A5 packs.",
+          "Question after the prefix",
+          "What sizes can we order?",
+          "Warm cache",
+          "Reset cache"
+        ],
+        "visibleHeadings": [
+          "Shared prompt prefix cache"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "两次请求步骤、重置、输入与命中指标。 修改问题并重用相同前缀会命中；修改前缀会冷启动。每轮记录读取、写入和输入估算。",
+      "remaining": "缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。",
+      "implementationGap": "缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。"
+    },
+    {
+      "localId": "agent-gateway-cache-anthropic",
+      "title": "Explicit cache control",
+      "kind": "block",
+      "localRoute": "#agent-gateway-cache-anthropic",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/agent-gateway-cache-anthropic",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/agent-gateway-cache-anthropic-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Cacheable system context",
+          "Studio catalog. Ivory proof paper is supplied in A4 and A5 packs.",
+          "Set cache-control breakpoint",
+          "on",
+          "Question after the prefix",
+          "What sizes can we order?"
+        ],
+        "visibleHeadings": [
+          "Explicit cache breakpoint"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "显式缓存控制、回合读写量和最新请求。 开关缓存断点、预热、重复请求和重置，可比较每一轮的读写计数。",
+      "remaining": "未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。",
+      "implementationGap": "未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。"
+    },
+    {
+      "localId": "cheerio-scraper",
+      "title": "DOM document scraper",
+      "kind": "block",
+      "localRoute": "#cheerio-scraper",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/cheerio-scraper",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/cheerio-scraper-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Source URL or file",
+          "edition.html",
+          "Extract",
+          "edition.html",
+          "binding.html",
+          "delivery.html"
+        ],
+        "visibleHeadings": [
+          "DOM document scraper"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "URL 输入、示例和提取动作。 从真实静态 HTML 中提取正文、链接和图像地址，三个结果页可切换。",
+      "remaining": "使用浏览器惰性 DOM 解析，只接受三个本地来源。",
+      "implementationGap": "使用浏览器惰性 DOM 解析，只接受三个本地来源。"
+    },
+    {
+      "localId": "jina-scraper",
+      "title": "Reader extraction",
+      "kind": "block",
+      "localRoute": "#jina-scraper",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jina-scraper",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jina-scraper-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Source URL or file",
+          "edition.html",
+          "Extract",
+          "edition.html",
+          "binding.html",
+          "delivery.html"
+        ],
+        "visibleHeadings": [
+          "Reader extraction"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "阅读器 URL 输入、示例域名及抓取按钮。 选取本地 HTML 后查看提要、日期、字数，再展开分节正文。",
+      "remaining": "未接入 Jina Reader、远程页面解析或网络清洗。",
+      "implementationGap": "未接入 Jina Reader、远程页面解析或网络清洗。"
+    },
+    {
+      "localId": "markdown-new-scraper",
+      "title": "Web page to Markdown",
+      "kind": "block",
+      "localRoute": "#markdown-new-scraper",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/markdown-new-scraper",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/markdown-new-scraper-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Source URL or file",
+          "edition.html",
+          "Extract",
+          "edition.html",
+          "binding.html",
+          "delivery.html"
+        ],
+        "visibleHeadings": [
+          "Web page to Markdown"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "页面转 Markdown 的地址表单及示例。 读取本地 HTML 的标题、段落和列表，预览并下载 Markdown 文件。",
+      "remaining": "未接入 Cloudflare 的远程转换服务。",
+      "implementationGap": "未接入 Cloudflare 的远程转换服务。"
+    },
+    {
+      "localId": "ai-websearch",
+      "title": "Web search preview",
+      "kind": "block",
+      "localRoute": "#ai-websearch",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-websearch",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-websearch-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "proof",
+          "binding",
+          "delivery",
+          "Search query",
+          "proof",
+          "Search"
+        ],
+        "visibleHeadings": [
+          "Web search preview"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "简洁的查询栏和搜索结果区域。 排序真实本地页面，返回摘要、匹配数量和可打开的源页面。",
+      "remaining": "没有在线索引或最新新闻。",
+      "implementationGap": "没有在线索引或最新新闻。"
+    },
+    {
+      "localId": "ai-pdf-ingest",
+      "title": "PDF passage analysis",
+      "kind": "block",
+      "localRoute": "#ai-pdf-ingest",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/ai-pdf-ingest",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/ai-pdf-ingest-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Choose PDF file",
+          "Open sample PDF"
+        ],
+        "visibleHeadings": [
+          "PDF passage analysis"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "PDF 上传区、问题输入和分析按钮。 PDF.js 解码用户文件或自带 PDF，检索文字层并返回页码和可核对的原文。",
+      "remaining": "处理至多 60 页；扫描图片 OCR 和模型问答尚未实现。",
+      "implementationGap": "处理至多 60 页；扫描图片 OCR 和模型问答尚未实现。"
+    },
+    {
+      "localId": "tool-websearch-claude",
+      "title": "Cited search briefing",
+      "kind": "block",
+      "localRoute": "#tool-websearch-claude",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/tool-websearch-claude",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/tool-websearch-claude-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "proof",
+          "binding",
+          "delivery",
+          "Search query",
+          "proof",
+          "Search"
+        ],
+        "visibleHeadings": [
+          "Cited search briefing"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "搜索回答包含引文和来源。 生成带编号的本地资料汇总，点选编号能打开该条来源的摘要和原页面。",
+      "remaining": "引文来自固定语料的摘要，没有 Claude 搜索。",
+      "implementationGap": "引文来自固定语料的摘要，没有 Claude 搜索。"
+    },
+    {
+      "localId": "tool-websearch-exa",
+      "title": "Ranked source search",
+      "kind": "block",
+      "localRoute": "#tool-websearch-exa",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/tool-websearch-exa",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/tool-websearch-exa-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "proof",
+          "binding",
+          "delivery",
+          "Search query",
+          "proof",
+          "Search"
+        ],
+        "visibleHeadings": [
+          "Ranked source search"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "搜索问题和按来源归纳的回答。 用标题与正文匹配为本地材料排序，显式显示名次和日期，可核查原页。",
+      "remaining": "未连接 Exa 或外部语义索引。",
+      "implementationGap": "未连接 Exa 或外部语义索引。"
+    },
+    {
+      "localId": "tool-websearch-exa-2",
+      "title": "Search with highlights",
+      "kind": "block",
+      "localRoute": "#tool-websearch-exa-2",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/tool-websearch-exa-2",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/tool-websearch-exa-2-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "proof",
+          "binding",
+          "delivery",
+          "Search query",
+          "proof",
+          "Search"
+        ],
+        "visibleHeadings": [
+          "Search with highlights"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "带重点项目的搜索回答及后续输入。 显示来源列表，在命中的原文片段中标出匹配词。",
+      "remaining": "只有本地关键词检索，未调用 Exa 的高亮 API。",
+      "implementationGap": "只有本地关键词检索，未调用 Exa 的高亮 API。"
+    },
+    {
+      "localId": "tool-websearch-firecrawl",
+      "title": "Search and scrape chat",
+      "kind": "block",
+      "localRoute": "#tool-websearch-firecrawl",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/tool-websearch-firecrawl",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/tool-websearch-firecrawl-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "proof",
+          "binding",
+          "delivery",
+          "Search query",
+          "proof",
+          "Search"
+        ],
+        "visibleHeadings": [
+          "Search and scrape chat"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "问题、使用的来源和抓取内容汇总。 搜索后点选结果，展开该来源的完整 Markdown 提取及原文链接。",
+      "remaining": "没有在线爬取、跨页面队列或 Firecrawl 凭证。",
+      "implementationGap": "没有在线爬取、跨页面队列或 Firecrawl 凭证。"
+    },
+    {
+      "localId": "markdown-parser-export",
+      "title": "Markdown section export",
+      "kind": "block",
+      "localRoute": "#markdown-parser-export",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/markdown-parser-export",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/markdown-parser-export-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Markdown input",
+          "# Edition notes A paper review for the winter edition. ## Materials Ivory stock ",
+          "Export format JSON CSV Markdown Text",
+          "JSON CSV Markdown Text",
+          "Download export"
+        ],
+        "visibleHeadings": [
+          "Markdown section exporter"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "左侧 Markdown 原文，右侧解析预览和导出格式。 即时分解标题和正文，可导出 JSON、CSV、纯文本或 Markdown。",
+      "remaining": "尚未覆盖 PDF、HTML、DOCX 或完整 CommonMark AST。",
+      "implementationGap": "尚未覆盖 PDF、HTML、DOCX 或完整 CommonMark AST。"
+    },
+    {
+      "localId": "xlsx-csv-export",
+      "title": "Workbook to CSV",
+      "kind": "block",
+      "localRoute": "#xlsx-csv-export",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/xlsx-csv-export",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/xlsx-csv-export-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Choose XLSX file",
+          "Open sample workbook"
+        ],
+        "visibleHeadings": [
+          "Workbook to CSV"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "上传工作簿、工作表选择、行预览和下载。 读取真实 XLSX（含双表样本），切换表、预览前十二行并下载整表 CSV。",
+      "remaining": "不重算公式，不保留工作簿样式或处理旧 XLS。",
+      "implementationGap": "不重算公式，不保留工作簿样式或处理旧 XLS。"
+    },
+    {
+      "localId": "tool-memory-supermemory",
+      "title": "Remember and recall",
+      "kind": "block",
+      "localRoute": "#tool-memory-supermemory",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/tool-memory-supermemory",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/tool-memory-supermemory-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Fact to remember",
+          "The next proof uses recycled paper.",
+          "Remember",
+          "Recall query",
+          "proof",
+          "Recall"
+        ],
+        "visibleHeadings": [
+          "Remember and recall",
+          "Workspace facts"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "记住及召回操作、事实展示和发送输入。 新增事实，按关键字召回或删除，在本地刷新后仍能读取。",
+      "remaining": "未连接 Supermemory，也没有跨设备同步或嵌入检索。",
+      "implementationGap": "未连接 Supermemory，也没有跨设备同步或嵌入检索。"
+    },
+    {
+      "localId": "local-image-ingest",
+      "title": "Local image ingest",
+      "kind": "block",
+      "localRoute": "#local-image-ingest",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/local-image-ingest",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/local-image-ingest-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Optional image tags",
+          "paper, print, studio…",
+          "Add a local image",
+          "amber harbor",
+          "blue lake",
+          "ember studio"
+        ],
+        "visibleHeadings": [
+          "Local image ingest"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "图像缩略图网格和导入、选择操作。 浏览原创图片、解码上传文件，生成缩略图、像素尺寸、色彩及自定义标签，再写入会话索引。",
+      "remaining": "未生成视觉模型描述或向量嵌入。",
+      "implementationGap": "未生成视觉模型描述或向量嵌入。"
+    },
+    {
+      "localId": "local-image-search",
+      "title": "Local image search",
+      "kind": "block",
+      "localRoute": "#local-image-search",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/local-image-search",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/local-image-search-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Search captions and tags",
+          "harbor",
+          "hills",
+          "blue",
+          "amber harbor",
+          "blue lake"
+        ],
+        "visibleHeadings": [
+          "Local image search"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "搜索输入、示例查询和图像结果网格。 按文件名及标签对内置图像和当前浏览器上传项排序，可检查每项尺寸、标签。",
+      "remaining": "没有 CLIP 类相似度，不支持以图搜图。",
+      "implementationGap": "没有 CLIP 类相似度，不支持以图搜图。"
+    },
+    {
+      "localId": "jev-sub-agent-delegation",
+      "title": "Sub-agent delegation",
+      "kind": "block",
+      "localRoute": "#jev-sub-agent-delegation",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-sub-agent-delegation",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-sub-agent-delegation-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Task for the agent",
+          "Prepare a paper proof before printing.",
+          "Delegate"
+        ],
+        "visibleHeadings": [
+          "Sub-agent delegation"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "专员委派请求、候选能力和贡献指标。 匹配三个本地专员的能力词，比较分数并显示委派建议；零匹配进入人工分诊。",
+      "remaining": "分数来自词表，不是 JEV 的概率或真实的子模型调用。",
+      "implementationGap": "分数来自词表，不是 JEV 的概率或真实的子模型调用。"
+    },
+    {
+      "localId": "jev-infinite-faq",
+      "title": "Expandable studio FAQ",
+      "kind": "block",
+      "localRoute": "#jev-infinite-faq",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-infinite-faq",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-infinite-faq-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "When does the studio ship?",
+          "Can I change the paper?",
+          "How do I approve a proof?",
+          "Ask another question",
+          "Where can I find source documents?",
+          "Add answer"
+        ],
+        "visibleHeadings": [
+          "Studio questions",
+          "Questions"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "问题列表、可展开回答、自定义提问。 输入新问题后匹配工作室手册，追加可展开回答；未命中的问题明确提示无条目。",
+      "remaining": "只有四项原创知识，没有持续生成或远程知识库。",
+      "implementationGap": "只有四项原创知识，没有持续生成或远程知识库。"
+    },
+    {
+      "localId": "jev-tool-permissions",
+      "title": "Task tool permissions",
+      "kind": "block",
+      "localRoute": "#jev-tool-permissions",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-tool-permissions",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-tool-permissions-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Agent task",
+          "Inspect the proof and notify the team",
+          "Check tools",
+          "catalog.read",
+          "proof.inspect",
+          "layout.edit"
+        ],
+        "visibleHeadings": [
+          "Task tool permissions"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "任务输入、建议权限和工具标签集合。 由输入生成允许列表，可逐项添加或撤回，并立即查看允许的工具 JSON。",
+      "remaining": "此页面不对真实后端执行授权，也未采用 JEV 概率。",
+      "implementationGap": "此页面不对真实后端执行授权，也未采用 JEV 概率。"
+    },
+    {
+      "localId": "code-mode-compare",
+      "title": "Compare execution modes",
+      "kind": "block",
+      "localRoute": "#code-mode-compare",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/code-mode-compare",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/code-mode-compare-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Operation Revenue Units",
+          "Revenue Units",
+          "Compare runs"
+        ],
+        "visibleHeadings": [
+          "Compare execution modes"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "两种执行方案、实际值和比较动作。 对同一账本分别逐条和聚合计算，比较相等的总额、调用次数和实际序列化字节数。",
+      "remaining": "不运行任意代码，不测量供应商延迟、费用或计费令牌数。",
+      "implementationGap": "不运行任意代码，不测量供应商延迟、费用或计费令牌数。"
+    },
+    {
+      "localId": "jev-aeo-audit",
+      "title": "Answer-engine passage audit",
+      "kind": "block",
+      "localRoute": "#jev-aeo-audit",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-aeo-audit",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-aeo-audit-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Search question",
+          "Which paper is suitable for a folded proof?",
+          "Passage",
+          "Use 120 gsm uncoated paper for a folded proof. The studio tested 12 folded sampl",
+          "Audit passage"
+        ],
+        "visibleHeadings": [
+          "Answer-engine passage audit"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "问题、样例段落以及按项列出的答案评分。 编辑问题和段落，查看答案覆盖、量化信息、归因及首句覆盖四项的通过情况。",
+      "remaining": "以可检查规则评分，没有 JEV 的模型判断或品牌对比面板。",
+      "implementationGap": "以可检查规则评分，没有 JEV 的模型判断或品牌对比面板。"
+    },
+    {
+      "localId": "jev-memory",
+      "title": "Memory review board",
+      "kind": "block",
+      "localRoute": "#jev-memory",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-memory",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-memory-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Candidate statement",
+          "The next proof uses recycled paper.",
+          "Propose",
+          "Recall query",
+          "proof",
+          "Recall"
+        ],
+        "visibleHeadings": [
+          "Memory review board",
+          "Review statements",
+          "Saved memories"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "左侧陈述提交、右侧保存的记忆集合。 候选陈述经过批准后进入保存区，可检索和删除；未批准项不出现在召回结果。",
+      "remaining": "人工审核和浏览器存储替代模型筛选及托管记忆服务。",
+      "implementationGap": "人工审核和浏览器存储替代模型筛选及托管记忆服务。"
+    },
+    {
+      "localId": "jev-web-context",
+      "title": "Web context comparison",
+      "kind": "block",
+      "localRoute": "#jev-web-context",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-web-context",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-web-context-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "proof",
+          "binding",
+          "delivery",
+          "Search query",
+          "proof",
+          "Compare"
+        ],
+        "visibleHeadings": [
+          "Web context comparison"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "问题输入和选用上下文的比较操作。 对同一查询切换检索开关，观察有来源的摘要与无证据状态，并可查阅来源。",
+      "remaining": "无外部搜索和模型重写，仅展示三页静态材料。",
+      "implementationGap": "无外部搜索和模型重写，仅展示三页静态材料。"
+    },
+    {
+      "localId": "jev-evals",
+      "title": "Response evaluation rubric",
+      "kind": "block",
+      "localRoute": "#jev-evals",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-evals",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-evals-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Rubric goal",
+          "Include an owner and a next action",
+          "Create rubric",
+          "Evaluate replies"
+        ],
+        "visibleHeadings": [
+          "Response evaluation rubric",
+          "Candidate replies"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "左栏目标和评分标准，右栏候选回复。 从目标拆出规则，逐条评估三个候选回复并显示各自达成的标准数。",
+      "remaining": "规则比较不等价于 JEV 的灵活判分；候选回复为样本。",
+      "implementationGap": "规则比较不等价于 JEV 的灵活判分；候选回复为样本。"
+    },
+    {
+      "localId": "jev-semantic-clustering",
+      "title": "Feedback theme clustering",
+      "kind": "block",
+      "localRoute": "#jev-semantic-clustering",
+      "implementationDirectory": "src/agent-utilities",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/patterns/jev-semantic-clustering",
+          "catalog": "https://www.aisdkagents.com/patterns",
+          "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/jev-semantic-clustering-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Observations",
+          "The parcel tracking link expired. Our proof needs heavier paper. Delivery took a",
+          "Find themes"
+        ],
+        "visibleHeadings": [
+          "Cluster studio feedback"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/agent-utilities/README.md",
+      "evidence": "一栏问题或反馈、另一栏主题和成员。 修改每行反馈，自动分组后展开查看组内原文和数量；未知内容归入其他。",
+      "remaining": "采用原创词典，没有模型嵌入或开放主题发现。",
+      "implementationGap": "采用原创词典，没有模型嵌入或开放主题发现。"
+    },
+    {
+      "localId": "budget-alerts",
+      "title": "Budget alerts",
+      "kind": "component",
+      "localRoute": "#budget-alerts",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/budget-alerts",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/budget-alerts-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Alert at 75% · $375.00",
+          "75",
+          "Notify Finance desk Studio owner",
+          "Finance desk Studio owner",
+          "Notify",
+          "Slow down"
+        ],
+        "visibleHeadings": [
+          "Budget alerts",
+          "$340.00 / $500"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A spend total and a threshold track sit above alert recipients and cap actions. Adjust the percentage, notification target and cap response. A sample run crosses the default 75% threshold and names the finance desk.",
+      "remaining": "Multiple independently scheduled alerts, delivery and server enforcement remain open.",
+      "implementationGap": "Multiple independently scheduled alerts, delivery and server enforcement remain open."
+    },
+    {
+      "localId": "spend-limits",
+      "title": "Spend limits",
+      "kind": "component",
+      "localRoute": "#spend-limits",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/spend-limits",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/spend-limits-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "$184.00 / $160.00",
+          "$91.00 / $100.00",
+          "Show lower usage"
+        ],
+        "visibleHeadings": [
+          "Spend limits",
+          "1 at limit"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Capped owners appear as rows with amounts, progress and a folded lower-usage group. Change Archive assistant from $160 to $220 and verify the over-limit count falls to zero.",
+      "remaining": "Real-time owner attribution and atomic cap enforcement require a usage service.",
+      "implementationGap": "Real-time owner attribution and atomic cap enforcement require a usage service."
+    },
+    {
+      "localId": "plan-compare",
+      "title": "Plan compare",
+      "kind": "component",
+      "localRoute": "#plan-compare",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/plan-compare",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/plan-compare-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Thousands of tokens",
+          "175",
+          "Preview switch to Collective"
+        ],
+        "visibleHeadings": [
+          "Plan comparison",
+          "$16.25 less on Collective"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Two plan estimates sit side by side beneath a savings headline and above a break-even estimate. At 30k tokens Studio is $36 cheaper. Switch the current plan and check its marker. The sample uses fixed prices and token counts.",
+      "remaining": "Historical usage and provider proration remain open.",
+      "implementationGap": "Historical usage and provider proration remain open."
+    },
+    {
+      "localId": "payment-method",
+      "title": "Payment method",
+      "kind": "component",
+      "localRoute": "#payment-method",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/payment-method",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/payment-method-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "On file",
+          "Expiring",
+          "Declined",
+          "No method",
+          "Edit email",
+          "Use replacement method"
+        ],
+        "visibleHeadings": [
+          "Billing method",
+          "The last charge needs attention"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A state switch precedes a plain-language charge warning, method row, billing email and update action. Replace a declined sample account, then retry its invoice. The state becomes ready for renewal. Email edits use browser validation.",
+      "remaining": "Real card collection, expiry and provider retry events remain open.",
+      "implementationGap": "Real card collection, expiry and provider retry events remain open."
+    },
+    {
+      "localId": "credit-top-up",
+      "title": "Credit top-up",
+      "kind": "component",
+      "localRoute": "#credit-top-up",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/credit-top-up",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/credit-top-up-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "10",
+          "25",
+          "50",
+          "100",
+          "Other",
+          "Reload $25 when below $10"
+        ],
+        "visibleHeadings": [
+          "Usage credits",
+          "$12.00 left"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Remaining balance, days of usage, refill amounts and an automatic reload switch share one card. Enable automatic reload and simulate one $6 day. A $12 balance falls to $6, then rises to $31.",
+      "remaining": "Actual purchases, refund handling and payment reconciliation remain open.",
+      "implementationGap": "Actual purchases, refund handling and payment reconciliation remain open."
+    },
+    {
+      "localId": "top-spenders",
+      "title": "Top spenders",
+      "kind": "component",
+      "localRoute": "#top-spenders",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/top-spenders",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/top-spenders-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Members",
+          "Keys",
+          "Models",
+          "Show 2 others"
+        ],
+        "visibleHeadings": [
+          "Top spenders",
+          "$156.00 across 4 members"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A dimension switch leads into a concentration headline and ranked rows with amounts and shares. Switch to keys and expand the remainder. The indexer accounts for $84 of $156 and has the largest increase.",
+      "remaining": "Live cost attribution and arbitrary reporting periods remain open.",
+      "implementationGap": "Live cost attribution and arbitrary reporting periods remain open."
+    },
+    {
+      "localId": "seat-usage",
+      "title": "Seat usage",
+      "kind": "component",
+      "localRoute": "#seat-usage",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/seat-usage",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/seat-usage-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Mara · away 32 days",
+          "on",
+          "Cleo · away 41 days",
+          "on",
+          "Ira · away 50 days",
+          "on"
+        ],
+        "visibleHeadings": [
+          "Seat usage",
+          "5 of 10 seats idle or unassigned"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Seat marks, idle-member selection and a removal action explain potential savings. Review three dormant assignments and two unassigned seats, then confirm. Five paid active seats remain.",
+      "remaining": "Actual member deactivation, billing changes and reinstatement require a backend.",
+      "implementationGap": "Actual member deactivation, billing changes and reinstatement require a backend."
+    },
+    {
+      "localId": "cost-anomaly",
+      "title": "Cost anomaly",
+      "kind": "component",
+      "localRoute": "#cost-anomaly",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/cost-anomaly",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/cost-anomaly-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Research",
+          "Indexing",
+          "Routine",
+          "Mark expected"
+        ],
+        "visibleHeadings": [
+          "Cost anomaly",
+          "$111.00 / usual $27.00"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A daily bar chart highlights a spike and names the contributing feature, key or user. Switch to Indexing, inspect its peak against the median and mark it expected. The seven-day fixtures support reopening.",
+      "remaining": "Historical baselines, anomaly alerts and multi-dimension causal analysis remain open.",
+      "implementationGap": "Historical baselines, anomaly alerts and multi-dimension causal analysis remain open."
+    },
+    {
+      "localId": "data-retention",
+      "title": "Data retention",
+      "kind": "component",
+      "localRoute": "#data-retention",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/data-retention",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/data-retention-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "7 days 30 days 90 days Keep indefinitely",
+          "7 days 30 days 90 days Keep indefinitely",
+          "7 days 30 days 90 days Keep indefinitely",
+          "7 days 30 days 90 days Keep indefinitely",
+          "7 days 30 days 90 days Keep indefinitely",
+          "7 days 30 days 90 days Keep indefinitely"
+        ],
+        "visibleHeadings": [
+          "Data retention",
+          "5 records due at next cleanup"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A next-cleanup total precedes data classes, retention periods and an export. Shorten file retention, inspect the changed deletion forecast, then apply or discard. Export lists individual due sample records.",
+      "remaining": "Scheduled deletion, legal holds and backups remain open.",
+      "implementationGap": "Scheduled deletion, legal holds and backups remain open."
+    },
+    {
+      "localId": "model-access",
+      "title": "Model access",
+      "kind": "component",
+      "localRoute": "#model-access",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/model-access",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/model-access-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Default for new chats Spruce Rowan",
+          "Spruce Rowan",
+          "Spruce",
+          "on",
+          "Rowan",
+          "on"
+        ],
+        "visibleHeadings": [
+          "Model access"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "The selected default appears above a priced list of model toggles. Disable the current default and verify another permitted model becomes the default. The final enabled model cannot be removed.",
+      "remaining": "A live model catalog and request enforcement remain open.",
+      "implementationGap": "A live model catalog and request enforcement remain open."
+    },
+    {
+      "localId": "moderation-queue",
+      "title": "Moderation queue",
+      "kind": "component",
+      "localRoute": "#moderation-queue",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/moderation-queue",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/moderation-queue-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Open",
+          "Resolved",
+          "Private contact detail · 3 reports",
+          "Incorrect reference · 2 reports",
+          "Unrelated output · 1 reports"
+        ],
+        "visibleHeadings": [
+          "Reported responses"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Open and resolved report groups show a reason, excerpt and report count. Open a private-field report, hide the sample response and reopen the decision from the resolved view.",
+      "remaining": "Real takedowns, moderation audit logs and reviewer permissions remain open.",
+      "implementationGap": "Real takedowns, moderation audit logs and reviewer permissions remain open."
+    },
+    {
+      "localId": "workspace-data-policy",
+      "title": "Workspace data policy",
+      "kind": "component",
+      "localRoute": "#workspace-data-policy",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/workspace-data-policy",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/workspace-data-policy-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Owner",
+          "Member",
+          "Exclude data from model training",
+          "on",
+          "Require zero provider retention",
+          "on"
+        ],
+        "visibleHeadings": [
+          "Workspace data policy"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Owner/member views show the training and retention rules with workspace reach. Apply zero retention, verify the model-availability consequence and switch to a read-only member view.",
+      "remaining": "Provider-side guarantees, authorization and policy propagation remain open.",
+      "implementationGap": "Provider-side guarantees, authorization and policy propagation remain open."
+    },
+    {
+      "localId": "trust-center",
+      "title": "Trust center",
+      "kind": "component",
+      "localRoute": "#trust-center",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/trust-center",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/trust-center-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Workspace region Europe United States",
+          "Europe United States",
+          "Download",
+          "Request access",
+          "Review agreement"
+        ],
+        "visibleHeadings": [
+          "Trust center"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Data-handling claims lead into rows of documents with download, request and agreement actions. Request controlled access, acknowledge the sample agreement and verify the displayed name. Public text download reflects the selected region.",
+      "remaining": "Real certifications, NDA access and legal signatures remain open.",
+      "implementationGap": "Real certifications, NDA access and legal signatures remain open."
+    },
+    {
+      "localId": "subprocessor-list",
+      "title": "Subprocessor list",
+      "kind": "component",
+      "localRoute": "#subprocessor-list",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/subprocessor-list",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/subprocessor-list-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Data region All regions Europe United States",
+          "All regions Europe United States",
+          "Spruce inference · Europe",
+          "Rowan inference · United States",
+          "Studio storage · Europe",
+          "Workshop relay · United States"
+        ],
+        "visibleHeadings": [
+          "Subprocessors",
+          "Model provider",
+          "Infrastructure"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Provider categories, expandable processor rows and change notifications appear together. Filter to the United States, open the planned relay and save a sample notification preference. CSV uses the filtered records.",
+      "remaining": "Real supplier inventories and notifications remain open.",
+      "implementationGap": "Real supplier inventories and notifications remain open."
+    },
+    {
+      "localId": "data-region",
+      "title": "Data region",
+      "kind": "component",
+      "localRoute": "#data-region",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/data-region",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/data-region-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Europe · stored here",
+          "United States",
+          "United Kingdom",
+          "Australia"
+        ],
+        "visibleHeadings": [
+          "Data region"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Region choices expose the current choice and unavailable models before a migration action. Choose Australia, review impact, type the workspace name and finish a sample move. The displayed region changes.",
+      "remaining": "Server migration, downtime and residency guarantees remain open.",
+      "implementationGap": "Server migration, downtime and residency guarantees remain open."
+    },
+    {
+      "localId": "domain-verification",
+      "title": "Domain verification",
+      "kind": "component",
+      "localRoute": "#domain-verification",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/domain-verification",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/domain-verification-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Copy TXT",
+          "Add record to sample DNS zone",
+          "on",
+          "Check record",
+          "Another organization domain",
+          "atelier.example"
+        ],
+        "visibleHeadings": [
+          "Domain verification",
+          "studio.example"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A pending domain displays its TXT record and a check action. Verified domains expose a member-join toggle. Check before and after adding the record in the sample zone, then enable joining.",
+      "remaining": "Real DNS polling, public-suffix validation and account enrollment remain open.",
+      "implementationGap": "Real DNS polling, public-suffix validation and account enrollment remain open."
+    },
+    {
+      "localId": "sso-setup",
+      "title": "SSO setup",
+      "kind": "component",
+      "localRoute": "#sso-setup",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/sso-setup",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/sso-setup-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Atlas OIDC",
+          "Studio SAML",
+          "Custom OIDC",
+          "Configure provider"
+        ],
+        "visibleHeadings": [
+          "Single sign-on"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A provider picker begins a sequence for connection metadata, test sign-in and enforcement. Reject an HTTP metadata URL, accept an HTTPS sample, test the local identity and enable the member rule.",
+      "remaining": "Provider metadata fetching, cryptographic validation and real authentication remain open.",
+      "implementationGap": "Provider metadata fetching, cryptographic validation and real authentication remain open."
+    },
+    {
+      "localId": "scim-provisioning",
+      "title": "SCIM provisioning",
+      "kind": "component",
+      "localRoute": "#scim-provisioning",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/scim-provisioning",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/scim-provisioning-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Retry Jules",
+          "Retry Avery",
+          "Allocate sample seat",
+          "Member Owner Unmapped",
+          "Member Owner Unmapped",
+          "Copy endpoint"
+        ],
+        "visibleHeadings": [
+          "Directory provisioning",
+          "2 pending additions",
+          "Directory groups"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Failed additions lead the panel, followed by group-to-role mappings, an endpoint and token controls. Retry a blocked addition, allocate a sample seat, then retry successfully. Confirm token rotation and hide the demonstration value.",
+      "remaining": "Directory synchronization, credential storage and role reconciliation remain open.",
+      "implementationGap": "Directory synchronization, credential storage and role reconciliation remain open."
+    },
+    {
+      "localId": "api-key-manager",
+      "title": "API key manager",
+      "kind": "component",
+      "localRoute": "#api-key-manager",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/api-key-manager",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/api-key-manager-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Revoke Print room",
+          "Key name",
+          "Scope Read Read and write",
+          "Read Read and write",
+          "Create sample key"
+        ],
+        "visibleHeadings": [
+          "Workspace keys"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A key list shows scopes and usage, with a newly issued value shown once. Create a named fixture with scope, hide its value and confirm revocation in two presses. Values are inert examples.",
+      "remaining": "Provider BYOK, secret storage and authorization remain open.",
+      "implementationGap": "Provider BYOK, secret storage and authorization remain open."
+    },
+    {
+      "localId": "quickstart",
+      "title": "Quickstart",
+      "kind": "component",
+      "localRoute": "#quickstart",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/quickstart",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/quickstart-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Terminal",
+          "On this page",
+          "No key",
+          "cURL",
+          "TypeScript",
+          "Python"
+        ],
+        "visibleHeadings": [
+          "Your first request"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Language tabs switch a first-request snippet, followed by the response state. Switch to Python, enable sample access and send an in-page request. The result shows a local 200 response.",
+      "remaining": "Live credentials, SDK responses and terminal request detection remain open.",
+      "implementationGap": "Live credentials, SDK responses and terminal request detection remain open."
+    },
+    {
+      "localId": "endpoint-bar",
+      "title": "Endpoint bar",
+      "kind": "component",
+      "localRoute": "#endpoint-bar",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/endpoint-bar",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/endpoint-bar-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "GET /v1/runs/{id}",
+          "Run ID",
+          "press-7",
+          "Send local request",
+          "POST /v1/runs",
+          "DELETE /v1/runs/{id}"
+        ],
+        "visibleHeadings": [
+          "Endpoint explorer"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Verb and path rows expand into parameter fields with a response beneath. POST a new local run, then cancel it through the DELETE row. GET reads the same record. Unknown and duplicate identifiers return 404 and 409.",
+      "remaining": "HTTP transport and streaming remain open.",
+      "implementationGap": "HTTP transport and streaming remain open."
+    },
+    {
+      "localId": "schema-fields",
+      "title": "Schema fields",
+      "kind": "component",
+      "localRoute": "#schema-fields",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/schema-fields",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/schema-fields-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Required fields only",
+          "on",
+          "Nested fields",
+          "Delivery variants"
+        ],
+        "visibleHeadings": [
+          "Request schema"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "An ordered field list shows name, type and required state with nested groups. Expand delivery alternatives, select Artifact and filter to required fields. Nested source identifiers remain available.",
+      "remaining": "General JSON Schema ingestion and arbitrary recursive schemas remain open.",
+      "implementationGap": "General JSON Schema ingestion and arbitrary recursive schemas remain open."
+    },
+    {
+      "localId": "response-examples",
+      "title": "Response examples",
+      "kind": "component",
+      "localRoute": "#response-examples",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/response-examples",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/response-examples-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "200",
+          "201",
+          "400",
+          "404",
+          "429",
+          "2 fields"
+        ],
+        "visibleHeadings": [
+          "Response examples"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Status-code tabs expose success and error JSON with copy and nested values. Expand the usage object, then switch to the 429 response and verify its retry instruction. Copy uses the complete sample JSON.",
+      "remaining": "SDK error normalization and generation from schemas remain open.",
+      "implementationGap": "SDK error normalization and generation from schemas remain open."
+    },
+    {
+      "localId": "api-reference-nav",
+      "title": "API reference navigation",
+      "kind": "component",
+      "localRoute": "#api-reference-nav",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/api-reference-nav",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/api-reference-nav-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Filter endpoints",
+          "GET · Read run",
+          "POST · Create run",
+          "DELETE · Cancel run",
+          "GET · Read file",
+          "POST · Register file"
+        ],
+        "visibleHeadings": [
+          "API reference",
+          "Read run"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A filter precedes grouped resource/verb rows with an active highlight. Filter to files, select a GET route and use the down arrow to reach the POST route. The adjacent panel names the resource.",
+      "remaining": "Generated navigation from a live OpenAPI or tool schema remains open.",
+      "implementationGap": "Generated navigation from a live OpenAPI or tool schema remains open."
+    },
+    {
+      "localId": "copy-page-menu",
+      "title": "Copy page menu",
+      "kind": "component",
+      "localRoute": "#copy-page-menu",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/copy-page-menu",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/copy-page-menu-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Page options",
+          "Copy page as Markdown",
+          "Read as Markdown",
+          "Prepare assistant context",
+          "Download reference text"
+        ],
+        "visibleHeadings": [
+          "Create a review"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A page-action menu offers alternative formats and assistant context. Prepare a local assistant context, return to the article and read the Markdown version. Copy and text download use the original article.",
+      "remaining": "External assistant handoff and a site-wide reference index remain open.",
+      "implementationGap": "External assistant handoff and a site-wide reference index remain open."
+    },
+    {
+      "localId": "agent-gate",
+      "title": "Agent gate",
+      "kind": "component",
+      "localRoute": "#agent-gate",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/agent-gate",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-gate-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Questions",
+          "Plugin",
+          "Plan",
+          "Permission",
+          "Evaluation",
+          "Secret"
+        ],
+        "visibleHeadings": [
+          "Agent gate",
+          "How should the next proof be reviewed?"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Gate-type tabs lead to a question, choices and continuation controls. Record a Studio editor handoff and skip the separate schedule gate. Eight local gate types have distinct prompts and retain their own decisions.",
+      "remaining": "Agent tool approval, provider setup and scheduler integration remain open.",
+      "implementationGap": "Agent tool approval, provider setup and scheduler integration remain open."
+    },
+    {
+      "localId": "generative-form",
+      "title": "Generative form",
+      "kind": "component",
+      "localRoute": "#generative-form",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/generative-form",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/generative-form-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Workshop transfer",
+          "Proof replacement",
+          "Contact",
+          "Avery",
+          "Reference",
+          "WK-021"
+        ],
+        "visibleHeadings": [
+          "Request form"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A source message sits above prefilled editable fields and a confirmation action. Switch to proof replacement, watch the fixture fill in, edit the contact and quantity and verify the submitted record.",
+      "remaining": "General schema-driven rendering and provider streaming remain open.",
+      "implementationGap": "General schema-driven rendering and provider streaming remain open."
+    },
+    {
+      "localId": "guardrail-notice",
+      "title": "Guardrail notice",
+      "kind": "component",
+      "localRoute": "#guardrail-notice",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/guardrail-notice",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/guardrail-notice-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Instructions",
+          "Privacy",
+          "Policy",
+          "Review the finding",
+          "Request local review",
+          "Review exception"
+        ],
+        "visibleHeadings": [
+          "Guardrail notice"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Category tabs, a held-action explanation and expandable evidence accompany review actions. Inspect the privacy finding, cancel an exception, then request local review. The fixture records the choice.",
+      "remaining": "Policy enforcement, reviewer queues and real guardrail data parts remain open.",
+      "implementationGap": "Policy enforcement, reviewer queues and real guardrail data parts remain open."
+    },
+    {
+      "localId": "agent-plan",
+      "title": "Agent plan",
+      "kind": "component",
+      "localRoute": "#agent-plan",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/agent-plan",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-plan-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Step 1",
+          "Step 2",
+          "Step 3",
+          "Step 4",
+          "Add a step",
+          "Add step"
+        ],
+        "visibleHeadings": [
+          "Review plan"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "An editable step list becomes a run log with progress and retry states. Edit the first step, approve, trigger the second-step interruption, resume it and complete all four.",
+      "remaining": "Real tool events, background execution and durable recovery remain open.",
+      "implementationGap": "Real tool events, background execution and durable recovery remain open."
+    },
+    {
+      "localId": "cursor-questions-panel",
+      "title": "Questions panel",
+      "kind": "component",
+      "localRoute": "#cursor-questions-panel",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/cursor-questions-panel",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/cursor-questions-panel-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "1 · Editor",
+          "2 · Print lead",
+          "3 · No sign-off",
+          "Skip remaining",
+          "Back",
+          "Next"
+        ],
+        "visibleHeadings": [
+          "Questions",
+          "Who signs off a printed proof?"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A page counter, numbered answers and footer navigation frame one question at a time. Use the 2 key for a single choice, select two checks and enter a handoff note. The summary preserves all three answer types.",
+      "remaining": "Live tool-call serialization and durable sessions remain open.",
+      "implementationGap": "Live tool-call serialization and durable sessions remain open."
+    },
+    {
+      "localId": "agent-inbox",
+      "title": "Agent inbox",
+      "kind": "component",
+      "localRoute": "#agent-inbox",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/agent-inbox",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-inbox-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Folder All inboxes Needs you Running Snoozed Archived",
+          "All inboxes Needs you Running Snoozed Archived",
+          "Select Proof needs a second reader",
+          "Print agent · Needs you · unread Proof needs a second reader The margin note wil",
+          "Select Two records share a title",
+          "Archive agent · Needs you · unread Two records share a title Is “Walking map” th"
+        ],
+        "visibleHeadings": [
+          "Agent inbox"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Compact rows show agent, subject, latest line and status with requests for attention first. Select a thread, snooze it, filter to snoozed and resume the thread. Local counts and folders update together.",
+      "remaining": "Server threads, scheduled wake-up and external agent events remain open.",
+      "implementationGap": "Server threads, scheduled wake-up and external agent events remain open."
+    },
+    {
+      "localId": "agent-thread",
+      "title": "Agent thread",
+      "kind": "component",
+      "localRoute": "#agent-thread",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/agent-thread",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-thread-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Inspect source lookup",
+          "Approve note",
+          "Decline note",
+          "Reply",
+          "Add reply"
+        ],
+        "visibleHeadings": [
+          "Agent thread",
+          "Proof needs a second reader"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "The thread places a status line above messages, expandable tool data, inline approval and a composer. Inspect the source lookup, approve, add a reply and reopen the review.",
+      "remaining": "Server-backed tool results, live messages and durable history remain open.",
+      "implementationGap": "Server-backed tool results, live messages and durable history remain open."
+    },
+    {
+      "localId": "inbox-views",
+      "title": "Inbox views",
+      "kind": "component",
+      "localRoute": "#inbox-views",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/inbox-views",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/inbox-views-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "All inboxes · 4",
+          "Needs you · 2",
+          "Running · 1",
+          "Snoozed · 0",
+          "Archived · 0",
+          "Print agent · 1"
+        ],
+        "visibleHeadings": [
+          "Inbox views"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A view rail combines status and per-agent counts next to a thread list. Choose Archive agent, archive one thread and open the Archived view. Its count and contents agree.",
+      "remaining": "Real mailbox synchronization and saved server filters remain open.",
+      "implementationGap": "Real mailbox synchronization and saved server filters remain open."
+    },
+    {
+      "localId": "waiting-on",
+      "title": "Waiting on",
+      "kind": "component",
+      "localRoute": "#waiting-on",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/waiting-on",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/waiting-on-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Index agent · 125s left",
+          "Use new labels",
+          "Keep existing labels",
+          "Your answer",
+          "Answer agent",
+          "Desk agent · 240s left"
+        ],
+        "visibleHeadings": [
+          "Waiting on you"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A blocked-agent count leads into an open urgent question with suggested responses and a text input. Submit a suggested label decision, undo it and advance the sample clock beyond the deadline.",
+      "remaining": "Live agent resumption, assignment and durable deadlines remain open.",
+      "implementationGap": "Live agent resumption, assignment and durable deadlines remain open."
+    },
+    {
+      "localId": "ask-and-wait",
+      "title": "Ask and wait",
+      "kind": "component",
+      "localRoute": "#ask-and-wait",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/ask-and-wait",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/ask-and-wait-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "Sample answer",
+          "Deliver answer",
+          "Nudge",
+          "Reach deadline",
+          "Cancel question"
+        ],
+        "visibleHeadings": [
+          "Ask and wait"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "A recipient and running clock sit above the pending question and reminder/cancel actions. Deliver a local answer, ask a second question and advance it to expiry.",
+      "remaining": "Actual delivery, eventual replies, tool wake-up and persistence remain open.",
+      "implementationGap": "Actual delivery, eventual replies, tool wake-up and persistence remain open."
+    },
+    {
+      "localId": "inbox-screen",
+      "title": "Inbox screen",
+      "kind": "component",
+      "localRoute": "#inbox-screen",
+      "implementationDirectory": "src/admin-patterns",
+      "localSurface": "interactive-original",
+      "publicReferences": [
+        {
+          "detail": "https://www.aisdkagents.com/ai-components/inbox-screen",
+          "catalog": "https://www.aisdkagents.com/ai-components",
+          "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/inbox-screen-light.png",
+          "thumbnailCaptured": true,
+          "relation": "primary",
+          "inventoryStatus": "partial"
+        }
+      ],
+      "referenceVisual": "public-gallery-thumbnail",
+      "localCapture": {
+        "status": "rendered-in-chromium",
+        "visibleControls": [
+          "All inboxes · 4",
+          "Needs you · 2",
+          "Running · 1",
+          "Snoozed · 0",
+          "Archived · 0",
+          "Print agent · 1"
+        ],
+        "visibleHeadings": [
+          "Studio inbox"
+        ],
+        "mobileViewport": {
+          "width": 390,
+          "height": 844,
+          "documentWidth": 390
+        }
+      },
+      "inspection": "inspected-pair",
+      "notesFile": "../src/admin-patterns/README.md",
+      "evidence": "Inbox rail, conversations and an activity/detail pane form a full screen. Open a thread from the initial activity summary, approve its note, switch conversations and return to the saved reply. Counts update immediately.",
+      "remaining": "Multi-user synchronization and AI SDK streaming remain open.",
+      "implementationGap": "Multi-user synchronization and AI SDK streaming remain open."
     }
   ]
 }

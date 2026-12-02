@@ -1,3 +1,5 @@
+import { adminPatternEntries } from './admin-patterns'
+import { agentUtilityEntries } from './agent-utilities'
 import { approvalWorkflowEntries } from './approval-workflows'
 import { imageInteractionEntries } from './image-interactions'
 import { sessionUiEntries } from './sessions-ui'
@@ -28,8 +30,8 @@ function sourced(entries: DemoEntry[], directory: string) {
   return entries.map(entry => ({...entry, directory}))
 }
 export const groups = [
-  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks'), ...sourced(planningEntries,'planning'), ...sourced(agentControlEntries,'agent-controls'), ...sourced(toolLifecycleEntries,'tool-lifecycle'), ...sourced(chatPatternEntries,'chat-patterns'), ...sourced(approvalWorkflowEntries,'approval-workflows')] },
-  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members'), ...sourced(writingEntries,'writing'), ...sourced(importEntries,'imports'), ...sourced(subscriptionEntries,'subscriptions'), ...sourced(billingUiEntries,'billing-ui'), ...sourced(sessionUiEntries,'sessions-ui'), ...sourced(imageInteractionEntries,'image-interactions')] },
+  { title: 'Blocks', entries: [...sourced(sdkEntries,'sdk'), ...sourced(blockEntries,'blocks'), ...sourced(artifactEntries,'artifacts'), ...sourced(liveEntries,'live'), ...sourced(decisionEntries,'decisions'), ...sourced(freeBlockEntries,'free-blocks'), ...sourced(planningEntries,'planning'), ...sourced(agentControlEntries,'agent-controls'), ...sourced(toolLifecycleEntries,'tool-lifecycle'), ...sourced(chatPatternEntries,'chat-patterns'), ...sourced(approvalWorkflowEntries,'approval-workflows'), ...sourced(agentUtilityEntries,'agent-utilities')] },
+  { title: 'Components', entries: [...sourced(componentEntries,'components'), ...sourced(evaluationEntries,'evaluation'), ...sourced(freeEntries,'free'), ...sourced(telemetryEntries,'observability'), ...sourced(recordingEntries,'recordings'), ...sourced(membershipEntries,'workspace-members'), ...sourced(writingEntries,'writing'), ...sourced(importEntries,'imports'), ...sourced(subscriptionEntries,'subscriptions'), ...sourced(billingUiEntries,'billing-ui'), ...sourced(sessionUiEntries,'sessions-ui'), ...sourced(imageInteractionEntries,'image-interactions'), ...sourced(adminPatternEntries,'admin-patterns')] },
   { title: 'Templates', entries: sourced(templateEntries,'templates') },
 ]
 
