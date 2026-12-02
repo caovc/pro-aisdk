@@ -28,3 +28,21 @@ test('truncated and invalid object finals fail SDK validation and preserve safe 
   await assert.rejects(run('generate-text','unauthorized'),error=>basicFailure(error).includes('server credential'))
   assert.deepEqual(partialRecipes({cocktails:[{name:'Cup',ingredients:'wrong'},{instructions:null}]}),[{name:'Cup'},{}])
 })
+
+test('HTTP decoder preserves split UTF-8 text and rejects a missing or malformed final frame',async t=>{
+  const {gatewayBasics}=await import('../src/free-blocks/previews/basic-generation.ts')
+  const mock=t.mock.method(globalThis,'fetch')
+  async function decode(data) {
+    const bytes=new TextEncoder().encode(data)
+    mock.mock.mockImplementation(async()=>new Response(new ReadableStream({start(c){
+      for(const byte of bytes)c.enqueue(Uint8Array.of(byte));c.close()
+    }}),{headers:{'content-type':'application/x-ndjson'}}))
+    const frames=[]
+    for await(const event of gatewayBasics('stream-text','default','hello',new AbortController().signal))frames.push(event)
+    return frames
+  }
+  const delta='{"type":"delta","text":"柚"}\n'
+  assert.deepEqual(await decode(delta+'{"type":"text","text":"柚"}\n'),[{type:'delta',text:'柚'},{type:'text',text:'柚'}])
+  await assert.rejects(decode(delta),/before the final result/)
+  await assert.rejects(decode(delta+'{}\n'),/invalid result/)
+})

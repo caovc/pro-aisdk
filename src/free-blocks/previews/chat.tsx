@@ -5,12 +5,14 @@ import { NativeSelect } from '../../ui/native-select'
 import { conversations, gatewayMessages, matchingPassages, openConversation, saveConversation, selectConversation, turnText } from './chat-history'
 import type { ChatDocument, ChatTurn, SavedChat, TurnOptions } from './chat-history'
 import { useChat } from '@ai-sdk/react'
-import { DefaultChatTransport, DirectChatTransport, ToolLoopAgent, generateText } from 'ai'
+import { DefaultChatTransport, DirectChatTransport, ToolLoopAgent } from 'ai'
 import type { ChatTransport } from 'ai'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { fixtureModel, latestUserText } from '../../agent-controls/model'
 import { AttachmentPicker } from '../../components/conversation'
+import { BasicSettings } from './basic-settings'
+import { useBasicRun } from './basic-run'
 import './chat.css'
 
 const maxPromptLength = 4000
@@ -161,18 +163,7 @@ function previewModel(settings: () => FixtureOptions = () => ({})): LocalModel {
   }
 }
 
-function usePreviewStream() {
-  const [transport] = useState(() => new DirectChatTransport({
-    agent: new ToolLoopAgent({ model: previewModel(), maxRetries: 0 }),
-    onError: () => 'The local stream stopped unexpectedly.',
-  }))
-  const chat = useChat({ transport })
-  const { stop } = chat
-  useEffect(() => () => { void stop() }, [stop])
-  return { ...chat, busy: chat.status === 'submitted' || chat.status === 'streaming' }
-}
-
-function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, action = 'Send', blocked = false, allowEmpty = false }: {
+function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, action = 'Send', blocked = false, allowEmpty = false, compact = false }: {
   draft: string
   setDraft: (text: string) => void
   submit: () => void
@@ -183,6 +174,7 @@ function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, a
   action?: string
   blocked?: boolean
   allowEmpty?: boolean
+  compact?: boolean
 }) {
   const id = useId()
   function send() {
@@ -204,7 +196,7 @@ function Composer({ draft, setDraft, submit, busy, onStop, tools, placeholder, a
       <div className="fw-free-actions">
         <span className="fw-free-count">{draft.length}/{maxPromptLength}</span>
         {busy ? <Button variant="outline" key="stop" type="button" onClick={onStop}>Stop</Button> :
-          <Button key="send" type="submit" className="fw-free-primary" disabled={blocked || (!allowEmpty && !draft.trim())}>{action}</Button>}
+          <Button key="send" type="submit" aria-label={action} title={action} className={compact?'fw-free-primary fw-basic-send':'fw-free-primary'} disabled={blocked || (!allowEmpty && !draft.trim())}>{compact?'↑':action}</Button>}
       </div>
     </div>
   </form>
@@ -438,53 +430,15 @@ const atomicModel = previewModel()
 export function BasicText({ stream, examplePrompts }: { stream: boolean; examplePrompts?: readonly string[] }) {
   const [draft, setDraft] = useState('')
   const [output, setOutput] = useState('')
-  const [working, setWorking] = useState(false)
-  const [status, setStatus] = useState('')
-  const active = useRef<AbortController | null>(null)
-  const chat = usePreviewStream()
-  const busy = stream ? chat.busy : working
-  const latest = chat.messages.at(-1)
-  const streamed = latest?.role === 'assistant'
-    ? latest.parts.flatMap((part) => part.type === 'text' ? [part.text] : []).join('')
-    : ''
-  const text = stream ? streamed : output
-
-  useEffect(() => () => active.current?.abort(), [])
-
-  async function submit() {
-    const prompt = draft.trim()
-    if (stream) {
-      await chat.sendMessage({ text: prompt })
-      return
-    }
-    const controller = new AbortController()
-    active.current = controller
-    setWorking(true)
+  const job=useBasicRun('default')
+  const busy=job.busy
+  function submit() {
+    if(!draft.trim()||busy)return
     setOutput('')
-    setStatus('Generating local reply')
-    try {
-      const generated = await generateText({ model: atomicModel, prompt, abortSignal: controller.signal, maxRetries: 0 })
-      if (!controller.signal.aborted) {
-        setOutput(generated.text)
-        setStatus('Generation complete')
-      }
-    } catch {
-      if (!controller.signal.aborted) setStatus('The local fixture could not finish.')
-    } finally {
-      if (active.current === controller) {
-        active.current = null
-        setWorking(false)
-      }
-    }
-  }
-
-  function stop() {
-    if (stream) {
-      void chat.stop()
-      return
-    }
-    active.current?.abort()
-    setStatus('Generation stopped')
+    void job.start(stream?'stream-text':'generate-text',draft.trim(),atomicModel,event=>{
+      if(event.type==='delta')setOutput(current=>current+event.text)
+      if(event.type==='text')setOutput(event.text)
+    })
   }
 
   return <section className="fw-free-basic" aria-label={stream ? 'Text streaming example' : 'Text generation example'}>
@@ -498,16 +452,19 @@ export function BasicText({ stream, examplePrompts }: { stream: boolean; example
       <h3>{stream ? 'Stream a reply' : 'Generate a reply'}</h3>
       <p>{stream ? 'Read each piece of the response as it arrives.' : 'Receive the complete response after generation finishes.'}</p>
     </header>
-    <Composer draft={draft} setDraft={setDraft} submit={() => { void submit() }} busy={busy} onStop={stop}
+    <Composer draft={draft} setDraft={setDraft} submit={() => { void submit() }} busy={busy} onStop={job.stop} compact
       placeholder="Ask about local generation or a release check…" action={stream ? 'Stream' : 'Generate'} />
-    <p className="fw-free-basic-status" role="status">{stream ? chat.error ? 'The local stream could not finish.' : busy ? 'Streaming local reply' : text ? 'Stream closed' : '' : status}</p>
-    {text ? <output className="fw-free-text-output" aria-label="Result">{text}</output> : null}
+    <p className="fw-free-basic-status" role="status">{job.status==='error'?job.error:
+      busy?(stream?'Streaming reply':'Generating reply'):job.status==='done'?(stream?'Stream closed':'Generation complete'):
+      job.status==='stopped'?'Generation stopped':''}</p>
+    {output?<output className="fw-free-text-output" aria-label="Result">{output}</output>:null}
+    <BasicSettings value={job.options} change={job.setOptions} busy={busy}/>
   </section>
 }
 
 export default function ChatPreview({ slug }: { slug: string }) {
   if (slug === 'basics-generate-text' || slug === 'basics-stream-text') {
-    return <BasicText stream={slug === 'basics-stream-text'} />
+    return <BasicText stream={slug === 'basics-stream-text'} examplePrompts={['Summarize open checks','Draft a handoff note','Explain a text stream']}/>
   }
   if (slug === 'chat-gpt' || slug === 'chat-claude' || slug === 'chat-grok') {
     return <ConversationSet key={slug} slug={slug} />

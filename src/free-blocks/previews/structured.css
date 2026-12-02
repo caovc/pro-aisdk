@@ -47,3 +47,14 @@
 .fs-shelf button small{font-size:.65rem}
 .fs-shelf button[data-match=false]{opacity:.32;filter:grayscale(.85)}
 @media(prefers-reduced-motion:reduce){.fs-gate-stage i{transition:none}}
+.fs-streaming header{text-align:center;padding:.65rem}
+.fs-drinks form textarea{width:100%;font:inherit;resize:vertical}
+.fs-drinks form label small{font-size:.72rem;color:var(--muted);font-weight:400}
+.fs-drinks .fs-recipes{gap:.32rem}
+.fs-drinks .fs-recipes li{padding:.55rem .65rem}
+.fs-drinks .fs-ingredients strong,.fs-drinks .fs-recipes p strong{font-size:.73rem}
+.fs-streaming form{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:.7rem;padding:.55rem;align-items:end}
+.fs-streaming form label{display:contents}
+.fs-streaming form textarea{grid-column:1/-1;min-width:0;border:0;box-shadow:none}
+.fs-streaming form label small{justify-self:end}
+.fs-streaming form>button[type=submit]{background:var(--accent);border-color:transparent;color:white}

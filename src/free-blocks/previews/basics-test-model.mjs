@@ -17,6 +17,14 @@ export function basicsTestModel(profile,log) {
     const value=output(call),structured=call.responseFormat?.type==='json'
     const chunks=structured?(value.match(/.{1,20}/gs)??[]):value.split(/(?= ·)/)
     call.abortSignal?.addEventListener('abort',()=>log.push({profile,aborted:true}),{once:true})
+    if(['stop this reply','stop menu after first row'].includes(latestUserText(call))){
+      return {stream:new ReadableStream({start(controller){
+        controller.enqueue({type:'stream-start',warnings:[]})
+        controller.enqueue({type:'text-start',id:'held'})
+        controller.enqueue({type:'text-delta',id:'held',delta:structured?'{"cocktails":[{"name":"'+profile+' citrus",':'First '+profile})
+        call.abortSignal?.addEventListener('abort',()=>controller.error(new DOMException('Canceled','AbortError')),{once:true})
+      }})}
+    }
     return {stream:simulateReadableStream({initialDelayInMs:15,chunkDelayInMs:95,chunks:[
       {type:'stream-start',warnings:[]},{type:'text-start',id:'output'},
       ...chunks.map(delta=>({type:'text-delta',id:'output',delta})),{type:'text-end',id:'output'},

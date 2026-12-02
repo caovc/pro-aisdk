@@ -81,10 +81,19 @@ export async function* gatewayBasics(mode:Mode,profile:ModelProfile,prompt:strin
       pending+=part.value
       for(let end=pending.indexOf('\n');end>=0;end=pending.indexOf('\n')){
         const line=pending.slice(0,end);pending=pending.slice(end+1)
-        const event:Frame=JSON.parse(line)
-        if(event.type==='error')throw new Error(event.message)
-        if(event.type==='menu' || event.type==='text')complete=true
-        yield event
+        let event:unknown
+        try{event=JSON.parse(line)}catch{throw new Error('The generation service sent an invalid frame. Retry the request.')}
+        if(!object(event)||complete)throw new Error('The generation service sent an unexpected frame.')
+        if(event.type==='error'&&typeof event.message==='string')throw new Error(event.message)
+        if(event.type==='menu'&&mode.endsWith('object')&&isMenu(event.menu)){
+          complete=true;yield {type:'menu',menu:event.menu}
+        }else if(event.type==='text'&&mode.endsWith('text')&&typeof event.text==='string'){
+          complete=true;yield {type:'text',text:event.text}
+        }else if(event.type==='delta'&&mode==='stream-text'&&typeof event.text==='string'){
+          yield {type:'delta',text:event.text}
+        }else if(event.type==='partial'&&mode==='stream-object'&&Array.isArray(event.rows)){
+          yield {type:'partial',rows:partialRecipes({cocktails:event.rows})}
+        }else throw new Error('The generation service returned an invalid result. Retry the request.')
       }
     }
     if(pending.trim()||!complete)throw new Error('The response ended before the final result. Retry to start a new request.')
