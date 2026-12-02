@@ -20,6 +20,7 @@ const suites = [
     ['Quality history, datasets and alerts', 'src/observability/quality.browser.mjs'],
     ['Evaluation datasets, judges, and paired runs', 'src/evaluation/browser-check.mjs'],
     ['File imports and derived columns', 'src/imports/browser-check.mjs'],
+    ['Tool lifecycle callbacks over HTTP', 'src/tool-lifecycle/browser-check.mjs'],
     ['SDK agent controls over HTTP', 'src/agent-controls/browser-check.mjs'],
     ['Editable approvals across accounts', 'src/components/edited-run.browser.mjs'],
     ['Citations and resumable answer streams', 'src/components/answer-evidence.browser.mjs'],
@@ -47,6 +48,11 @@ const suites = [
   ] : []),
 ]
 
+const shard = process.env.FAMILY_SHARD || '1/1'
+const match = /^(\d+)\/(\d+)$/.exec(shard)
+if (!match || +match[1] < 1 || +match[1] > +match[2]) throw new Error('FAMILY_SHARD must be a one-based index and total such as 2/3.')
+const selectedSuites = suites.filter((_, index) => index % Number(match[2]) === Number(match[1]) - 1)
+
 const base = process.env.SMOKE_BASE_PATH ?? '/'
 const server = process.env.SMOKE_SITE_URL ? null : await preview({ base, preview: { host: '127.0.0.1', port: 0 } })
 try {
@@ -58,7 +64,7 @@ try {
   }
 
   const failures = []
-  for (const [name, script, ...routeIds] of suites) {
+  for (const [name, script, ...routeIds] of selectedSuites) {
     console.log(`Running ${name} against ${site}`)
     await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, [script, site, ...routeIds], {
