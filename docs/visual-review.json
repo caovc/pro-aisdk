@@ -4383,10 +4383,15 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "Preview skeleton observed in the sampled detail. The visible gallery image supplied the comparison.",
-      "notesFile": "visual/families/data.md",
-      "evidence": "参考图展示模型、场景、按来源着色的用量矩阵、文件明细与压缩操作。本站提供预算场景、来源图例、可展开的文件用量以及仅作用于历史记录的压缩与清除。",
-      "remaining": "采用目标模型实际分词，检查长历史压缩、真实文件用量和服务端同步。",
-      "implementationGap": "场景切换、分类预算、文件用量拆解、历史压缩与清除可在本地演示；真实模型分词、持久会话和服务端历史压缩待接入。"
+      "notesFile": "visual/families/queue-context.md",
+      "evidence": "浏览器 Worker 使用 cl100k_base、o200k_base 对真实文件正文、指令、输入及队列会话按消息计数；中文“你好世界”在两种词表分别是 5 和 2 tokens。实测文件选取、限定预算、输出预留、完整轮次压缩/撤销、超额阻止准备，以及准备 JSON 的实际角色和正文。",
+      "remaining": "计量覆盖消息文本；服务端隐含消息框架、工具定义、供应商账单及跨设备实时会话同步仍需提供商或后台。",
+      "implementationGap": "计量覆盖消息文本；服务端隐含消息框架、工具定义、供应商账单及跨设备实时会话同步仍需提供商或后台。",
+      "visualDifference": "公开图的容量矩阵、按来源分类、文件明细及清除/压缩操作持续可见。新增 Measure my context 入口对实际输入测量，原三个场景仍可对照。",
+      "browserCheck": {
+        "revision": "841d1ad",
+        "script": "src/components/message-queue.browser.mjs"
+      }
     },
     {
       "localId": "limit-reached",
@@ -4826,10 +4831,15 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/sdk.md",
-      "evidence": "The catalog image shows a partial reply, interruption controls, collapsible pending list with reordering, auto-send state and a composer beneath. Real useChat dispatch, stop, injected transport error, retry and automatic dequeue drive the status and response. Keyboard arrows and native drag-and-drop reorder items. Chromium checked add, remove, arrow reordering, disclosure, interruption, retry, stop, automatic dispatch and 390 px overflow.",
-      "remaining": "History and pending items are local to the mounted demo. Browser refresh restoration and live network reconnection are unimplemented.",
-      "implementationGap": "SDK useChat 已联动队列发送、停止、失败重试和自动续发；跨刷新恢复和真实网络重连仍待接入。"
+      "notesFile": "visual/families/queue-context.md",
+      "evidence": "Chromium 验证编辑/放弃编辑、排序、删除、草稿与待发项刷新恢复。请求出队时保存其 ID，流中重开停在可重试状态。真实 TCP 断连后按 Range 续读并保持同一个用户消息；后续待发可走 Gateway，使用注入语言模型验证实际 HTTP 传输。停止、失败、重试及成功后自动派发通过。",
+      "remaining": "队列状态属于当前标签页；跨设备共享、云端任务交付及正在生成的商业模型流恢复尚需专门的后端。HTTP 录制有稳定字节游标，Gateway 重试会重新推理。",
+      "implementationGap": "队列状态属于当前标签页；跨设备共享、云端任务交付及正在生成的商业模型流恢复尚需专门的后端。HTTP 录制有稳定字节游标，Gateway 重试会重新推理。",
+      "visualDifference": "依据公开初始图将提问靠右、部分回复与可折叠队列分开，底部独立输入；保留原排序和停流，并加入行内编辑、取消、恢复与折叠送达历史。",
+      "browserCheck": {
+        "revision": "841d1ad",
+        "script": "src/components/message-queue.browser.mjs"
+      }
     },
     {
       "localId": "mode-switcher",
@@ -5009,11 +5019,15 @@
         "revision": "4048286"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/conversation.md",
-      "evidence": "搜索或在资料页间翻页，勾选异页来源后返回仍保留来源标签、预算与取消选择操作。",
-      "remaining": "服务端资料发现、动态分词及账号同步尚待接入。",
-      "implementationGap": "服务端资料发现、动态分词及账号同步尚待接入。",
-      "visualDifference": "原站将搜索、来源选项、已选标签及预算排在一起，旧站数据过少且无分页；现可翻页并跨页选择。"
+      "notesFile": "visual/families/queue-context.md",
+      "evidence": "搜索和跨页勾选保留；样例超预算不能组装请求，修改提示或选择会撤下旧结果。My files and queue 能选择实际文件、读取队列会话与待发首项、切换真实模型词表、准备含真实正文的请求，并与预算读数核对。",
+      "remaining": "默认目录使用样例用量；实测模式按实际正文分词。实时外部目录发现、多人同步选取和模型账单尚需服务。",
+      "implementationGap": "默认目录使用样例用量；实测模式按实际正文分词。实时外部目录发现、多人同步选取和模型账单尚需服务。",
+      "visualDifference": "保留公开图的查找、来源行及可移除标签；可选择样例或真实来源，实际计量与组装均在同一窄屏界面内。",
+      "browserCheck": {
+        "revision": "841d1ad",
+        "script": "src/components/message-queue.browser.mjs"
+      }
     },
     {
       "localId": "prompt-enhancer",

@@ -26,6 +26,7 @@ const suites = [
     ['Tool lifecycle callbacks over HTTP', 'src/tool-lifecycle/browser-check.mjs'],
     ['SDK agent controls over HTTP', 'src/agent-controls/browser-check.mjs'],
     ['Editable approvals across accounts', 'src/components/edited-run.browser.mjs'],
+    ['Queued messages, real token counts and context budgets', 'src/components/message-queue.browser.mjs'],
     ['Citations and resumable answer streams', 'src/components/answer-evidence.browser.mjs'],
     ['Reading authenticated document indexes', 'src/templates/knowledge-index.browser.mjs'],
     ['Answer surfaces', 'src/components/answers.browser.mjs'],

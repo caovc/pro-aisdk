@@ -473,7 +473,7 @@
         "json-render-email"
       ],
       "section": "Artifacts",
-      "remaining": "接入模型起草，并在实际邮件客户端核验呈现。"
+      "remaining": "本站可从 JSON 渲染邮件预览并查看、下载 HTML/纯文本。公开说明还包含 React Email 模板生成和复制输出；本站使用固定字段的自有模板，输出区缺少直接复制操作。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop",
@@ -605,7 +605,7 @@
         "ai-artifact-table"
       ],
       "section": "Artifacts",
-      "remaining": "加入代理发起的编辑操作和大表虚拟化。"
+      "remaining": "CSV 导入、逐格编辑与导出已验证。公开说明包含代理生成和修改 CSV；该入口目前需用户手动输入或编辑，尚缺会体现在网格中的代理变更。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-human-in-the-loop-agentic-context-builder",
@@ -767,7 +767,7 @@
         "ai-elements-image"
       ],
       "section": "Media",
-      "remaining": "接入托管图像模型，验证超出当前场景预设的提示及提供商故障。"
+      "remaining": "可输入提示、创建本地程序图像及下载 PNG。公开说明的 DALL-E 3 生图、点击成图放大全尺寸和重新生成候选仍待对齐，同一提示目前重绘确定性结果。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-elements-inline-citation",
@@ -803,7 +803,7 @@
         "ai-sdk-gemini-flash-image"
       ],
       "section": "Media",
-      "remaining": "接入提供商实际图像文件输出与模型选项。"
+      "remaining": "本站可选择示例、输入提示并生成本地风景图。公开说明的 Gemini 图像输出、提示优化、风格适配及可定制生成参数未在此入口实现。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-sdk-gemini-flash-image-edit",
@@ -815,7 +815,7 @@
         "ai-sdk-gemini-flash-image-edit"
       ],
       "section": "Media",
-      "remaining": "接入物体移除、生成式修复与提供商请求。"
+      "remaining": "可上传源图、按本地指令调色、对照与还原。公开说明中的 Nano Banana 生成初始图和通过模型编辑图像仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/gemini-flash-image-merge",
@@ -827,7 +827,7 @@
         "gemini-flash-image-merge"
       ],
       "section": "Media",
-      "remaining": "接入语义图像融合及提供商端的图像生成。"
+      "remaining": "两个输入可生成本地示例或上传，支持互换及 Canvas 拼接、混合。公开说明的 Nano Banana 图像生成、编辑和根据源图内容合成新图尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern",
@@ -1337,7 +1337,7 @@
         "json-render-shadcn"
       ],
       "section": "Artifacts",
-      "remaining": "补充完整的组件注册表，接入流式生成的规范。"
+      "remaining": "已有可填写并提交的本地表单。公开说明中的自然语言描述、AI 选择组件以及生成过程中逐步呈现界面尚未接入，当前来源是手工 JSON。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-threejs",
@@ -1349,7 +1349,7 @@
         "json-render-threejs"
       ],
       "section": "Artifacts",
-      "remaining": "补充 Three.js 灯光与复杂几何，接入模型生成的场景规范。"
+      "remaining": "可编辑 JSON、旋转查看 CSS 立体示例。与公开说明相比，尚缺从自然语言生成场景规格并交给 React Three Fiber 渲染的流程。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-table",
@@ -1361,7 +1361,7 @@
         "json-render-table"
       ],
       "section": "Artifacts",
-      "remaining": "补充 schema 生成、大表虚拟化排序和复杂单元格类型。"
+      "remaining": "可选择预设、修改行 JSON、生成并导出表格。尚缺公开说明中的自然语言列/行配置、规格增量到达，以及同一张表上的排序、筛选与配套工具栏。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-sheet-artifact",
@@ -1373,7 +1373,7 @@
         "agent-sheet-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充公式编辑、工作表切换、协作和已有工作表导入。"
+      "remaining": "已验证可编辑网格、添加行与 XLSX 导出。公开说明指定 CSV 网格、data-sheetDelta 增量、内存版本切换与快捷提问；本站尚缺这些增量、版本及提示操作，也未提供该入口的 CSV 交换。数据库持久化未列为该示例要求。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-xlsx-artifact",
@@ -1385,7 +1385,7 @@
         "agent-xlsx-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充多工作表、公式和代理生成工作簿。"
+      "remaining": "CSV 命名、网格预览和真实 XLSX 下载已验证。公开说明还要求由聊天中的代理创建并流式更新 Excel 产物；当前入口需手动提交 CSV 才生成工作簿。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-docx-artifact",
@@ -1397,7 +1397,7 @@
         "agent-docx-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "自定义 Word 高级模板、复杂排版与付费模型输出质量仍待验；模型生成依赖服务器 Gateway 密钥。"
+      "remaining": "Word 预览与真实 .docx 下载已核验，本地 Gateway 能流回待确认草稿。公开说明指定工具调用逐段送入 Markdown；当前文本流需要先接受再构建文档，工具增量到预览的路径尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-pdf-artifact",
@@ -1409,7 +1409,7 @@
         "agent-pdf-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "缺少字形时会提示另外选择字体。当前版式为标题、段落和页脚；双向排版、字体集合、可变字体、复杂页眉页脚以及真实模型质量仍需验证。"
+      "remaining": "已验证模型草稿接入、预览以及可回读的实际 PDF。公开说明中的 Markdown 工具调用与实时 PDF 预览尚未完成；当前草稿先独立展示，采用后才能构建文档。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-slides-artifact",
@@ -1421,7 +1421,7 @@
         "agent-slides-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "富媒体、动画、桌面 PowerPoint 的全面兼容性及模型真实输出质量需要验证。GitHub Pages 本身无法托管模型服务。"
+      "remaining": "排序、预览以及 Markdown 导出可用。公开说明中的 data-slidesDelta 增量、会话内多版本切换、可直接执行的快捷提示仍缺；当前本地保存单个卡组，模型草稿需接受、追加。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-text-artifact",
@@ -1451,7 +1451,7 @@
         "agent-document-editor"
       ],
       "section": "Artifacts",
-      "remaining": "远端版本库、实时多人编辑和完整富文本互换尚未实现；带密钥模型的实际输出仍需单独验证。"
+      "remaining": "Markdown 阅读、编辑、导出、修订和内置模型草拟均有本地浏览器证据。带模型额度的真实输出及公开后台的私有交互尚未经验证；公开说明未将多人协作或远端版本库列为要求。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-code-artifact",
@@ -1463,7 +1463,7 @@
         "agent-code-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充语法高亮、诊断和隔离运行环境。"
+      "remaining": "已有编号源码视图和复制、下载操作。公开说明中的 CodeMirror Python 编辑、Pyodide 本地运行、data-codeDelta 流、内存版本和快捷提示仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-mermaid-artifact",
@@ -1475,7 +1475,7 @@
         "agent-mermaid-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "文档内配置、外部资源和第三方插件受渲染沙箱限制。未穷举上游所有图种、超大图性能和复杂布局。"
+      "remaining": "真正的 Mermaid 渲染、源码编辑、SVG 与 .mmd 下载已验证。公开列出的 PNG 导出、data-mermaidDelta 增量、内存版本及快捷提示仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-map-artifact",
@@ -1487,7 +1487,7 @@
         "agent-map-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "演示自带原创场地和小型路径网络。全球地理编码和瓦片需要提供兼容服务，线上可用性与授权取决于配置。交通限制、分时路权、多模式导航尚未实现。"
+      "remaining": "已验证 WGS84 GeoJSON 源码编辑、导入导出、图层、缩放和坐标编辑。公开说明列出的 MapLibre 预览、data-mapDelta 增量、会话内版本切换及快捷提示仍未接入；当前地理视图使用自有投影渲染。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-canvas-draw-artifact",
@@ -1499,7 +1499,7 @@
         "agent-canvas-draw-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "补充形状及文字工具和已有白板数据导入。"
+      "remaining": "可在本地 Canvas 绘制笔迹、撤销和下载 PNG。公开说明列出 Excalidraw 场景、data-whiteboardDelta、架构与用户流程模板以及 SVG/.excalidraw 导出；这些场景操作和格式仍缺。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-generate",
@@ -1511,7 +1511,7 @@
         "json-render-generate"
       ],
       "section": "Artifacts",
-      "remaining": "接入提示词生成 schema，以及用户组件导入。"
+      "remaining": "本地组件可渲染经过校验的表单规格，提交并导出结果。公开说明中的自然语言生成、逐段接收规格并随着增量展示 shadcn 界面尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-pdf",
@@ -1523,7 +1523,7 @@
         "json-render-pdf"
       ],
       "section": "Artifacts",
-      "remaining": "规格目前支持文本章节；表格、图片、任意嵌套版式、内嵌 PDF 阅读器和模型驱动的完整布局生成仍开放。"
+      "remaining": "JSON 文本章节可以排版成可读回的 PDF。公开说明中还包含从自然语言生成 PDF 规格并由 json-render PDF 组件渲染；当前需手工填写规格，公开图的输入、规格和文档并列方式也有差异。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-image",
@@ -1535,7 +1535,7 @@
         "json-render-image"
       ],
       "section": "Artifacts",
-      "remaining": "补充多组件排版和模型出图。"
+      "remaining": "已验证按 JSON 绘制标题卡并导出 PNG。尚缺公开说明中的自然语言生成社交卡/营销图片规格、流式规格预览和 SVG 导出。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/firecrawl-brand-pdf",
@@ -1571,7 +1571,7 @@
         "json-render-remotion"
       ],
       "section": "Artifacts",
-      "remaining": "接入 Remotion 合成、声音、多场景和服务端渲染。"
+      "remaining": "已有本地三秒标题动画、拖动预览及 WebM 导出。公开说明中的自然语言生成视频、Remotion 组合渲染尚缺；未把音轨或托管渲染服务器视为公开要求。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/markdown-parser-export",
@@ -1842,7 +1842,7 @@
         "jev-json-render"
       ],
       "section": "Artifacts",
-      "remaining": "接入服务端表单生成和工作区服务。"
+      "remaining": "本站可完成预设的两步账户表单并导出回答。公开说明是让 Jev 在预备的 json-render 候选中选择并组合账户设置表单；目前由人选择预设或编辑规格，缺少这段选择过程。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/code-mode-compare",
@@ -1980,7 +1980,7 @@
         "spreadsheet-agent"
       ],
       "section": "Artifacts",
-      "remaining": "接入代理规划、公式求值及外部数据导入。"
+      "remaining": "主网格可编辑，并能用固定命令筛选、排序和求和。公开说明强调以网格为中心的浮动 copilot；本站命令框固定在表格下方，尚缺浮动聊天层与代理处理请求后更新网格的交互。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/wdk-workflows-evaluator-workflow",
@@ -2105,7 +2105,7 @@
         "message-queue"
       ],
       "section": "Composer",
-      "remaining": "SDK useChat 已联动队列发送、停止、失败重试和自动续发；跨刷新恢复和真实网络重连仍待接入。"
+      "remaining": "队列状态属于当前标签页；跨设备共享、云端任务交付及正在生成的商业模型流恢复尚需专门的后端。HTTP 录制有稳定字节游标，Gateway 重试会重新推理。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mode-switcher",
@@ -2153,7 +2153,7 @@
         "context-picker"
       ],
       "section": "Composer",
-      "remaining": "服务端资料发现、动态分词及账号同步尚待接入。"
+      "remaining": "默认目录使用样例用量；实测模式按实际正文分词。实时外部目录发现、多人同步选取和模型账单尚需服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/voice-dictation",
@@ -2212,7 +2212,7 @@
         "context-window"
       ],
       "section": "Composer",
-      "remaining": "场景切换、分类预算、文件用量拆解、历史压缩与清除可在本地演示；真实模型分词、持久会话和服务端历史压缩待接入。"
+      "remaining": "计量覆盖消息文本；服务端隐含消息框架、工具定义、供应商账单及跨设备实时会话同步仍需提供商或后台。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-mention",
@@ -2554,7 +2554,7 @@
         "edit-region"
       ],
       "section": "Images",
-      "remaining": "语义修复、物体移除和跨刷新工程历史待接。当前按图维护最多 20 步本地调色。"
+      "remaining": "三种笔刷、自由遮罩、撤销和可见选区已验证。公开组件的交付物还包括供 AI SDK 图像编辑调用使用的提示及独立遮罩；本站只导出处理后的图像，尚未提供这组编辑输入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/point-and-ask",
@@ -2566,7 +2566,7 @@
         "point-and-ask"
       ],
       "section": "Images",
-      "remaining": "未接通超出识别文字范围的图像语义问答；跨设备共享注释待接。"
+      "remaining": "点击定位、键盘按行标注及 OCR 证据导出已验证。公开说明还包含拖拽框选，并把标记绘制进图片、连同文字描述组装为 AI SDK 消息 parts；本地入口尚缺矩形标记和这类消息输出。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/region-overlay",
@@ -2578,7 +2578,7 @@
         "region-overlay"
       ],
       "section": "Images",
-      "remaining": "多语言、商户专用字段解析、框几何修订和团队审核仍待接入。当前上传识别输出文本行。"
+      "remaining": "已验证点击/键盘从文字行定位图框、从框选中列表行，并可复核 OCR。公开说明还要求悬停即在图与字段间双向聚焦，以及直接接收带字段框的 AI SDK 结构化视觉结果；当前上传来源为本地英文 OCR 文本行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/before-after",
@@ -2590,7 +2590,7 @@
         "before-after"
       ],
       "section": "Images",
-      "remaining": "语义编辑、自动图像配准与跨刷新项目仍待接；尺寸不同时按原图居中裁切。"
+      "remaining": "指针和键盘分割、上传对比图和恢复本地视图均已验证。公开说明下方为真实编辑版本条，可回看此前的图像结果；本站缩略图是调色预设，保存的是当前图片组合的分割视图，还不能从 AI SDK 图像结果或编辑聊天累积版本。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/image-results",
@@ -2602,7 +2602,7 @@
         "image-results"
       ],
       "section": "Images",
-      "remaining": "独立模型生成的内容、渐进结果与供应商作业仍待接。"
+      "remaining": "两列候选、上传独立图片、选择并下载已验证。公开说明中的逐张到达淡入、点击放大并再次返回全组、使用结果的回调以及接收 SDK 文件 parts/generateImage 返回值尚缺。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/openai-image-loader",
@@ -2614,7 +2614,7 @@
         "openai-image-loader"
       ],
       "section": "Images",
-      "remaining": "真实生成供应商的任务进度和逐帧产出仍待接。"
+      "remaining": "自动、手动、模拟揭示和按进度变化的文字已验证。公开说明要求 WebGL 像素马赛克及可分别组合的一体/复合组件 API；本站使用 DOM 格子和单一演示组件。真实供应商生成进度并非这项公开说明的必要条件。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-search",
