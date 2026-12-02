@@ -3,7 +3,7 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { saveFile, wordDocument } from './files'
+import { saveFile } from './files'
 import { Artifact } from './surface'
 import { PdfDownload } from './pdf-download'
 import { AssistantDraft } from './assistant-draft'
@@ -11,7 +11,8 @@ import { AssistantDraft } from './assistant-draft'
 const titleSeed = 'Seed exchange briefing'
 const bodySeed = 'Purpose: share seeds and help new gardeners get started.\n\nSet up the sorting table and sign-in desk by 10 am.\nLabel all packets with the seed name and collection date.'
 
-function DocumentBuilder({ kind }: { kind: 'Word' | 'PDF' }) {
+export function PdfArtifact() {
+  const kind = 'PDF'
   const [title, setTitle] = useState(titleSeed)
   const [body, setBody] = useState(bodySeed)
   const [preview, setPreview] = useState<{ title: string; body: string }>()
@@ -27,14 +28,12 @@ function DocumentBuilder({ kind }: { kind: 'Word' | 'PDF' }) {
     </form>
     <section className="fwt-paper" aria-label={kind + ' preview'}>{preview ? <>
       <h4>{preview.title}</h4><p className="fwt-prose">{preview.body}</p>
-      {kind === 'Word' ? <Button variant="outline" size="sm" onClick={() => saveFile('briefing.docx', wordDocument(preview.title, preview.body))}>Download DOCX</Button>
-        : <PdfDownload filename="briefing.pdf" title={preview.title} sections={[{ text: preview.body }]} />}
+      <PdfDownload filename="briefing.pdf" title={preview.title} sections={[{ text: preview.body }]} />
     </> : <p>Build a document to see the preview.</p>}</section>
   </div><AssistantDraft instruction={'Draft the body of a concise ' + kind + ' document using plain paragraphs. Respond only with document text.'} apply={value => setBody(value.slice(0, 7000))} /></Artifact>
 }
 
-export function WordArtifact() { return <DocumentBuilder kind="Word" /> }
-export function PdfArtifact() { return <DocumentBuilder kind="PDF" /> }
+export { WordArtifact } from './word-artifact'
 
 export { DocumentEditor } from './document-editor'
 export { SlidesArtifact } from './slides'

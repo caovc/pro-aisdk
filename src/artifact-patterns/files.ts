@@ -1,7 +1,9 @@
+import { wordBlocks, wordRuns, type WordImage } from './word-layout.ts'
+
 const encoder = new TextEncoder()
 
 export function xml(text: string) {
-  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;')
+  return text.replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;')
 }
 
 export function saveFile(name: string, content: Blob | string, type = 'text/plain') {
@@ -23,9 +25,9 @@ function crc32(bytes: Uint8Array) {
   return (value ^ 0xffffffff) >>> 0
 }
 
-function zipDocument(files: Record<string, string>, type: string) {
+function zipDocument(files: Record<string, string | Uint8Array>, type: string) {
   const entries = Object.entries(files).map(([path, text]) => ({
-    path: encoder.encode(path), data: encoder.encode(text),
+    path: encoder.encode(path), data: typeof text === 'string' ? encoder.encode(text) : text,
   }))
   const payload = entries.reduce((size, entry) => size + 30 + entry.path.length + entry.data.length, 0)
   const directory = entries.reduce((size, entry) => size + 46 + entry.path.length, 0)
@@ -77,15 +79,38 @@ const rel = (id: string, type: string, target: string) => `<Relationship Id="${i
 const content = (overrides: string) => `<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${overrides}</Types>`
 const override = (path: string, type: string) => `<Override PartName="/${path}" ContentType="application/vnd.openxmlformats-officedocument.${type}+xml"/>`
 
-export function wordDocument(title: string, body: string) {
-  const paragraphs = [title, ...body.split('\n')].map((line, index) =>
-    `<w:p><w:r>${index === 0 ? '<w:rPr><w:b/><w:sz w:val="36"/></w:rPr>' : ''}<w:t xml:space="preserve">${xml(line)}</w:t></w:r></w:p>`,
-  )
-  return zipDocument({
-    '[Content_Types].xml': content(override('word/document.xml', 'wordprocessingml.document.main')),
+function wordParagraph(text: string, size = 22, bold = false) {
+  const runs = wordRuns(text).map(run => `<w:r><w:rPr>${bold || run.bold ? '<w:b/>' : ''}<w:sz w:val="${size}"/></w:rPr><w:t xml:space="preserve">${xml(run.text)}</w:t></w:r>`)
+  return '<w:p>' + runs.join('') + '</w:p>'
+}
+function wordDrawing(image: WordImage) {
+  // A 96-DPI pixel is 9525 English Metric Units in DrawingML.
+  const ratio = Math.min(1, 590 / image.width, 780 / image.height)
+  const cx = Math.round(image.width * ratio * 9525), cy = Math.round(image.height * ratio * 9525)
+  return `<w:p><w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Document illustration" descr="${xml(image.caption)}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="illustration.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImage"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`
+}
+export function wordDocument(title: string, body: string, image?: WordImage) {
+  const paragraphs = wordBlocks(body).map(block => {
+    if (block.kind === 'page') return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+    if (block.kind === 'table') {
+      const columns = Math.max(...block.rows.map(row => row.length))
+      const rows = block.rows.map((row,i) => '<w:tr>' + Array.from({length:columns},(_,col) =>
+        '<w:tc><w:tcPr><w:tcW w:w="' + Math.floor(9000/columns) + '" w:type="dxa"/>' + (i ? '' : '<w:shd w:fill="E6EBE7"/>') + '</w:tcPr>' + wordParagraph(row[col] || '',21,i === 0) + '</w:tc>').join('') + '</w:tr>')
+      return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/></w:tblPr><w:tblGrid>' + Array.from({length:columns},() => '<w:gridCol w:w="' + Math.floor(9000/columns) + '"/>').join('') + '</w:tblGrid>' + rows.join('') + '</w:tbl>'
+    }
+    return wordParagraph((block.kind === 'bullet' ? '• ' : '') + block.text,block.kind === 'heading' ? 28 : 22,block.kind === 'heading')
+  })
+  const drawing = image ? wordDrawing(image) + (image.caption ? wordParagraph(image.caption,19) : '') : ''
+  const files: Record<string,string | Uint8Array> = {
+    '[Content_Types].xml': content(override('word/document.xml', 'wordprocessingml.document.main') + (image ? '<Default Extension="png" ContentType="image/png"/>' : '')),
     '_rels/.rels': rels(rel('rId1', 'officeDocument', 'word/document.xml')),
-    'word/document.xml': `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paragraphs.join('')}<w:sectPr/></w:body></w:document>`,
-  }, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+    'word/document.xml': `<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${wordParagraph(title,36,true)}${paragraphs.join('')}${drawing}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>`,
+  }
+  if (image) {
+    files['word/_rels/document.xml.rels'] = rels(rel('rIdImage','image','media/illustration.png'))
+    files['word/media/illustration.png'] = image.bytes
+  }
+  return zipDocument(files, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
 }
 
 function columnName(index: number) {

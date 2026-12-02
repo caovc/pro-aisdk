@@ -133,7 +133,7 @@ try {
       await view.locator('[data-preview-loading]').waitFor({state: 'hidden'})
     }
     await setDemoState(entry.id, view)
-    const previewWidth = entry.directory === 'templates' ? 760 : 528
+    const previewWidth = entry.directory === 'templates' || entry.id === 'agent-docx-artifact' ? 760 : 528
     await view.evaluate(async (node, width) => {
       // Keep template workspaces wide enough to show their neighboring panes.
       const mast = document.querySelector('.mast')

@@ -11533,11 +11533,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开预览将 Word 内容与生成输入并列。本站保留左右编辑和预览，新增与 PDF 一致的本地模型生成及采用入口。",
-      "notesFile": "visual/families/artifacts.md",
-      "evidence": "本地 Gateway 可将简报转换为可审阅的流式正文，再采用、编辑、生成预览并导出原生 Word 文档。浏览器验证原有导出仍可实际打开读取。",
-      "remaining": "Word 高级模板、复杂富文本、嵌入图片、表格以及真实模型输出质量尚需验证。",
-      "implementationGap": "Word 高级模板、复杂富文本、嵌入图片、表格以及真实模型输出质量尚需验证。"
+      "visualDifference": "公开预览把含建议和输入框的请求放在左栏，将 Word 空白页和下载放在右栏。本站采用相同布局，另给出可折叠编辑区、自产样本和本地文件控件。",
+      "notesFile": "../src/artifact-patterns/README.md",
+      "evidence": "1360px/390px Chromium 生成文档、修改标题与加粗文字、录入表格、附上本地 PNG，下载后校验 Open XML 和媒体关系。LibreOffice 把下载文件实际渲染为两张 A4，Pandoc 读回俄文、中文、表格和图片。",
+      "remaining": "自定义 Word 高级模板、复杂排版与付费模型输出质量仍待验；模型生成依赖服务器 Gateway 密钥。",
+      "implementationGap": "自定义 Word 高级模板、复杂排版与付费模型输出质量仍待验；模型生成依赖服务器 Gateway 密钥。"
     },
     {
       "localId": "agent-pdf-artifact",

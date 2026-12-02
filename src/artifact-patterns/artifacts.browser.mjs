@@ -96,11 +96,39 @@ try {
   assert.equal((await download(p, 'Download workbook', '.xlsx')).subarray(0, 2).toString(), 'PK')
 
   p = await open('agent-docx-artifact')
+  assert.ok(await button(p, 'Download DOCX').isDisabled())
+  await click(p, 'Summarize a field visit')
+  await click(p, 'Generate')
+  await p.getByRole('heading', {name:'Summarize a field visit',exact:true}).waitFor()
+  await p.getByText('Edit document draft',{exact:true}).click()
   await p.getByLabel('Document title').fill('Updated notice')
+  await p.getByLabel('Draft notes').fill('# Résumé\n**Привет** from the team\n\n| Task | Owner |\n| --- | --- |\n| Catalog | Mina |\n---page---\n第二页')
+  const image = await page.evaluate(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 30; canvas.height = 20
+    const ctx = canvas.getContext('2d');ctx.fillStyle='#486e64';ctx.fillRect(0,0,30,20)
+    return canvas.toDataURL('image/png').split(',')[1]
+  })
+  await p.getByLabel('Illustration',{exact:true}).setInputFiles({name:'swatch.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')})
+  await p.getByLabel('Image caption').fill('Field color sample')
   await click(p, 'Build document')
   await text(p, 'Updated notice')
-  const word = await JSZip.loadAsync(await download(p, 'Download DOCX', '.docx'))
-  assert.match(await word.file('word/document.xml').async('string'), /<w:t[^>]*>Updated notice<\/w:t>/)
+  await p.getByRole('cell',{name:'Mina'}).waitFor()
+  await p.getByRole('img',{name:'Field color sample'}).waitFor()
+  const bytes = await download(p, 'Download DOCX', '.docx')
+  const word = await JSZip.loadAsync(bytes)
+  const xml = await word.file('word/document.xml').async('string')
+  for (const value of ['Updated notice','Привет','第二页','<w:tbl>','<w:br w:type="page"/>','<w:drawing>']) assert.ok(xml.includes(value))
+  assert.ok((await word.file('word/media/illustration.png').async('nodebuffer')).subarray(1,4).equals(Buffer.from('PNG')))
+  assert.match(await word.file('word/_rels/document.xml.rels').async('string'), /media\/illustration.png/)
+  if (process.env.WORD_READER_SAMPLE) {
+    const {writeFile} = await import('node:fs/promises')
+    await writeFile(process.env.WORD_READER_SAMPLE,bytes)
+  }
+  const previousSize = page.viewportSize()
+  await page.setViewportSize({width:390,height:844})
+  assert.ok(await p.evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+  await page.setViewportSize(previousSize)
 
   p = await open('agent-pdf-artifact')
   await p.getByLabel('Document title').fill('New PDF title')
