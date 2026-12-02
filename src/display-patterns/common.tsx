@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Button } from '../ui/button'
 import { useId, type ReactNode } from 'react'
 import { Controls, ImageDesk, Status } from '../image-interactions/surface'
@@ -9,8 +10,8 @@ export function Display({ title, children, className = '' }: { title: string; ch
 }
 export function Choice({ label, options, value, onChange }: { label: string; options: readonly string[]; value: string; onChange: (value: string) => void }) {
   const id = useId()
-  return <label className="fwd-field" htmlFor={id}><span>{label}</span><select id={id} aria-label={label} value={value}
-    onChange={event => onChange(event.currentTarget.value)}>{options.map(option => <option key={option}>{option}</option>)}</select></label>
+  return <label className="fwd-field" htmlFor={id}><span>{label}</span><NativeSelect size="sm" id={id} aria-label={label} value={value}
+    onChange={event => onChange(event.currentTarget.value)}>{options.map(option => <NativeSelectOption key={option}>{option}</NativeSelectOption>)}</NativeSelect></label>
 }
 export function Download({ file, content, mime = 'text/plain', label }: { file: string; content: string; mime?: string; label: string }) {
   return <Button variant="outline" size="sm" type="button" onClick={() => {

@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useEffect, useState } from 'react'
 import { Choice, Controls, Display, Status, copyText } from './common'
 
@@ -18,8 +19,8 @@ function TerminalRow({ run, initiallyOpen }: { run: typeof commands[number]; ini
   return <article className="fwd-card fwd-terminal-row">
     <details open={initiallyOpen}><summary><code>{run.command}</code> <span data-failed={run.code > 0}>{waiting ? 'Waiting' : `Exit ${run.code} · ${run.duration}`}</span></summary>
       <pre className="fwd-code">{waiting ? 'Replaying local command output…' : run.output}</pre></details>
-    <Controls label={`${run.command} actions`}><button type="button" disabled={waiting} onClick={async () => setNotice(await copyText(run.output))}>Copy output</button>
-      <button type="button" disabled={waiting} onClick={() => { setWaiting(true); setNotice('') }}>Replay command</button></Controls>
+    <Controls label={`${run.command} actions`}><Button variant="outline" size="sm" type="button" disabled={waiting} onClick={async () => setNotice(await copyText(run.output))}>Copy output</Button>
+      <Button variant="outline" size="sm" type="button" disabled={waiting} onClick={() => { setWaiting(true); setNotice('') }}>Replay command</Button></Controls>
     <Status>{notice}</Status>
   </article>
 }
@@ -47,15 +48,15 @@ export function CommitHistory() {
   const visible = items.filter(commit => commit.branch === branch || (branch === 'main' && showMerged))
   return <Display title="Inspect commit history" className="fwd-commits">
     <Controls label="Commit history options"><Choice label="Branch" value={branch} options={['main', 'route-planner']} onChange={setBranch} />
-      {branch === 'main' && <button type="button" aria-pressed={showMerged} onClick={() => setShowMerged(!showMerged)}>Include merged branch</button>}
+      {branch === 'main' && <Button variant="outline" size="sm" type="button" aria-pressed={showMerged} onClick={() => setShowMerged(!showMerged)}>Include merged branch</Button>}
       <span className="fwd-small">{visible.length} commits</span></Controls>
     <ol className="fwd-commit-list" aria-label="Commit timeline">{visible.map(commit => <li key={commit.id} data-branch={commit.branch}>
       <details><summary><strong>{commit.label}</strong><code>{commit.file}</code><small>{commit.category} · {commit.time}</small></summary>
         <p>{commit.note}</p><code>{commit.id} · {commit.branch}</code></details></li>)}</ol>
-    <Controls label="Simulate commits"><button type="button" onClick={() => {
+    <Controls label="Simulate commits"><Button variant="outline" size="sm" type="button" onClick={() => {
       const id = (0xd000000 + items.length).toString(16)
       setItems(current => [{ id, branch, label: 'Add local snapshot ' + id.slice(-2), file: 'crew-note.md', time: 'Just now', category: 'Update', note: 'A new sample commit was added to the selected branch.' }, ...current])
       setNotice(`Added sample commit to ${branch}.`)
-    }}>Simulate commit</button></Controls><Status>{notice}</Status>
+    }}>Simulate commit</Button></Controls><Status>{notice}</Status>
   </Display>
 }

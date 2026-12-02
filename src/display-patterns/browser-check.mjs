@@ -26,6 +26,7 @@ try {
     await page.goto(new URL('#' + id, site).href)
     await desk.waitFor()
     routes.push(id)
+    await desk.locator('[data-slot="button"], [data-slot="input"], [data-slot="native-select"]').first().waitFor({ state: 'attached' })
     if (capture) {
       if (id === 'pdf-viewer') {
         await desk.locator('.fwd-pdf-sheet canvas[data-rendered=true]').waitFor()
@@ -319,6 +320,8 @@ try {
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Subject: New handoff time/)
 
   await open('claude-image-search-tool')
+  const tile = desk.getByRole('group', { name: 'Photo matches' }).getByRole('button').first()
+  assert.ok(await tile.locator('img').evaluate(image => image.getBoundingClientRect().height > 120), 'Lead search result keeps its image area')
   await field('Search local images').fill('food')
   await text('1 local result').waitFor()
   await button('Chickpea field lunch').click()
@@ -343,6 +346,7 @@ try {
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /deduplicate/)
 
   await open('marketing-feature-grid-1')
+  assert.ok(await desk.locator('.fwd-vignette').first().evaluate(tile => tile.getBoundingClientRect().height >= tile.querySelector('img').getBoundingClientRect().height), 'Feature card contains its photo')
   await button('Guide a crew').click()
   assert.equal(await desk.getByRole('link', { name: 'Open workflow' }).getAttribute('href'), '#claude-map-itinerary-tool')
 

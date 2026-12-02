@@ -1,3 +1,5 @@
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
 import { useEffect, useRef, useState } from 'react'
 import { Choice, Controls, Display, Download, Status, copyText } from './common'
 import narration from './supply-brief.mp3?url'
@@ -23,13 +25,13 @@ export function ResearchReport() {
   }, [visible, running])
   return <Display title="Trail station research report" className="fwd-report">
     <div className="fwi-controls fwi-spread"><small>Three local sources · Operations analysis</small><Controls label="Report actions">
-      <button type="button" disabled={visible < report.length} onClick={async () => setNotice(await copyText(reportText))}>Copy report</button>
+      <Button variant="outline" size="sm" type="button" disabled={visible < report.length} onClick={async () => setNotice(await copyText(reportText))}>Copy report</Button>
       <Download file="trail-station-report.md" content={reportText} label="Download Markdown" />
-      <button type="button" onClick={() => { setVisible(0); setRunning(true); setActive(0); setNotice('Replaying local report.') }}>Replay report</button></Controls></div>
+      <Button variant="outline" size="sm" type="button" onClick={() => { setVisible(0); setRunning(true); setActive(0); setNotice('Replaying local report.') }}>Replay report</Button></Controls></div>
     <div className="fwd-report-layout"><nav aria-label="Report contents" className="fwd-report-nav">
-      {report.slice(0, visible).map((section, index) => <button type="button" key={section.title} aria-pressed={active === index} onClick={() => {
+      {report.slice(0, visible).map((section, index) => <Button variant="outline" size="sm" type="button" key={section.title} aria-pressed={active === index} onClick={() => {
         setActive(index); headings.current[index]?.focus(); headings.current[index]?.scrollIntoView({ block: 'nearest' })
-      }}>{section.title}</button>)}
+      }}>{section.title}</Button>)}
     </nav><article className="fwd-card fwd-report-main">
       <div className="fwd-metrics"><div><strong>8 min</strong><small>Median wait</small></div><div><strong>7</strong><small>Observed arrivals</small></div><div><strong>6 min</strong><small>Wait reduction</small></div></div>
       {report.slice(0, visible).map((section, index) => <section key={section.title} tabIndex={-1} ref={element => { headings.current[index] = element }}>
@@ -58,17 +60,17 @@ export function ReadAloud() {
     <audio ref={audio} preload="metadata" src={voice === 'Briar' ? narration : lowerNarration} onTimeUpdate={event => setElapsed(event.currentTarget.currentTime)}
       onLoadedMetadata={event => { setDuration(event.currentTarget.duration); event.currentTarget.playbackRate = Number.parseFloat(rate) }}
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setError(true); setPlaying(false) }} />
-    <div className="fwd-card fwd-audio-controls"><Controls label="Narration controls">
-      <button className="fwi-primary" type="button" onClick={async () => {
+    <Card size="sm" className="fwd-card fwd-audio-controls"><Controls label="Narration controls">
+      <Button variant="default" size="sm" className="fwi-primary" type="button" onClick={async () => {
         if (!audio.current) return
         if (playing) audio.current.pause()
         else try { await audio.current.play() } catch { setError(true) }
-      }}>{playing ? 'Pause narration' : 'Play narration'}</button>
+      }}>{playing ? 'Pause narration' : 'Play narration'}</Button>
       <label className="fwd-seek"><span>{seconds(elapsed)} / {seconds(duration)}</span><input aria-label="Playback position" type="range" min="0" max={duration || 1} step="0.05" value={elapsed}
         onChange={event => { if (audio.current) audio.current.currentTime = Number(event.currentTarget.value); setElapsed(Number(event.currentTarget.value)) }} /></label>
       <Choice label="Speed" value={rate} options={['0.75×', '1×', '1.25×', '1.5×']} onChange={value => { setRate(value); if (audio.current) audio.current.playbackRate = Number.parseFloat(value) }} />
       <Choice label="Voice" value={voice} options={['Briar', 'Reed']} onChange={value => { setVoice(value); reset() }} />
-    </Controls></div>
-    {error && <div role="alert" className="fwi-controls"><span>Audio could not be played.</span><button type="button" onClick={reset}>Reload audio</button></div>}
+    </Controls></Card>
+    {error && <div role="alert" className="fwi-controls"><span>Audio could not be played.</span><Button variant="outline" size="sm" type="button" onClick={reset}>Reload audio</Button></div>}
   </Display>
 }

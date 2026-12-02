@@ -1,3 +1,7 @@
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
 import { useId, useState } from 'react'
 import { synthesizeLandscape } from '../free-blocks/previews/images'
 import { lake } from '../image-interactions/photo'
@@ -19,21 +23,21 @@ export function RecipeTool() {
   const list = lines.join('\n') + '\n\n' + steps.join('\n')
   return <Display title="Lemon chickpea field lunch" className="fwd-recipe">
     <img className="fwd-recipe-photo" src={lunch} alt="Original photograph of a chickpea bowl with cucumber and lemon" />
-    <Controls label="Servings"><button type="button" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setServings(value => value - 1)}>−</button>
-      <span>{servings} servings</span><button type="button" aria-label="More servings" disabled={servings >= 12} onClick={() => setServings(value => value + 1)}>+</button>
+    <Controls label="Servings"><Button variant="outline" size="sm" type="button" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setServings(value => value - 1)}>−</Button>
+      <span>{servings} servings</span><Button variant="outline" size="sm" type="button" aria-label="More servings" disabled={servings >= 12} onClick={() => setServings(value => value + 1)}>+</Button>
       <Download file="field-lunch.txt" content={list} label="Download recipe" />
-      <button type="button" className="fwi-primary" onClick={() => setCooking(0)}>Start cooking</button></Controls>
-    <div className="fwd-report-layout"><div className="fwd-card"><h4>Ingredients</h4>
+      <Button variant="default" size="sm" type="button" className="fwi-primary" onClick={() => setCooking(0)}>Start cooking</Button></Controls>
+    <div className="fwd-report-layout"><Card size="sm" className="fwd-card"><h4>Ingredients</h4>
       {lines.map((line, index) => <label key={ingredients[index].name} className="fwd-check"><input type="checkbox" checked={checked.includes(ingredients[index].name)}
         onChange={event => {
           const checked = event.currentTarget.checked
           setChecked(current => checked ? [...current, ingredients[index].name] : current.filter(name => name !== ingredients[index].name))
-        }} />{line}</label>)}</div>
-      <div className="fwd-card"><h4>Preparation</h4>{cooking === null ? <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol> : <>
+        }} />{line}</label>)}</Card>
+      <Card size="sm" className="fwd-card"><h4>Preparation</h4>{cooking === null ? <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol> : <>
         <span className="fwd-small">Step {cooking + 1} of {steps.length}</span><p>{steps[cooking]}</p>
-        <Controls label="Cooking steps"><button type="button" disabled={cooking === 0} onClick={() => setCooking(cooking - 1)}>Back</button>
-          <button type="button" onClick={() => setCooking(cooking === steps.length - 1 ? null : cooking + 1)}>{cooking === steps.length - 1 ? 'Finish cooking' : 'Next step'}</button></Controls>
-      </>}</div></div>
+        <Controls label="Cooking steps"><Button variant="outline" size="sm" type="button" disabled={cooking === 0} onClick={() => setCooking(cooking - 1)}>Back</Button>
+          <Button variant="outline" size="sm" type="button" onClick={() => setCooking(cooking === steps.length - 1 ? null : cooking + 1)}>{cooking === steps.length - 1 ? 'Finish cooking' : 'Next step'}</Button></Controls>
+      </>}</Card></div>
   </Display>
 }
 
@@ -48,10 +52,10 @@ export function TextTool() {
   const [notice, setNotice] = useState('')
   const id = useId()
   return <Display title="Running late message" className="fwd-text-tool">
-    <Controls label="Message variants">{(['Casual', 'Polite'] as const).map(mode => <button key={mode} type="button" aria-pressed={style === mode} onClick={() => setStyle(mode)}>{mode}</button>)}</Controls>
-    <div className="fwd-form"><label htmlFor={id}>Message text</label><textarea id={id} rows={4} value={drafts[style]}
+    <Controls label="Message variants">{(['Casual', 'Polite'] as const).map(mode => <Button variant="outline" size="sm" key={mode} type="button" aria-pressed={style === mode} onClick={() => setStyle(mode)}>{mode}</Button>)}</Controls>
+    <div className="fwd-form"><label htmlFor={id}>Message text</label><Textarea id={id} rows={4} value={drafts[style]}
       onChange={event => setDrafts({ ...drafts, [style]: event.currentTarget.value })} /></div>
-    <Controls label="Message actions"><button type="button" disabled={!drafts[style].trim()} onClick={async () => setNotice(await copyText(drafts[style]))}>Copy message</button>
+    <Controls label="Message actions"><Button variant="outline" size="sm" type="button" disabled={!drafts[style].trim()} onClick={async () => setNotice(await copyText(drafts[style]))}>Copy message</Button>
       {drafts[style].trim() && <a href={`sms:?body=${encodeURIComponent(drafts[style])}`}>Open in Messages</a>}</Controls><Status>{notice}</Status>
   </Display>
 }
@@ -68,12 +72,12 @@ export function EmailTool() {
   const id = useId()
   const current = letters[style]
   return <Display title="Welcome email draft" className="fwd-email-tool">
-    <Controls label="Email variants">{(['Friendly', 'Formal'] as const).map(mode => <button key={mode} type="button" aria-pressed={mode === style} onClick={() => setStyle(mode)}>{mode}</button>)}</Controls>
-    <div className="fwd-form"><label htmlFor={id + '-subject'}>Subject</label><input id={id + '-subject'} value={current.subject}
+    <Controls label="Email variants">{(['Friendly', 'Formal'] as const).map(mode => <Button variant="outline" size="sm" key={mode} type="button" aria-pressed={mode === style} onClick={() => setStyle(mode)}>{mode}</Button>)}</Controls>
+    <div className="fwd-form"><label htmlFor={id + '-subject'}>Subject</label><Input id={id + '-subject'} value={current.subject}
       onChange={event => setLetters({ ...letters, [style]: { ...current, subject: event.currentTarget.value } })} />
-      <label htmlFor={id + '-body'}>Email body</label><textarea id={id + '-body'} rows={6} value={current.body}
+      <label htmlFor={id + '-body'}>Email body</label><Textarea id={id + '-body'} rows={6} value={current.body}
         onChange={event => setLetters({ ...letters, [style]: { ...current, body: event.currentTarget.value } })} /></div>
-    <Controls label="Email actions"><button type="button" onClick={async () => setNotice(await copyText(`Subject: ${current.subject}\n\n${current.body}`))}>Copy email</button>
+    <Controls label="Email actions"><Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(`Subject: ${current.subject}\n\n${current.body}`))}>Copy email</Button>
       <a href={`mailto:?subject=${encodeURIComponent(current.subject)}&body=${encodeURIComponent(current.body)}`}>Open email draft</a></Controls><Status>{notice}</Status>
   </Display>
 }
@@ -89,10 +93,10 @@ export function ImageSearchTool() {
   const results = photos.filter(photo => (photo.title + ' ' + photo.type).toLowerCase().includes(query.trim().toLowerCase()))
   const active = results.find(photo => photo.title === selected)
   return <Display title="Search the local image library" className="fwd-image-search">
-    <div className="fwd-form"><label htmlFor={search}>Search local images</label><input id={search} type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></div>
-    <div className="fwd-image-grid" aria-label="Photo matches" role="group">{results.map(photo => <button type="button" key={photo.title}
-      aria-pressed={active?.title === photo.title} onClick={() => setSelected(photo.title)}><img src={photo.source} alt="" /><span>{photo.title}</span></button>)}</div>
+    <div className="fwd-form"><label htmlFor={search}>Search local images</label><Input id={search} type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></div>
+    <div className="fwd-image-grid" aria-label="Photo matches" role="group">{results.map(photo => <Button variant="outline" size="sm" type="button" key={photo.title}
+      aria-pressed={active?.title === photo.title} onClick={() => setSelected(photo.title)}><img src={photo.source} alt="" /><span>{photo.title}</span></Button>)}</div>
     <p className="fwd-small" role="status">{results.length} local {results.length === 1 ? 'result' : 'results'}</p>
-    {active && <div className="fwd-card"><strong>{active.title}</strong><span>{active.type}</span><a download="fieldwork-image" href={active.source}>Download original</a></div>}
+    {active && <Card size="sm" className="fwd-card"><strong>{active.title}</strong><span>{active.type}</span><a download="fieldwork-image" href={active.source}>Download original</a></Card>}
   </Display>
 }

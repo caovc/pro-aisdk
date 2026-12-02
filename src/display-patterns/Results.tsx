@@ -1,3 +1,6 @@
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Choice, Controls, Display, Download, Status, copyText } from './common'
 
@@ -22,17 +25,17 @@ export function LineItems() {
   return <Display title="Review equipment quote" className="fwd-results">
     <div className="fwd-table-wrap"><table><thead><tr>{['Item', 'Quantity', 'Unit price', 'Amount', ''].map((head, index) => <th scope="col" key={index}>{head || 'Actions'}</th>)}</tr></thead>
       <tbody>{items.map((item, index) => <tr key={item.id}>
-        <td><input aria-label={`Item ${index + 1} name`} value={item.title} onChange={event => edit(item.id, { title: event.currentTarget.value })} /></td>
-        <td><input aria-label={`Item ${index + 1} quantity`} type="number" min="0" max="99" value={item.quantity} onChange={event => edit(item.id, { quantity: Math.max(0, Math.min(99, Math.floor(Number(event.currentTarget.value)))) })} /></td>
-        <td><input aria-label={`Item ${index + 1} price`} type="number" min="0" max="9999" step=".01" value={item.cents / 100}
+        <td><Input aria-label={`Item ${index + 1} name`} value={item.title} onChange={event => edit(item.id, { title: event.currentTarget.value })} /></td>
+        <td><Input aria-label={`Item ${index + 1} quantity`} type="number" min="0" max="99" value={item.quantity} onChange={event => edit(item.id, { quantity: Math.max(0, Math.min(99, Math.floor(Number(event.currentTarget.value)))) })} /></td>
+        <td><Input aria-label={`Item ${index + 1} price`} type="number" min="0" max="9999" step=".01" value={item.cents / 100}
           onChange={event => edit(item.id, { cents: Math.max(0, Math.min(999900, Math.round(Number(event.currentTarget.value) * 100))) })} /></td>
-        <td>{money(item.quantity * item.cents)}</td><td><button type="button" aria-label={`Remove item ${index + 1}`} onClick={() => { setItems(items.filter(value => value.id !== item.id)); setNotice('') }}>Remove</button></td>
+        <td>{money(item.quantity * item.cents)}</td><td><Button variant="outline" size="sm" type="button" aria-label={`Remove item ${index + 1}`} onClick={() => { setItems(items.filter(value => value.id !== item.id)); setNotice('') }}>Remove</Button></td>
       </tr>)}</tbody></table></div>
-    <Controls label="Quote adjustments"><button type="button" onClick={() => { const id = next.current++; setItems(current => [...current, { id, title: '', quantity: 1, cents: 0 }]); setNotice('') }}>Add item</button>
-      <label className="fwd-field">Sales tax %<input type="number" min="0" max="25" value={tax} onChange={event => { setTax(Math.min(25, Math.max(0, Number(event.currentTarget.value)))); setNotice('') }} /></label></Controls>
+    <Controls label="Quote adjustments"><Button variant="outline" size="sm" type="button" onClick={() => { const id = next.current++; setItems(current => [...current, { id, title: '', quantity: 1, cents: 0 }]); setNotice('') }}>Add item</Button>
+      <label className="fwd-field">Sales tax %<Input type="number" min="0" max="25" value={tax} onChange={event => { setTax(Math.min(25, Math.max(0, Number(event.currentTarget.value)))); setNotice('') }} /></label></Controls>
     <dl className="fwd-totals"><div><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div><div><dt>Sales tax</dt><dd>{money(salesTax)}</dd></div><div><dt>Total</dt><dd>{money(total)}</dd></div></dl>
-    <Controls label="Quote actions"><button type="button" onClick={() => { setItems(initialItems); setTax(8); setNotice('Quote restored.') }}>Discard changes</button>
-      <button type="button" className="fwi-primary" disabled={total <= 0 || items.some(item => !item.title.trim())} onClick={() => setNotice(`Approved ${money(total)} locally.`)}>Approve quote</button></Controls>
+    <Controls label="Quote actions"><Button variant="outline" size="sm" type="button" onClick={() => { setItems(initialItems); setTax(8); setNotice('Quote restored.') }}>Discard changes</Button>
+      <Button variant="default" size="sm" type="button" className="fwi-primary" disabled={total <= 0 || items.some(item => !item.title.trim())} onClick={() => setNotice(`Approved ${money(total)} locally.`)}>Approve quote</Button></Controls>
     <Status>{notice}</Status>
   </Display>
 }
@@ -51,18 +54,18 @@ export function ArtifactPanel() {
   const current = versions[version]
   const text = kind === 'Document' ? '# Morning handoff\n\n' + current.document : kind === 'Code' ? current.script : 'Station,Count\nNorth,' + current.values[0] + '\nEast,' + current.values[1] + '\nSouth,' + current.values[2]
   return <Display title="Inspect an artifact" className="fwd-artifact">
-    <Controls label="Artifact type">{artifactKinds.map(item => <button type="button" key={item} aria-pressed={kind === item} onClick={() => { setKind(item); setNotice('') }}>{item}</button>)}</Controls>
-    <div className="fwd-card">
+    <Controls label="Artifact type">{artifactKinds.map(item => <Button variant="outline" size="sm" type="button" key={item} aria-pressed={kind === item} onClick={() => { setKind(item); setNotice('') }}>{item}</Button>)}</Controls>
+    <Card size="sm" className="fwd-card">
       <div className="fwi-controls fwi-spread"><strong>Morning handoff · {current.label}</strong><Controls label="Artifact actions">
-        <button type="button" aria-pressed={source} onClick={() => setSource(!source)}>{source ? 'Show preview' : 'Show source'}</button>
-        <button type="button" onClick={async () => setNotice(await copyText(text))}>Copy artifact</button>
+        <Button variant="outline" size="sm" type="button" aria-pressed={source} onClick={() => setSource(!source)}>{source ? 'Show preview' : 'Show source'}</Button>
+        <Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(text))}>Copy artifact</Button>
         <Download file={kind === 'Document' ? 'handoff.md' : kind === 'Code' ? 'handoff.ts' : 'handoff.csv'} content={text} label="Download artifact" /></Controls></div>
       {source || kind === 'Code' ? <pre className="fwd-code">{text}</pre> : kind === 'Chart' ?
         <div className="fwd-artifact-bars" aria-label="Crew counts">{current.values.map((value, index) => <div key={index}><span>{['North', 'East', 'South'][index]} · {value}</span><meter min="0" max="10" value={value} /></div>)}</div> :
         <article><h4>Morning handoff</h4><p>{current.document}</p></article>}
-    </div>
-    <Controls label="Artifact versions"><button type="button" disabled={version === 0} onClick={() => setVersion(0)}>Previous revision</button>
-      <span className="fwd-small">{version + 1} of {versions.length}</span><button type="button" disabled={version === 1} onClick={() => setVersion(1)}>Next revision</button></Controls>
+    </Card>
+    <Controls label="Artifact versions"><Button variant="outline" size="sm" type="button" disabled={version === 0} onClick={() => setVersion(0)}>Previous revision</Button>
+      <span className="fwd-small">{version + 1} of {versions.length}</span><Button variant="outline" size="sm" type="button" disabled={version === 1} onClick={() => setVersion(1)}>Next revision</Button></Controls>
     <Status>{notice}</Status>
   </Display>
 }
@@ -75,15 +78,15 @@ export function LivePreview() {
   const [reload, setReload] = useState(0)
   const broken = state === 'Build error'
   return <Display title="Local preview runner" className="fwd-live">
-    <Controls label="Preview states">{['First build', 'Build error', 'After fix'].map(item => <button type="button" key={item}
-      aria-pressed={state === item} onClick={() => setState(item)}>{item}</button>)}</Controls>
-    <div className="fwd-card"><div className="fwi-controls fwi-spread"><strong>Equipment card</strong><Controls label="Preview actions">
-      <button type="button" aria-pressed={mobile} onClick={() => setMobile(!mobile)}>{mobile ? 'Wide preview' : 'Narrow preview'}</button>
-      <button type="button" onClick={() => setReload(value => value + 1)} disabled={broken}>Reload preview</button></Controls></div>
+    <Controls label="Preview states">{['First build', 'Build error', 'After fix'].map(item => <Button variant="outline" size="sm" type="button" key={item}
+      aria-pressed={state === item} onClick={() => setState(item)}>{item}</Button>)}</Controls>
+    <Card size="sm" className="fwd-card"><div className="fwi-controls fwi-spread"><strong>Equipment card</strong><Controls label="Preview actions">
+      <Button variant="outline" size="sm" type="button" aria-pressed={mobile} onClick={() => setMobile(!mobile)}>{mobile ? 'Wide preview' : 'Narrow preview'}</Button>
+      <Button variant="outline" size="sm" type="button" onClick={() => setReload(value => value + 1)} disabled={broken}>Reload preview</Button></Controls></div>
       {broken ? <div role="alert" className="fwd-code"><strong>Build failed</strong><p>Missing the equipment-review component export.</p></div> :
         <iframe key={state + reload} className="fwd-iframe" data-narrow={mobile} title="Equipment approval preview" sandbox="allow-scripts" srcDoc={previewDocument} />}
-      {broken && <button className="fwi-primary" type="button" onClick={() => setState('After fix')}>Apply fixture fix</button>}
-    </div>
+      {broken && <Button variant="default" size="sm" className="fwi-primary" type="button" onClick={() => setState('After fix')}>Apply fixture fix</Button>}
+    </Card>
     <p className="fwd-small">The preview runs the included local fixture inside an isolated frame.</p>
   </Display>
 }
@@ -113,16 +116,16 @@ export function DataTableResult() {
     return descending ? -comparison : comparison
   })
   return <Display title="Dispatch query results" className="fwd-data-result">
-    <Controls label="Query states">{['Result', 'Running', 'No rows', 'Error'].map(item => <button key={item} type="button" aria-pressed={item === state} onClick={() => setState(item)}>{item}</button>)}</Controls>
+    <Controls label="Query states">{['Result', 'Running', 'No rows', 'Error'].map(item => <Button variant="outline" size="sm" key={item} type="button" aria-pressed={item === state} onClick={() => setState(item)}>{item}</Button>)}</Controls>
     <details><summary>View sample query</summary><pre className="fwd-code">SELECT location, checkins, complete FROM dispatch_summary;</pre></details>
-    {state === 'Running' ? <p role="status">Reading local dispatch records…</p> : state === 'Error' ? <div role="alert" className="fwd-card"><p>Sample connection timed out.</p><button type="button" onClick={() => setState('Running')}>Retry query</button></div> : state === 'No rows' ? <p role="status">The query returned no rows.</p> : <>
-      <label className="fwd-field">Filter locations<input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label>
+    {state === 'Running' ? <p role="status">Reading local dispatch records…</p> : state === 'Error' ? <Card size="sm" role="alert" className="fwd-card"><p>Sample connection timed out.</p><Button variant="outline" size="sm" type="button" onClick={() => setState('Running')}>Retry query</Button></Card> : state === 'No rows' ? <p role="status">The query returned no rows.</p> : <>
+      <label className="fwd-field">Filter locations<Input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label>
       <div className="fwd-table-wrap"><table><thead><tr>{([['place', 'Location'], ['checkins', 'Check-ins'], ['complete', 'Completed']] as const).map(([key, label]) => <th scope="col" key={key} aria-sort={sort === key ? descending ? 'descending' : 'ascending' : undefined}>
-        <button type="button" onClick={() => { setSort(key); setDescending(sort === key ? !descending : false) }}>{label}</button></th>)}<th scope="col">Rate</th></tr></thead><tbody>
+        <Button variant="outline" size="sm" type="button" onClick={() => { setSort(key); setDescending(sort === key ? !descending : false) }}>{label}</Button></th>)}<th scope="col">Rate</th></tr></thead><tbody>
         {rows.slice(0, limit).map(row => <tr key={row.place}><td>{row.place}</td><td>{row.checkins}</td><td>{row.complete}</td><td>{(row.complete / row.checkins * 100).toFixed(1)}%</td></tr>)}</tbody></table></div>
       <Controls label="Result actions"><span className="fwd-small">{Math.min(rows.length, limit)} of {rows.length} rows</span>
-        {limit < rows.length && <button type="button" onClick={() => setLimit(rows.length)}>Show more rows</button>}
-        <button type="button" onClick={async () => setNotice(await copyText(csvFormat(rows)))}>Copy CSV</button>
+        {limit < rows.length && <Button variant="outline" size="sm" type="button" onClick={() => setLimit(rows.length)}>Show more rows</Button>}
+        <Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(csvFormat(rows)))}>Copy CSV</Button>
         <Download file="dispatch.csv" content={csvFormat(rows)} label="Download CSV" mime="text/csv" /></Controls>
     </>}
     <Status>{notice}</Status>
@@ -181,13 +184,13 @@ export function ChartResult() {
   useEffect(() => { if (canvas.current) drawChart(canvas.current, kind) }, [kind, table])
   const csv = 'Day,Wait minutes\n' + series.map((value, index) => `${index + 1},${value}`).join('\n')
   return <Display title="Dispatch wait times" className="fwd-chart">
-    <Controls label="Chart types">{charts.map(item => <button type="button" key={item} aria-pressed={kind === item} onClick={() => { setKind(item); setTable(false) }}>{item}</button>)}</Controls>
+    <Controls label="Chart types">{charts.map(item => <Button variant="outline" size="sm" type="button" key={item} aria-pressed={kind === item} onClick={() => { setKind(item); setTable(false) }}>{item}</Button>)}</Controls>
     <div className="fwi-controls fwi-spread"><p className="fwd-small">Fourteen days · daily wait in minutes</p>
-      <button type="button" aria-pressed={table} onClick={() => setTable(!table)}>{table ? 'Show chart' : 'Show table'}</button></div>
+      <Button variant="outline" size="sm" type="button" aria-pressed={table} onClick={() => setTable(!table)}>{table ? 'Show chart' : 'Show table'}</Button></div>
     {table ? <div className="fwd-table-wrap"><table><thead><tr><th scope="col">Day</th><th scope="col">Wait minutes</th></tr></thead>
       <tbody>{series.map((value, index) => <tr key={index}><td>{index + 1}</td><td>{value}</td></tr>)}</tbody></table></div> :
       <canvas ref={canvas} width="640" height="240" role="img" aria-label={`${kind} chart of daily dispatch wait times. Use Show table for exact values.`} />}
-    <Controls label="Chart export"><button type="button" onClick={async () => setNotice(await copyText(csv))}>Copy chart data</button>
+    <Controls label="Chart export"><Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(csv))}>Copy chart data</Button>
       <Download file="dispatch-wait.csv" content={csv} label="Download chart data" mime="text/csv" /></Controls>
     <Status>{notice}</Status>
   </Display>

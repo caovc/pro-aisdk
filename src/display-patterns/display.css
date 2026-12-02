@@ -118,3 +118,12 @@
   .fwd-marketing-grid.fwd-bento { grid-template-columns: minmax(0,1fr); }
   .fwd-bento .fwd-span-two { grid-column: auto; }
 }
+/* Media tiles and page previews keep the intrinsic height of their content. */
+.fwd-display .fwd-image-grid button { height: 100%; justify-content: stretch; align-items: stretch; overflow: hidden; }
+.fwd-display .fwd-photo-ideas button,
+.fwd-display .fwd-vignette,
+.fwd-display .fwd-pdf-pages button { height: auto; min-width: 0; white-space: normal; align-content: start; }
+.fwd-display .fwd-photo-ideas img { aspect-ratio: 4/3; object-fit: cover; }
+.fwd-display .fwd-vignette { display: grid; grid-template-rows: auto 1fr; justify-content: stretch; align-items: start; }
+.fwd-display .fwi-head { background: var(--surface, #fff); }
+.fwd-display { --fwi-surface: #fbfbfc; --fwi-soft: #f2f3f5; --fwi-line: #e1e2e6; --fwi-text: #26272c; --fwi-muted: #636672; }

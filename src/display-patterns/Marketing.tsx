@@ -1,3 +1,6 @@
+import { Input } from '../ui/input'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { lake } from '../image-interactions/photo'
 import { Choice, Controls, Display, Download, Status, copyText } from './common'
@@ -24,9 +27,9 @@ export function FeatureCode() {
   return <Display title="Build a workflow" className="fwd-marketing">
     <p>Explore how a workflow stays readable when its steps are small.</p>
     <Controls label="Workflow variants">{(['Extract', 'Review', 'Synchronize'] as const).map(item =>
-      <button key={item} type="button" aria-pressed={variant === item} onClick={() => { setVariant(item); setNotice('') }}>{item}</button>)}</Controls>
+      <Button variant="outline" size="sm" key={item} type="button" aria-pressed={variant === item} onClick={() => { setVariant(item); setNotice('') }}>{item}</Button>)}</Controls>
     <div className="fwd-marketing-grid fwd-grid-two">{snippets[variant].map(snippet => <article key={snippet.file} className="fwd-card">
-      <div className="fwi-controls fwi-spread"><strong>{snippet.file}</strong><button type="button" onClick={async () => setNotice(await copyText(snippet.text))}>Copy {snippet.file}</button></div>
+      <div className="fwi-controls fwi-spread"><strong>{snippet.file}</strong><Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(snippet.text))}>Copy {snippet.file}</Button></div>
       <pre className="fwd-code"><code>{snippet.text}</code></pre></article>)}</div>
     <Status>{notice}</Status>
   </Display>
@@ -43,10 +46,10 @@ export function FeatureGrid() {
   const current = featureCards[selected]
   return <Display title="Tools for a field team" className="fwd-marketing">
     <p>Choose a workflow to see what it can do.</p>
-    <div className="fwd-marketing-grid">{featureCards.map((feature, index) => <button key={feature.title} type="button" className="fwd-vignette"
+    <div className="fwd-marketing-grid">{featureCards.map((feature, index) => <Button variant="outline" size="sm" key={feature.title} type="button" className="fwd-vignette"
       aria-pressed={selected === index} onClick={() => setSelected(index)}><strong>{feature.title}</strong>
-      <img src={feature.img} alt="" data-shade={feature.shade} /></button>)}</div>
-    <div className="fwd-card" aria-label="Selected workflow"><strong>{current.title}</strong><p>{current.detail}</p><a href={'#' + current.destination}>Open workflow</a></div>
+      <img src={feature.img} alt="" data-shade={feature.shade} /></Button>)}</div>
+    <Card size="sm" className="fwd-card" aria-label="Selected workflow"><strong>{current.title}</strong><p>{current.detail}</p><a href={'#' + current.destination}>Open workflow</a></Card>
   </Display>
 }
 
@@ -59,9 +62,9 @@ export function Bento() {
       <article className="fwd-card"><h4>Download setup</h4><p>Save this local workflow manifest as a starter.</p>
         <Download file="fieldwork-starter.json" content={JSON.stringify({ name: 'crew-brief', steps: ['organize notes', 'draft brief', 'review with a lead'] }, null, 2)} mime="application/json" label="Download starter" /></article>
       <article className="fwd-card"><h4>Registry source</h4><p>Inspect a public package and verify the installation plan.</p><a href="#free-basics-generate-text">Open registry example</a></article>
-      <article className="fwd-card"><h4>Copy a starter step</h4><pre className="fwd-code">{startCode}</pre><button type="button" onClick={async () => setNotice(await copyText(startCode))}>Copy starter</button></article>
+      <article className="fwd-card"><h4>Copy a starter step</h4><pre className="fwd-code">{startCode}</pre><Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(startCode))}>Copy starter</Button></article>
       <article className="fwd-card fwd-span-two"><h4>Try a live preview</h4><p>Open a sandboxed example and interact with its approval card.</p><a href="#live-preview">Open the preview</a></article>
-      <article className="fwd-card"><h4>Choose a model</h4><button type="button" aria-expanded={details} onClick={() => setDetails(!details)}>{details ? 'Hide model criteria' : 'Show model criteria'}</button>
+      <article className="fwd-card"><h4>Choose a model</h4><Button variant="outline" size="sm" type="button" aria-expanded={details} onClick={() => setDetails(!details)}>{details ? 'Hide model criteria' : 'Show model criteria'}</Button>
         {details && <p>Compare per-token cost, context window, tools and modalities for your workflow.</p>}
         <a href="#marketing-model-comparison-table-1">Open model table</a></article>
     </div><Status>{notice}</Status>
@@ -85,15 +88,15 @@ export function IntegrationList() {
   const shown = integrations.filter(item => (filter === 'All groups' || filter === item.group) &&
     `${item.title} ${item.purpose}`.toLowerCase().includes(query.trim().toLowerCase()))
   return <Display title="Integration directory" className="fwd-marketing">
-    <Controls label="Integration filters"><label className="fwd-field">Find integrations<input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label>
+    <Controls label="Integration filters"><label className="fwd-field">Find integrations<Input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label>
       <Choice label="Group" value={filter} options={['All groups', 'Sources', 'Operations', 'Outputs']} onChange={setFilter} /></Controls>
     <ul className="fwd-integrations" aria-label="Integrations">{shown.map(item => <li key={item.id} className="fwd-card">
-      <button type="button" aria-expanded={active === item.id} onClick={() => setActive(active === item.id ? undefined : item.id)}>
-        <span className="fwd-integration-glyph" aria-hidden="true">{item.title[0]}</span><strong>{item.title}</strong><small>{item.group}</small></button>
+      <Button variant="outline" size="sm" type="button" aria-expanded={active === item.id} onClick={() => setActive(active === item.id ? undefined : item.id)}>
+        <span className="fwd-integration-glyph" aria-hidden="true">{item.title[0]}</span><strong>{item.title}</strong><small>{item.group}</small></Button>
       <p>{item.purpose}</p>
-      {active === item.id && <Controls label={`${item.title} setup`}><button type="button" aria-pressed={connections.includes(item.id)}
+      {active === item.id && <Controls label={`${item.title} setup`}><Button variant="outline" size="sm" type="button" aria-pressed={connections.includes(item.id)}
         onClick={() => setConnections(current => current.includes(item.id) ? current.filter(id => id !== item.id) : [...current, item.id])}>
-        {connections.includes(item.id) ? 'Remove from workspace' : 'Add to workspace'}</button><small>{connections.includes(item.id) ? 'Added locally' : 'Available'}</small></Controls>}
+        {connections.includes(item.id) ? 'Remove from workspace' : 'Add to workspace'}</Button><small>{connections.includes(item.id) ? 'Added locally' : 'Available'}</small></Controls>}
     </li>)}</ul>
     {!shown.length && <p role="status">No matching integrations.</p>}
   </Display>
@@ -107,10 +110,10 @@ export function IntegrationCircle() {
       <div className="fwd-hub">Workflow</div>
       {integrations.map(item => <i aria-hidden="true" key={item.id} className="fwd-edge" style={{ left: '50%', top: '50%',
         width: Math.hypot(item.x - 50, item.y - 50) + '%', transform: `rotate(${Math.atan2(item.y - 50, item.x - 50)}rad)` }} />)}
-      {integrations.map(item => <button key={item.id} type="button" aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}
-        style={{ left: item.x + '%', top: item.y + '%' }}>{item.title}</button>)}
+      {integrations.map(item => <Button variant="outline" size="sm" key={item.id} type="button" aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}
+        style={{ left: item.x + '%', top: item.y + '%' }}>{item.title}</Button>)}
     </div>
-    <div className="fwd-card" aria-label="Connection details"><small>{current.group}</small><strong>{current.title}</strong><p>{current.purpose}</p></div>
+    <Card size="sm" className="fwd-card" aria-label="Connection details"><small>{current.group}</small><strong>{current.title}</strong><p>{current.purpose}</p></Card>
   </Display>
 }
 
@@ -139,7 +142,7 @@ export function ModelCards() {
     <p className="fwd-small" role="status">{models.length} illustrative models</p>
     <div className="fwd-marketing-grid" aria-label="Model cards">{models.map(model => <article className="fwd-card" key={model.name}>
       <small>{model.provider} · {model.type}</small><h4>{model.name}</h4><p>{model.context}K context · {cost(model.price)} / 1M tokens</p>
-      <button type="button" aria-pressed={picked?.name === model.name} onClick={() => setSelected(model.name)}>Select {model.name}</button></article>)}</div>
+      <Button variant="outline" size="sm" type="button" aria-pressed={picked?.name === model.name} onClick={() => setSelected(model.name)}>Select {model.name}</Button></article>)}</div>
     {picked && <p className="fwd-small">Selected {picked.name}. Score {picked.score} from the sample evaluation.</p>}
   </Display>
 }
@@ -152,10 +155,10 @@ export function ModelTable() {
   const visible = modelData.filter(model => (!only || shortlist.includes(model.name)) && `${model.name} ${model.provider}`.toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => descending ? b.score - a.score : a.score - b.score)
   return <Display title="Compare model capabilities" className="fwd-marketing">
-    <Controls label="Comparison filters"><label className="fwd-field">Filter models<input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label>
-      <button type="button" aria-pressed={only} onClick={() => setOnly(!only)}>Shortlist only ({shortlist.length})</button></Controls>
+    <Controls label="Comparison filters"><label className="fwd-field">Filter models<Input type="search" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label>
+      <Button variant="outline" size="sm" type="button" aria-pressed={only} onClick={() => setOnly(!only)}>Shortlist only ({shortlist.length})</Button></Controls>
     <div className="fwd-table-wrap"><table><thead><tr>{['Shortlist', 'Model', 'Provider', 'Reasoning', 'Vision', 'Tools', 'Context', 'Price'].map(label => <th scope="col" key={label}>{label}</th>)}
-      <th scope="col" aria-sort={descending ? 'descending' : 'ascending'}><button type="button" onClick={() => setDescending(!descending)}>Score</button></th></tr></thead>
+      <th scope="col" aria-sort={descending ? 'descending' : 'ascending'}><Button variant="outline" size="sm" type="button" onClick={() => setDescending(!descending)}>Score</Button></th></tr></thead>
       <tbody>{visible.map(model => <tr key={model.name}><td><input type="checkbox" aria-label={`Shortlist ${model.name}`} checked={shortlist.includes(model.name)} onChange={event => {
         const checked = event.currentTarget.checked; setShortlist(current => checked ? [...current, model.name] : current.filter(name => name !== model.name))
       }} /></td><th scope="row">{model.name}</th><td>{model.provider}</td><td>{model.reasoning ? 'Yes' : '—'}</td><td>{model.vision ? 'Yes' : '—'}</td><td>{model.tools ? 'Yes' : '—'}</td><td>{model.context}K</td><td>{cost(model.price)}</td>
@@ -166,7 +169,7 @@ export function ModelTable() {
 
 const wholeDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
 function NumericField({ label, value, max, onChange }: { label: string; value: number; max: number; onChange: (value: number) => void }) {
-  return <label className="fwd-field">{label}<input type="number" min="0" max={max} value={value} onChange={event => {
+  return <label className="fwd-field">{label}<Input type="number" min="0" max={max} value={value} onChange={event => {
     const next = Number(event.currentTarget.value)
     if (Number.isFinite(next)) onChange(Math.max(0, Math.min(max, next)))
   }} /></label>
@@ -181,8 +184,8 @@ export function RoiCalculator() {
   const saved = hours * automation / 100
   const savings = saved * rate
   return <Display title="Estimate time saved" className="fwd-marketing fwd-roi">
-    <div className="fwd-card fwd-roi-top"><small>Estimated annual savings</small><output aria-label="Estimated annual savings">{wholeDollars.format(savings * 12)}</output>
-      <span>{wholeDollars.format(savings)} monthly savings</span></div>
+    <Card size="sm" className="fwd-card fwd-roi-top"><small>Estimated annual savings</small><output aria-label="Estimated annual savings">{wholeDollars.format(savings * 12)}</output>
+      <span>{wholeDollars.format(savings)} monthly savings</span></Card>
     <div className="fwd-marketing-grid">
       <NumericField label="Tasks per month" value={tasks} max={100000} onChange={setTasks} /><NumericField label="Minutes per task" value={minutes} max={1200} onChange={setMinutes} />
       <NumericField label="Hourly cost" value={rate} max={10000} onChange={setRate} />

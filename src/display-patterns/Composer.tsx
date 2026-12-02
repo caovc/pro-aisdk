@@ -1,3 +1,6 @@
+import { Card } from '../ui/card'
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { synthesizeLandscape } from '../free-blocks/previews/images'
 import { readImage } from '../media-patterns/tools'
@@ -66,16 +69,16 @@ export function VoiceDictation() {
   }
 
   return <Display title="Dictate a draft" className="fwd-composer">
-    <Controls label="Voice input">{['Sample voice', 'Microphone'].map(item => <button type="button" key={item}
-      disabled={active} aria-pressed={source === item} onClick={() => { setSource(item); setNotice('') }}>{item}</button>)}</Controls>
+    <Controls label="Voice input">{['Sample voice', 'Microphone'].map(item => <Button variant="outline" size="sm" type="button" key={item}
+      disabled={active} aria-pressed={source === item} onClick={() => { setSource(item); setNotice('') }}>{item}</Button>)}</Controls>
     <form className="fwd-form" onSubmit={event => { event.preventDefault(); if (draft.trim()) { setSent(draft.trim()); setNotice('Text sent locally.') } }}>
-      <label htmlFor={promptId}>Draft transcript</label><textarea id={promptId} rows={2} value={draft} onChange={event => setDraft(event.currentTarget.value)} />
+      <label htmlFor={promptId}>Draft transcript</label><Textarea id={promptId} rows={2} value={draft} onChange={event => setDraft(event.currentTarget.value)} />
       <Controls label="Dictation controls"><div className="fwd-wave" aria-hidden="true" data-live={active}>{[4,9,7,12,5,14,8,5,12,7].map((height, index) => <i key={index} style={{ height }} />)}</div>
         <span className="fwd-small">{source === 'Sample voice' ? `${ticks} words` : `${ticks} s`}</span>
-        <button type="button" onClick={() => {
+        <Button variant="outline" size="sm" type="button" onClick={() => {
           if (active) { setActive(false); captured.current?.recorder.stop(); if (source === 'Sample voice') setNotice('Sample transcription stopped.') }
           else void begin()
-        }}>{active ? 'Stop dictation' : 'Start dictation'}</button><button type="submit" className="fwi-primary" disabled={active || !draft.trim()}>Send text</button></Controls>
+        }}>{active ? 'Stop dictation' : 'Start dictation'}</Button><Button variant="default" size="sm" type="submit" className="fwi-primary" disabled={active || !draft.trim()}>Send text</Button></Controls>
     </form>
     {audio && <audio controls src={audio} aria-label="Local microphone recording" />}
     {sent && <output className="fwd-card">{sent}</output>}
@@ -118,11 +121,11 @@ export function VoiceSession() {
     <ol className="fwd-voice-log" aria-label="Call transcript">{turns.slice(0, step).map(turn => <li key={turn.message}>
       <small>{turn.speaker}</small><p>{turn.message}</p></li>)}</ol>
     <Controls label="Call controls">
-      {state === 'idle' || state === 'ended' ? <button className="fwi-primary" type="button" onClick={() => start(true)}>Replay call</button> : <>
-        <button type="button" onClick={() => { if (state === 'paused') start(); else { audio.current?.pause(); setState('paused') } }}>{state === 'paused' ? 'Resume call' : 'Pause call'}</button>
-        <button type="button" onClick={() => { audio.current?.pause(); setState('ended') }}>End call</button>
+      {state === 'idle' || state === 'ended' ? <Button variant="default" size="sm" className="fwi-primary" type="button" onClick={() => start(true)}>Replay call</Button> : <>
+        <Button variant="outline" size="sm" type="button" onClick={() => { if (state === 'paused') start(); else { audio.current?.pause(); setState('paused') } }}>{state === 'paused' ? 'Resume call' : 'Pause call'}</Button>
+        <Button variant="outline" size="sm" type="button" onClick={() => { audio.current?.pause(); setState('ended') }}>End call</Button>
       </>}
-      <button type="button" aria-pressed={muted} onClick={() => setMuted(!muted)}>{muted ? 'Unmute audio' : 'Mute audio'}</button>
+      <Button variant="outline" size="sm" type="button" aria-pressed={muted} onClick={() => setMuted(!muted)}>{muted ? 'Unmute audio' : 'Mute audio'}</Button>
     </Controls>
     <p className="fwd-small">This replay uses a local recording and transcript.</p>
   </Display>
@@ -144,19 +147,19 @@ export function StudioComposer() {
   function send(event: FormEvent) { event.preventDefault(); if (draft.trim()) setSent({ draft: draft.trim(), model, attachment }) }
   return <Display title="Studio composer" className="fwd-composer">
     <form className="fwd-form fwd-card" onSubmit={send}>
-      <label htmlFor={id}>Message</label><textarea id={id} rows={3} placeholder="What should the studio work on?" value={draft}
+      <label htmlFor={id}>Message</label><Textarea id={id} rows={3} placeholder="What should the studio work on?" value={draft}
         onChange={event => setDraft(event.currentTarget.value)} />
       <Controls label="Composer tools">
         <label className="fwd-file">Attach file<input type="file" onChange={event => {
           setAttachment(event.currentTarget.files?.[0]?.name ?? ''); event.currentTarget.value = ''
         }} /></label>
-        {attachment && <button type="button" onClick={() => setAttachment('')}>Remove {attachment}</button>}
+        {attachment && <Button variant="outline" size="sm" type="button" onClick={() => setAttachment('')}>Remove {attachment}</Button>}
         <Choice label="Model" options={['Swift', 'Focus', 'Vista']} value={model} onChange={setModel}/>
-        <button className="fwi-primary" type="submit" disabled={!draft.trim()}>Send prompt</button>
+        <Button variant="default" size="sm" className="fwi-primary" type="submit" disabled={!draft.trim()}>Send prompt</Button>
       </Controls>
     </form>
-    <Controls label="Starter topics">{promptTopics.map(topic => <button type="button" key={topic.name} onClick={() => setDraft(topic.text)}>{topic.name}</button>)}</Controls>
-    {sent && <div className="fwd-card" aria-label="Sent prompt"><strong>{sent.model}</strong><p>{sent.draft}</p>{sent.attachment && <small>Attachment name: {sent.attachment}</small>}</div>}
+    <Controls label="Starter topics">{promptTopics.map(topic => <Button variant="outline" size="sm" type="button" key={topic.name} onClick={() => setDraft(topic.text)}>{topic.name}</Button>)}</Controls>
+    {sent && <Card size="sm" className="fwd-card" aria-label="Sent prompt"><strong>{sent.model}</strong><p>{sent.draft}</p>{sent.attachment && <small>Attachment name: {sent.attachment}</small>}</Card>}
   </Display>
 }
 
@@ -185,24 +188,24 @@ export function ImageComposer() {
   const ideas = page ? photoIdeas.slice(2, 4) : photoIdeas.slice(0, 2)
   return <Display title="Image message composer" className="fwd-composer">
     <form className="fwd-form fwd-card" onSubmit={event => { void submit(event) }}>
-      <label htmlFor={id}>Describe or edit an image</label><textarea id={id} value={draft} onChange={event => setDraft(event.currentTarget.value)} rows={2} />
+      <label htmlFor={id}>Describe or edit an image</label><Textarea id={id} value={draft} onChange={event => setDraft(event.currentTarget.value)} rows={2} />
       <Controls label="Image message tools">
         <label className="fwd-file">Upload a photo<input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={async event => {
           const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; if (!file) return
           setBusy(true); try { setAsset(await readImage(file)); setNotice('Photo attached locally.') } catch (error) { setNotice((error as Error).message) }
           finally { setBusy(false) }
         }} /></label>
-        {asset && <button type="button" disabled={busy} onClick={() => { setAsset(''); setNotice('Photo removed.') }}>Remove photo</button>}
-        <button type="submit" className="fwi-primary" disabled={busy || !draft.trim()}>Send image prompt</button>
+        {asset && <Button variant="outline" size="sm" type="button" disabled={busy} onClick={() => { setAsset(''); setNotice('Photo removed.') }}>Remove photo</Button>}
+        <Button variant="default" size="sm" type="submit" className="fwi-primary" disabled={busy || !draft.trim()}>Send image prompt</Button>
       </Controls>
     </form>
     <div className="fwi-controls fwi-spread"><strong>Explore ideas</strong><Controls label="Ideas pages">
-      <button type="button" disabled={page === 0} onClick={() => setPage(0)}>Previous ideas</button>
-      <button type="button" disabled={page === 1} onClick={() => setPage(1)}>Next ideas</button></Controls></div>
-    <div className="fwd-photo-ideas">{ideas.map(idea => <button type="button" key={idea} onClick={() => setDraft(idea + ' over a mountain lake')}>
-      <img src={lake} alt="" width="1536" height="1024" style={{ filter: (gradeFromInstruction(idea) ?? grades[0]).filter }} />{idea}</button>)}</div>
-    {picture && <div className="fwd-card"><img className="fwd-result-picture" src={picture} alt="Local image response" />
-      <button type="button" onClick={() => downloadPhoto(picture, 'fieldwork-image-message.png')}>Download response</button></div>}
+      <Button variant="outline" size="sm" type="button" disabled={page === 0} onClick={() => setPage(0)}>Previous ideas</Button>
+      <Button variant="outline" size="sm" type="button" disabled={page === 1} onClick={() => setPage(1)}>Next ideas</Button></Controls></div>
+    <div className="fwd-photo-ideas">{ideas.map(idea => <Button variant="outline" size="sm" type="button" key={idea} onClick={() => setDraft(idea + ' over a mountain lake')}>
+      <img src={lake} alt="" width="1536" height="1024" style={{ filter: (gradeFromInstruction(idea) ?? grades[0]).filter }} />{idea}</Button>)}</div>
+    {picture && <Card size="sm" className="fwd-card"><img className="fwd-result-picture" src={picture} alt="Local image response" />
+      <Button variant="outline" size="sm" type="button" onClick={() => downloadPhoto(picture, 'fieldwork-image-message.png')}>Download response</Button></Card>}
     <Status>{notice}</Status>
   </Display>
 }
