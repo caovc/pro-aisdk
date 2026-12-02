@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { pdf, saveFile, xml } from './files'
@@ -38,7 +41,7 @@ export function JsonEmail() {
   return <Artifact title="Email renderer">
     <section className="fwt-email-output" aria-label="Email output">
       <div className="fwt-actions">{['Preview', 'HTML', 'Text'].map(option =>
-        <button type="button" key={option} aria-pressed={view === option} onClick={() => setView(option)}>{option}</button>)}</div>
+        <Button variant="outline" size="sm" type="button" key={option} aria-pressed={view === option} onClick={() => setView(option)}>{option}</Button>)}</div>
       {view === 'Preview' ? <article className="fwt-email">
         {spec.includePhoto ? <img src={emailPhoto} alt={photoAlt} /> : null}
         <div className="fwt-email-body">
@@ -48,7 +51,7 @@ export function JsonEmail() {
         </div>
       </article>
         : <pre className="fwt-code">{view === 'HTML' ? html : text}</pre>}
-      <button type="button" onClick={() => saveFile(view === 'Text' ? 'invitation.txt' : 'invitation.html', view === 'Text' ? text : html, view === 'Text' ? 'text/plain' : 'text/html')}>Download {view === 'Text' ? 'text' : 'HTML'}</button>
+      <Button variant="outline" size="sm" type="button" onClick={() => saveFile(view === 'Text' ? 'invitation.txt' : 'invitation.html', view === 'Text' ? text : html, view === 'Text' ? 'text/plain' : 'text/html')}>Download {view === 'Text' ? 'text' : 'HTML'}</Button>
     </section>
     <details className="fwt-box fwt-email-output">
       <summary>Edit email JSON</summary>
@@ -56,9 +59,9 @@ export function JsonEmail() {
         event.preventDefault()
         try { setSpec(emailFrom(source)); setError('') } catch (error) { setError(error instanceof Error ? error.message : 'Check the JSON.') }
       }}>
-        <label>Email JSON<textarea rows={8} value={source} onChange={event => setSource(event.target.value)} /></label>
+        <label>Email JSON<Textarea rows={8} value={source} onChange={event => setSource(event.target.value)} /></label>
         {error ? <p role="alert">{error}</p> : null}
-        <button type="submit" className="fwt-primary">Render email</button>
+        <Button size="sm" type="submit" className="fwt-primary">Render email</Button>
       </form>
     </details>
   </Artifact>
@@ -116,9 +119,9 @@ export function SchemaForm({ mode }: { mode: Mode }) {
   }
   return <Artifact title={name}><div className="fwt-split">
     <form className="fwt-form" onSubmit={render}>
-      {mode !== 'kit' ? <div className="fwt-actions"><button type="button" onClick={() => { useSpec(secondSpec); setText(JSON.stringify(secondSpec, null, 2)) }}>Equipment request preset</button></div> : null}
-      <label>Form JSON<textarea rows={9} value={text} onChange={event => setText(event.target.value)} /></label>
-      {error ? <p role="alert">{error}</p> : null}<button type="submit" className="fwt-primary">Render form</button>
+      {mode !== 'kit' ? <div className="fwt-actions"><Button variant="outline" size="sm" type="button" onClick={() => { useSpec(secondSpec); setText(JSON.stringify(secondSpec, null, 2)) }}>Equipment request preset</Button></div> : null}
+      <label>Form JSON<Textarea rows={9} value={text} onChange={event => setText(event.target.value)} /></label>
+      {error ? <p role="alert">{error}</p> : null}<Button size="sm" type="submit" className="fwt-primary">Render form</Button>
     </form>
     <form className="fwt-box fwt-form" aria-label="Rendered form" onSubmit={submit}>
       <h4>{spec.title}</h4>{wizard && spec.fields.length > 1 ? <p>Step {page + 1} of 2</p> : null}
@@ -128,17 +131,17 @@ export function SchemaForm({ mode }: { mode: Mode }) {
         return <label key={field.label} className={field.type === 'checkbox' ? 'fwt-check' : undefined}>{field.type === 'checkbox'
           ? <><input type="checkbox" required={field.required} checked={value === true} onChange={event => setValue(event.target.checked)} />{field.label}</>
           : <>{field.label}{field.type === 'textarea'
-            ? <textarea rows={3} value={String(value ?? '')} required={field.required} onChange={event => setValue(event.target.value)} />
-            : <input type={field.type} value={String(value ?? '')} required={field.required} onChange={event => setValue(event.target.value)} />}</>}</label>
+            ? <Textarea rows={3} value={String(value ?? '')} required={field.required} onChange={event => setValue(event.target.value)} />
+            : <Input type={field.type} value={String(value ?? '')} required={field.required} onChange={event => setValue(event.target.value)} />}</>}</label>
       })}
-      <div className="fwt-actions">{wizard && page > 0 ? <button type="button" onClick={() => setPage(0)}>Back</button> : null}
-        <button type="submit" className="fwt-primary">{wizard && page === 0 && spec.fields.length > 1 ? 'Continue setup' : 'Save response'}</button>
+      <div className="fwt-actions">{wizard && page > 0 ? <Button variant="outline" size="sm" type="button" onClick={() => setPage(0)}>Back</Button> : null}
+        <Button size="sm" type="submit" className="fwt-primary">{wizard && page === 0 && spec.fields.length > 1 ? 'Continue setup' : 'Save response'}</Button>
       </div>
     </form>
   </div>
     {result ? <section className="fwt-box" aria-label="Saved form data">
       <pre className="fwt-code">{JSON.stringify(result, null, 2)}</pre>
-      <button type="button" onClick={() => saveFile('form-response.json', JSON.stringify(result, null, 2), 'application/json')}>Download response JSON</button>
+      <Button variant="outline" size="sm" type="button" onClick={() => saveFile('form-response.json', JSON.stringify(result, null, 2), 'application/json')}>Download response JSON</Button>
     </section> : null}
   </Artifact>
 }
@@ -159,11 +162,11 @@ export function JsonPdf() {
     } catch { setError('Use a title and sections with a heading and text.') }
   }
   return <Artifact title="PDF layout renderer"><div className="fwt-split">
-    <form className="fwt-form" onSubmit={render}><label>PDF JSON<textarea rows={8} value={text} onChange={event => setText(event.target.value)} /></label>
-      {error ? <p role="alert">{error}</p> : null}<button type="submit" className="fwt-primary">Render PDF layout</button>
+    <form className="fwt-form" onSubmit={render}><label>PDF JSON<Textarea rows={8} value={text} onChange={event => setText(event.target.value)} /></label>
+      {error ? <p role="alert">{error}</p> : null}<Button size="sm" type="submit" className="fwt-primary">Render PDF layout</Button>
     </form><article className="fwt-paper" aria-label="PDF page preview"><h4>{document.title}</h4>
       {document.sections.map((section, index) => <section key={index}><strong>{section.heading}</strong><p className="fwt-prose">{section.text}</p></section>)}
-      <button type="button" onClick={() => saveFile('checklist.pdf', pdf(document.title, document.sections.map(section => section.heading + '\n' + section.text).join('\n\n')))}>Download PDF</button>
+      <Button variant="outline" size="sm" type="button" onClick={() => saveFile('checklist.pdf', pdf(document.title, document.sections.map(section => section.heading + '\n' + section.text).join('\n\n')))}>Download PDF</Button>
     </article>
   </div></Artifact>
 }

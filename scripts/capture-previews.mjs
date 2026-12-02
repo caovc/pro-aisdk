@@ -25,7 +25,9 @@ if (requested.size) {
 }
 
 async function setDemoState(id, view) {
-  if (['free-basics-transcribe-openai', 'free-basics-transcribe-elevenlabs'].includes(id)) {
+  if (id === 'agent-mermaid-artifact') {
+    await view.getByRole('img', { name: 'Mermaid flowchart' }).evaluate(image => image.decode())
+  } else if (['free-basics-transcribe-openai', 'free-basics-transcribe-elevenlabs'].includes(id)) {
     await view.locator('.fwa-seek input:enabled').waitFor()
   } else if (['ai-agents-routing', 'ai-chat-agent-multi-step-tool-pattern', 'ai-chat-agent-evaluator-optimizer-pattern', 'sub-agent-orchestrator'].includes(id)) {
     await view.locator('.au-pattern-output').waitFor()

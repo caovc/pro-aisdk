@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { saveFile } from './files'
@@ -92,28 +95,28 @@ export function AreaEditor({ areas, active, select, vertex, selectVertex, update
     <div className="fwt-actions">
       {area ? <label>Access area<select value={active} onChange={e => { select(Number(e.target.value)); selectVertex(0) }}>
         {areas.map((item, i) => <option key={i} value={i}>{item.name || 'Untitled area'}</option>)}</select></label> : null}
-      <button type="button" disabled={areas.length >= 16} onClick={() => { update([...areas, { name: 'New access area', vertices: [[38, 35], [62, 35], [50, 60]] }]); select(areas.length); selectVertex(0) }}>Add area</button>
-      <button type="button" disabled={!area} onClick={() => { update(areas.filter((_, i) => i !== active)); select(Math.max(0, active - 1)); selectVertex(0) }}>Remove area</button>
+      <Button variant="outline" size="sm" type="button" disabled={areas.length >= 16} onClick={() => { update([...areas, { name: 'New access area', vertices: [[38, 35], [62, 35], [50, 60]] }]); select(areas.length); selectVertex(0) }}>Add area</Button>
+      <Button variant="outline" size="sm" type="button" disabled={!area} onClick={() => { update(areas.filter((_, i) => i !== active)); select(Math.max(0, active - 1)); selectVertex(0) }}>Remove area</Button>
     </div>
     {area && selected ? <>
-      <label>Area name<input value={area.name} maxLength={60} onChange={e => replace({ ...area, name: e.target.value })} /></label>
+      <label>Area name<Input value={area.name} maxLength={60} onChange={e => replace({ ...area, name: e.target.value })} /></label>
       <p>Drag a handle on the map or adjust its coordinates below.</p>
       <div className="fwt-area-coordinates">
         <label>Vertex<select value={vertex} onChange={e => selectVertex(Number(e.target.value))}>{area.vertices.map((_, i) => <option key={i} value={i}>{i + 1}</option>)}</select></label>
-        {['X coordinate', 'Y coordinate'].map((label, axis) => <label key={label}>{label}<input type="number" min={0} max={100} step="any" value={selected[axis]} onChange={e => changeCoordinate(axis, e.target.valueAsNumber)} /></label>)}
+        {['X coordinate', 'Y coordinate'].map((label, axis) => <label key={label}>{label}<Input type="number" min={0} max={100} step="any" value={selected[axis]} onChange={e => changeCoordinate(axis, e.target.valueAsNumber)} /></label>)}
       </div>
-      <div className="fwt-actions"><button type="button" disabled={area.vertices.length >= 48} onClick={insert}>Insert vertex</button>
-        <button type="button" disabled={area.vertices.length <= 3} onClick={() => { replace({ ...area, vertices: area.vertices.filter((_, i) => i !== vertex) }); selectVertex(Math.max(0, vertex - 1)) }}>Remove vertex</button></div>
+      <div className="fwt-actions"><Button variant="outline" size="sm" type="button" disabled={area.vertices.length >= 48} onClick={insert}>Insert vertex</Button>
+        <Button variant="outline" size="sm" type="button" disabled={area.vertices.length <= 3} onClick={() => { replace({ ...area, vertices: area.vertices.filter((_, i) => i !== vertex) }); selectVertex(Math.max(0, vertex - 1)) }}>Remove vertex</Button></div>
     </> : null}
     {error ? <p role="alert">{error}</p> : null}
     <details><summary>Area JSON</summary>
       <form className="fwt-form" onSubmit={importAreas}>
-        <label>Import access areas<textarea rows={4} value={source} maxLength={96000} spellCheck={false} onChange={e => setSource(e.target.value)} /></label>
-        <div className="fwt-actions"><button type="submit">Load areas</button>
-          <button type="button" disabled={!!error} onClick={() => saveFile('courtyard-areas.json', JSON.stringify(areas, null, 2), 'application/json')}>Download areas</button></div>
+        <label>Import access areas<Textarea rows={4} value={source} maxLength={96000} spellCheck={false} onChange={e => setSource(e.target.value)} /></label>
+        <div className="fwt-actions"><Button variant="outline" size="sm" type="submit">Load areas</Button>
+          <Button variant="outline" size="sm" type="button" disabled={!!error} onClick={() => saveFile('courtyard-areas.json', JSON.stringify(areas, null, 2), 'application/json')}>Download areas</Button></div>
         {importError ? <p role="alert">{importError}</p> : null}
       </form>
     </details>
-    <div className="fwt-actions"><button className="fwt-primary" type="button" disabled={!!error} onClick={save}>Save areas</button><button type="button" onClick={cancel}>Cancel edits</button></div>
+    <div className="fwt-actions"><Button className="fwt-primary" size="sm" type="button" disabled={!!error} onClick={save}>Save areas</Button><Button variant="outline" size="sm" type="button" onClick={cancel}>Cancel edits</Button></div>
   </div>
 }

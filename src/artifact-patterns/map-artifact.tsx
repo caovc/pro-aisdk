@@ -1,4 +1,7 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useId, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react'
+import { GeographicMap } from './geographic-map'
 import { saveFile } from './files'
 import { AreaEditor, persistAreas, readAreas, type Area, type Vertex } from './map-areas'
 import { Artifact } from './surface'
@@ -66,7 +69,7 @@ export function MapArtifact() {
   const [vertex, setVertex] = useState(0)
   const vertexDrag = useRef<{ pointer: number; vertex: number } | null>(null)
   const map = useRef<HTMLDivElement>(null)
-  const [tab, setTab] = useState<'Map' | 'Source'>('Map')
+  const [tab, setTab] = useState<'Map' | 'Geographic' | 'Source'>('Map')
   const [error, setError] = useState('')
   const [view, setView] = useState(fullView)
   const [layers, setLayers] = useState({ 'Site plan': true, 'Access areas': true, 'Walking route': true })
@@ -120,15 +123,15 @@ export function MapArtifact() {
     event.preventDefault()
   }
 
-  return <Artifact title="Courtyard route map">
+  return <Artifact title="Courtyard route map" workspace>
     <div className="fwt-actions">
-      {(['Map', 'Source'] as const).map(mode => <button key={mode} type="button" aria-pressed={mode === tab} onClick={() => setTab(mode)}>{mode}</button>)}
-      <button className="fwt-export" type="button" onClick={() => saveFile('courtyard-map.json', JSON.stringify(points, null, 2), 'application/json')}>Export coordinates</button>
+      {(['Map', 'Geographic', 'Source'] as const).map(mode => <Button variant="outline" size="sm" key={mode} type="button" aria-pressed={mode === tab} onClick={() => setTab(mode)}>{mode}</Button>)}
+      <Button variant="outline" size="sm" className="fwt-export" type="button" onClick={() => saveFile('courtyard-map.json', JSON.stringify(points, null, 2), 'application/json')}>Export coordinates</Button>
     </div>
-    {tab === 'Source' ? <form className="fwt-form" onSubmit={apply}>
-      <label>Map points JSON<textarea rows={9} value={source} onChange={event => setSource(event.target.value)} spellCheck={false} /></label>
+    {tab === 'Geographic' ? <GeographicMap /> : tab === 'Source' ? <form className="fwt-form" onSubmit={apply}>
+      <label>Map points JSON<Textarea rows={9} value={source} onChange={event => setSource(event.target.value)} spellCheck={false} /></label>
       {error ? <p role="alert">{error}</p> : null}
-      <button type="submit" className="fwt-primary">Apply points</button>
+      <Button variant="outline" size="sm" type="submit" className="fwt-primary">Apply points</Button>
     </form> : <>
       <div className="fwt-map-shell">
         <div ref={map} className="fwt-map" data-pannable={view.zoomIndex > 0} tabIndex={0} role="region" aria-label="Courtyard map" aria-describedby={helpId}
@@ -151,26 +154,26 @@ export function MapArtifact() {
           {draft?.[activeArea]?.vertices.map(([x, y], i) => {
             const px = (x - left) * zoom, py = (y - top) * zoom
             if (px < 0 || px > 100 || py < 0 || py > 100) return null
-            return <button key={i} type="button" className="fwt-map-vertex" aria-label={`Edit vertex ${i + 1}`} aria-pressed={i === vertex}
+            return <Button variant="outline" size="icon-xs" key={i} type="button" className="fwt-map-vertex" aria-label={`Edit vertex ${i + 1}`} aria-pressed={i === vertex}
               style={{ left: `clamp(10px, ${px}%, calc(100% - 10px))`, top: `clamp(10px, ${py}%, calc(100% - 10px))` }}
               onClick={() => setVertex(i)} onPointerDown={event => {
                 if (!event.isPrimary || event.button !== 0) return
                 setVertex(i); vertexDrag.current = { pointer: event.pointerId, vertex: i }; event.currentTarget.setPointerCapture(event.pointerId)
-              }} onPointerMove={moveVertex} onLostPointerCapture={() => { vertexDrag.current = null }}>{i + 1}</button>
+              }} onPointerMove={moveVertex} onLostPointerCapture={() => { vertexDrag.current = null }}>{i + 1}</Button>
           })}
           {points.map((point, index) => {
             const x = (point.x - left) * zoom
             const y = (point.y - top) * zoom
             if (x < 0 || x > 100 || y < 0 || y > 100) return null
-            return <button key={index} type="button" className="fwt-map-marker" style={{ left: `clamp(18px, ${x}%, calc(100% - 18px))`, top: `clamp(18px, ${y}%, calc(100% - 18px))` }}
-              aria-label={point.name} aria-pressed={selected === index} onClick={() => setSelected(index)}>{index + 1}</button>
+            return <Button variant="outline" size="sm" key={index} type="button" className="fwt-map-marker" style={{ left: `clamp(18px, ${x}%, calc(100% - 18px))`, top: `clamp(18px, ${y}%, calc(100% - 18px))` }}
+              aria-label={point.name} aria-pressed={selected === index} onClick={() => setSelected(index)}>{index + 1}</Button>
           })}
         </div>
         <span className="fwt-map-north" aria-hidden="true">↑ N</span>
         <div className="fwt-map-control" role="group" aria-label="Map zoom">
-          <button type="button" aria-label="Zoom in" disabled={view.zoomIndex === zoomSteps.length - 1} onClick={() => changeZoom(1)}>+</button>
-          <button type="button" aria-label="Zoom out" disabled={view.zoomIndex === 0} onClick={() => changeZoom(-1)}>−</button>
-          <button type="button" onClick={() => setView(fullView)}>Reset view</button>
+          <Button variant="outline" size="sm" type="button" aria-label="Zoom in" disabled={view.zoomIndex === zoomSteps.length - 1} onClick={() => changeZoom(1)}>+</Button>
+          <Button variant="outline" size="sm" type="button" aria-label="Zoom out" disabled={view.zoomIndex === 0} onClick={() => changeZoom(-1)}>−</Button>
+          <Button variant="outline" size="sm" type="button" onClick={() => setView(fullView)}>Reset view</Button>
         </div>
         <small className="fwt-map-scale">{zoom * 100}% · Site plan</small>
       </div>
@@ -183,13 +186,13 @@ export function MapArtifact() {
       </fieldset>
       {draft ? <AreaEditor areas={draft} active={activeArea} select={setActiveArea} vertex={vertex} selectVertex={setVertex} update={setDraft}
         save={() => { setAreas(draft); persistAreas(draft); setDraft(null) }} cancel={() => setDraft(null)} />
-        : <button type="button" onClick={() => { setDraft(areas); setActiveArea(0); setVertex(0); setLayers({ ...layers, 'Access areas': true }) }}>Edit access areas</button>}
+        : <Button variant="outline" size="sm" type="button" onClick={() => { setDraft(areas); setActiveArea(0); setVertex(0); setLayers({ ...layers, 'Access areas': true }) }}>Edit access areas</Button>}
       <div className="fwt-box fwt-map-stops">
         <div className="fwt-actions" role="group" aria-label="Route stops">
-          {points.map((point, index) => <button key={index} type="button" aria-label={`Center on ${point.name}`} aria-pressed={index === selected} onClick={() => {
+          {points.map((point, index) => <Button variant="outline" size="sm" key={index} type="button" aria-label={`Center on ${point.name}`} aria-pressed={index === selected} onClick={() => {
             setSelected(index)
             setView(current => constrain({ ...current, x: point.x, y: point.y }))
-          }}>{index + 1}. {point.name}</button>)}
+          }}>{index + 1}. {point.name}</Button>)}
         </div>
         <p role="status"><strong>{target.name}</strong> · {target.note}</p>
       </div>

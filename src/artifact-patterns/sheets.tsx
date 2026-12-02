@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { parseTable, serializeTable } from '../artifacts/data'
@@ -17,7 +20,7 @@ function Grid({ rows, edit }: { rows: Table; edit?: (row: number, cell: number, 
   return <div className="fwt-grid-scroll" tabIndex={0} aria-label="Artifact table">
     <table className="fwt-grid"><thead><tr><th scope="col">Row</th>{rows[0].map((name, column) => <th scope="col" key={column}>{name}</th>)}</tr></thead>
       <tbody>{rows.slice(1).map((row, index) => <tr key={index}><th scope="row">{index + 1}</th>{row.map((cell, column) => <td key={column}>
-        {edit ? <input aria-label={`${rows[0][column]} row ${index + 1}`} value={cell} maxLength={100} onChange={event => edit(index + 1, column, event.target.value)} /> : cell}
+        {edit ? <Input aria-label={`${rows[0][column]} row ${index + 1}`} value={cell} maxLength={100} onChange={event => edit(index + 1, column, event.target.value)} /> : cell}
       </td>)}</tr>)}</tbody></table>
   </div>
 }
@@ -36,10 +39,10 @@ export function CsvArtifact() {
     catch (error) { setError(error instanceof Error ? error.message : 'Check the CSV.') }
   }
   return <Artifact title="CSV editing desk">
-    <div className="fwt-split"><form onSubmit={parse} className="fwt-form"><label>Source CSV<textarea rows={6} value={text} onChange={event => setText(event.target.value)} /></label>
-      {error ? <p role="alert">{error}</p> : null}<button className="fwt-primary" type="submit">Load CSV</button>
+    <div className="fwt-split"><form onSubmit={parse} className="fwt-form"><label>Source CSV<Textarea rows={6} value={text} onChange={event => setText(event.target.value)} /></label>
+      {error ? <p role="alert">{error}</p> : null}<Button variant="outline" size="sm" className="fwt-primary" type="submit">Load CSV</Button>
     </form><Grid rows={data} edit={(row, col, value) => setData(current => replaceCell(current, row, col, value))} /></div>
-    <button type="button" onClick={() => saveFile('table.csv', serializeTable(data, 'csv'), 'text/csv')}>Download edited CSV</button>
+    <Button variant="outline" size="sm" type="button" onClick={() => saveFile('table.csv', serializeTable(data, 'csv'), 'text/csv')}>Download edited CSV</Button>
   </Artifact>
 }
 
@@ -50,8 +53,8 @@ export function SheetArtifact() {
     <Grid rows={rows} edit={(row, col, value) => setRows(current => replaceCell(current, row, col, value))} />
     <p role="status">Total quantity · {quantity}</p>
     <div className="fwt-actions">
-      <button type="button" onClick={() => setRows(items => [...items, ['', '', '0']])}>Add row</button>
-      <button type="button" onClick={() => saveFile('supply-workbook.xlsx', spreadsheet('Supplies', rows))}>Download XLSX</button>
+      <Button variant="outline" size="sm" type="button" onClick={() => setRows(items => [...items, ['', '', '0']])}>Add row</Button>
+      <Button variant="outline" size="sm" type="button" onClick={() => saveFile('supply-workbook.xlsx', spreadsheet('Supplies', rows))}>Download XLSX</Button>
     </div>
   </Artifact>
 }
@@ -68,13 +71,13 @@ export function ExcelArtifact() {
   }
   return <Artifact title="Excel builder"><div className="fwt-split">
     <form className="fwt-form" onSubmit={generate}>
-      <label>Workbook name<input value={title} maxLength={60} onChange={event => setTitle(event.target.value)} /></label>
-      <label>Rows as CSV<textarea rows={5} value={text} onChange={event => setText(event.target.value)} /></label>
-      {error ? <p role="alert">{error}</p> : null}<button className="fwt-primary" disabled={!title.trim()} type="submit">Build workbook</button>
+      <label>Workbook name<Input value={title} maxLength={60} onChange={event => setTitle(event.target.value)} /></label>
+      <label>Rows as CSV<Textarea rows={5} value={text} onChange={event => setText(event.target.value)} /></label>
+      {error ? <p role="alert">{error}</p> : null}<Button variant="outline" size="sm" className="fwt-primary" disabled={!title.trim()} type="submit">Build workbook</Button>
     </form>
     <section className="fwt-box" aria-label="Excel preview">{workbook ? <>
       <h4>{workbook.title}</h4><Grid rows={workbook.rows} />
-      <button type="button" onClick={() => saveFile('workbook.xlsx', spreadsheet(workbook.title, workbook.rows))}>Download workbook</button>
+      <Button variant="outline" size="sm" type="button" onClick={() => saveFile('workbook.xlsx', spreadsheet(workbook.title, workbook.rows))}>Download workbook</Button>
     </> : <p>Build a workbook to see its cells here.</p>}</section>
   </div></Artifact>
 }
@@ -108,8 +111,8 @@ export function SpreadsheetAgent() {
   }
   return <Artifact title="Spreadsheet work session">
     <Grid rows={visible} edit={(row, col, value) => setRows(current => replaceCell(current, indices[row], col, value))} />
-    <form className="fwt-form" onSubmit={run}><label>Spreadsheet command<input value={query} onChange={event => setQuery(event.target.value)} /></label>
-      <div className="fwt-actions"><button type="submit" className="fwt-primary">Apply command</button><button type="button" onClick={() => saveFile('visible-rows.csv', serializeTable(visible, 'csv'), 'text/csv')}>Export visible rows</button></div>
+    <form className="fwt-form" onSubmit={run}><label>Spreadsheet command<Input value={query} onChange={event => setQuery(event.target.value)} /></label>
+      <div className="fwt-actions"><Button size="sm" type="submit" className="fwt-primary">Apply command</Button><Button variant="outline" size="sm" type="button" onClick={() => saveFile('visible-rows.csv', serializeTable(visible, 'csv'), 'text/csv')}>Export visible rows</Button></div>
     </form><p role="status">{result}</p>
   </Artifact>
 }
@@ -125,12 +128,12 @@ export function JsonTable() {
   }
   return <Artifact title="JSON table renderer">
     <div className="fwt-actions" aria-label="Table presets">{Object.entries(presets).map(([label, rows]) =>
-      <button type="button" key={label} onClick={() => { setText(serializeTable(rows, 'json')); setData(rows); setError('') }}>{label}</button>)}</div>
+      <Button variant="outline" size="sm" type="button" key={label} onClick={() => { setText(serializeTable(rows, 'json')); setData(rows); setError('') }}>{label}</Button>)}</div>
     <form className="fwt-split" onSubmit={build}>
-      <label className="fwt-form">Table JSON<textarea rows={6} value={text} onChange={event => setText(event.target.value)} /></label>
+      <label className="fwt-form">Table JSON<Textarea rows={6} value={text} onChange={event => setText(event.target.value)} /></label>
       <Grid rows={data} />
       {error ? <p role="alert">{error}</p> : null}
-      <div className="fwt-actions"><button type="submit" className="fwt-primary">Render table</button><button type="button" onClick={() => saveFile('rendered-table.json', serializeTable(data, 'json'), 'application/json')}>Export JSON</button></div>
+      <div className="fwt-actions"><Button size="sm" type="submit" className="fwt-primary">Render table</Button><Button variant="outline" size="sm" type="button" onClick={() => saveFile('rendered-table.json', serializeTable(data, 'json'), 'application/json')}>Export JSON</Button></div>
     </form>
   </Artifact>
 }

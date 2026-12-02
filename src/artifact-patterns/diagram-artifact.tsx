@@ -1,3 +1,5 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useEffect, useRef, useState } from 'react'
 import mermaidUrl from 'mermaid/dist/mermaid.min.js?url'
 import notices from './mermaid-notices.txt?url'
@@ -83,17 +85,17 @@ export function DiagramArtifact() {
     return () => URL.revokeObjectURL(url)
   }, [rendered])
 
-  return <Artifact title="Flow diagram">
+  return <Artifact title="Flow diagram" workspace>
     <iframe ref={frame} className="fwt-diagram-engine" title="Diagram rendering engine" tabIndex={-1} aria-hidden="true" sandbox="allow-scripts" srcDoc={frameDocument} />
     <div className="fwt-actions">
-      {['Diagram', 'Source'].map(option => <button type="button" key={option} aria-pressed={option === tab} onClick={() => setTab(option)}>{option}</button>)}
-      <button className="fwt-export" type="button" disabled={!rendered} onClick={() => saveFile('workflow.mmd', source)}>Download Mermaid source</button>
-      {tab === 'Diagram' ? <button type="button" disabled={!rendered} onClick={() => rendered && saveFile('workflow.svg', rendered.svg, 'image/svg+xml')}>Download SVG</button> : null}
+      {['Diagram', 'Source'].map(option => <Button variant="outline" size="sm" type="button" key={option} aria-pressed={option === tab} onClick={() => setTab(option)}>{option}</Button>)}
+      <Button variant="outline" size="sm" className="fwt-export" type="button" disabled={!rendered} onClick={() => saveFile('workflow.mmd', source)}>Download Mermaid source</Button>
+      {tab === 'Diagram' ? <Button variant="outline" size="sm" type="button" disabled={!rendered} onClick={() => rendered && saveFile('workflow.svg', rendered.svg, 'image/svg+xml')}>Download SVG</Button> : null}
     </div>
     {tab === 'Source' ? <>
-      <label>Mermaid source<textarea rows={11} maxLength={16000} spellCheck={false} value={source} onChange={event => setSource(event.target.value)} /></label>
+      <label>Mermaid source<Textarea rows={11} maxLength={16000} spellCheck={false} value={source} onChange={event => setSource(event.target.value)} /></label>
       <div className="fwt-actions" role="group" aria-label="Diagram examples">{Object.entries(examples).map(([name, example]) =>
-        <button type="button" key={name} onClick={() => { setSource(example); setDirection('source') }}>{name}</button>)}</div>
+        <Button variant="outline" size="sm" type="button" key={name} onClick={() => { setSource(example); setDirection('source') }}>{name}</Button>)}</div>
       <small><a href={notices} download="Mermaid-notices.txt">Mermaid license and notices</a></small>
     </> : <>
       <div className="fwt-actions fwt-diagram-options">
@@ -101,7 +103,7 @@ export function DiagramArtifact() {
           <option value="source">From source</option><option value="vertical">Top to bottom</option><option value="horizontal">Left to right</option>
         </select></label>
         <label>Zoom<select value={zoom} onChange={event => setZoom(event.target.value)}>
-          <option value="Fit">Fit width</option>
+          <option value="Fit">Fit diagram</option>
           {['100%', '125%', '150%'].map(size => <option key={size}>{size}</option>)}
         </select></label>
         {rendered ? <small>{rendered.flow ? `${rendered.nodes} nodes · ${rendered.edges} connections` : rendered.diagramType}</small> : null}
@@ -109,7 +111,7 @@ export function DiagramArtifact() {
       <div className="fwt-diagram-scroll" role="region" aria-label="Diagram canvas" tabIndex={0}>
         {rendered && image ? <img className="fwt-diagram-image" src={image} alt={rendered.flow ? 'Mermaid flowchart' : 'Mermaid ' + rendered.diagramType + ' diagram'}
           width={Math.ceil(rendered.width)} height={Math.ceil(rendered.height)}
-          style={{ width: zoom === 'Fit' ? `min(100%, ${rendered.width}px)` : rendered.width * parseInt(zoom, 10) / 100 }} /> : null}
+          style={{ width: zoom === 'Fit' ? `min(100%, ${rendered.width}px, calc(min(66vh, 35rem) * ${rendered.width / rendered.height}))` : rendered.width * parseInt(zoom, 10) / 100 }} /> : null}
         {!rendered && !error ? <p role="status">Rendering diagram…</p> : null}
       </div>
     </>}

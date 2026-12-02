@@ -1,3 +1,5 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, PointerEvent } from 'react'
 import { saveFile } from './files'
@@ -42,9 +44,9 @@ export function DrawingArtifact() {
   return <Artifact title="Workshop whiteboard">
     <div className="fwt-actions">
       <label>Ink color<input type="color" value={color} onChange={event => setColor(event.target.value)} /></label>
-      <button type="button" disabled={!strokes.length} onClick={() => setStrokes(items => items.slice(0, -1))}>Undo stroke</button>
-      <button type="button" disabled={!strokes.length} onClick={() => setStrokes([])}>Clear drawings</button>
-      <button type="button" onClick={() => canvas.current?.toBlob(blob => { if (blob) saveFile('whiteboard.png', blob) })}>Download PNG</button>
+      <Button variant="outline" size="sm" type="button" disabled={!strokes.length} onClick={() => setStrokes(items => items.slice(0, -1))}>Undo stroke</Button>
+      <Button variant="outline" size="sm" type="button" disabled={!strokes.length} onClick={() => setStrokes([])}>Clear drawings</Button>
+      <Button variant="outline" size="sm" type="button" onClick={() => canvas.current?.toBlob(blob => { if (blob) saveFile('whiteboard.png', blob) })}>Download PNG</Button>
     </div>
     <canvas ref={canvas} className="fwt-drawing" width={680} height={340} aria-label="Drawing area"
       onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); active.current = { color, points: [point(event)] }; repaint(event.currentTarget, [...strokes, active.current]) }}
@@ -71,8 +73,8 @@ export function SceneArtifact() {
     } catch { setError('Choose Sphere or Cube, a six-digit color and an angle from 0 to 360.') }
   }
   return <Artifact title="Scene inspector"><div className="fwt-split">
-    <form className="fwt-form" onSubmit={apply}><label>Scene JSON<textarea rows={6} value={source} onChange={event => setSource(event.target.value)} /></label>
-      {error ? <p role="alert">{error}</p> : null}<button className="fwt-primary" type="submit">Render scene</button></form>
+    <form className="fwt-form" onSubmit={apply}><label>Scene JSON<Textarea rows={6} value={source} onChange={event => setSource(event.target.value)} /></label>
+      {error ? <p role="alert">{error}</p> : null}<Button variant="outline" size="sm" className="fwt-primary" type="submit">Render scene</Button></form>
     <div className="fwt-scene" role="img" aria-label={`${scene.shape} rotated ${scene.angle} degrees`}>
       <div className="fwt-shape" data-shape={scene.shape} style={{ '--shape': scene.color, '--angle': `${scene.angle}deg` } as React.CSSProperties}>
         {scene.shape === 'Cube' ? ['front', 'back', 'left', 'right', 'top', 'bottom'].map(face => <i key={face} data-face={face} />) : null}
@@ -82,7 +84,7 @@ export function SceneArtifact() {
     <label>Inspect angle<input type="range" min={0} max={360} value={scene.angle} onChange={event => {
       const next = { ...scene, angle: event.target.valueAsNumber }; setScene(next); setSource(JSON.stringify(next, null, 2))
     }} /></label>
-    <button type="button" onClick={() => saveFile('scene.json', JSON.stringify(scene, null, 2), 'application/json')}>Export scene JSON</button>
+    <Button variant="outline" size="sm" type="button" onClick={() => saveFile('scene.json', JSON.stringify(scene, null, 2), 'application/json')}>Export scene JSON</Button>
   </Artifact>
 }
 
@@ -182,15 +184,15 @@ export function RasterArtifact({ motion = false }: { motion?: boolean }) {
 
   return <Artifact title={motion ? 'Motion title renderer' : 'Image card renderer'}>
     <form className="fwt-split" onSubmit={render}>
-      <label>Card JSON<textarea rows={7} value={source} onChange={event => setSource(event.target.value)} /></label>
+      <label>Card JSON<Textarea rows={7} value={source} onChange={event => setSource(event.target.value)} /></label>
       <canvas ref={canvas} className="fwt-raster" width={640} height={360} aria-label={spec.title} />
       {error ? <p role="alert">{error}</p> : null}
-      <button type="submit" className="fwt-primary">Render card</button>
+      <Button size="sm" type="submit" className="fwt-primary">Render card</Button>
     </form>
     {motion ? <>
       <label>Playback time<input type="range" min={0} max={3} step={.05} value={now} onChange={event => { setPlaying(false); setNow(event.target.valueAsNumber) }} /></label>
-      <div className="fwt-actions"><button type="button" onClick={() => { if (!playing && now >= 3) setNow(0); setPlaying(value => !value) }}>{playing ? 'Pause' : 'Play'}</button>
-        <button type="button" disabled={recording} onClick={exportMotion}>Export WebM</button><p role="status">{message}</p></div>
-    </> : <button type="button" onClick={() => canvas.current?.toBlob(blob => { if (blob) saveFile('event-card.png', blob) })}>Download PNG</button>}
+      <div className="fwt-actions"><Button variant="outline" size="sm" type="button" onClick={() => { if (!playing && now >= 3) setNow(0); setPlaying(value => !value) }}>{playing ? 'Pause' : 'Play'}</Button>
+        <Button variant="outline" size="sm" type="button" disabled={recording} onClick={exportMotion}>Export WebM</Button><p role="status">{message}</p></div>
+    </> : <Button variant="outline" size="sm" type="button" onClick={() => canvas.current?.toBlob(blob => { if (blob) saveFile('event-card.png', blob) })}>Download PNG</Button>}
   </Artifact>
 }
