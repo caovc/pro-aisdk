@@ -113,7 +113,7 @@ export async function runCustomerHandoff(customer: Customer, request: string, pr
       const account = customers[options.customer]
       const expedited = options.customer === 'archive' && options.priority === 'urgent'
       return {...call, activeTools: expedited ? ['lookupReview','pageCoordinator'] : ['lookupReview'],
-        prepareStep: ({stepNumber}) => ({toolChoice:stepNumber === 0 ? {type:'tool',toolName:expedited?'pageCoordinator':'lookupReview'} : 'none'}),
+        prepareStep: ({stepNumber}: {stepNumber:number}) => ({toolChoice:stepNumber === 0 ? {type:'tool',toolName:expedited?'pageCoordinator':'lookupReview'} : 'none'}),
         instructions:[account.name,account.route,account.window].join(' · ')+'\n'
         +(expedited ? 'Urgent: page the duty coordinator.' : options.priority === 'urgent' ? 'Urgent: ask the studio desk for its earliest review.' : 'Routine: add this request to the review queue.')}
     },

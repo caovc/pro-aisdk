@@ -27,3 +27,9 @@
 .agent-presets{display:flex;gap:5px;flex-wrap:wrap}
 .agent-presets button,.agent-control>button{padding:.34rem .64rem;color:inherit;font:inherit;font-size:.82rem;border-radius:7px;border:1px solid var(--line,#d9dae0);background:var(--surface,#fff);cursor:pointer}
 .agent-presets button:hover,.agent-control>button:hover{border-color:var(--ink)}
+.agent-runbar { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem; }
+.agent-control .agent-runbar label { flex: 1 1 11rem; }
+.agent-runbar[data-manual="true"] { display: grid; grid-template-columns: minmax(0,1fr); align-items: stretch; }
+.agent-runbar[data-manual="true"] > button { width: 100%; background: #244dd8; border-color: #244dd8; color: #fff; }
+.agent-presets button[aria-pressed="true"] { color: #fff; background: #244dd8; border-color: #244dd8; }
+.agent-inspector pre { padding: .45rem 0; font-size: .75rem; white-space: pre-wrap; }
