@@ -4,6 +4,8 @@
 
 [在线演示](https://caovc.github.io/pro-aisdk/) · [在线进度与缺口](https://caovc.github.io/pro-aisdk/#project-notes) · [最近 16 项的视觉复核与后续工作](docs/visual/maps-graphs-workspaces.md) · [最早 51 个 Blocks 的复核计划与实拍对照](docs/EARLY-BLOCKS.md) · [已有入口的视觉差距与证据](docs/VISUAL-REVIEW.md) · [目录改版与实拍截图](docs/qa/README.md)
 
+所有已有及新增的组件、Block、模板统一以 ReUI 组合实现，早期发布的 51 个 Block 也逐项重做。后续开发请先阅读[仓库架构要求](AGENTS.md)与[全量 ReUI 迁移台账](docs/REUI-MIGRATION.md)。
+
 ## 本地运行
 
 使用 Node.js 24 和 npm。

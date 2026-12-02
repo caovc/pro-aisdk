@@ -1,5 +1,7 @@
 # 早期 51 个 Blocks 的逐项复核
 
+已有条目也按 ReUI 重做并单独复验。逐路由追踪见[全量 ReUI 迁移台账](REUI-MIGRATION.md)。
+
 历史范围锁定为 [3179609](https://github.com/caovc/pro-aisdk/commit/3179609) 的 Blocks 注册表。直接展开该版本的 `src/library.ts` 与六个模块，得到 **13 个首发入口、8 个随后加入的决策演示、30 个 MIT 注册包入口**。后来的同名公开组件、模板及新增工作流没有计入这 51 项。[历史目录注册表](https://github.com/caovc/pro-aisdk/blob/3179609/src/library.ts)
 
 首个可浏览目录出现在 [e61ff34](https://github.com/caovc/pro-aisdk/commit/e61ff34)，当时的 13 个入口由 SDK、Gateway、工作流和产物组成。下表的“首见提交”指该实现或注册项首次入库。随后 [684cec2](https://github.com/caovc/pro-aisdk/commit/684cec2) 加入八个原创决策引擎和三十个免费源码包。基线版本的免费条目只提供下载、依赖说明和安装命令；独立可运行的预览于 [30abcf8](https://github.com/caovc/pro-aisdk/commit/30abcf8) 加入。[基线免费入口源码](https://github.com/caovc/pro-aisdk/blob/3179609/src/free-blocks/index.tsx)
