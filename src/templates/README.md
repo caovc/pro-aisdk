@@ -1,6 +1,6 @@
 # Template implementation notes
 
-The public template directory displayed four products on 2026-12-02. Four independent browser demos cover parts of the advertised workflows. The public directory, product names and links identify the scope of the comparison. All demo code, example documents, suggested replies and layout are original. [Public directory](https://www.aisdkagents.com/templates)
+The public template directory displayed four products on 2026-12-02. Five mapped browser demos cover parts of the advertised workflows. The public directory, product names and links identify the scope of the comparison. All demo code, example documents, suggested replies and layout are original. [Public directory](https://www.aisdkagents.com/templates)
 
 | Public product | Demo route | Exercised locally | Remaining work |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ The public template directory displayed four products on 2026-12-02. Four indepe
 | [AI SDK Agent Platform](https://www.aisdkagents.com/templates/ai-agent-platform) | `#knowledge-workbench` | Import text, index named documents and retrieve sentence-level matches with source attribution | Account and agent management, durable ingestion, embeddings, vector retrieval and deployment |
 | [Multi Tenant Better Auth Chat](https://www.aisdkagents.com/templates/better-auth-postgres) | `#team-chat` | Create conversations, switch local workspaces, restore browser history and export a transcript | Authenticated tenancy, role enforcement, server persistence, resumable generation and managed artifacts |
 
-Three additional demos support related product workflows. Research notebook supports editing and exporting cited findings, support desk supports reviewing handbook-based replies, resolving and reopening cases, and editorial studio supports drafting, editing and downloading Markdown. Suggestions come from local fixtures and browser logic. Team chat persists to a versioned localStorage key. Other templates retain state for the lifetime of the mounted demo.
+Support desk is a second, adjacent example for Sub Agent Starter, with handbook-based replies and case resolution. Two additional original demos provide an editable research brief and an editorial Markdown workflow. [Public visual evidence and gaps](../../docs/visual/families/templates.md) Suggestions come from local fixtures and browser logic. Team chat persists to a versioned localStorage key. Other templates retain state for the lifetime of the mounted demo.
 
 ## Acceptance checks for the next change
 

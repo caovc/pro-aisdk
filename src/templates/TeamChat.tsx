@@ -43,7 +43,8 @@ export function TeamChat() {
       {threads.map(t => <button className="lab-row" key={t.id} aria-pressed={active.id === t.id} onClick={() => {select(t.id);setDraft('')}}>{t.name}</button>)}
       <button onClick={() => {const id = crypto.randomUUID();persist([...threads,{id,name:'New conversation',turns:[]}]);select(id);setDraft('')}}>New conversation</button></aside>
     <div className="lab-pane"><h3>{active.name}</h3>
-      {active.turns.map((v,i) => <div key={i}><b>{v.question}</b><p>{v.answer}</p></div>)}
+      <div className="lab-dialogue" role="log" aria-label="Conversation">{active.turns.map((v,i) => <div key={i}>
+        <p className="lab-question">{v.question}</p><small>{team} assistant</small><p className="lab-answer">{v.answer}</p></div>)}</div>
       <form onSubmit={e => {e.preventDefault();send()}}><label>Message<textarea aria-label="Message" value={draft} onChange={e => setDraft(e.target.value)} /></label>
         <button className="lab-primary" disabled={!draft.trim()}>Send message</button></form>
       {active.turns.length > 0 && <div className="lab-actions"><button onClick={() => downloadText('team-transcript.md', '# ' + active.name + '\n\n' + active.turns.map(v => '## ' + v.question + '\n\n' + v.answer).join('\n\n'))}>Export transcript</button></div>}

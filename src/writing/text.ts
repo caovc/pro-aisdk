@@ -151,12 +151,21 @@ export function interpretInstruction(instruction: string, selection: string) {
 
 export function completionFor(text: string) {
   const cues = [
-    [/we will $/i, 'confirm the route before the first team departs.'],
-    [/next steps?: $/i, 'Send the updated map and confirm the handoff.'],
-    [/because $/i, 'the forecast calls for strong winds later in the day.'],
+    ['we will ', 'confirm the route before the first team departs.'],
+    ['next step: ', 'Send the updated map and confirm the handoff.'],
+    ['next steps: ', 'Send the updated map and confirm the handoff.'],
+    ['because ', 'the forecast calls for strong winds later in the day.'],
   ] as const
-  const completion = cues.find(([trigger]) => trigger.test(text))?.[1] ?? ''
-  return text.length + completion.length <= draftLimit ? completion : ''
+  const lower = text.toLowerCase()
+  for (const [cue, continuation] of cues) {
+    const start = lower.lastIndexOf(cue)
+    if (start < 0) continue
+    const typed = text.slice(start + cue.length)
+    if (!continuation.startsWith(typed)) continue
+    const rest = continuation.slice(typed.length)
+    return text.length + rest.length <= draftLimit ? rest : ''
+  }
+  return ''
 }
 
 export interface WritingPreferences {

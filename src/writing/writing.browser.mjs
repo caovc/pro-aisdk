@@ -33,6 +33,7 @@ try {
   await button('Undo restore').click()
   assert.equal(await draft.inputValue(), '')
   await button('Blank draft r3').click()
+  await page.locator('.writing-credit').filter({hasText:'You'}).locator('time[datetime]').waitFor()
   assert.ok(await button('Restore selected revision').isDisabled())
 
   await open('prose-diff', 'Prose diff')
@@ -62,6 +63,12 @@ try {
   assert.ok(await button('Tighten').isDisabled())
   const original = await draft.inputValue()
   await button('Select opening sentence').click()
+  const strip = page.locator('.writing-anchor-popup [role="toolbar"]')
+  await strip.waitFor()
+  const stripBox = await strip.boundingBox()
+  const textBox = await draft.boundingBox()
+  assert.ok(stripBox.x >= textBox.x-1 && stripBox.x+stripBox.width <= textBox.x+textBox.width+2, 'Selected text actions stay within the editor column')
+
   await button('Tighten').click()
   await button('Discard edit').click()
   assert.equal(await draft.inputValue(), original)
@@ -96,10 +103,15 @@ try {
   await open('ghost-completion', 'Ghost completion')
   const ghost = field('Draft')
   await ghost.fill('Next steps: ')
+  await ghost.press('Alt+ArrowRight')
+  assert.equal(await ghost.inputValue(), 'Next steps: Send ')
+  await button('Accept next word').click()
+  assert.equal(await ghost.inputValue(), 'Next steps: Send the ')
+  await ghost.press('End')
   await ghost.press('Tab')
   assert.equal(await ghost.inputValue(), 'Next steps: Send the updated map and confirm the handoff.')
   await button('Undo completion').click()
-  assert.equal(await ghost.inputValue(), 'Next steps: ')
+  assert.equal(await ghost.inputValue(), 'Next steps: Send the ')
   await ghost.press('End')
   await ghost.press('Escape')
   assert.ok(await button('Accept suggestion').isDisabled())
@@ -114,6 +126,8 @@ try {
   await field('Tone').selectOption('Warm')
   await field('Format').selectOption('Checklist')
   await field('Audience').fill('')
+  await button('Name the next step.').click()
+  assert.match(await field('Additional guidance').inputValue(), /Name the next step/)
   await field('Additional guidance').fill('Mention forecast timing.')
   await button('Save instructions').click()
   await page.reload()
@@ -134,6 +148,11 @@ try {
   for (const id of ['document-history', 'prose-diff', 'selection-actions', 'inline-prompt', 'ghost-completion', 'custom-instructions']) {
     await page.goto(new URL('#' + id, site).href)
     await page.locator('.writing-desk').waitFor()
+    if (id==='selection-actions') {
+      await button('Select opening sentence').click()
+      const strip = await page.locator('.writing-anchor-popup').boundingBox()
+      assert.ok(strip.x>=0 && strip.x+strip.width<=375,'Selected action strip fits the mobile viewport')
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${id} fits the mobile viewport`)
   }
   assert.deepEqual(errors, [])

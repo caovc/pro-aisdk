@@ -18,6 +18,10 @@ function EditWorkbench({ inline }: { inline: boolean }) {
   const editor = useRef<HTMLTextAreaElement>(null)
   const afterApply = useRef<TextRange | null>(null)
   const hint = useId()
+  const stage = useRef<HTMLDivElement>(null)
+  const marker = useRef<HTMLSpanElement>(null)
+  const anchorMirror = useRef<HTMLDivElement>(null)
+  const popup = useRef<HTMLDivElement>(null)
   const selection = draft.slice(range.start, range.end)
 
   useLayoutEffect(() => {
@@ -30,6 +34,28 @@ function EditWorkbench({ inline }: { inline: boolean }) {
     setRange(readRange(field))
   }, [draft])
 
+  const showAnchor = inline || Boolean(selection.trim())
+  useLayoutEffect(() => {
+    const field = editor.current, host = stage.current, mark = marker.current
+    const panel = popup.current, mirror = anchorMirror.current
+    if (!field || !host || !mark || !panel || !mirror || !showAnchor) return
+    function position() {
+      if (!field || !host || !mark || !panel || !mirror) return
+      mirror.style.width = field.clientWidth + 'px'
+      const origin = host.getBoundingClientRect(), rect = field.getBoundingClientRect()
+      const relative = mark.getBoundingClientRect(), bounds = mirror.getBoundingClientRect()
+      const x = rect.left-origin.left+relative.left-bounds.left-field.scrollLeft
+      const y = rect.top-origin.top + Math.max(0,Math.min(field.clientHeight,relative.bottom-bounds.top-field.scrollTop))
+      panel.style.left = Math.max(0,Math.min(host.clientWidth-panel.offsetWidth,x)) + 'px'
+      panel.style.top = (y+4) + 'px'
+      host.style.paddingBottom = Math.max(0, y+4+panel.offsetHeight-(rect.bottom-origin.top)) + 'px'
+    }
+    position()
+    const resize = new ResizeObserver(position)
+    resize.observe(field); resize.observe(panel)
+    field.addEventListener('scroll',position)
+    return () => {resize.disconnect();field.removeEventListener('scroll',position);host.style.paddingBottom=''}
+  },[draft,range,showAnchor,prompt])
   function showEdit(replacement: string) {
     const proposal = { ...range, source: selection, replacement }
     if (applyEdit(draft, proposal) === null) {
@@ -79,31 +105,34 @@ function EditWorkbench({ inline }: { inline: boolean }) {
   }
 
   return <WritingDesk title={inline ? 'Edit at the cursor' : 'Revise a passage'}>
-    <TextField label="Working draft" ref={editor} aria-describedby={hint} value={draft}
-      onSelect={event => setRange(readRange(event.currentTarget))}
-      onChange={event => {
-        type(event.currentTarget.value)
-        setRange(readRange(event.currentTarget))
-        setEdit(null)
-        setNotice('')
-      }} />
-    <p className="writing-note" id={hint}>{selection ? `${selection.length} characters selected.` :
+    <div className="writing-anchor-stage" ref={stage}>
+      <TextField label="Working draft" ref={editor} aria-describedby={hint} value={draft}
+        onSelect={event => setRange(readRange(event.currentTarget))}
+        onChange={event => {
+          type(event.currentTarget.value)
+          setRange(readRange(event.currentTarget))
+          setEdit(null)
+          setNotice('')
+        }}/>
+      <div className="writing-anchor-mirror" ref={anchorMirror} aria-hidden="true">{draft.slice(0, range.end)}<span ref={marker}>{draft.slice(range.end,range.end+1)||'\u200b'}</span>{draft.slice(range.end+1)}</div>
+      <div className={showAnchor?'writing-anchor-popup':'writing-idle-actions'} ref={popup}>
+      {inline ?
+        <form className="writing-inline-form" onSubmit={event => { event.preventDefault(); if (prompt.trim()) proposeInstruction() }}>
+          <TextField label="Edit instruction" rows={1} value={prompt}
+            onChange={event => { setPrompt(event.target.value); setEdit(null); setNotice('') }} placeholder="Insert: Bring a headlamp."/>
+          {selection.trim() && <ActionRow>{rewrites.map(action => <button type="button" key={action} onClick={() => {
+            setPrompt(action); showEdit(rewriteText(selection, action))
+          }}>{action}</button>)}</ActionRow>}
+          <button className="writing-primary" disabled={!prompt.trim()}>Preview edit</button>
+        </form> : <div role="toolbar" aria-label="Selection actions"><ActionRow>
+          {rewrites.map(action => <button type="button" key={action} disabled={!selection.trim()}
+            onMouseDown={e=>e.preventDefault()} onClick={() => showEdit(rewriteText(selection, action))}>{action}</button>)}
+        </ActionRow></div>}
+      </div>
+    </div>
+    <p className="writing-note" id={hint}>{selection ? selection.length+' characters selected.' :
       inline ? 'Place the cursor to insert text or select a passage to replace.' : 'Select a passage to see editing actions.'}</p>
-    {inline ?
-      <form className="writing-stack" onSubmit={event => { event.preventDefault(); if (prompt.trim()) proposeInstruction() }}>
-        <TextField label="Edit instruction" rows={2} value={prompt}
-          onChange={event => { setPrompt(event.target.value); setEdit(null); setNotice('') }} placeholder="Insert: Bring a headlamp." />
-        {selection.trim() && <ActionRow>{rewrites.map(action => <button type="button" key={action} onClick={() => {
-          setPrompt(action)
-          showEdit(rewriteText(selection, action))
-        }}>{action}</button>)}</ActionRow>}
-        <p className="writing-note">Choose a rewrite for the selection or begin with “Insert:” to supply text directly.</p>
-        <ActionRow><button className="writing-primary" disabled={!prompt.trim()} type="submit">Preview edit</button></ActionRow>
-      </form> : <ActionRow>
-        <button type="button" onClick={selectOpening} disabled={!draft}>Select opening sentence</button>
-        {rewrites.map(action => <button type="button" key={action} disabled={!selection.trim()}
-          onClick={() => showEdit(rewriteText(selection, action))}>{action}</button>)}
-      </ActionRow>}
+    {!inline && <ActionRow><button type="button" onClick={selectOpening} disabled={!draft}>Select opening sentence</button></ActionRow>}
     {edit ? <div className="writing-stack">
       <DiffReadout before={edit.source} after={edit.replacement} />
       <ActionRow><button className="writing-primary" type="button" onClick={apply}>Apply edit</button>
@@ -142,9 +171,11 @@ export function GhostCompletion() {
     setAtEnd(textarea.selectionStart === textarea.value.length && textarea.selectionEnd === textarea.value.length)
   }
 
-  function accept() {
-    commit(draft + suggestion)
-    setNotice('Suggestion accepted.')
+  function accept(oneWord = false) {
+    const addition = oneWord ? suggestion.match(/^\s*\S+\s*/)?.[0] : suggestion
+    if (!addition) return
+    commit(draft + addition)
+    setNotice(oneWord ? 'Next word accepted.' : 'Suggestion accepted.')
   }
 
   function dismiss() {
@@ -163,17 +194,20 @@ export function GhostCompletion() {
         setDismissed(false)
         setNotice('')
       }} onKeyDown={event => {
-        if (!suggestion || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.nativeEvent.isComposing) return
+        if (!suggestion || event.ctrlKey || event.metaKey || event.shiftKey || event.nativeEvent.isComposing) return
         const { start, end } = readRange(event.currentTarget)
         if (start !== draft.length || end !== start) return
+        if (event.key === 'ArrowRight' && event.altKey) { event.preventDefault(); accept(true); return }
+        if (event.altKey) return
         if (event.key === 'Tab') { event.preventDefault(); accept() }
         if (event.key === 'Escape') { event.preventDefault(); dismiss() }
       }}>
       <div ref={mirror} className="writing-mirror" aria-hidden="true"><span>{draft}</span>{suggestion}</div>
     </TextField>
-    <p id={hint} className="writing-note">{suggestion ? `Suggested text: ${suggestion} Press Tab to accept or Escape to dismiss.` :
+    <p id={hint} className="writing-note">{suggestion ? `Suggested text: ${suggestion} Press Tab for all, Alt + Right for one word, or Escape to dismiss.` :
       'End the line with “We will ”, “Next steps: ” or “because ” to show a local completion.'}</p>
-    <ActionRow><button className="writing-primary" type="button" onClick={accept} disabled={!suggestion}>Accept suggestion</button>
+    <ActionRow><button className="writing-primary" type="button" onClick={()=>accept()} disabled={!suggestion}>Accept suggestion</button>
+      <button type="button" onClick={()=>accept(true)} disabled={!suggestion}>Accept next word</button>
       <button type="button" onClick={dismiss} disabled={!suggestion}>Dismiss suggestion</button>
       <button type="button" disabled={!canUndo} onClick={() => {
         undo()

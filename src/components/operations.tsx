@@ -1,42 +1,9 @@
 import { useId, useState } from 'react'
-import type { ReactNode } from 'react'
 import './components.css'
 import './operations-review.css'
 
-export interface RunNode {
-  id: string
-  title: string
-  state: 'queued' | 'running' | 'finished' | 'failed'
-  duration: string
-  note?: string
-  steps?: readonly RunNode[]
-}
-
-function RunBranch({ node }: { node: RunNode }) {
-  const label = (
-    <><strong>{node.title}</strong>{' '}<span className="aui-status" data-state={node.state}>{node.state}</span>{' '}<small>{node.duration}</small></>
-  )
-
-  return (
-    <li>
-      {node.note || node.steps?.length ? (
-        <details>
-          <summary>{label}</summary>
-          {node.note ? <p className="aui-tree-note">{node.note}</p> : null}
-          {node.steps?.length ? <RunTree runs={node.steps} /> : null}
-        </details>
-      ) : label}
-    </li>
-  )
-}
-
-export function RunTree({ runs }: { runs: readonly RunNode[] }) {
-  return (
-    <ul className="aui-tree">
-      {runs.map((node) => <RunBranch node={node} key={node.id} />)}
-    </ul>
-  )
-}
+export { FileDiff, RunTree, TestRunResult } from './workspace-review'
+export type { DiffFile, DiffLine, RunNode, TestCaseResult } from './workspace-review'
 
 export interface SpendRecord {
   id: string
@@ -258,86 +225,32 @@ export function ConnectorSync({
   )
 }
 
-export interface DiffLine {
-  id: string
-  type: 'same' | 'added' | 'removed'
-  text: string
-}
-
-const diffPrefixes = { same: ' ', added: '+', removed: '−' }
-
-export function FileDiff({ path, lines }: { path: string; lines: readonly DiffLine[] }) {
-  const [changesOnly, setChangesOnly] = useState(false)
-  const visible = changesOnly ? lines.filter((line) => line.type !== 'same') : lines
-  return (
-    <section className="aui-stack" aria-label="File diff">
-      <div className="aui-row aui-between aui-wrap">
-        <strong>{path}</strong>
-        <label className="aui-toggle"><input type="checkbox" checked={changesOnly} onChange={(event) => setChangesOnly(event.currentTarget.checked)} />Changes only</label>
-      </div>
-      {visible.length ? (
-        <pre className="aui-code" tabIndex={0}><code>
-          {visible.map((line) => <span key={line.id} data-change={line.type}>{diffPrefixes[line.type]} {line.text}</span>)}
-        </code></pre>
-      ) : <p>No changed lines.</p>}
-    </section>
-  )
-}
-
-export interface TestCaseResult {
-  id: string
-  name: string
-  status: 'passed' | 'failed' | 'skipped'
-  durationMs?: number
-  details?: ReactNode
-}
-
-export function TestRunResult({ results }: { results: readonly TestCaseResult[] }) {
-  const [failedOnly, setFailedOnly] = useState(false)
-  const visible = failedOnly ? results.filter((item) => item.status === 'failed') : results
-  const counts = { passed: 0, failed: 0, skipped: 0 }
-  results.forEach((item) => counts[item.status]++)
-
-  return (
-    <section className="aui-stack" aria-label="Test results">
-      <div className="aui-row aui-between aui-wrap">
-        <strong>{counts.passed} passed · {counts.failed} failed · {counts.skipped} skipped</strong>
-        <label className="aui-toggle"><input type="checkbox" checked={failedOnly} onChange={(event) => setFailedOnly(event.currentTarget.checked)} />Failures only</label>
-      </div>
-      {visible.map((result) => (
-        <details className="aui-panel aui-details" key={result.id}>
-          <summary>{result.name} <span className="aui-status" data-state={result.status}>{result.status}</span></summary>
-          <div>
-            {result.details ?? 'No additional output.'}
-            {result.durationMs === undefined ? null : <p className="aui-muted">{result.durationMs} ms</p>}
-          </div>
-        </details>
-      ))}
-      {visible.length ? null : <p>No test results in this view.</p>}
-    </section>
-  )
-}
-
 export function LimitNotice({
-  label, resetAt, now, onRequestAccess,
+  label, resetAt, now, onRequestAccess, description = 'New requests are paused. Try again when the next window begins.',
+  actionLabel = 'Request more capacity',
 }: {
   label: string
-  resetAt: number
+  resetAt: number | null
   now: number
   onRequestAccess?: () => void
+  description?: string
+  actionLabel?: string
 }) {
-  const remaining = Math.max(0, Math.ceil((resetAt - now) / 1000))
+  const remaining = resetAt === null ? 0 : Math.max(0, Math.ceil((resetAt - now) / 1000))
+  const blocked = resetAt === null || remaining > 0
   const minutes = Math.floor(remaining / 60)
   const seconds = remaining % 60
 
   return (
-    <section className="aui-panel aui-stack" aria-label="Request allowance">
-      <strong>{remaining ? label : 'Request allowance restored'}</strong>
-      {remaining ? (
+    <section className="aui-panel aui-stack aui-limit-notice" aria-label="Request allowance">
+      <strong>{blocked ? label : 'Request allowance restored'}</strong>
+      {blocked ? (
         <>
-          <p>New requests are paused. Try again when the next window begins.</p>
-          <p role="timer" aria-label="Time until reset">{minutes} min {seconds} sec</p>
-          {onRequestAccess ? <button type="button" onClick={onRequestAccess}>Request more capacity</button> : null}
+          <p>{description}</p>
+          <div className="aui-row aui-wrap aui-limit-recovery">
+            {remaining > 0 ? <p role="timer" aria-label="Time until reset">{minutes} min {seconds} sec</p> : null}
+            {onRequestAccess ? <button type="button" onClick={onRequestAccess}>{actionLabel}</button> : null}
+          </div>
         </>
       ) : <p role="status">You can submit a new request now.</p>}
     </section>

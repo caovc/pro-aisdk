@@ -4,13 +4,19 @@ import {
   ScheduleCard, SpendBreakdown, TestRunResult,
 } from './operations'
 import type {
-  Decision, DiffLine, RunNode, ScheduleSettings, SpendRecord, TestCaseResult,
+  Decision, DiffFile, RunNode, ScheduleSettings, SpendRecord, TestCaseResult,
 } from './operations'
 
 const runs: RunNode[] = [
-  { id: 'digest', title: 'Weekly digest', state: 'running', duration: '08.2 s', note: 'Scheduled input from the project workspace.', steps: [
-    { id: 'read', title: 'Fetch project updates', state: 'finished', duration: '02.4 s', note: 'Collected updates for five active projects.' },
-    { id: 'review', title: 'Review flagged events', state: 'failed', duration: '00.8 s', note: 'The sample event contains no project identifier.' },
+  { id: 'digest', title: 'Weekly digest', state: 'failed', duration: '3.2 s', tokens: 1370, initiallyOpen: true,
+    note: 'Scheduled input from the project workspace.', steps: [
+    { id: 'read', title: 'Fetch project updates', state: 'finished', duration: '2.4 s', tokens: 1050,
+      evidence: [{ label: 'Input', value: 'Release workspace' }, { label: 'Result', value: 'Five active projects' }],
+      output: 'Collected build checks and milestone updates for the weekly brief.' },
+    { id: 'review', title: 'Review flagged events', state: 'failed', duration: '0.8 s', tokens: 320, initiallyOpen: true,
+      note: 'The sample event contains no project identifier.',
+      evidence: [{ label: 'Input', value: 'Calendar notice' }, { label: 'Missing field', value: 'projectId' }],
+      output: 'Stopped before drafting because the event could not be assigned to a project.' },
     { id: 'draft', title: 'Write digest', state: 'queued', duration: '—' },
   ] },
 ]
@@ -37,20 +43,43 @@ const decisions: Decision[] = [
 
 const zones = ['UTC', 'Asia/Shanghai', 'Europe/Paris', 'America/New_York']
 
-const lines: DiffLine[] = [
-  { id: '1', type: 'same', text: 'export const report = {' },
-  { id: '2', type: 'removed', text: '  every: "day",' },
-  { id: '3', type: 'added', text: '  every: "weekday",' },
-  { id: '4', type: 'same', text: '  timezone: "UTC",' },
-  { id: '5', type: 'added', text: '  includeEmpty: false,' },
-  { id: '6', type: 'same', text: '}' },
+const files: DiffFile[] = [
+  { path: 'src/report.ts', lines: [
+    { id: '1', type: 'same', text: 'export const report = {' },
+    { id: '2', type: 'removed', text: '  every: "day",' },
+    { id: '3', type: 'added', text: '  every: "weekday",' },
+    { id: '4', type: 'same', text: '  timezone: "UTC",' },
+    { id: '5', type: 'added', text: '  includeEmpty: false,' },
+    { id: '6', type: 'same', text: '}' },
+  ] },
+  { path: 'src/recipients.ts', startBefore: 7, startAfter: 7, lines: [
+    { id: '1', type: 'same', text: 'export function recipients(entries: string[]) {' },
+    { id: '2', type: 'removed', text: '  return entries.map(entry => entry.trim())' },
+    { id: '3', type: 'added', text: '  const names = entries.map(entry => entry.trim())' },
+    { id: '4', type: 'added', text: '  return [...new Set(names)]' },
+    { id: '5', type: 'same', text: '}' },
+  ] },
+  { path: 'docs/digest.md', lines: [
+    { id: '1', type: 'same', text: '# Digest schedule' },
+    { id: '2', type: 'added', text: 'The release team receives one brief each weekday.' },
+  ] },
 ]
 
-const results: TestCaseResult[] = [
-  { id: '1', name: 'Builds a stable report', status: 'passed', durationMs: 21 },
-  { id: '2', name: 'Rejects duplicate recipients', status: 'failed', durationMs: 12, details: 'Expected one recipient after normalization. Received two.' },
-  { id: '3', name: 'Fetches live calendar events', status: 'skipped', details: 'No calendar provider in the local demo.' },
-]
+function testDigest(normalize: boolean, utc: boolean): TestCaseResult[] {
+  const recipients = ['Release desk', ' Release desk '].map(value => value.trim())
+  const actualRecipients = JSON.stringify(normalize ? [...new Set(recipients)] : recipients)
+  const expectedRecipients = JSON.stringify(['Release desk'])
+  const time = new Date('2026-01-12T09:00:00.000Z')
+  const actualHour = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: utc ? 'UTC' : 'Europe/Paris' }).format(time)
+  return [
+    { id: '1', name: 'Builds a stable report', suite: 'Digest output', status: 'passed', durationMs: 21 },
+    { id: '2', name: 'Rejects duplicate recipients', suite: 'Digest output', status: actualRecipients === expectedRecipients ? 'passed' : 'failed',
+      durationMs: 12, location: 'recipients.test.ts:28', expected: expectedRecipients, actual: actualRecipients },
+    { id: '3', name: 'Formats the UTC send time', suite: 'Schedule checks', status: actualHour === '09:00' ? 'passed' : 'failed',
+      durationMs: 17, location: 'schedule.test.ts:16', expected: '09:00', actual: actualHour },
+    { id: '4', name: 'Fetches live calendar events', suite: 'Schedule checks', status: 'skipped', details: 'No calendar provider in the local demo.' },
+  ]
+}
 
 export function SpendDemo() {
   const [period, setPeriod] = useState(10)
@@ -86,9 +115,24 @@ export function SpendDemo() {
     <SpendBreakdown key={grouping} records={summary} groupLabel={grouping} />
   </div>
 }
-export function RunTreeDemo() { return <RunTree runs={runs} /> }
-export function DiffDemo() { return <FileDiff path="src/report.ts" lines={lines} /> }
-export function TestResultDemo() { return <TestRunResult results={results} /> }
+export function RunTreeDemo() { return <RunTree runs={runs} replay /> }
+export function DiffDemo() { return <FileDiff files={files} /> }
+export function TestResultDemo() {
+  const [normalize, setNormalize] = useState(false)
+  const [utc, setUtc] = useState(false)
+  const [results, setResults] = useState(() => testDigest(false, false))
+
+  return <div className="aui-stack">
+    <div className="aui-panel aui-row aui-wrap" role="group" aria-label="Rerun setup">
+      <label className="aui-toggle"><input type="checkbox" checked={normalize} onChange={event => setNormalize(event.currentTarget.checked)} />Normalize recipients</label>
+      <label className="aui-toggle"><input type="checkbox" checked={utc} onChange={event => setUtc(event.currentTarget.checked)} />Use UTC for schedule</label>
+    </div>
+    <TestRunResult results={results} onRerun={ids => {
+      const updated = testDigest(normalize, utc)
+      setResults(previous => previous.map((item, index) => ids.includes(item.id) ? updated[index] : item))
+    }} />
+  </div>
+}
 
 export function DecisionDemo() {
   const [requests, setRequests] = useState(decisions)
@@ -214,27 +258,55 @@ export function ConnectorDemo() {
   </div>
 }
 
+const limits = [
+  { id: 'quota', name: 'Workspace quota', label: 'Workspace requests paused', description: 'This workspace has used its request allowance. Your draft is saved here.', seconds: 20, action: 'Request more capacity' },
+  { id: 'model', name: 'Model quota', label: 'Focus has reached its limit', description: 'Choose Swift to continue with the same draft.', seconds: null, action: 'Switch to Swift' },
+  { id: 'credits', name: 'Credit balance', label: 'No credits remain', description: 'Submit a credit request to the workspace owner. Your draft stays here for later.', seconds: null, action: 'Request credits' },
+  { id: 'short', name: 'Short wait', label: 'Request window about to reopen', description: 'The draft will be ready to send after the brief wait.', seconds: 5, action: null },
+] as const
+
 export function LimitDemo() {
+  const [scenario, setScenario] = useState<typeof limits[number]>(limits[0])
   const [now, setNow] = useState(Date.now)
-  const [resetAt, setResetAt] = useState(() => now + 20_000)
-  const [requested, setRequested] = useState(false)
+  const [resetAt, setResetAt] = useState<number | null>(() => now + limits[0].seconds * 1000)
+  const [status, setStatus] = useState('')
+  const [draft, setDraft] = useState('Turn the route notes into a short volunteer briefing.')
+  const available = resetAt !== null && now >= resetAt
 
   useEffect(() => {
-    const clock = setTimeout(() => setNow(Date.now()), 1000)
-    if (now >= resetAt) clearTimeout(clock)
+    if (resetAt === null || now >= resetAt) return
+    const clock = setTimeout(() => setNow(Date.now()), Math.min(1000, resetAt - now))
     return () => clearTimeout(clock)
   }, [now, resetAt])
 
+  function choose(next: typeof limits[number]) {
+    const start = Date.now()
+    setScenario(next)
+    setNow(start)
+    setResetAt(next.seconds === null ? null : start + next.seconds * 1000)
+    setStatus('')
+  }
+
   return (
     <div className="aui-stack">
-      <LimitNotice label="You have reached this request window" now={now} resetAt={resetAt} onRequestAccess={() => setRequested(true)} />
-      {requested ? <p role="status">Capacity request recorded for this demo.</p> : null}
-      <button type="button" onClick={() => {
-        const start = Date.now()
-        setNow(start)
-        setResetAt(start + 20_000)
-        setRequested(false)
-      }}>Reset demo window</button>
+      <div className="aui-row aui-wrap" role="group" aria-label="Limit scenarios">{limits.map(option => (
+        <button key={option.id} type="button" aria-pressed={scenario.id === option.id} onClick={() => choose(option)}>{option.name}</button>
+      ))}</div>
+      <label className="aui-stack aui-panel">Saved request<textarea aria-label="Saved request" rows={2} value={draft}
+        onChange={event => setDraft(event.currentTarget.value)} /></label>
+      <LimitNotice label={scenario.label} description={scenario.description} now={now} resetAt={resetAt}
+        actionLabel={scenario.action ?? undefined} onRequestAccess={scenario.action ? () => {
+          if (scenario.id === 'model') {
+            setResetAt(now)
+            setStatus('Switched to Swift.')
+          } else setStatus(scenario.id === 'credits' ? 'Credit request recorded for this demo.' : 'Capacity request recorded for this demo.')
+        } : undefined} />
+      {status ? <p role="status">{status}</p> : null}
+      <div className="aui-row aui-wrap">
+        <button type="button" className="aui-primary" disabled={!available || !draft.trim() || status === 'Request submitted locally.'}
+          onClick={() => setStatus('Request submitted locally.')}>Send saved request</button>
+        <button type="button" onClick={() => choose(scenario)}>Reset demo window</button>
+      </div>
     </div>
   )
 }

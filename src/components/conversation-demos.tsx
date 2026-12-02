@@ -1,31 +1,28 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
-  AttachmentPicker, MessageThread, ModelPicker, PromptInput, PromptSuggestions, ReasoningDisclosure,
-  ResponseFeedback, SourceList, TokenMeter, ToolTimeline,
+  AttachmentPicker, MessageThread, ModelPicker, PromptInput, ReasoningDisclosure,
+  SourceList, TokenMeter, ToolTimeline,
 } from './conversation'
-import type { Citation, MessageData, ResponseVote, ToolCall } from './conversation'
+import type { Citation, MessageData, ModelOption, ToolCall } from './conversation'
+import './conversation-workbench.css'
 
-const initialThread: MessageData[] = [
-  { id: 'user', role: 'user', content: 'Can we ship the import screen on Thursday?' },
-  { id: 'reply', role: 'assistant', content: 'Thursday works if the duplicate-row case passes today. I can turn the release notes into a checklist.' },
+const checks = [
+  { name: 'Import validation', passed: 24, total: 24 },
+  { name: 'Duplicate handling', passed: 7, total: 9 },
+  { name: 'Keyboard navigation', passed: 16, total: 16 },
+] as const
+
+const modelOptions: ModelOption[] = [
+  { id: 'swift', name: 'Swift', description: 'Fast responses for sorting, summarization, and short follow-ups.', context: '32k', price: '$0.30 / 1M input', capabilities: ['Text', 'Tools'] },
+  { id: 'focus', name: 'Focus', description: 'Extra analysis time for multi-step questions and long source material.', context: '128k', price: '$1.80 / 1M input', capabilities: ['Text', 'Files', 'Tools'] },
+  { id: 'vista', name: 'Vista', description: 'Works with screenshots and image inputs alongside text.', context: '64k', price: '$0.90 / 1M input', capabilities: ['Text', 'Vision', 'Files'] },
+  { id: 'atlas', name: 'Atlas', description: 'A larger context budget for comparing several long documents.', context: '256k', price: '$3.20 / 1M input', capabilities: ['Text', 'Files', 'Tools', 'Search'] },
 ]
 
-const models = [
-  { id: 'swift', name: 'Swift', description: 'Fast responses for sorting and summarization.' },
-  { id: 'focus', name: 'Focus', description: 'Extra analysis time for multi-step questions.' },
-  { id: 'vista', name: 'Vista', description: 'Works with screenshots and image inputs.' },
-]
-
-const prompts = [
-  'Summarize these notes',
-  'Draft a release checklist',
-  'Turn this into a decision brief',
-]
-
-const calls: ToolCall[] = [
-  { id: 'plan', name: 'Frame the request', status: 'finished', result: 'Identify the audience, time range, and required source.' },
-  { id: 'search', name: 'Search handbook', status: 'finished', result: 'Matched two relevant sections.' },
-  { id: 'draft', name: 'Prepare answer', status: 'queued' },
+const workSteps: ToolCall[] = [
+  { id: 'plan', name: 'Scope the request', status: 'finished', result: 'Identify the audience and the required decision.' },
+  { id: 'search', name: 'Find the release checklist', status: 'finished', result: 'Read the checklist and the latest validation summary.' },
+  { id: 'draft', name: 'Prepare the next steps', status: 'finished', result: 'Keep the duplicate-row checks visible as the remaining blocker.' },
 ]
 
 const sources: Citation[] = [
@@ -33,19 +30,64 @@ const sources: Citation[] = [
   { id: 'tools', title: 'AI SDK tool calls', excerpt: 'Tool invocations can provide typed inputs and produce outputs bound to each call.', href: 'https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling' },
 ]
 
+function ReleaseCheckTable() {
+  return <div role="region" tabIndex={0} aria-label="Release checks" className="fw-thread-table">
+    <table>
+      <thead><tr><th scope="col">Check</th><th scope="col">Passed</th><th scope="col">Total</th></tr></thead>
+      <tbody>{checks.map(({ name, passed, total }) => <tr key={name}><th scope="row">{name}</th><td>{passed}</td><td>{total}</td></tr>)}</tbody>
+    </table>
+  </div>
+}
+
+const initialThread: MessageData[] = [
+  { id: 'user', role: 'user', content: 'What is still blocking the import screen release?' },
+  {
+    id: 'reply', role: 'assistant', content: <div className="aui-stack fw-thread-answer">
+      <details><summary><span aria-hidden="true">✓</span> Checked the release log</summary><p>Read three test groups from the local import-screen checklist.</p></details>
+      <p><strong>Two duplicate-handling checks are open.</strong> The remaining groups passed.</p>
+      <ReleaseCheckTable />
+      <p>Resolve both duplicate cases before scheduling the release.</p>
+    </div>,
+  },
+]
+
 export function ThreadDemo() {
   const [messages, setMessages] = useState(initialThread)
+  const [draft, setDraft] = useState('')
   const sequence = useRef(0)
+  const latest = useRef<HTMLDivElement>(null)
+  const promptId = useId()
+
+  function submit() {
+    const prompt = draft.trim()
+    if (!prompt) return
+    const id = ++sequence.current
+    const response = /(?:duplica|block|fail)/i.test(prompt)
+      ? 'Duplicate handling passed 7 of 9 checks. Review the repeated-row and merge cases before release.'
+      : /(?:pass|test|check|validat|keyboard)/i.test(prompt)
+        ? 'Import validation passed 24 of 24 checks and keyboard navigation passed 16 of 16. Duplicate handling passed 7 of 9.'
+        : 'The sample release log only covers validation, duplicate handling, and keyboard navigation. Ask about one of those checks.'
+    setMessages((previous) => [
+      ...previous,
+      { id: `prompt-${id}`, role: 'user', content: prompt },
+      { id: `response-${id}`, role: 'assistant', content: response },
+    ])
+    setDraft('')
+    requestAnimationFrame(() => {
+      const log = latest.current?.querySelector('[role="log"]')
+      log?.scrollTo({ top: log.scrollHeight })
+    })
+  }
 
   return (
-    <div className="aui-stack">
-      <MessageThread messages={messages} />
-      <PromptInput onSubmit={(prompt) => {
-        sequence.current += 1
-        const id = sequence.current
-        setMessages((previous) => [...previous, { id: `prompt-${id}`, role: 'user', content: prompt }])
-      }} />
-    </div>
+    <section className="aui-panel aui-stack fw-thread-demo" aria-label="Release check conversation">
+      <div ref={latest}><MessageThread messages={messages} /></div>
+      <form className="fw-thread-composer" onSubmit={(event) => { event.preventDefault(); submit() }}>
+        <label htmlFor={promptId} className="aui-visually-hidden">Prompt</label>
+        <input id={promptId} value={draft} placeholder="Ask about a release check…" onChange={(event) => setDraft(event.currentTarget.value)} />
+        <button className="aui-primary" type="submit" disabled={!draft.trim()}>Send</button>
+      </form>
+    </section>
   )
 }
 
@@ -122,47 +164,106 @@ export function ComposerDemo() {
   )
 }
 
+const effortLevels = ['Fast', 'Balanced', 'Thorough'] as const
+
 export function ModelPickerDemo() {
-  const [selected, setSelected] = useState(models[0].id)
-  const [effort, setEffort] = useState('Balanced')
-  const effortId = useId()
+  const [selected, setSelected] = useState(modelOptions[0].id)
+  const [effort, setEffort] = useState<typeof effortLevels[number]>('Balanced')
   return (
-    <div className="aui-stack">
-      <ModelPicker models={models} selected={selected} onChange={setSelected} />
-      <label htmlFor={effortId}>Response effort</label>
-      <select id={effortId} value={effort} onChange={(event) => setEffort(event.currentTarget.value)}>
-        <option>Fast</option><option>Balanced</option><option>Thorough</option>
-      </select>
-      <output className="aui-panel">{models.find((model) => model.id === selected)?.name} · {effort}</output>
-    </div>
+    <section className="aui-panel aui-stack fw-model-demo" aria-label="Model settings">
+      <div className="aui-row aui-between aui-wrap">
+        <strong>Model configuration</strong><small>Illustrative prices</small>
+      </div>
+      <ModelPicker models={modelOptions} selected={selected} onChange={setSelected} variant="list" />
+      <div className="aui-row aui-between aui-wrap">
+        <strong>Response effort</strong>
+        <div className="aui-segmented" role="group" aria-label="Response effort">
+          {effortLevels.map((item) => <button key={item} type="button" aria-pressed={effort === item} onClick={() => setEffort(item)}>{item}</button>)}
+        </div>
+      </div>
+      <output className="fw-model-selection">{modelOptions.find((model) => model.id === selected)?.name} · {effort}</output>
+    </section>
   )
 }
+
+const promptIdeas = [
+  { text: 'Pick up yesterday’s validation review', source: 'Recent work' },
+  { text: 'Summarize the decisions in the release handbook', source: 'Handbook' },
+  { text: 'Find which assignments changed in the project log', source: 'Project log' },
+  { text: 'Draft a release checklist', source: 'General' },
+  { text: 'Turn open questions into a review agenda', source: 'General', extra: true },
+  { text: 'Outline a compact status update for the team', source: 'Recent work', extra: true },
+] as const
+const promptSources = ['Handbook', 'Project log'] as const
 
 export function SuggestionsDemo() {
   const [draft, setDraft] = useState('')
+  const [enabled, setEnabled] = useState<string[]>([...promptSources])
+  const [expanded, setExpanded] = useState(false)
+  const target = useRef<HTMLTextAreaElement>(null)
   const id = useId()
+  const ideas = promptIdeas.filter((idea) => (
+    (!('extra' in idea) || expanded)
+    && (idea.source === 'General' || idea.source === 'Recent work' || enabled.includes(idea.source))
+  ))
 
   return (
-    <div className="aui-stack">
-      <PromptSuggestions prompts={prompts} onSelect={setDraft} />
+    <section className="aui-panel aui-stack fw-starters-demo" aria-label="Starter ideas">
+      <div className="aui-row aui-wrap fw-source-controls" role="group" aria-label="Available prompt sources">
+        {promptSources.map((source) => (
+          <button key={source} type="button" aria-pressed={enabled.includes(source)} onClick={() => setEnabled((previous) => (
+            previous.includes(source) ? previous.filter((item) => item !== source) : [...previous, source]
+          ))}>{source}</button>
+        ))}
+      </div>
+      <strong>Pick a starting point</strong>
+      <ul className="fw-prompt-list" aria-label="Suggested prompts">
+        {ideas.map((idea) => <li key={idea.text}><button type="button" onClick={() => {
+          setDraft(idea.text)
+          target.current?.focus({ preventScroll: true })
+        }}><span>{idea.text}</span><small>{idea.source}</small></button></li>)}
+      </ul>
+      <button className="fw-more-prompts" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Fewer ideas' : 'More ideas'}</button>
       <label htmlFor={id}>Draft prompt</label>
-      <textarea id={id} value={draft} rows={2} onChange={(event) => setDraft(event.currentTarget.value)} />
-    </div>
+      <textarea ref={target} id={id} value={draft} rows={2} onChange={(event) => setDraft(event.currentTarget.value)} />
+    </section>
   )
 }
 
-export function ReasoningDemo() {
-  const [complete, setComplete] = useState(false)
-  const visibleCalls: ToolCall[] = complete ? [
-    ...calls.slice(0, 2), { ...calls[2], status: 'finished', result: 'The response cites the handbook and includes next steps.' },
-  ] : calls
+const replayStepMs = 450
 
+export function ReasoningDemo() {
+  const [finished, setFinished] = useState(workSteps.length)
+  const [playing, setPlaying] = useState(false)
+  const allDone = finished === workSteps.length
+  const elapsed = (finished * replayStepMs / 1000).toFixed(1)
+  const visibleCalls = workSteps.map((call, index): ToolCall => index < finished ? call : {
+    ...call, status: index === finished && playing ? 'running' : 'queued', result: undefined,
+  })
+
+  useEffect(() => {
+    if (!playing) return
+    const timer = setTimeout(() => {
+      const next = finished + 1
+      setFinished(next)
+      if (next === workSteps.length) setPlaying(false)
+    }, replayStepMs)
+    return () => clearTimeout(timer)
+  }, [finished, playing])
+
+  const status = allDone ? `Completed in ${elapsed}s` : playing ? `${finished} of ${workSteps.length} steps complete` : 'Replay paused'
   return (
-    <div className="aui-stack">
-      <ReasoningDisclosure title={complete ? 'Work summary · finished' : 'Work summary · 2 of 3 steps'}>
+    <div className="aui-stack fw-reasoning-demo">
+      <div className="aui-row aui-between aui-wrap">
+        <span className="fw-work-badge" role="status">{status}</span>
+        <div className="aui-row">
+          {playing ? <button type="button" onClick={() => setPlaying(false)}>Pause replay</button> : null}
+          <button type="button" onClick={() => { setFinished(0); setPlaying(true) }}>{playing ? 'Restart replay' : 'Replay steps'}</button>
+        </div>
+      </div>
+      <ReasoningDisclosure title="Work timeline" initiallyOpen>
         <ToolTimeline calls={visibleCalls} />
       </ReasoningDisclosure>
-      <button type="button" onClick={() => setComplete(!complete)}>{complete ? 'Reset progress' : 'Finish draft step'}</button>
     </div>
   )
 }
@@ -171,58 +272,149 @@ export function SourcesDemo() {
   return <SourceList sources={sources} />
 }
 
-export function AttachmentDemo() {
-  const [files, setFiles] = useState<File[]>([])
+type AttachmentState = 'ready' | 'processing' | 'error'
+
+interface TrayFile {
+  file: File
+  state: AttachmentState
+  error?: string
+}
+
+const fileLimit = 6
+const maxAttachmentBytes = 4 * 1024 * 1024
+const previewTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
+
+function attachmentKey(file: File) {
+  return JSON.stringify([file.name, file.size, file.lastModified, file.type])
+}
+
+function initialAttachments(): TrayFile[] {
+  return [
+    { file: new File(['Release checklist\nKeep duplicate cases open.'], 'release-checklist.md', { type: 'text/markdown' }), state: 'ready' },
+    { file: new File(['Check,Passed,Total\nValidation,24,24\nDuplicates,7,9'], 'check-results.csv', { type: 'text/csv' }), state: 'ready' },
+    { file: new File(['Queued interview notes'], 'interview-notes.txt', { type: 'text/plain' }), state: 'processing' },
+    { file: new File(['Sample archive'], 'capture.zip', { type: 'application/zip' }), state: 'error', error: 'Archive formats are unsupported.' },
+  ]
+}
+
+function fileSize(bytes: number) {
+  return bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function AttachmentThumbnail({ file, ready }: { file: File; ready: boolean }) {
+  const [url, setUrl] = useState('')
+  const [failed, setFailed] = useState(false)
+  const kind = file.name.split('.').at(-1)?.slice(0, 5).toUpperCase() || 'FILE'
+  const isImage = ready && previewTypes.includes(file.type)
+
+  useEffect(() => {
+    if (!isImage) return
+    const image = URL.createObjectURL(file)
+    setUrl(image)
+    setFailed(false)
+    return () => URL.revokeObjectURL(image)
+  }, [file, isImage])
 
   return (
-    <div className="aui-stack">
-      <AttachmentPicker files={files} onChange={setFiles} accept=".pdf,.txt,.md,.csv,image/*" limit={3} />
-      {files.length ? (
-        <ul className="aui-file-list" aria-label="Attachment sizes">
-          {files.map((file) => <li key={JSON.stringify([file.name, file.size, file.lastModified, file.type])}>{file.name}<small>{new Intl.NumberFormat().format(file.size)} bytes</small></li>)}
-        </ul>
-      ) : null}
+    <div className="fw-attachment-thumb" data-kind={kind} aria-hidden="true">
+      {isImage && url && !failed ? <img src={url} alt="" onError={() => setFailed(true)} /> : <span>{kind}</span>}
     </div>
   )
 }
 
-export function FeedbackDemo() {
-  const [value, setValue] = useState<ResponseVote>(null)
-  const [copied, setCopied] = useState('')
-  const [editing, setEditing] = useState(false)
-  const [retry, setRetry] = useState(false)
-  const id = useId()
-  const firstReply = 'Three open pull requests need a review before the release.'
-  const nextReply = 'Review the import fix, release notes, and keyboard navigation pull requests before shipping.'
-  const [reply, setReply] = useState(firstReply)
+function AttachmentProcessing({ file, onComplete }: {
+  file: File
+  onComplete: (file: File, error?: string) => void
+}) {
+  useEffect(() => {
+    let active = true
+    const timer = setTimeout(async () => {
+      if (file.size > maxAttachmentBytes) {
+        if (active) onComplete(file, 'File exceeds the 4 MB preview limit.')
+        return
+      }
+      if (!/\.(pdf|txt|md|csv|png|jpe?g|webp|gif)$/i.test(file.name)) {
+        if (active) onComplete(file, 'File format is unsupported.')
+        return
+      }
+      try {
+        await file.arrayBuffer()
+        if (active) onComplete(file)
+      } catch {
+        if (active) onComplete(file, 'Unable to read this local file.')
+      }
+    }, 750)
+    return () => { active = false; clearTimeout(timer) }
+  }, [file, onComplete])
+  return null
+}
+
+function AttachmentTile({ entry, readOnly = false, onRemove }: {
+  entry: TrayFile
+  readOnly?: boolean
+  onRemove: (file: File) => void
+}) {
+  const { file, state } = entry
   return (
-    <div className="aui-stack">
-      {editing ? (
-        <div className="aui-stack"><label htmlFor={id}>Edit answer</label><textarea id={id} value={reply} onChange={(event) => setReply(event.currentTarget.value)} /></div>
-      ) : <p className="aui-panel">{reply}</p>}
-      <div className="aui-row aui-wrap">
-        <button type="button" onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(reply)
-            setCopied('Copied to clipboard.')
-          } catch {
-            setCopied('Clipboard unavailable. Select the text to copy it.')
-          }
-        }}>Copy</button>
-        <button type="button" onClick={() => setEditing(!editing)}>{editing ? 'Finish editing' : 'Edit'}</button>
-        <button type="button" onClick={() => {
-          setReply(retry ? firstReply : nextReply)
-          setRetry(!retry)
-          setCopied('')
-          setEditing(false)
-          setValue(null)
-        }}>Try another draft</button>
+    <li className="fw-attachment-tile" data-state={state}>
+      <AttachmentThumbnail file={file} ready={state === 'ready'} />
+      <div className="fw-attachment-meta">
+        <strong>{file.name}</strong>
+        <small>{state === 'ready' ? `Ready · ${fileSize(file.size)}` : state === 'processing' ? 'Processing locally' : entry.error}</small>
       </div>
-      {copied ? <small role="status">{copied}</small> : null}
-      <ResponseFeedback value={value} onChange={setValue} />
+      {!readOnly ? <button type="button" className="aui-compact" aria-label={`Remove ${file.name}`} onClick={() => onRemove(file)}>Remove</button> : null}
+    </li>
+  )
+}
+
+export function AttachmentDemo() {
+  const [items, setItems] = useState(initialAttachments)
+  const [view, setView] = useState<'draft' | 'sent'>('draft')
+  const ready = items.filter((item) => item.state === 'ready')
+  const processing = items.filter((item) => item.state === 'processing').length
+  const errors = items.length - ready.length - processing
+  const shown = view === 'draft' ? items : ready
+  const complete = useCallback((file: File, error?: string) => {
+    setItems((previous) => previous.map((item): TrayFile => item.file === file ? {
+      file, state: error ? 'error' : 'ready', error,
+    } : item))
+  }, [])
+  function remove(file: File) {
+    setItems((previous) => previous.filter((item) => item.file !== file))
+  }
+
+  return (
+    <div className="aui-stack fw-attachments-demo">
+      {items.filter((item) => item.state === 'processing').map((item) => (
+        <AttachmentProcessing key={attachmentKey(item.file)} file={item.file} onComplete={complete} />
+      ))}
+      <div className="aui-segmented" role="group" aria-label="Attachment view">
+        <button type="button" aria-pressed={view === 'draft'} onClick={() => setView('draft')}>Draft</button>
+        <button type="button" aria-pressed={view === 'sent'} onClick={() => setView('sent')}>Sent preview</button>
+      </div>
+      <section className="aui-panel aui-stack" aria-label="Attachment tray">
+        <div className="aui-row aui-between aui-wrap">
+          <strong>{view === 'draft' ? 'Attachments' : 'Ready to include'}</strong>
+          <small role="status">{view === 'draft' ? `${ready.length} ready · ${processing} processing · ${errors} failed` : `${ready.length} files`}</small>
+        </div>
+        {view === 'draft' ? <AttachmentPicker
+          files={items.map((item) => item.file)}
+          onChange={(next) => setItems((previous) => next.map((file): TrayFile => (
+            previous.find((item) => attachmentKey(item.file) === attachmentKey(file)) ?? { file, state: 'processing' }
+          )))}
+          accept=".pdf,.txt,.md,.csv,.png,.jpeg,.jpg,.webp,.gif"
+          limit={fileLimit}
+          showFiles={false}
+        /> : null}
+        {shown.length ? <ul className="fw-attachment-tiles">
+          {shown.map((item) => <AttachmentTile key={attachmentKey(item.file)} entry={item} readOnly={view === 'sent'} onRemove={remove} />)}
+        </ul> : <small>Nothing attached.</small>}
+      </section>
     </div>
   )
 }
+
+export { FeedbackDemo } from './answer-actions-demo'
 
 const contextLimit = 64000
 const contextScenarios = [

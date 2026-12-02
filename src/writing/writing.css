@@ -52,3 +52,19 @@
 .writing-revisions small { line-height: 1.45; color: var(--writing-muted); }
 .writing-note { margin: 0; color: var(--writing-muted); font-size: 13px; line-height: 1.4; }
 .writing-note:empty { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.writing-anchor-stage{position:relative;min-width:0;}
+.writing-anchor-stage>.writing-field textarea{min-height:10rem;}
+.writing-anchor-mirror{position:absolute;visibility:hidden;pointer-events:none;top:0;left:0;box-sizing:border-box;border:0;padding:10px 12px;font:16px/1.55 Georgia,serif;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;}
+.writing-anchor-popup{position:absolute;z-index:1;width:max-content;max-width:100%;border:1px solid var(--writing-line);border-radius:8px;padding:5px;background:white;box-shadow:0 4px 16px #182b2120;}
+.writing-anchor-popup .writing-actions{gap:2px;}
+.writing-anchor-popup .writing-actions button{min-height:29px;border:0;background:transparent;}
+.writing-inline-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 7px;max-width:100%;width:min(320px,100%);}
+.writing-inline-form .writing-field label{font-size:11px;}
+.writing-inline-form .writing-field textarea{min-height:32px;padding:4px 7px;resize:vertical;font-size:14px;line-height:1.4;font-family:inherit;}
+.writing-inline-form>.writing-actions{order:1;grid-column:1/-1;}
+.writing-idle-actions{margin-top:5px;}
+.writing-credit{display:block;margin-top:3px;font-size:.7rem;font-weight:450;}
+
+.writing-word-count{font-family:inherit;font-size:.8rem;color:var(--writing-muted);text-align:end;}
+.writing-presets{display:flex;flex-wrap:wrap;gap:.4rem;}
+.writing-presets button{min-height:26px;padding:3px 7px;font-size:.73rem;border-radius:.8rem;background:var(--writing-tint);}

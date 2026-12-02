@@ -18,11 +18,11 @@ export function SupplyShop() {
     setCart(c => ({ ...c, [id]: Math.max(0, (c[id] ?? 0) + count) }))
   }
   return <Template title="Field supply" label="Shopping assistant">
-    <div className="lab-split"><aside className="lab-rail">
+    <div className="lab-market"><aside className="lab-pane">
       <label>Shopping for<select aria-label="Shopping for" value={use} onChange={e => setUse(e.target.value)}><option value="all">Everyday supplies</option><option value="drawing">Drawing</option><option value="writing">Writing</option></select></label>
       <small>Catalog assistant</small><p>{use === 'all' ? 'Browse all studio supplies.' : 'Showing supplies suited to ' + use + '.'}</p></aside>
-      <div className="lab-pane"><h3>Supply shelf</h3>
-        {stock.filter(p => use === 'all' || p.use === use).map(p => <div className="lab-note" key={p.id}><span>{p.name} · ${p.price}</span><button aria-label={'Add ' + p.name} onClick={() => adjust(p.id, 1)}>Add</button></div>)}</div></div>
+      <div className="lab-shelf"><h4>Supply shelf</h4>
+        {stock.filter(p => use === 'all' || p.use === use).map(p => <div className="lab-note" key={p.id}><span className="lab-product"><i aria-hidden="true" className={'lab-swatch lab-swatch-' + p.id} /><span><strong>{p.name}</strong><small>${p.price} · {p.use}</small></span></span><button aria-label={'Add ' + p.name} onClick={() => adjust(p.id, 1)}>Add</button></div>)}</div></div>
     <div className="lab-bottom"><h4>Order assistant</h4>
       {selected.length === 0 && <p>Your supply bag is empty.</p>}
       {selected.map(p => <div key={p.id} className="lab-note"><span>{cart[p.id]} × {p.name}</span><button aria-label={'Remove one ' + p.name} onClick={() => adjust(p.id,-1)}>Remove one</button></div>)}

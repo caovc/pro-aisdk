@@ -30,3 +30,6 @@
 .aui-operation-list .aui-status { margin-left: auto; }
 .aui-connector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: .6rem; align-items: start; }
 .aui-connector-grid > section { padding: .7rem; }
+.aui-limit-notice { border-inline-start: 3px solid #b68a48; }
+.aui-limit-recovery { justify-content: space-between; }
+.aui-limit-recovery [role=timer] { color: var(--muted, #5f6269); font-variant-numeric: tabular-nums; }

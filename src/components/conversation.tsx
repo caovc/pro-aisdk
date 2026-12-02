@@ -168,18 +168,55 @@ export interface ModelOption {
   id: string
   name: string
   description: string
+  context?: string
+  price?: string
+  capabilities?: readonly string[]
 }
 
 export function ModelPicker({
-  models, selected, onChange, disabled = false,
+  models, selected, onChange, disabled = false, variant = 'select',
 }: {
   models: readonly ModelOption[]
   selected: string
   onChange: (id: string) => void
   disabled?: boolean
+  variant?: 'select' | 'list'
 }) {
   const id = useId()
   const model = models.find((item) => item.id === selected)
+
+  if (variant === 'list') {
+    return (
+      <fieldset className="fw-model-list" disabled={disabled}>
+        <legend>Available models</legend>
+        {models.length ? models.map((item, index) => (
+          <label key={item.id} data-selected={selected === item.id} className="fw-model-row">
+            <input
+              className="aui-visually-hidden"
+              type="radio"
+              name={id}
+              checked={selected === item.id}
+              aria-label={item.name}
+              aria-describedby={`${id}-facts-${index}`}
+              onChange={() => onChange(item.id)}
+            />
+            <strong>{item.name}</strong>
+            <span id={`${id}-facts-${index}`} className="fw-model-facts">
+              {item.context ? <small>{item.context} context</small> : null}
+              {item.price ? <small>{item.price}</small> : null}
+            </span>
+          </label>
+        )) : <p>No models available.</p>}
+        {model ? <div className="fw-model-profile aui-stack">
+          <p>{model.description}</p>
+          {model.capabilities?.length ? <ul aria-label="Selected model capabilities" className="fw-profile-tags">
+            {model.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+          </ul> : null}
+        </div> : null}
+      </fieldset>
+    )
+  }
+
   return (
     <div className="aui-stack">
       <label htmlFor={id}>Model</label>
@@ -211,11 +248,12 @@ export function PromptSuggestions({
   )
 }
 
-export function ReasoningDisclosure({ title = 'How this answer was produced', children }: {
+export function ReasoningDisclosure({ title = 'How this answer was produced', children, initiallyOpen = false }: {
   title?: string
   children: ReactNode
+  initiallyOpen?: boolean
 }) {
-  return <details className="aui-panel aui-details"><summary>{title}</summary><div>{children}</div></details>
+  return <details open={initiallyOpen} className="aui-panel aui-details"><summary>{title}</summary><div>{children}</div></details>
 }
 
 export interface ToolCall {
@@ -284,12 +322,13 @@ function fileKey(file: File) {
 }
 
 export function AttachmentPicker({
-  files, onChange, accept, limit = 5,
+  files, onChange, accept, limit = 5, showFiles = true,
 }: {
   files: readonly File[]
   onChange: (files: File[]) => void
   accept?: string
   limit?: number
+  showFiles?: boolean
 }) {
   const input = useRef<HTMLInputElement>(null)
   const [notice, setNotice] = useState('')
@@ -313,7 +352,7 @@ export function AttachmentPicker({
       </div>
       <input ref={input} type="file" hidden multiple accept={accept} onChange={addFiles} />
       {notice ? <p role="status">{notice}</p> : null}
-      {files.length ? (
+      {showFiles && (files.length ? (
         <ul className="aui-file-list">
           {files.map((file) => (
             <li key={fileKey(file)}>
@@ -330,7 +369,7 @@ export function AttachmentPicker({
             </li>
           ))}
         </ul>
-      ) : <small>Nothing attached.</small>}
+      ) : <small>Nothing attached.</small>)}
     </div>
   )
 }

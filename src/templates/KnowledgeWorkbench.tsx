@@ -19,19 +19,19 @@ export function KnowledgeWorkbench() {
     setDocuments(v => [...v,{name:name.trim(),body:body.trim()}])
     setName(''); setBody(''); setResult(null)
   }
-  return <Template title="Reference shelf" label="Knowledge workbench"><div className="lab-split">
-    <aside className="lab-rail"><h4>Knowledge base</h4>{documents.map(d => <details key={d.name}><summary>{d.name}</summary><p>{d.body}</p></details>)}
+  return <Template title="Reference shelf" label="Knowledge workbench"><div className="lab-config"><div>
+    <section className="lab-sources"><div className="lab-heading"><h4>Knowledge base</h4><small>{documents.length} indexed</small></div>{documents.map(d => <details key={d.name}><summary>{d.name}</summary><p>{d.body}</p></details>)}
       <label>Import text file<input type="file" accept=".txt,.md,text/plain,text/markdown" onChange={async e => {
         const file = e.target.files?.[0]; if (!file) return
         setFileError('')
         if (file.size > 100000) { setFileError('Choose a file under 100 KB.'); return }
         try {const content = await file.text(); setBody(content); setName(file.name)} catch {setFileError('This file could not be read.')}
-      }} /></label>{fileError && <p role="alert">{fileError}</p>}</aside>
+      }} /></label>{fileError && <p role="alert">{fileError}</p>}</section>
     <div className="lab-pane"><label>Document name<input value={name} onChange={e => setName(e.target.value)} /></label>
       <label>Document text<textarea value={body} onChange={e => setBody(e.target.value)} /></label>
       <button disabled={!name.trim() || !body.trim() || documents.some(d => d.name === name.trim())} onClick={addDocument}>Index document</button></div></div>
-    <div className="lab-bottom"><form onSubmit={e => {e.preventDefault();setResult(rank(documents,query))}}>
+    <aside className="lab-test"><h4>Test retrieval</h4><form onSubmit={e => {e.preventDefault();setResult(rank(documents,query))}}>
       <label>Question<input aria-label="Question" value={query} onChange={e => {setQuery(e.target.value);setResult(null)}} /></label><button className="lab-primary" disabled={!query.trim()}>Retrieve passages</button></form>
-      {result && <div aria-live="polite">{result.length ? result.map((r,i) => <blockquote key={i}>{r.sentence} <small>[{r.source}]</small></blockquote>) : <p>No matching passages. Try a word from the documents.</p>}</div>}</div>
+      {result && <div aria-live="polite">{result.length ? result.map((r,i) => <blockquote key={i}>{r.sentence} <small>[{r.source}]</small></blockquote>) : <p>No matching passages. Try a word from the documents.</p>}</div>}</aside></div>
   </Template>
 }
