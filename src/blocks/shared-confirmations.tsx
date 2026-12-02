@@ -1,3 +1,5 @@
+import type { EditedArguments, SavedDraft } from '../../server/review-draft.mjs'
+import { DraftContent, type Proposal } from './edited-drafts'
 import { useEffect, useRef, useState } from 'react'
 import { ServerAccount, workspaceRequest, workspaceService } from '../templates/ServerAccount'
 import { Badge } from '../ui/badge'
@@ -13,6 +15,7 @@ interface Request {
   id: string
   tool: Tool
   subject: string
+  arguments?: EditedArguments
   requester: string
   created: number
   deadline: number | null
@@ -26,7 +29,7 @@ interface Queue {
   owner: string
   role: Role
   requests: Request[]
-  documents: { id: string; title: string; archived: number }[]
+  documents: { id: string; title: string; archived: number; content?: SavedDraft }[]
 }
 interface Library { owner: string; role: Role }
 const title = (tool: Tool) => tool === 'archive_sample_draft' ? 'Archive sample draft' : 'Save review draft'
@@ -44,6 +47,7 @@ function Review({ request, canDecide, decide }: {
     <header className="fwb-approval-head"><div><h4>{request.subject}</h4><span>{title(request.tool)}</span></div>
       <Badge variant="outline">{request.outcome}</Badge></header>
     <p className="fwb-meta">Requested by {request.requester} · {time(request.created)}</p>
+    {request.arguments && <DraftContent args={request.arguments}/>}
     {request.outcome === 'pending' ? <>
       {request.deadline && <p>Review by {time(request.deadline)}</p>}
       {canDecide && <div className="fwb-form">
@@ -57,7 +61,7 @@ function Review({ request, canDecide, decide }: {
   </Card>
 }
 
-export function SharedConfirmations() {
+export function SharedConfirmations({prepared}:{prepared?:Proposal}={}) {
   const [queue, setQueue] = useState<Queue | null>(null)
   const [libraries, setLibraries] = useState<Library[]>([])
   const [login, setLogin] = useState(false)
@@ -107,7 +111,7 @@ export function SharedConfirmations() {
     return result
   }
 
-  return <details className="fwb-evidence fwb-shared-confirmations" onKeyDown={event => event.stopPropagation()}
+  return <details open={prepared?true:undefined} className="fwb-evidence fwb-shared-confirmations" onKeyDown={event => event.stopPropagation()}
     onToggle={event => {
       setExpanded(event.currentTarget.open)
       if (event.currentTarget.open && workspaceService) void run(queue ? () => load(queue.owner) : connect)
@@ -125,25 +129,29 @@ export function SharedConfirmations() {
           <Button variant="outline" disabled={busy} onClick={() => void run(() => load(queue.owner))}>Refresh requests</Button>
         </div>
         {queue.role !== 'reader' && <form className="fwb-form" onSubmit={event => { event.preventDefault(); void run(async () => {
-          await submit({ type: 'request', id: key.current, subject, tool, timed })
+          await submit(prepared ? { type:'request', id:prepared.id, subject:prepared.args.source,tool:'save_review_draft',timed:false,arguments:prepared.args }
+            : { type: 'request', id: key.current, subject, tool, timed })
           setPublished(true)
         }) }}>
-          <label>Requested tool<NativeSelect value={tool} disabled={busy} onChange={event => { setTool(event.target.value as Tool); resetKey() }}>
+          {!prepared && <><label>Requested tool<NativeSelect value={tool} disabled={busy} onChange={event => { setTool(event.target.value as Tool); resetKey() }}>
             <NativeSelectOption value="save_review_draft">Save review draft</NativeSelectOption>
             <NativeSelectOption value="archive_sample_draft">Archive sample draft</NativeSelectOption>
           </NativeSelect></label>
           <label>Shared draft subject<Input maxLength={100} value={subject} disabled={busy} onChange={event => { setSubject(event.target.value); resetKey() }}/></label>
-          <label><input type="checkbox" checked={timed} disabled={busy} onChange={event => { setTimed(event.target.checked); resetKey() }}/> Review within 15 seconds</label>
-          {published ? <Button variant="outline" onClick={() => { setSubject(''); resetKey() }}>New request</Button>
+          <label><input type="checkbox" checked={timed} disabled={busy} onChange={event => { setTimed(event.target.checked); resetKey() }}/> Review within 15 seconds</label></>}
+          {prepared ? (queue.requests.some(r=>r.id===prepared.id) ? <a href="#approval-queue">Open approval queue</a>
+            : <Button type="submit" disabled={busy}>Request shared approval</Button>) : published ? <Button variant="outline" onClick={() => { setSubject(''); resetKey() }}>New request</Button>
             : <Button type="submit" disabled={busy || !subject.trim()}>Request shared approval</Button>}
         </form>}
+        {prepared && queue.role==='reader' && <p>Read-only library. An editor can submit this request.</p>}
         <section aria-label="Library review history"><h4>Library review history</h4>
           {queue.requests.length ? queue.requests.map(request => <Review key={queue.owner + request.id} request={request} canDecide={queue.role !== 'reader' && !busy}
             decide={(type, reason, acknowledged) => void run(async () => { await submit({ type, id: request.id, reason, acknowledged }) })}/>)
             : <p className="fwb-meta">No shared requests yet.</p>}
         </section>
         <section aria-label="Library documents"><h4>Library documents</h4>
-          {queue.documents.length ? <ul>{queue.documents.map(doc => <li key={doc.id}>{doc.title} · {doc.archived ? 'Archived' : 'Saved'}</li>)}</ul> : <p className="fwb-meta">No tool has changed a document yet.</p>}
+          {queue.documents.length ? <ul>{queue.documents.map(doc => <li key={doc.id}>{doc.title} · {doc.archived ? 'Archived' : 'Saved'}
+            {doc.content && <details><summary>Open saved document</summary><DraftContent args={doc.content}/></details>}</li>)}</ul> : <p className="fwb-meta">No tool has changed a document yet.</p>}
         </section>
       </>}
     </> : <p className="fwb-meta">Start the Commonroom workspace service to share pending requests and receipts across devices.</p>}

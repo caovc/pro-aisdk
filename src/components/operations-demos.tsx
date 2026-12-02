@@ -1,3 +1,7 @@
+import { editedArguments, draftDestinations } from '../../server/review-draft.mjs'
+import { DraftContent, addDeviceDraft, useDeviceDrafts, type Proposal } from '../blocks/edited-drafts'
+import { SharedConfirmations } from '../blocks/shared-confirmations'
+import { workspaceService } from '../templates/ServerAccount'
 import { DiffReviewDesk } from './unified-diff-review'
 import { loadSchedule, nextRun, scheduleZones } from './schedule'
 import { Input } from '../ui/input'
@@ -175,21 +179,43 @@ export function DecisionDemo() {
   }} />
 }
 
+type EditedDecision={proposal:Proposal;shared:boolean}|'declined'
+const editReceiptKey='fieldwork.edit-before-run.receipt.v1'
+function loadEditedReceipt():EditedDecision|undefined{
+  try{
+    const row=JSON.parse(sessionStorage.getItem(editReceiptKey)||'null')
+    if(row==='declined')return row
+    const args=editedArguments(row?.proposal?.args)
+    if(args&&typeof row.proposal.id==='string'&&typeof row.shared==='boolean')return {proposal:{id:row.proposal.id,args},shared:row.shared}
+  }catch{ /* The current tab also works without session storage. */ }
+}
 export function EditBeforeRunDemo() {
-  const [decision, setDecision] = useState<{ instructions: string; inputs: Record<string, string | boolean> } | 'declined'>()
+  const [decision, setDecision] = useState(loadEditedReceipt)
+  const [shared,setShared]=useState(false)
+  const [,updateDevice]=useDeviceDrafts()
+  function remember(next?:EditedDecision){
+    try{if(next)sessionStorage.setItem(editReceiptKey,JSON.stringify(next));else sessionStorage.removeItem(editReceiptKey)}catch{ /* Keep this tab usable. */ }
+    setDecision(next)
+  }
   if (decision) return <Card className="aui-panel aui-stack">
-    <p role="status">{decision === 'declined' ? 'Run declined.' : 'Run queued locally.'}</p>
-    {decision !== 'declined' && <><p>{decision.instructions}</p><dl className="aui-run-inputs">{Object.entries(decision.inputs).map(([key, value]) =>
-      <div key={key}><dt>{key}</dt><dd>{typeof value === 'boolean' ? value ? 'Yes' : 'No' : value}</dd></div>)}</dl></>}
-    <Button variant="outline" type="button" onClick={() => setDecision(undefined)}>Review another run</Button>
+    <p role="status">{decision === 'declined' ? 'Run declined.' : decision.shared?'Ready for shared review.':'Run queued locally.'}</p>
+    {decision !== 'declined' && <><DraftContent args={decision.proposal.args}/>
+      {decision.shared?<SharedConfirmations key={decision.proposal.id} prepared={decision.proposal}/>:<a href="#approval-queue">Open approval queue</a>}</>}
+    <Button variant="outline" type="button" onClick={() => remember()}>Review another run</Button>
   </Card>
-  return (
-    <EditBeforeRun initialValue="Summarize the feedback on the last release and sort it by impact." fields={[
-      { id: 'Source', label: 'Feedback source', kind: 'text', value: 'Release survey' },
-      { id: 'Destination', label: 'Report destination', kind: 'select', value: 'Team brief', options: ['Team brief', 'Review inbox'] },
-      { id: 'Quoting enabled', label: 'Include anonymized quotes', kind: 'checkbox', value: false },
-    ]} onRun={(instructions, inputs) => setDecision({ instructions, inputs })} onDecline={() => setDecision('declined')} />
-  )
+  return <EditBeforeRun heading="Save a review draft" initialValue="Summarize the feedback on the last release and sort it by impact." maxInstructions={2400} fields={[
+      { id: 'source', label: 'Feedback source', kind: 'text', value: 'Release survey',maxLength:100 },
+      { id: 'destination', label: 'Report destination', kind: 'select', value: 'Team brief', options: draftDestinations },
+      { id: 'includeQuotes', label: 'Include anonymized quotes', kind: 'checkbox', value: false },
+    ]} onRun={(instructions, inputs) => {
+      const args=editedArguments({...inputs,instructions})
+      if(!args)return
+      const proposal={id:crypto.randomUUID(),args}
+      if(!shared)updateDevice(s=>addDeviceDraft(s,proposal))
+      remember({proposal,shared})
+    }} onDecline={() => remember('declined')}>
+    {workspaceService&&<label className="aui-edit-scope"><span>Request shared workspace review</span><input type="checkbox" checked={shared} onChange={e=>setShared(e.target.checked)}/></label>}
+  </EditBeforeRun>
 }
 
 const scheduleKey = 'fieldwork.component.schedule.v1'

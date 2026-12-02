@@ -4,7 +4,7 @@ import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { Textarea } from '../ui/textarea'
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import './components.css'
 import './operations-review.css'
 
@@ -109,12 +109,15 @@ export function DecisionInbox({
 }
 
 type RunField = { id: string; label: string } & (
-  { kind: 'text'; value: string } | { kind: 'select'; value: string; options: readonly string[] } | { kind: 'checkbox'; value: boolean }
+  { kind: 'text'; value: string; maxLength?:number } | { kind: 'select'; value: string; options: readonly string[] } | { kind: 'checkbox'; value: boolean }
 )
 
-export function EditBeforeRun({ initialValue, fields = [], onRun, onDecline }: {
+export function EditBeforeRun({ initialValue, fields = [], maxInstructions, heading, children, onRun, onDecline }: {
   initialValue: string
   fields?: readonly RunField[]
+  maxInstructions?:number
+  heading?:string
+  children?:ReactNode
   onRun: (value: string, inputs: Record<string, string | boolean>) => void
   onDecline?: () => void
 }) {
@@ -122,7 +125,12 @@ export function EditBeforeRun({ initialValue, fields = [], onRun, onDecline }: {
   const [value, setValue] = useState(initialValue)
   const [inputs, setInputs] = useState(() => Object.fromEntries(fields.map(field => [field.id, field.value])))
   const changed = value !== initialValue || fields.some(field => inputs[field.id] !== field.value)
-  const valid = !!value.trim() && fields.every(field => field.kind === 'checkbox' || String(inputs[field.id] ?? '').trim())
+  const valid = !!value.trim() && (!maxInstructions || value.trim().length<=maxInstructions) && fields.every(field => {
+    const input=inputs[field.id]
+    if(field.kind==='checkbox')return typeof input==='boolean'
+    if(typeof input!=='string'||!input.trim())return false
+    return field.kind==='select'?field.options.includes(input):!field.maxLength||input.trim().length<=field.maxLength
+  })
   function reset() {
     setValue(initialValue)
     setInputs(Object.fromEntries(fields.map(field => [field.id, field.value])))
@@ -132,22 +140,24 @@ export function EditBeforeRun({ initialValue, fields = [], onRun, onDecline }: {
   }
   return (
     <form
-      className="aui-panel aui-stack"
+      className="aui-panel aui-stack aui-edit-run"
       aria-label="Review run inputs"
       onSubmit={(event) => {
         event.preventDefault()
         if (valid) onRun(value.trim(), inputs)
       }}
     >
+      {heading&&<header><span aria-hidden="true">✎</span><h3>{heading}</h3></header>}
       {fields.length ? <div className="aui-form-columns">{fields.map(field => <label className="aui-stack" key={field.id}>
         <span>{field.label}</span>
         {field.kind === 'checkbox' ? <input type="checkbox" checked={inputs[field.id] === true} onChange={event => setInput(field.id, event.currentTarget.checked)} /> :
           field.kind === 'select' ? <NativeSelect aria-label={field.label} value={String(inputs[field.id])} onChange={event => setInput(field.id, event.currentTarget.value)}>
             {field.options.map(option => <NativeSelectOption key={option}>{option}</NativeSelectOption>)}
-          </NativeSelect> : <Input value={String(inputs[field.id] ?? '')} onChange={event => setInput(field.id, event.currentTarget.value)} required />}
+          </NativeSelect> : <Input maxLength={field.maxLength} value={String(inputs[field.id] ?? '')} onChange={event => setInput(field.id, event.currentTarget.value)} required />}
       </label>)}</div> : null}
-      <label htmlFor={id}>Run instructions</label>
-      <Textarea id={id} rows={4} value={value} onChange={(event) => setValue(event.currentTarget.value)} />
+      <label className="aui-edit-instructions" htmlFor={id}><span>Run instructions</span>
+      <Textarea id={id} rows={2} maxLength={maxInstructions} value={value} onChange={(event) => setValue(event.currentTarget.value)} /></label>
+      {children}
       <div className="aui-row aui-wrap">
         <Button variant="outline" type="button" disabled={!changed} onClick={reset}>Restore original</Button>
         {onDecline && <Button variant="outline" type="button" onClick={onDecline}>Decline run</Button>}

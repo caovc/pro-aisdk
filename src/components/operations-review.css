@@ -35,3 +35,20 @@
 .aui-limit-recovery [role=timer] { color: var(--muted, #5f6269); font-variant-numeric: tabular-nums; }
 
 .aui-spend-column > span:nth-child(3), .aui-spend-key > li:nth-child(3)::before { background: #53866e; }
+
+.aui-edit-run{width:min(100%,37rem);margin-inline:auto;gap:.7rem;padding:clamp(.85rem,2vw,1.35rem);border-radius:1rem;}
+.aui-edit-run header{display:flex;align-items:center;gap:.52rem;margin-bottom:.3rem;}
+.aui-edit-run header>span{display:grid;place-items:center;border:1px solid var(--line,#dadbe1);border-radius:.44rem;width:1.8rem;height:1.8rem;color:#4f49b3;}
+.aui-edit-run header h3{margin:0;font-size:1rem;letter-spacing:-.02em;}
+.aui-edit-run .aui-form-columns{display:grid;grid-template-columns:1fr;gap:.45rem;}
+.aui-edit-run .aui-form-columns>label,.aui-edit-run .aui-form-columns>label:has(input[type=checkbox]),.aui-edit-run .aui-edit-instructions,.aui-edit-run .aui-edit-scope{display:grid;align-items:center;grid-template-columns:minmax(7rem,.7fr) minmax(0,1.5fr);gap:.7rem;font-size:.84rem;font-weight:500;}
+.aui-edit-run .aui-form-columns>label:has(input[type=checkbox]) input{order:0;}
+.aui-edit-run .cn-native-select-wrapper{width:100%;}
+.aui-edit-run input[type=checkbox]{appearance:none;justify-self:start;position:relative;cursor:pointer;width:1.9rem;height:1.1rem;border-radius:1rem;background:var(--line,#babac3);}
+.aui-edit-run input[type=checkbox]::before{content:"";position:absolute;top:.13rem;left:.12rem;width:.82rem;height:.82rem;background:#fff;border-radius:50%;box-shadow:0 1px 2px #0002;}
+.aui-edit-run input[type=checkbox]:checked{background:#5552a7;}
+.aui-edit-run input[type=checkbox]:checked::before{transform:translateX(.82rem);}
+.aui-edit-run .aui-form-columns input:not([type=checkbox]),.aui-edit-run select,.aui-edit-run textarea{border-color:transparent;background:var(--surface-muted,#f4f4f7);font-size:.85rem;}
+.aui-edit-run .aui-row{justify-content:flex-end;gap:.4rem;}
+.aui-edit-run .aui-row button{font-size:.8rem;padding:.4rem .58rem;}
+@media(max-width:540px){.aui-edit-run .aui-form-columns>label,.aui-edit-run .aui-form-columns>label:has(input[type=checkbox]),.aui-edit-run .aui-edit-instructions,.aui-edit-run .aui-edit-scope{grid-template-columns:minmax(5.9rem,.78fr) minmax(0,1.22fr);gap:.4rem;}.aui-edit-run .aui-row{justify-content:flex-start;}}

@@ -1,3 +1,4 @@
+import { EditedDeviceQueue } from './edited-drafts'
 import { SharedConfirmations } from './shared-confirmations'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
@@ -197,6 +198,7 @@ export function ApprovalQueue() {
         {record.outcome === 'approved' ? `Approved draft: ${record.subject}` : record.outcome === 'denied' ? 'Declined draft request' : 'Draft review expired'}{record.reason ? <span> · {record.reason}</span> : null}
       </li>)}</ol></section> : null}
     </div>
+    <EditedDeviceQueue />
     <SharedConfirmations />
   </Card>
 }
