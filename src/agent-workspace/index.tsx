@@ -80,13 +80,13 @@ const definitions = [
   [
     'workflow-step',
     'Workflow step',
-    'Inspect a branch and replay its decision and resulting action.',
+    'Edit a stock decision, choose its destinations and inspect the executed order receipt.',
     () => <FlowDiagram single />,
   ],
   [
     'workflow-canvas',
     'Workflow canvas',
-    'Add workflow steps, inspect nodes and run a local trace.',
+    'Arrange an edition workflow, connect its branch actions and run the saved local graph.',
     FlowDiagram,
   ],
   [

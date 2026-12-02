@@ -33,17 +33,31 @@
 .fwt-slide ul { padding-inline-start: 1.25rem; }
 .fwt-code { margin: 0; padding: .58rem; max-width: 100%; min-width: 0; overflow: auto; border-radius: .4rem; background: #27233a; color: #f8f5ff; font: .82rem/1.45 var(--mono); white-space: pre-wrap; }
 .fwt-code small { display: inline-block; min-width: 2rem; color: #ccc5de; }
-.fwt-diagram-scroll { overflow: auto; min-width: 0; border:1px solid var(--line); border-radius:.4rem; background: var(--surface-subtle); }
-.fwt-diagram-map { display:block; margin:auto; color:var(--accent); }
-.fwt-diagram-map .fwt-diagram-edge { fill:none; stroke:var(--accent); stroke-width:1.4; }
-.fwt-diagram-map rect { fill:var(--accent-soft); stroke:var(--accent); stroke-width:.8; }
-.fwt-diagram-map text { fill:var(--ink); font: 12px system-ui; }
+.fwt-diagram-scroll { overflow: auto; min-width: 0; max-height: min(66vh, 35rem); border: 1px solid var(--line); border-radius: .45rem; background: #fcfbff; }
+.fwt-diagram-scroll > div { margin-inline: auto; }
+.fwt-diagram-map { display: block; width: 100%; height: auto; }
+.fwt-diagram-options small { margin-inline-start: auto; color: var(--muted); }
+.fwt-actions button.fwt-export { margin-inline-start: auto; }
 .fwt-drawing, .fwt-raster { width: 100%; display: block; max-width: 100%; border: 1px solid var(--line); border-radius: .4rem; }
 .fwt-drawing { touch-action: none; }
 .fwt-actions label input[type=color] { min-width: 3rem; }
-.fwt-map { position: relative; min-height: 14rem; margin: .85rem; border: 1px solid #bac8bf; border-radius: .45rem; background: repeating-linear-gradient(0deg, transparent 0 27px,#adc0b230 28px),repeating-linear-gradient(90deg,transparent 0 27px,#adc0b230 28px),#ebf4e9; }
+.fwt-map-shell { position: relative; isolation: isolate; }
+.fwt-map { position: relative; min-height: clamp(17rem, 42vw, 26rem); border: 1px solid #ced1c3; border-radius: .55rem; background: #f7f6ee; overflow: hidden; touch-action: pan-y; }
+.fwt-map[data-pannable=true] { cursor: grab; touch-action: none; }
+.fwt-map[data-pannable=true]:active { cursor: grabbing; }
 .fwt-map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.fwt-content .fwt-map button { position: absolute; min-width: 2rem; min-height: 2rem; padding: .3rem; transform: translate(-50%,-50%); border-radius: 50%; font-weight: 650; }
+.fwt-content .fwt-map-marker { position: absolute; display: grid; place-items: center; min-width: 2rem; min-height: 2rem; padding: 0; transform: translate(-50%,-50%); border-radius: 50%; background: #fff; color: #372660; border: 2px solid #7858ae; box-shadow: 0 1px 4px #39295160; font-weight: 700; }
+.fwt-content .fwt-map-marker[aria-pressed=true] { background: #6949ac; color: #fff; border-color: #fff; }
+.fwt-map-control { display: grid; gap: .18rem; position: absolute; right: .6rem; bottom: .6rem; }
+.fwt-content .fwt-map-control button { justify-self: end; background: #fff; color: #372b4f; border-color: #cbc2d9; }
+.fwt-content .fwt-map-control button[aria-label] { min-width: 2.25rem; font-size: 1.1rem; font-weight: 650; }
+.fwt-map-north,.fwt-map-scale { position: absolute; pointer-events: none; padding: .25rem .42rem; border-radius: .25rem; background: #fbfaf3; color: #424b3a; font-size: .72rem; }
+.fwt-map-north { top: .55rem; right: .6rem; font-weight: 700; }
+.fwt-map-scale { left: .6rem; bottom: .6rem; }
+.fwt-content .fwt-map-help { color: var(--muted); font-size: .78rem; }
+.fwt-map-layers { display: flex; flex-wrap: wrap; gap: .35rem .9rem; min-width: 0; padding: .48rem .62rem; border: 1px solid var(--line); border-radius: .35rem; }
+.fwt-map-layers legend { padding-inline: .25rem; font-size: .8rem; font-weight: 650; }
+.fwt-map-stops { font-size: .85rem; }
 .fwt-scene { min-height: 12rem; display: grid; place-items: center; perspective: 310px; background: radial-gradient(ellipse at 50% 80%,#3a3a55,#18182a 65%); border-radius: .45rem; overflow: hidden; }
 .fwt-shape { --edge: 43px; width: calc(2 * var(--edge)); aspect-ratio: 1; position: relative; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(var(--angle)); }
 .fwt-shape[data-shape=Sphere] { transform: rotate(var(--angle)); border-radius: 50%; background: radial-gradient(circle at 31% 25%,#fff 1%,var(--shape) 45%,#201434 90%); }

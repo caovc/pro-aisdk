@@ -84,7 +84,7 @@
   border-radius: 50%;
   background: var(--port);
 }
-.aw-workflow .aw-graph-trunk:first-child .aw-graph-node::before,
+.aw-workflow .aw-graph-node[data-node='input']::before,
 .aw-workflow .aw-graph-review .aw-graph-node::before {
   display: none;
 }
@@ -202,6 +202,93 @@
   .aw-workflow .aw-graph-kicker,
   .aw-workflow .aw-graph-state,
   .aw-workflow .aw-graph-value {
+    font-size: 9px;
+  }
+}
+.aw-workflow .aw-graph {
+  box-sizing: border-box;
+}
+.aw-workflow [data-detail='false'] .aw-graph {
+  grid-template-columns: 1fr 1fr 1fr 0.93fr;
+  --gap: clamp(12px, 2.7cqw, 24px);
+  padding: 34px 12px;
+}
+.aw-workflow [data-detail='false'] .aw-graph-node {
+  touch-action: none;
+  cursor: grab;
+}
+.aw-workflow [data-detail='false'] .aw-graph-node:active {
+  cursor: grabbing;
+}
+.aw-workflow .aw-graph-node:focus-visible,
+.aw-workflow .aw-graph-viewport:focus-visible {
+  outline: 2px solid #476e9c;
+  outline-offset: 2px;
+}
+.aw-graph-config {
+  border-top: 1px solid #e3e8e4;
+  padding: 5px 0;
+  font-size: 11px;
+}
+.aw-graph-config summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.aw-graph-config fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+  border: 0;
+  padding: 7px 0;
+  margin: 0;
+}
+.aw-graph-config legend {
+  font-weight: 600;
+  color: #446254;
+  padding-top: 5px;
+}
+.aw-graph-config label {
+  display: grid;
+  gap: 3px;
+}
+.aw-graph-config label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+}
+.aw-graph-config p {
+  font-size: 11px;
+  color: #526457;
+}
+.aw-graph-tools {
+  flex-wrap: wrap;
+}
+.aw-graph-percent {
+  font-variant-numeric: tabular-nums;
+  font-size: 10px;
+  color: #54685c;
+}
+.aw-workflow .aw-run-log {
+  padding: 7px 8px 7px 25px;
+  background: #f3f7f4;
+  border-radius: 7px;
+  margin: 4px 0;
+  font-size: 11px;
+}
+.aw-run-log li + li {
+  margin-top: 3px;
+}
+.aw-graph-destination .aw-graph-node {
+  border-style: dashed;
+}
+@container (max-width:420px) {
+  .aw-workflow [data-detail='false'] .aw-graph {
+    --gap: 8px;
+    padding: 22px 4px;
+  }
+  .aw-workflow [data-detail='false'] .aw-graph-node {
+    padding: 5px 3px;
+  }
+  .aw-workflow [data-detail='false'] .aw-graph-node strong {
     font-size: 9px;
   }
 }

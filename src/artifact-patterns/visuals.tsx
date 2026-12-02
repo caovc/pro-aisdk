@@ -56,50 +56,6 @@ export function DrawingArtifact() {
   </Artifact>
 }
 
-const mapSeed = [
-  { name: 'Library entrance', x: 20, y: 70, note: 'Main check-in point' },
-  { name: 'Sorting table', x: 47, y: 41, note: 'Label and sort packets' },
-  { name: 'Tool station', x: 79, y: 62, note: 'Shared gloves and trays' },
-]
-
-function parseMap(raw: string): typeof mapSeed {
-  const value: unknown = JSON.parse(raw)
-  if (!Array.isArray(value) || !value.length || value.length > 30 || !value.every(point =>
-    point && typeof point.name === 'string' && point.name.trim() && typeof point.note === 'string' &&
-    typeof point.x === 'number' && point.x >= 0 && point.x <= 100 && typeof point.y === 'number' && point.y >= 0 && point.y <= 100,
-  )) throw new Error('Enter a list of points with name, note and coordinates from 0 to 100.')
-  return value.map(point => ({ name: point.name, note: point.note, x: point.x, y: point.y }))
-}
-
-export function MapArtifact() {
-  const [source, setSource] = useState(JSON.stringify(mapSeed, null, 2))
-  const [points, setPoints] = useState(mapSeed)
-  const [selected, setSelected] = useState(0)
-  const [tab, setTab] = useState<'Map' | 'Source'>('Map')
-  const [error, setError] = useState('')
-  return <Artifact title="Courtyard route map">
-    <div className="fwt-actions">{(['Map', 'Source'] as const).map(mode =>
-      <button type="button" key={mode} aria-pressed={mode === tab} onClick={() => setTab(mode)}>{mode}</button>)}</div>
-    {tab === 'Source' ? <form className="fwt-form" onSubmit={event => {
-      event.preventDefault()
-      try { setPoints(parseMap(source)); setSelected(0); setError(''); setTab('Map') } catch (error) { setError(error instanceof Error ? error.message : 'Check the point data.') }
-    }}><label>Map points JSON<textarea rows={7} value={source} onChange={event => setSource(event.target.value)} /></label>
-      {error ? <p role="alert">{error}</p> : null}
-      <button type="submit" className="fwt-primary">Apply points</button>
-    </form> : <>
-      <div className="fwt-map" aria-label="Courtyard map">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <polyline points={points.map(point => `${point.x},${point.y}`).join(' ')} fill="none" stroke="#58499c" strokeWidth=".7" />
-        </svg>
-        {points.map((point, index) => <button type="button" key={index} style={{ left: point.x + '%', top: point.y + '%' }}
-          aria-label={point.name} aria-pressed={selected === index} onClick={() => setSelected(index)}>{index + 1}</button>)}
-      </div>
-      <p role="status"><strong>{points[selected].name}</strong> · {points[selected].note}</p>
-    </>}
-    <button type="button" onClick={() => saveFile('courtyard-map.json', JSON.stringify(points, null, 2), 'application/json')}>Export coordinates</button>
-  </Artifact>
-}
-
 const sceneSeed = { shape: 'Sphere', color: '#6952b5', angle: 35 }
 export function SceneArtifact() {
   const [scene, setScene] = useState(sceneSeed)

@@ -18,6 +18,7 @@ const suites = [
     ['Application templates', 'src/templates/browser-check.mjs'],
     ['Workspace administration', 'src/admin-patterns/browser-check.mjs'],
     ['Workspace screens and settings', 'src/workspace-patterns/browser-check.mjs'],
+    ['Workflow connections and execution', 'src/agent-workspace/flow-diagram.browser.mjs'],
     ['Agent setup, evaluation and deployment', 'src/agent-workspace/browser-check.mjs'],
     ['Applied agent examples', 'src/applied-patterns/applied.browser.mjs'],
     ['Display and marketing components', 'src/display-patterns/browser-check.mjs'],

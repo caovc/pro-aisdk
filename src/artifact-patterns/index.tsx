@@ -1,8 +1,10 @@
 import type { DemoEntry } from '../catalog-types'
-import { CodeArtifact, DiagramArtifact, DocumentEditor, PdfArtifact, SlidesArtifact, WordArtifact } from './documents'
+import { CodeArtifact, DocumentEditor, PdfArtifact, SlidesArtifact, WordArtifact } from './documents'
+import { DiagramArtifact } from './diagram-artifact'
 import { JsonEmail, JsonPdf, SchemaForm } from './json-render'
 import { CsvArtifact, ExcelArtifact, JsonTable, SheetArtifact, SpreadsheetAgent } from './sheets'
-import { DrawingArtifact, MapArtifact, RasterArtifact, SceneArtifact } from './visuals'
+import { DrawingArtifact, RasterArtifact, SceneArtifact } from './visuals'
+import { MapArtifact } from './map-artifact'
 
 export const artifactPatternEntries: DemoEntry[] = [
   { id: 'json-render-email', title: 'Email renderer', description: 'Render a safe email from structured fields and inspect or download its HTML or text.', Demo: JsonEmail },
@@ -17,8 +19,8 @@ export const artifactPatternEntries: DemoEntry[] = [
   { id: 'agent-slides-artifact', title: 'Slide deck', description: 'Edit individual slides, page through the deck, and export a standalone presentation.', Demo: SlidesArtifact },
   { id: 'agent-document-editor', title: 'Document revision desk', description: 'Revise a draft, restore local snapshots, and download Markdown.', Demo: DocumentEditor },
   { id: 'agent-code-artifact', title: 'Code notebook', description: 'Edit source in two languages and copy or download the numbered preview’s source.', Demo: CodeArtifact },
-  { id: 'agent-mermaid-artifact', title: 'Flow diagram', description: 'Edit a small Mermaid flowchart and view validated graph connections.', Demo: DiagramArtifact },
-  { id: 'agent-map-artifact', title: 'Courtyard route map', description: 'Edit map coordinates and inspect route markers using original sample data.', Demo: MapArtifact },
+  { id: 'agent-mermaid-artifact', title: 'Flow diagram', description: 'Edit Mermaid branches, change the graph layout and export the diagram as an SVG.', Demo: DiagramArtifact },
+  { id: 'agent-map-artifact', title: 'Courtyard route map', description: 'Pan an original site plan, select map layers and inspect the route’s editable stops.', Demo: MapArtifact },
   { id: 'agent-canvas-draw-artifact', title: 'Workshop whiteboard', description: 'Draw, undo, and export a PNG from an interactive canvas.', Demo: DrawingArtifact },
   { id: 'json-render-generate', title: 'Interactive React form', description: 'Render a form from a validated spec and export local responses.', Demo: () => <SchemaForm mode="react" /> },
   { id: 'json-render-pdf', title: 'PDF layout renderer', description: 'Validate a section-based JSON layout and export an actual PDF.', Demo: JsonPdf },
