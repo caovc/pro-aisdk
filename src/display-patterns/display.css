@@ -132,3 +132,12 @@
 .fwd-report-main table { width: 100%; font-size: .8rem; border-collapse: collapse; }
 .fwd-report-main th, .fwd-report-main td { text-align: start; vertical-align: top; padding: .28rem; border-bottom: 1px solid var(--fwi-line); }
 .fwd-commit-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.fwd-studio-reply { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 640px) {
+  .fwd-dictate .fwi-body { display: flex; flex-direction: column; }
+  .fwd-dictate .fwd-form { display: flex; align-items: center; flex-wrap: wrap; order: -1; border: 1px solid var(--fwi-line); border-radius: 12px; padding: .6rem; }
+  .fwd-dictate .fwd-form label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .fwd-dictate .fwd-form textarea { min-width: 9rem; min-height: 2.1rem; height: 2.1rem; flex: 1; border: none; background: transparent; }
+  .fwd-dictate [aria-label="Voice input"] { justify-content: center; }
+}

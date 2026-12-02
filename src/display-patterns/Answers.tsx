@@ -1,3 +1,4 @@
+import { MediaProvider } from '../free-blocks/previews/media-service'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
 import { useEffect, useRef, useState } from 'react'
@@ -72,6 +73,7 @@ export function ReadAloud() {
       <Choice label="Speed" value={rate} options={['0.75×', '1×', '1.25×', '1.5×']} onChange={value => { setRate(value); if (audio.current) audio.current.playbackRate = Number.parseFloat(value) }} />
       <Choice label="Voice" value={voice} options={['Briar', 'Reed']} onChange={value => { setVoice(value); reset() }} />
     </Controls></Card>
+    <MediaProvider slug="speech-openai" initialText={transcript} />
     <ReadCustomText samplePlaying={playing} rate={Number.parseFloat(rate)} interruptAudio={() => audio.current?.pause()} />
     {error && <div role="alert" className="fwi-controls"><span>Audio could not be played.</span><Button variant="outline" size="sm" type="button" onClick={reset}>Reload audio</Button></div>}
   </Display>

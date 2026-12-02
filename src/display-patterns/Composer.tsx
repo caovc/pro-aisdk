@@ -1,3 +1,7 @@
+import { GatewayDraft } from '../templates/GatewayDraft'
+import { MediaProvider } from '../free-blocks/previews/media-service'
+import { RecordedTranscript } from './RecordedTranscript'
+import { readStudioFile, type StudioFile } from './studio-file'
 import { Card } from '../ui/card'
 import { Textarea } from '../ui/textarea'
 import { Button } from '../ui/button'
@@ -12,7 +16,10 @@ const dictatedWords = ['Check', 'the', 'north', 'dock', 'before', 'the', 'volunt
 
 export function VoiceDictation() {
   const [source, setSource] = useState('Sample voice')
-  const [draft, setDraft] = useState('')
+  const [draft, setDraft] = useState(() => {
+    try { return localStorage.getItem('fieldwork:dictated-draft') ?? '' } catch { return '' }
+  })
+  useEffect(() => { try { localStorage.setItem('fieldwork:dictated-draft', draft) } catch { /* Editing also works without storage. */ } }, [draft])
   const [active, setActive] = useState(false)
   const [ticks, setTicks] = useState(0)
   const [audio, setAudio] = useState('')
@@ -68,7 +75,7 @@ export function VoiceDictation() {
     }
   }
 
-  return <Display title="Dictate a draft" className="fwd-composer">
+  return <Display title="Dictate a draft" className="fwd-composer fwd-dictate">
     <Controls label="Voice input">{['Sample voice', 'Microphone'].map(item => <Button variant="outline" size="sm" type="button" key={item}
       disabled={active} aria-pressed={source === item} onClick={() => { setSource(item); setNotice('') }}>{item}</Button>)}</Controls>
     <form className="fwd-form" onSubmit={event => { event.preventDefault(); if (draft.trim()) { setSent(draft.trim()); setNotice('Text sent locally.') } }}>
@@ -80,7 +87,8 @@ export function VoiceDictation() {
           else void begin()
         }}>{active ? 'Stop dictation' : 'Start dictation'}</Button><Button variant="default" size="sm" type="submit" className="fwi-primary" disabled={active || !draft.trim()}>Send text</Button></Controls>
     </form>
-    {audio && <audio controls src={audio} aria-label="Local microphone recording" />}
+    {audio && <><audio controls src={audio} aria-label="Local microphone recording" />
+      <RecordedTranscript key={audio} audio={audio} insert={content => setDraft(value => [value.trim(), content.trim()].filter(Boolean).join(' '))} /></>}
     {sent && <output className="fwd-card">{sent}</output>}
     <Status>{notice}</Status>
   </Display>
@@ -141,25 +149,47 @@ const promptTopics = [
 export function StudioComposer() {
   const [draft, setDraft] = useState('')
   const [model, setModel] = useState('Swift')
-  const [attachment, setAttachment] = useState('')
-  const [sent, setSent] = useState<{ draft: string; model: string; attachment: string }>()
+  const profiles: Record<string, string> = { Swift: 'Answer briefly.', Focus: 'Explain the relevant details and evidence.', Vista: 'Offer alternative interpretations.' }
+  const [attachment, setAttachment] = useState<StudioFile>()
+  const [reading, setReading] = useState(false)
+  const [fileStatus, setFileStatus] = useState('')
+  const [reply, setReply] = useState('')
+  const fileSequence = useRef(0)
+  const sentSequence = useRef(0)
+  useEffect(() => () => { fileSequence.current++ }, [])
+  async function attach(file: File) {
+    const current = ++fileSequence.current
+    setReading(true); setFileStatus(''); setAttachment(undefined)
+    try {
+      const next = await readStudioFile(file)
+      if (fileSequence.current === current) setAttachment(next)
+    } catch (error) {
+      if (fileSequence.current === current) setFileStatus(error instanceof Error ? error.message : 'Could not read this file.')
+    } finally { if (fileSequence.current === current) setReading(false) }
+  }
+  const [sent, setSent] = useState<{ id: number; draft: string; model: string; attachment?: StudioFile }>()
   const id = useId()
-  function send(event: FormEvent) { event.preventDefault(); if (draft.trim()) setSent({ draft: draft.trim(), model, attachment }) }
+  function send(event: FormEvent) { event.preventDefault(); if (draft.trim() && !reading) { setReply(''); setSent({ id: ++sentSequence.current, draft: draft.trim(), model, attachment }) } }
   return <Display title="Studio composer" className="fwd-composer">
     <form className="fwd-form fwd-card" onSubmit={send}>
       <label htmlFor={id}>Message</label><Textarea id={id} rows={3} placeholder="What should the studio work on?" value={draft}
         onChange={event => setDraft(event.currentTarget.value)} />
       <Controls label="Composer tools">
         <label className="fwd-file">Attach file<input type="file" onChange={event => {
-          setAttachment(event.currentTarget.files?.[0]?.name ?? ''); event.currentTarget.value = ''
+          const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; if (file) void attach(file)
         }} /></label>
-        {attachment && <Button variant="outline" size="sm" type="button" onClick={() => setAttachment('')}>Remove {attachment}</Button>}
+        {attachment && <Button variant="outline" size="sm" type="button" onClick={() => setAttachment(undefined)}>Remove {attachment.name}</Button>}
         <Choice label="Model" options={['Swift', 'Focus', 'Vista']} value={model} onChange={setModel}/>
-        <Button variant="default" size="sm" className="fwi-primary" type="submit" disabled={!draft.trim()}>Send prompt</Button>
+        <Button variant="default" size="sm" className="fwi-primary" type="submit" disabled={reading || !draft.trim()}>Send prompt</Button>
       </Controls>
     </form>
+    {fileStatus && <p role="alert">{fileStatus}</p>}
+    {attachment && <details className="fwd-entity-index"><summary>Preview {attachment.name}</summary><small>{attachment.summary}</small>
+      {attachment.text && <pre className="fwd-code">{attachment.text}</pre>}{attachment.image && <img className="fwd-result-picture" src={attachment.image} alt={attachment.name} />}</details>}
     <Controls label="Starter topics">{promptTopics.map(topic => <Button variant="outline" size="sm" type="button" key={topic.name} onClick={() => setDraft(topic.text)}>{topic.name}</Button>)}</Controls>
-    {sent && <Card size="sm" className="fwd-card" aria-label="Sent prompt"><strong>{sent.model}</strong><p>{sent.draft}</p>{sent.attachment && <small>Attachment name: {sent.attachment}</small>}</Card>}
+    {sent && <Card size="sm" className="fwd-card" aria-label="Sent prompt"><strong>{sent.model}</strong><p>{sent.draft}</p>{sent.attachment && <small>Attachment name: {sent.attachment.name}</small>}
+      <GatewayDraft key={sent.id} label="Generate a model reply" prompt={profiles[sent.model] + '\n\n' + [sent.draft, sent.attachment?.text].filter(Boolean).join('\n\nAttachment excerpt:\n')} accept={setReply} />
+      {reply && <p className="fwd-studio-reply">{reply}</p>}</Card>}
   </Display>
 }
 
@@ -207,5 +237,6 @@ export function ImageComposer() {
     {picture && <Card size="sm" className="fwd-card"><img className="fwd-result-picture" src={picture} alt="Local image response" />
       <Button variant="outline" size="sm" type="button" onClick={() => downloadPhoto(picture, 'fieldwork-image-message.png')}>Download response</Button></Card>}
     <Status>{notice}</Status>
+    <MediaProvider slug="image-openai" initialText="A field station beside a lake in soft morning light." />
   </Display>
 }

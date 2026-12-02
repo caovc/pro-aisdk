@@ -48,10 +48,25 @@ try {
   assert.match(await field('Draft transcript').inputValue(), /^Check the north dock/)
   await button('Send text').click()
   await text('Text sent locally.').waitFor()
+  const localGateway = ['127.0.0.1', 'localhost', '[::1]'].includes(site.hostname)
   await button('Microphone').click()
   await button('Start dictation').click()
+  await text('1 s').waitFor()
   await button('Stop dictation').click()
   await desk.locator('audio[aria-label="Local microphone recording"]').waitFor()
+
+  if (localGateway) {
+    await page.route('**/api/media/transcribe/openai', async route => {
+      assert.ok(route.request().postDataBuffer().length > 0)
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ text: 'Archive the radio call.', language: 'en' }) })
+    })
+    await text('Transcribe this recording').click()
+    await button('Transcribe recording').click()
+    await text('Transcript inserted into the draft.').waitFor()
+    assert.match(await field('Draft transcript').inputValue(), /Archive the radio call/)
+    await page.reload()
+    assert.match(await field('Draft transcript').inputValue(), /Archive the radio call/)
+  }
 
   await open('voice-session')
   await button('Replay call').click()
@@ -69,9 +84,23 @@ try {
   await button('Write').click()
   await field('Model').selectOption('Focus')
   await desk.locator('input[type=file]').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('Station notes') })
+  await text('Preview notes.txt').click()
+  await text('Station notes').waitFor()
   await button('Send prompt').click()
   await text('Attachment name: notes.txt').waitFor()
   await text('Focus').filter({ visible: true }).last().waitFor()
+
+  if (localGateway) {
+    await page.route('**/api/chat', async route => {
+      assert.match(route.request().postData(), /Station notes/)
+      const events = [{ type: 'start' }, { type: 'text-start', id: 'r' }, { type: 'text-delta', id: 'r', delta: 'The station note is ready.' }, { type: 'text-end', id: 'r' }, { type: 'finish' }]
+      await route.fulfill({ contentType: 'text/event-stream', headers: { 'x-vercel-ai-ui-message-stream': 'v1' }, body: events.map(event => 'data: ' + JSON.stringify(event) + '\n\n').join('') + 'data: [DONE]\n\n' })
+    })
+    await text('Generate a model reply').click()
+    await button('Generate draft').click()
+    await button('Use model draft').click()
+    await text('The station note is ready.').waitFor()
+  }
 
   await open('openai-chat-image')
   await button('Next ideas').click()
@@ -81,6 +110,15 @@ try {
   assert.equal((await download(button('Download response'))).subarray(1, 4).toString(), 'PNG')
   await button('Previous ideas').click()
   await button('Warm sunrise').waitFor()
+
+  if (localGateway) {
+    const fixture = await readFile(new URL('./chickpea-lunch.webp', import.meta.url))
+    await page.route('**/api/media/image/openai', route => route.fulfill({ contentType: 'image/webp', body: fixture }))
+    await text('OpenAI model').click()
+    await button('Send to OpenAI').click()
+    await desk.getByRole('img', { name: 'Generated from the submitted model prompt' }).waitFor()
+    assert.deepEqual(await download(desk.getByRole('link', { name: 'Download result' })), fixture)
+  }
 
   await open('research-report')
   await button('Recommended work').click()
@@ -165,6 +203,14 @@ try {
   await field('Voice').selectOption('Reed')
   assert.match(await desk.locator('audio').getAttribute('src'), /supply-brief-low/)
 
+  if (localGateway) {
+    const fixture = await readFile(new URL('./supply-brief.mp3', import.meta.url))
+    await page.route('**/api/media/speech/openai', route => route.fulfill({ contentType: 'audio/mpeg', body: fixture }))
+    await text('OpenAI model').click()
+    await button('Send to OpenAI').click()
+    await desk.getByLabel('Provider speech').waitFor()
+    assert.deepEqual(await download(desk.getByRole('link', { name: 'Download result' })), fixture)
+  }
   await desk.getByText('Read your own text', { exact: true }).click()
   await field('Text to read').fill('Move the lantern before dusk.')
   const hasSpeech = await page.evaluate(() => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window)
