@@ -6,20 +6,24 @@ import { Input } from '../ui/input'
 
 type Snapshot<T> = {name:string; revision:number; data:T | null}
 interface Props<T> {
-  kind: 'branch' | 'retrieval'
+  kind: 'branch' | 'retrieval' | 'writing-history' | 'writing-preferences'
+  label?: string
+  endpoint?: string
   value: T
-  load: (data:T) => void
+  load: (data:T) => void | Promise<void>
   valid: (data:unknown) => data is T
 }
 
-export function AccountNotebook<T>({kind,value,load,valid}: Props<T>) {
+export function AccountNotebook<T>({kind,value,load,valid,label,endpoint}: Props<T>) {
   const [remote,setRemote] = useState<Snapshot<T> | null>(null)
   const [login,setLogin] = useState(false)
   const [busy,setBusy] = useState(false)
   const [notice,setNotice] = useState('')
   const [backup,setBackup] = useState<T | null>(null)
   const file = useRef<HTMLInputElement>(null)
-  const path = 'notebooks/' + kind
+  const current = useRef({value, load})
+  current.current = {value, load}
+  const path = endpoint ?? 'notebooks/' + kind
 
   async function perform(action: () => Promise<void>) {
     if (busy) return
@@ -42,14 +46,15 @@ export function AccountNotebook<T>({kind,value,load,valid}: Props<T>) {
     if (!(await workspaceRequest('session'))) { setLogin(true); return }
     await inspect()
   }
-  function restore(data:T) {
-    setBackup(value)
-    load(data)
+  async function restore(data:T) {
+    const previous = current.current.value
+    await current.current.load(data)
+    setBackup(previous)
   }
   async function openCopy() {
     const snapshot = await inspect()
     if (!snapshot.data) { setNotice('This account has no saved copy yet.'); return }
-    restore(snapshot.data)
+    await restore(snapshot.data)
     setNotice('Loaded account revision ' + snapshot.revision + '.')
   }
   async function save() {
@@ -63,11 +68,11 @@ export function AccountNotebook<T>({kind,value,load,valid}: Props<T>) {
     let payload
     try { payload = JSON.parse(await record.text()) } catch { throw new Error('Choose a valid notebook JSON file.') }
     if (payload?.format !== 'fieldwork-notebook/1' || payload.kind !== kind || !valid(payload.data)) throw new Error('This file does not contain a valid ' + kind + ' notebook.')
-    restore(payload.data)
+    await restore(payload.data)
     setNotice('Loaded file into this tab.')
   }
   return <details className="fwb-evidence fwb-account-copy">
-    <summary>Save or transfer notebook</summary>
+    <summary>{label ?? 'Save or transfer notebook'}</summary>
     <div className="fwb-actions">
       <Button type="button" variant="outline" onClick={() => downloadText(kind+'-notebook.json',JSON.stringify({format:'fieldwork-notebook/1',kind,data:value},null,2),'application/json')}>Download this tab</Button>
       <Button type="button" variant="outline" disabled={busy} onClick={() => file.current?.click()}>Open notebook file</Button>
@@ -76,7 +81,7 @@ export function AccountNotebook<T>({kind,value,load,valid}: Props<T>) {
         e.currentTarget.value = ''
         if (record) void perform(() => importFile(record))
       }}/>
-      {backup !== null && <Button type="button" variant="outline" onClick={() => { load(backup); setBackup(null); setNotice('Previous tab copy restored.') }}>Undo load</Button>}
+      {backup !== null && <Button type="button" variant="outline" onClick={() => void perform(async () => { await load(backup); setBackup(null); setNotice('Previous tab copy restored.') })}>Undo load</Button>}
     </div>
     {workspaceService ? <div className="fwb-actions">
       {!remote && !login && <Button type="button" disabled={busy} onClick={() => void perform(connect)}>Connect account</Button>}

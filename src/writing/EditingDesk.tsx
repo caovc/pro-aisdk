@@ -1,6 +1,8 @@
+import { SelectionChat, type QuoteAction } from './SelectionChat'
+import { GatewayDraft } from '../templates/GatewayDraft'
 import { Button } from '../ui/button'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { applyEdit, completionFor, interpretInstruction, rewrites, rewriteText, type TextEdit, type TextRange } from './text'
+import { applyEdit, completionAt, draftLimit, interpretInstruction, rewrites, rewriteText, type TextEdit, type TextRange } from './text'
 import { ActionRow, DiffReadout, TextField, useDraft, WritingDesk } from './ui'
 
 const paragraph = 'At this point in time, the east trail is closed due to the fact that the bridge is damaged. Check the creek crossing in order to confirm the alternate route.'
@@ -14,6 +16,7 @@ function EditWorkbench({ inline }: { inline: boolean }) {
   const { draft, type, commit, undo, canUndo } = useDraft(paragraph)
   const [range, setRange] = useState(emptyRange)
   const [prompt, setPrompt] = useState('')
+  const [quoteAction, setQuoteAction] = useState<QuoteAction | null>(null)
   const [edit, setEdit] = useState<TextEdit | null>(null)
   const [notice, setNotice] = useState('')
   const editor = useRef<HTMLTextAreaElement>(null)
@@ -121,11 +124,13 @@ function EditWorkbench({ inline }: { inline: boolean }) {
         <form className="writing-inline-form" onSubmit={event => { event.preventDefault(); if (prompt.trim()) proposeInstruction() }}>
           <TextField label="Edit instruction" rows={1} value={prompt}
             onChange={event => { setPrompt(event.target.value); setEdit(null); setNotice('') }} placeholder="Insert: Bring a headlamp."/>
-          {selection.trim() && <ActionRow>{rewrites.map(action => <Button variant="outline" type="button" key={action} onClick={() => {
+          {selection.trim() && <ActionRow>{(['Tighten', 'Friendlier', 'More formal'] as const).map(action => <Button variant="outline" type="button" key={action} onClick={() => {
             setPrompt(action); showEdit(rewriteText(selection, action))
           }}>{action}</Button>)}</ActionRow>}
           <Button type="submit" className="writing-primary" disabled={!prompt.trim()}>Preview edit</Button>
         </form> : <div role="toolbar" aria-label="Selection actions"><ActionRow>
+          {(['Ask', 'Explain', 'Quote'] as const).map(kind => <Button variant="ghost" size="sm" key={kind} disabled={!selection.trim()}
+            onMouseDown={event => event.preventDefault()} onClick={() => setQuoteAction(last => ({ kind, quote: selection, order: (last?.order ?? 0) + 1 }))}>{kind}</Button>)}
           {rewrites.map(action => <Button variant="outline" type="button" key={action} disabled={!selection.trim()}
             onMouseDown={e=>e.preventDefault()} onClick={() => showEdit(rewriteText(selection, action))}>{action}</Button>)}
         </ActionRow></div>}
@@ -134,6 +139,11 @@ function EditWorkbench({ inline }: { inline: boolean }) {
     <p className="writing-note" id={hint}>{selection ? selection.length+' characters selected.' :
       inline ? 'Place the cursor to insert text or select a passage to replace.' : 'Select a passage to see editing actions.'}</p>
     {!inline && <ActionRow><Button variant="outline" type="button" onClick={selectOpening} disabled={!draft}>Select opening sentence</Button></ActionRow>}
+    {!inline && <SelectionChat selection={quoteAction} draft={draft} />}
+    {(inline ? prompt.trim() : selection.trim()) && <GatewayDraft key={JSON.stringify([draft, range, prompt])} label={inline ? 'Use model instructions' : 'Rewrite selection with a model'}
+      prompt={'Output only the replacement text. ' + (prompt || 'Clarify this selected passage.') + '\nSelected passage: ' + selection.slice(0, 2400) +
+        '\nSurrounding context: ' + draft.slice(Math.max(0, range.start - 180), range.start) + ' […] ' + draft.slice(range.end, range.end + 180)}
+      accept={replacement => showEdit(replacement)} />}
     {edit ? <div className="writing-stack">
       <DiffReadout before={edit.source} after={edit.replacement} />
       <ActionRow><Button variant="outline" className="writing-primary" type="button" onClick={apply}>Apply edit</Button>
@@ -161,21 +171,36 @@ const cueDraft = 'We checked the south footbridge this morning. We will '
 
 export function GhostCompletion() {
   const { draft, type, commit, undo, canUndo } = useDraft(cueDraft)
-  const [atEnd, setAtEnd] = useState(true)
+  const [caret, setCaret] = useState(cueDraft.length)
+  const [offered, setOffered] = useState<{ draft: string; caret: number; text: string } | null>(null)
+  const field = useRef<HTMLTextAreaElement>(null)
+  const nextPosition = useRef<number | null>(null)
+  const previousCaret = useRef(cueDraft.length)
   const [dismissed, setDismissed] = useState(false)
   const [notice, setNotice] = useState('')
   const mirror = useRef<HTMLDivElement>(null)
   const hint = useId()
-  const suggestion = atEnd && !dismissed ? completionFor(draft) : ''
+  const modelText = offered?.draft === draft && offered.caret === caret ? offered.text : ''
+  const suggestion = !dismissed ? modelText || completionAt(draft, caret) : ''
+  useLayoutEffect(() => {
+    if (nextPosition.current !== null && field.current) {
+      field.current.focus(); field.current.setSelectionRange(nextPosition.current, nextPosition.current)
+      setCaret(nextPosition.current); nextPosition.current = null
+    }
+  }, [draft])
 
   function syncCaret(textarea: HTMLTextAreaElement) {
-    setAtEnd(textarea.selectionStart === textarea.value.length && textarea.selectionEnd === textarea.value.length)
+    setCaret(textarea.selectionStart === textarea.selectionEnd ? textarea.selectionStart : -1)
   }
 
   function accept(oneWord = false) {
     const addition = oneWord ? suggestion.match(/^\s*\S+\s*/)?.[0] : suggestion
     if (!addition) return
-    commit(draft + addition)
+    const next = draft.slice(0, caret) + addition + draft.slice(caret)
+    previousCaret.current = caret
+    nextPosition.current = caret + addition.length
+    if (modelText) setOffered({ draft: next, caret: nextPosition.current, text: suggestion.slice(addition.length) })
+    commit(next)
     setNotice(oneWord ? 'Next word accepted.' : 'Suggestion accepted.')
   }
 
@@ -185,7 +210,7 @@ export function GhostCompletion() {
   }
 
   return <WritingDesk title="Draft continuation">
-    <TextField label="Draft" value={draft} aria-describedby={hint} className="writing-ghost" rows={5}
+    <TextField ref={field} label="Draft" value={draft} aria-describedby={hint} className="writing-ghost" rows={5}
       onSelect={event => syncCaret(event.currentTarget)} onClick={event => syncCaret(event.currentTarget)}
       onKeyUp={event => syncCaret(event.currentTarget)}
       onScroll={event => { if (mirror.current) mirror.current.scrollTop = event.currentTarget.scrollTop }}
@@ -197,25 +222,34 @@ export function GhostCompletion() {
       }} onKeyDown={event => {
         if (!suggestion || event.ctrlKey || event.metaKey || event.shiftKey || event.nativeEvent.isComposing) return
         const { start, end } = readRange(event.currentTarget)
-        if (start !== draft.length || end !== start) return
+        if (start !== caret || end !== start) return
         if (event.key === 'ArrowRight' && event.altKey) { event.preventDefault(); accept(true); return }
         if (event.altKey) return
         if (event.key === 'Tab') { event.preventDefault(); accept() }
         if (event.key === 'Escape') { event.preventDefault(); dismiss() }
       }}>
-      <div ref={mirror} className="writing-mirror" aria-hidden="true"><span>{draft}</span>{suggestion}</div>
+      <div ref={mirror} className="writing-mirror" aria-hidden="true"><span>{draft}</span>{caret === draft.length ? suggestion : ''}</div>
     </TextField>
+    {suggestion && caret < draft.length && <p className="writing-caret-preview">At the cursor · {suggestion}</p>}
     <p id={hint} className="writing-note">{suggestion ? `Suggested text: ${suggestion} Press Tab for all, Alt + Right for one word, or Escape to dismiss.` :
-      'End the line with “We will ”, “Next steps: ” or “because ” to show a local completion.'}</p>
+      'Start a phrase from an earlier sentence, or finish a paragraph with “We will ”, “Next steps: ” or “because ”.'}</p>
     <ActionRow><Button variant="outline" className="writing-primary" type="button" onClick={()=>accept()} disabled={!suggestion}>Accept suggestion</Button>
       <Button variant="outline" type="button" onClick={()=>accept(true)} disabled={!suggestion}>Accept next word</Button>
       <Button variant="outline" type="button" onClick={dismiss} disabled={!suggestion}>Dismiss suggestion</Button>
       <Button variant="outline" type="button" disabled={!canUndo} onClick={() => {
         undo()
         setDismissed(false)
-        setAtEnd(true)
+        nextPosition.current = previousCaret.current
+        setCaret(previousCaret.current)
         setNotice('Completion undone.')
       }}>Undo completion</Button></ActionRow>
+    {caret >= 0 && <GatewayDraft key={JSON.stringify([draft, caret])} label="Request a model continuation"
+      prompt={'Continue the passage exactly at the cursor. Return only a short insertion and do not repeat text on either side.\n' +
+        draft.slice(Math.max(0, caret - 2200), caret) + ' [CURSOR] ' + draft.slice(caret, caret + 1000)}
+      accept={result => {
+        if (!result || draft.length + result.length > draftLimit) { setNotice('The continuation exceeds the draft limit.'); return }
+        setDismissed(false); setOffered({ draft, caret, text: result }); setNotice('Model continuation ready.')
+      }} />}
     <p className="writing-note" role="status">{notice}</p>
   </WritingDesk>
 }

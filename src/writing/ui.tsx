@@ -1,13 +1,14 @@
+import { Card, CardHeader, CardContent } from '../ui/card'
 import { Textarea } from '../ui/textarea'
 import { useId, useState, type ReactNode, type ComponentPropsWithRef } from 'react'
 import { diffProse, draftLimit, type ProseChange, type DiffPart } from './text'
 import './writing.css'
 
 export function WritingDesk({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="writing-desk" aria-label={title}>
-    <header className="writing-heading"><h3>{title}</h3></header>
-    <div className="writing-body">{children}</div>
-  </section>
+  return <Card className="writing-desk" role="region" aria-label={title}>
+    <CardHeader className="writing-heading"><h3>{title}</h3></CardHeader>
+    <CardContent className="writing-body">{children}</CardContent>
+  </Card>
 }
 
 export function TextField({ label, children, ...props }: ComponentPropsWithRef<'textarea'> & { label: string }) {

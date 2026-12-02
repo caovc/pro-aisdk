@@ -68,3 +68,33 @@
 .writing-word-count{font-family:inherit;font-size:.8rem;color:var(--writing-muted);text-align:end;}
 .writing-presets{display:flex;flex-wrap:wrap;gap:.4rem;}
 .writing-presets button{min-height:26px;padding:3px 7px;font-size:.73rem;border-radius:.8rem;background:var(--writing-tint);}
+
+.writing-desk {
+  --writing-line: var(--line, #dedfe1);
+  --writing-ink: var(--ink, #25262a);
+  --writing-muted: var(--muted, #656871);
+  --writing-accent: var(--accent, #5142aa);
+  --writing-paper: var(--surface, white);
+  --writing-tint: var(--surface-subtle, #f6f7f8);
+  background:var(--writing-paper);
+}
+.writing-desk .writing-heading { background:var(--writing-paper); }
+.writing-field textarea,.writing-mirror,.writing-prose,.writing-anchor-mirror { font-family:inherit; }
+.writing-revision-editor summary, .writing-desk .lab-model-draft summary { cursor:pointer; font-size:.84rem; color:var(--writing-muted); }
+.writing-revision-editor[open]>summary, .writing-desk .lab-model-draft[open]>summary { margin-block-end:.55rem; }
+.writing-history-header { display:flex; align-items:center; justify-content:space-between; }
+.writing-discussion-composer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.4rem; align-items:center; border:1px solid var(--writing-line); padding:.4rem; border-radius:.65rem; }
+.writing-discussion-composer blockquote,.writing-discussion-turn blockquote { margin:0; padding:.35rem .5rem; border-inline-start:2px solid var(--writing-accent); color:var(--writing-muted); }
+.writing-discussion-composer blockquote { grid-column:1/-1; }
+.writing-discussion-turn { display:grid; min-width:0; gap:.4rem; padding:.6rem; font-size:.85rem; }
+.writing-discussion-turn p { margin:0; }
+.writing-discussion-composer input { width:100%; min-width:0; }
+.writing-desk .writing-anchor-popup { background:var(--writing-paper); }
+.writing-caret-preview { margin:0; color:var(--writing-muted); font-size:.8rem; }
+.writing-desk .writing-actions { align-items:center; }
+.writing-desk [role=toolbar] .writing-actions { flex-wrap:wrap; }
+.writing-desk .writing-revisions { max-height:17rem; overflow:auto; }
+.writing-formatted { font-size:.9rem; }
+.writing-formatted p { white-space:pre-wrap; margin:.35rem 0; }
+.writing-formatted ul { list-style:disc; padding-inline-start:1.25rem; }
+.writing-formatted code { font: .86em/1.5 ui-monospace, monospace; background:var(--writing-tint); border-radius:3px; padding:0 .22em; }

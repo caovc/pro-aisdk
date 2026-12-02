@@ -1,3 +1,4 @@
+import { checkWritingServices } from './services.browser.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -8,7 +9,8 @@ const site = new URL(process.env.SMOKE_SITE_URL || server.resolvedUrls.local[0])
 let browser
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] })
-  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } })
+  const context = await browser.newContext({ viewport: { width: 1200, height: 800 } })
+  const page = await context.newPage()
   page.setDefaultTimeout(7000)
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -22,6 +24,7 @@ try {
   }
 
   await open('document-history', 'Document history')
+  await text('Edit working draft').click()
   const draft = field('Working draft')
   assert.ok(await button('Save revision').isDisabled())
   await draft.fill('')
@@ -36,7 +39,25 @@ try {
   await page.locator('.writing-credit').filter({hasText:'You'}).locator('time[datetime]').waitFor()
   assert.ok(await button('Restore selected revision').isDisabled())
 
+  const other = await page.context().newPage()
+  await other.goto(new URL('#document-history', site).href)
+  await other.getByText('Edit working draft', { exact: true }).click()
+  await other.getByLabel('Working draft').fill('Independent tab revision.')
+  await draft.fill('A change in the first tab.')
+  await button('Save revision').click()
+  await button('Revision 4 r4').waitFor()
+  await other.getByRole('button', { name: 'Save revision', exact: true }).click()
+  await other.getByText(/Another window saved a revision/).waitFor()
+  assert.equal(await other.getByLabel('Working draft').inputValue(), 'Independent tab revision.')
+  await other.getByRole('button', { name: 'Save as separate revision' }).click()
+  await other.getByRole('button', { name: 'Revision 5 r5', exact: true }).waitFor()
+  await other.reload()
+  await other.getByRole('button', { name: 'Blank draft r3', exact: true }).waitFor()
+  await other.getByRole('button', { name: 'Revision 5 r5', exact: true }).waitFor()
+  await other.close()
+
   await open('prose-diff', 'Prose diff')
+  await text('Edit comparison text').click()
   const before = field('Before')
   const after = field('After')
   await before.fill('North gate status pending.')
@@ -59,6 +80,16 @@ try {
   assert.equal(await after.inputValue(), '')
   await text('Add text to compare passages.').waitFor()
 
+  await button('Fix grammar').click()
+  await button('Replay proposal').click()
+  await text('Receiving the proposed revision…').waitFor()
+  await text('Revision ready for review.').waitFor()
+  await after.fill('**Check** the _bridge_.')
+  await text('Formatted passages').click()
+  const formatted = page.getByRole('region', {name:'Formatted proposal'})
+  assert.equal(await formatted.locator('strong').innerText(), 'Check')
+  assert.equal(await formatted.locator('em').innerText(), 'bridge')
+
   await open('selection-actions', 'Selection actions')
   assert.ok(await button('Tighten').isDisabled())
   const original = await draft.inputValue()
@@ -77,6 +108,16 @@ try {
   assert.equal(await draft.inputValue(), 'Now, the east trail is closed because the bridge is damaged. Check the creek crossing in order to confirm the alternate route.')
   await button('Undo edit').click()
   assert.equal(await draft.inputValue(), original)
+  await button('Select opening sentence').click()
+  await button('Explain').click()
+  const discussion = page.getByRole('log', { name: 'Passage replies' })
+  await discussion.getByText('The stated reason is that the bridge is damaged.').waitFor()
+  await button('Quote').click()
+  const question = field('Follow-up about the passage')
+  await page.waitForFunction(() => document.querySelector('[aria-label="Follow-up about the passage"]')?.value.includes('east trail'))
+  await question.fill('Which crossing should I check?')
+  await question.press('Enter')
+  await discussion.getByText(/The briefing says:.*creek crossing/).waitFor()
   await draft.fill('')
   assert.ok(await button('Select opening sentence').isDisabled())
 
@@ -122,6 +163,13 @@ try {
   await button('Accept suggestion').click()
   assert.match(await ghost.inputValue(), /confirm the route/)
 
+  await ghost.fill('Check the creek gauge before noon.\nCheck the creek\nKeep the rest.')
+  await ghost.press('Control+End')
+  await ghost.press('ArrowUp')
+  await ghost.press('End')
+  await button('Accept suggestion').click()
+  assert.equal(await ghost.inputValue(), 'Check the creek gauge before noon.\nCheck the creek gauge before noon.\nKeep the rest.')
+
   await open('custom-instructions', 'Custom instructions')
   await field('Tone').selectOption('Warm')
   await field('Format').selectOption('Checklist')
@@ -156,6 +204,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${id} fits the mobile viewport`)
   }
   assert.deepEqual(errors, [])
+  await checkWritingServices(browser, site)
   console.log('Verified six writing demos in Chromium, including mobile widths.')
 } finally {
   await browser?.close()

@@ -48,6 +48,15 @@ async function setDemoState(id, view) {
 
   } else if (id === 'prompt-input') {
     await view.getByRole('textbox').fill('Summarize the three changes in the handoff notes.')
+  } else if (id === 'selection-actions') {
+    await view.getByRole('button', { name: 'Select opening sentence', exact: true }).click()
+    await view.getByRole('button', { name: 'Explain', exact: true }).waitFor()
+  } else if (id === 'inline-prompt') {
+    const draft = view.getByLabel('Working draft', { exact: true })
+    await draft.focus()
+    await draft.press('Control+Home')
+    await draft.press('Control+Shift+ArrowRight')
+    await view.getByRole('button', { name: 'Friendlier', exact: true }).waitFor()
   } else if (id === 'report-output') {
     await view.getByRole('radio', { name: 'Incorrect information' }).check()
   } else if (id === 'supply-shop') {
