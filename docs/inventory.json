@@ -2581,7 +2581,7 @@
         "thread-search"
       ],
       "section": "Sessions",
-      "remaining": "左侧命中列表与右侧会话片段并列，顶部集中筛选。本站可组合关键词和条件、预览并打开所选线程。接入已授权消息索引、异步查询和高亮真实命中。"
+      "remaining": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-list",
@@ -2593,7 +2593,7 @@
         "session-list"
       ],
       "section": "Sessions",
-      "remaining": "侧栏以固定、当天和往期分类展示线程。本站支持过滤、选择、新建、置顶和重命名。接入真实会话历史、分页和跨设备未读状态。"
+      "remaining": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-tabs",
@@ -2605,7 +2605,7 @@
         "session-tabs"
       ],
       "section": "Sessions",
-      "remaining": "横向标签提供关闭和新增操作，并显示当前会话。本站支持切换、关闭、添加和调整顺序。保存跨设备标签状态与正在生成的请求，验证大量标签的键盘和溢出行为。"
+      "remaining": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agents-screen",
@@ -2667,7 +2667,7 @@
         "thread-header"
       ],
       "section": "Screens",
-      "remaining": "会话标题与模型标签位于内容上方，右侧提供分享与详情。本站以选定的本地会话数据驱动标题和操作。建立真实分享权限、可撤销链接和服务端线程元数据。"
+      "remaining": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-screen",
@@ -2679,7 +2679,7 @@
         "chat-screen"
       ],
       "section": "Screens",
-      "remaining": "公开和本地均由侧栏、对话头部、消息区域与输入区组成。本站组合线程选择、工具审批和追问。接入鉴权、真实模型流和持久消息，验证多客户端状态与工具执行。"
+      "remaining": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prose-diff",
@@ -4002,7 +4002,7 @@
         "invite-accept"
       ],
       "section": "Onboarding",
-      "remaining": "可区分不匹配账号、已使用、过期和撤销；生产邀请签名、单次兑换和组织成员写入待集成。"
+      "remaining": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/whats-new",
@@ -4110,7 +4110,7 @@
         "invite-members"
       ],
       "section": "Team",
-      "remaining": "本地可校验批量地址并计算邀请席位；真实邀请邮件、席位配额和重复发送保护待接入。"
+      "remaining": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/members-table",
@@ -4122,7 +4122,7 @@
         "members-table"
       ],
       "section": "Team",
-      "remaining": "支持搜索、调整角色并保留最后一个有效所有者；尚需服务端授权、邀请投递和跨用户并发安全。"
+      "remaining": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/access-request",
@@ -4134,7 +4134,7 @@
         "access-request"
       ],
       "section": "Team",
-      "remaining": "本地可提交并审阅访问申请；真实审批身份、通知、跨设备状态和撤销待接入。"
+      "remaining": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-switcher",
@@ -4146,7 +4146,7 @@
         "workspace-switcher"
       ],
       "section": "Team",
-      "remaining": "可切换、加入和创建示例工作区；真实租户数据隔离、邀请凭据和持久化待完成。"
+      "remaining": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/profile-settings",
@@ -4758,7 +4758,7 @@
         "role-editor"
       ],
       "section": "Governance",
-      "remaining": "可从内置角色复制权限与预算草稿；组织级授权、发布后权限传播和审计待验收。"
+      "remaining": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/domain-verification",

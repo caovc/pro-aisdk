@@ -13,6 +13,14 @@ const docs = 'https://github.com/caovc/pro-aisdk/blob/main/docs/'
 const entries = inventory.entries
 const statuses = [...new Set(['partial', 'open', 'source-only', ...entries.map(item => item.status)])]
 const accessLevels = [...new Set(entries.map(item => item.access))]
+const searchText = new Map(entries.map(item => [item.url, [
+  item.label, item.section, ...item.localIds, item.remaining,
+  ...item.localIds.flatMap(id => {
+    const review = reviewsById.get(id)
+    return review?.publicReferences.some(ref => ref.detail === item.url && ref.relation === 'primary')
+      ? [review.evidence, review.remaining] : []
+  }),
+].filter(Boolean).join(' ').toLowerCase()]))
 const handoff = docs + 'COVERAGE.md'
 const names: Record<string,string> = {
   block: 'Block', component: 'Component', template: 'Template',
@@ -44,8 +52,7 @@ export default function ProjectNotes() {
   const term = search.trim().toLowerCase()
   const items = entries.filter(item =>
     (!category || item.group === category) && (!status || item.status === status) &&
-    (!access || item.access === access) && [item.label, item.section, ...item.localIds]
-      .some(value => value?.toLowerCase().includes(term)))
+    (!access || item.access === access) && searchText.get(item.url)?.includes(term))
   const filtered = Boolean(term || category || status || access)
 
   function resetFilters() {
@@ -60,7 +67,7 @@ export default function ProjectNotes() {
       <div className="ledger-docs"><a className="ledger-handoff" href={docs + 'VISUAL-REVIEW.md'}>Visual review · {visualReview.entries.length} entries ↗</a>
         <a className="ledger-handoff" href={docs + 'REUI-MIGRATION.md'}>ReUI migration ↗</a>
         <a className="ledger-handoff" href={docs + 'EARLY-BLOCKS.md'}>First 51 Blocks ↗</a>
-        <a className="ledger-handoff" href={docs + 'visual/maps-graphs-workspaces.md'}>Latest visual checks ↗</a>
+        <a className="ledger-handoff" href={docs + 'visual/maps-graphs-workspaces.md'}>Maps and workspace checks ↗</a>
         <a className="ledger-handoff" href={handoff}>Implementation handoff ↗</a></div>
     </header>
     <section className="ledger-stats" aria-label="Inventory totals">
@@ -68,7 +75,7 @@ export default function ProjectNotes() {
       {statuses.map(key=><div key={key}><span><i aria-hidden="true" data-tone={key}/>{pretty(key)}</span><strong>{counts[key]}</strong></div>)}
     </section>
     <div className="ledger-tools">
-      <label>Find a reference<Input type="search" placeholder="Name, topic or ID" value={search} onChange={event => setSearch(event.target.value)}/></label>
+      <label>Find a reference<Input type="search" placeholder="Name, ID, evidence or remaining work" value={search} onChange={event => setSearch(event.target.value)}/></label>
       <Filter label="Category" value={category} change={setCategory} options={['block','component','template']}/>
       <Filter label="Access" value={access} change={setAccess} options={accessLevels}/>
       <Filter label="Status" value={status} change={setStatus} options={statuses}/>

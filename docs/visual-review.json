@@ -5921,10 +5921,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Identity and activity on the left, role action on the right, pending invitations distinguished. Initials, email, activity and invitation state form compact roster rows; last owner protected.",
-      "remaining": "Separate invitation section, authenticated roster and delivery state.",
-      "implementationGap": "支持搜索、调整角色并保留最后一个有效所有者；尚需服务端授权、邀请投递和跨用户并发安全。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "按公开分组将活跃成员和待处理邀请分开展示。保护最后一位所有者，更新角色、续邀及撤销；相同本机工作区的接受记录会自动出现在成员表。可选账户服务可实际撤销或调整已加入的库成员。",
+      "remaining": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。",
+      "implementationGap": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。",
+      "visualDifference": "公开预览用头像、活动时间、角色选择和独立邀请组；本站用原创姓名缩写，保留搜索、邀请链接与显式移除操作。"
     },
     {
       "localId": "invite-members",
@@ -5962,10 +5963,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Address chips, role selector, seat impact and invitation action. Pasted addresses produce individual validation chips and a net seat count before creation.",
-      "remaining": "In-place chip repair, share link, issuance and mail delivery.",
-      "implementationGap": "本地可校验批量地址并计算邀请席位；真实邀请邮件、席位配额和重复发送保护待接入。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "从预填地址开始，逐个移除地址、规范化粘贴、检查重复和非法地址，超过可用席位无法提交。新邀请占座，生成限时可在本浏览器目录中接受的链接。自托管入口签发真实一次性编辑或阅读代码。",
+      "remaining": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。",
+      "implementationGap": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。",
+      "visualDifference": "复现已录入地址芯片、角色选择、席位和主要操作的层级，本站批量结果给每个地址一个独立链接。"
     },
     {
       "localId": "role-editor",
@@ -6006,10 +6008,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Permission rows, role columns and distinct locked/custom controls. Built-in permission matrix plus editable duplicate and member assignment.",
-      "remaining": "Multi-role draft editing and authoritative route-level budget and permissions.",
-      "implementationGap": "可从内置角色复制权限与预算草稿；组织级授权、发布后权限传播和审计待验收。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "复制内建策略后，权限矩阵出现可比较的自定义列。修改许可和额度、验证高级模型的预算约束、保存并分配，刷新仍可再次编辑同一角色。策略按工作区隔离。",
+      "remaining": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。",
+      "implementationGap": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。",
+      "visualDifference": "公开预览为多角色权限矩阵；本站展示四种能力与副本比较，编辑表单只在复制后展开。"
     },
     {
       "localId": "access-request",
@@ -6045,10 +6048,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Blocked capability, approver identities, optional reason and request action. Narrow request surface names the local owner, collects a note and handles decision/re-entry.",
-      "remaining": "Provider refusal, approver directory and persistent inbox.",
-      "implementationGap": "本地可提交并审阅访问申请；真实审批身份、通知、跨设备状态和撤销待接入。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "浏览器保留申请、复核人、原因和审批过程。自托管后可提交给指定库所有者，所有者同一事务记录决定并授予真实编辑权限。拒绝须注明理由，申请人可修改后再次提交。",
+      "remaining": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。",
+      "implementationGap": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。",
+      "visualDifference": "参考画面在小卡片里并列权限说明、复核人及申请操作；本站有独立复核及历史记录区，可选服务操作收在详情中。"
     },
     {
       "localId": "workspace-switcher",
@@ -6088,10 +6092,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Compact vertical list, selected workspace, invitation group and creation action. Stacked workspace options and current marker, pending invite, create and failure simulation.",
-      "remaining": "Docked menu trigger and actual workspace isolation.",
-      "implementationGap": "可切换、加入和创建示例工作区；真实租户数据隔离、邀请凭据和持久化待完成。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "工作区选择、加入及创建跨刷新保留，可用方向键移动；切换到新的空间后成员、策略、请求均隔离。可选服务读取签入账号真正有权打开的库，跳转到该库的团队聊天。",
+      "remaining": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。",
+      "implementationGap": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。",
+      "visualDifference": "参考是窄型工作区菜单；本站增加原创颜色标记和选中符号，将新建和切换失败演示折叠。"
     },
     {
       "localId": "invite-accept",
@@ -6130,10 +6135,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Workspace invitation with sender, membership context and join CTA. Compact invite summary and join button precede simulation controls.",
-      "remaining": "Token validation, expiry checks, authenticated account and decline handling.",
-      "implementationGap": "可区分不匹配账号、已使用、过期和撤销；生产邀请签名、单次兑换和组织成员写入待集成。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "根据邀请链接读取目标空间、地址、角色和截止时间。实际验证错误地址、首次接受、刷新后重复使用不可再接受。不匹配、过期或撤销均禁用动作；自托管下可将阅读邀请码兑换为真实成员资格。",
+      "remaining": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。",
+      "implementationGap": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。",
+      "visualDifference": "参照窄卡、品牌标记、邀请人和角色摘要；本站把演示状态选择折叠，保留独立账号服务兑换入口。"
     },
     {
       "localId": "document-history",
@@ -7622,10 +7628,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/sessions-ui/README.md",
-      "evidence": "左侧命中列表与右侧会话片段并列，顶部集中筛选。本站可组合关键词和条件、预览并打开所选线程。",
-      "remaining": "接入已授权消息索引、异步查询和高亮真实命中。",
-      "implementationGap": "左侧命中列表与右侧会话片段并列，顶部集中筛选。本站可组合关键词和条件、预览并打开所选线程。接入已授权消息索引、异步查询和高亮真实命中。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "标题、文件、模型、工作区及正文按相关性排序，保留筛选和键盘打开；浏览器用拼错的 relesae 实际找到发布检查，列表改名后的新标题也可检索。",
+      "remaining": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。",
+      "implementationGap": "未建立跨所有账号的搜索索引、学习型语义搜索或服务端分页搜索。",
+      "visualDifference": "保持公开双栏结果和内容预览、上方查询与筛选；修正多行结果的按钮高度，行内保留原创对话和状态。"
     },
     {
       "localId": "session-list",
@@ -7667,10 +7674,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/sessions-ui/README.md",
-      "evidence": "侧栏以固定、当天和往期分类展示线程。本站支持过滤、选择、新建、置顶和重命名。",
-      "remaining": "接入真实会话历史、分页和跨设备未读状态。",
-      "implementationGap": "侧栏以固定、当天和往期分类展示线程。本站支持过滤、选择、新建、置顶和重命名。接入真实会话历史、分页和跨设备未读状态。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "保留按日期和置顶分组，8 条一页；新增会话跨过页界后展开旧记录、改名并从搜索找回。额外的账号库可从另一设备读取允许访问的对话快照。",
+      "remaining": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。",
+      "implementationGap": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。",
+      "visualDifference": "公开预览是窄型会话导航；本站把新建缩为图标，保留改名、分组和可折叠的服务端快照列表。"
     },
     {
       "localId": "session-tabs",
@@ -7710,10 +7718,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/sessions-ui/README.md",
-      "evidence": "横向标签提供关闭和新增操作，并显示当前会话。本站支持切换、关闭、添加和调整顺序。",
-      "remaining": "保存跨设备标签状态与正在生成的请求，验证大量标签的键盘和溢出行为。",
-      "implementationGap": "横向标签提供关闭和新增操作，并显示当前会话。本站支持切换、关闭、添加和调整顺序。保存跨设备标签状态与正在生成的请求，验证大量标签的键盘和溢出行为。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "从所选标签打开独立窗口，在该线程输入消息，原页面能读取新消息；弹窗仍绑定原线程。保留拖放、键盘选择、排序和关闭。",
+      "remaining": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。",
+      "implementationGap": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。",
+      "visualDifference": "公开标签条包含加号、关闭及活动内容面板；本站压缩加号并把窗口及键盘排序动作放在内容区。"
     },
     {
       "localId": "thread-header",
@@ -7749,10 +7758,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/sessions-ui/README.md",
-      "evidence": "会话标题与模型标签位于内容上方，右侧提供分享与详情。本站以选定的本地会话数据驱动标题和操作。",
-      "remaining": "建立真实分享权限、可撤销链接和服务端线程元数据。",
-      "implementationGap": "会话标题与模型标签位于内容上方，右侧提供分享与详情。本站以选定的本地会话数据驱动标题和操作。建立真实分享权限、可撤销链接和服务端线程元数据。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "静态 Pages 能生成内容仅放 URL fragment 的便携只读快照，另一设备可读取消息和同意记录。服务端版本仅当前授权成员可读，发布者或所有者撤销后同一链接立即无效，亦支持下载 Markdown。",
+      "remaining": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。",
+      "implementationGap": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。",
+      "visualDifference": "公开标题、模型与分享同行；本站使用 ReUI 模型徽标及独立详情，分享区展开后提供本地与受控链接。"
     },
     {
       "localId": "chat-screen",
@@ -7794,10 +7804,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "../src/sessions-ui/README.md",
-      "evidence": "公开和本地均由侧栏、对话头部、消息区域与输入区组成。本站组合线程选择、工具审批和追问。",
-      "remaining": "接入鉴权、真实模型流和持久消息，验证多客户端状态与工具执行。",
-      "implementationGap": "公开和本地均由侧栏、对话头部、消息区域与输入区组成。本站组合线程选择、工具审批和追问。接入鉴权、真实模型流和持久消息，验证多客户端状态与工具执行。"
+      "notesFile": "visual/families/members-sessions.md",
+      "evidence": "打开窗口后在同一保存线程继续编辑，审批写入实际时间，自包含链接能展示决定。可选本机 Gateway 使用最近六条消息流式生成可采纳的追问结果。 使用测试模型验证真实 HTTP 流和采纳结果。",
+      "remaining": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。",
+      "implementationGap": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。",
+      "visualDifference": "保留原站侧栏、工具折叠、审批、正文及底部输入；手机侧栏可收起，原创建议和文字操作与参考不同。"
     },
     {
       "localId": "checkout-summary",
