@@ -49,8 +49,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-text-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "SDK 流式文本、取消传至服务端、部分保留、缺失终帧和重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-detail-preview-and-thumbnail",
@@ -794,8 +794,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-text-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "SDK 原子文本、凭据拒绝和重试已通过真实 HTTP 受控模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         },
         {
           "detail": "https://www.aisdkagents.com/patterns/basics-stream-text",
@@ -803,8 +803,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-text-light.png",
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
-          "inventoryStatus": "partial",
-          "scopeReview": "SDK 流式文本、取消传至服务端、部分保留、缺失终帧和重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1641,8 +1641,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-text-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "SDK 原子文本、凭据拒绝和重试已通过真实 HTTP 受控模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1668,10 +1668,10 @@
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开的居中示例控件、输入字数和紧凑发送按钮已复核；服务设置折叠在下方。",
-      "notesFile": "../src/free-blocks/previews/BASICS.md",
-      "evidence": "1360 和 390 像素复验原入口。新页面实际通过同源 HTTP 调用 SDK generateText，完成前无结果；验证 Google profile、凭据拒绝和重试。",
-      "remaining": "SDK 原子文本、凭据拒绝和重试已通过真实 HTTP 受控模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
-      "implementationGap": "SDK 原子文本、凭据拒绝和重试已通过真实 HTTP 受控模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
+      "notesFile": "visual/free-basics-packages.md",
+      "evidence": "1360 和 390 像素复验原入口。新页面实际通过同源 HTTP 调用 SDK generateText，完成前无结果；验证 Google profile、凭据拒绝和重试。 下载包经 shadcn 安装规划和严格 TypeScript 检查。独立 Next 的生成页经 HTTP 返回完整文本 JSON 和屏幕答案。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "implementationGap": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1684,8 +1684,8 @@
         "interactivePreviewCommit": "30abcf8"
       },
       "browserCheck": {
-        "revision": "a07d955",
-        "script": "src/free-blocks/previews/basics.browser.mjs"
+        "revision": "06ef87f",
+        "script": "tests/next-basics-host/run.mjs"
       }
     },
     {
@@ -1702,8 +1702,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-text-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "SDK 流式文本、取消传至服务端、部分保留、缺失终帧和重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1729,10 +1729,10 @@
       },
       "inspection": "inspected-pair",
       "visualDifference": "居中示例控制和有字数的输入卡保留；发送位就地切换为停止。",
-      "notesFile": "../src/free-blocks/previews/BASICS.md",
-      "evidence": "SDK 文本增量经真实 HTTP 传输。浏览器确认首段可见时取消会触发模型 AbortSignal，已收片段保留，再次运行完整结束；协议覆盖传输被截断。",
-      "remaining": "SDK 流式文本、取消传至服务端、部分保留、缺失终帧和重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。",
-      "implementationGap": "SDK 流式文本、取消传至服务端、部分保留、缺失终帧和重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。",
+      "notesFile": "visual/free-basics-packages.md",
+      "evidence": "SDK 文本增量经真实 HTTP 传输。浏览器确认首段可见时取消会触发模型 AbortSignal，已收片段保留，再次运行完整结束；协议覆盖传输被截断。 下载包经 shadcn 安装规划和严格 TypeScript 检查。独立 Next 的 useCompletion 在模型释放尾段前先显示首段，之后拼接两个增量并收到结束事件。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "implementationGap": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1745,8 +1745,8 @@
         "interactivePreviewCommit": "30abcf8"
       },
       "browserCheck": {
-        "revision": "a07d955",
-        "script": "src/free-blocks/previews/basics.browser.mjs"
+        "revision": "06ef87f",
+        "script": "tests/next-basics-host/run.mjs"
       }
     },
     {
@@ -1763,8 +1763,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-stream-object-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "部分字段、最终 schema、截断/错型、取消及重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1790,10 +1790,10 @@
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照公开浅色长输入面板，加入预填提示、示例按钮与字数，增量输出按食材及制法分组。",
-      "notesFile": "../src/free-blocks/previews/BASICS.md",
-      "evidence": "SDK partialOutputStream 渐进输出结构化字段；浏览器停止后保留未验证部分，另一次完整生成通过 schema。真实 HTTP 覆盖截断 JSON 与重试，浏览器样例覆盖错误字段。",
-      "remaining": "部分字段、最终 schema、截断/错型、取消及重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。",
-      "implementationGap": "部分字段、最终 schema、截断/错型、取消及重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。",
+      "notesFile": "visual/free-basics-packages.md",
+      "evidence": "SDK partialOutputStream 渐进输出结构化字段；浏览器停止后保留未验证部分，另一次完整生成通过 schema。真实 HTTP 覆盖截断 JSON 与重试，浏览器样例覆盖错误字段。 下载包经 shadcn 安装规划和严格 TypeScript 检查。独立 Next 的 useObject 把用户输入原样交给模型。浏览器先显示部分对象，再显示制作说明；响应 JSON 含完整菜单。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "implementationGap": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1806,8 +1806,8 @@
         "interactivePreviewCommit": "30abcf8"
       },
       "browserCheck": {
-        "revision": "a07d955",
-        "script": "src/free-blocks/previews/basics.browser.mjs"
+        "revision": "06ef87f",
+        "script": "tests/next-basics-host/run.mjs"
       }
     },
     {
@@ -1824,8 +1824,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-openai-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "OpenAI 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1853,10 +1853,10 @@
       },
       "inspection": "inspected-pair",
       "visualDifference": "公开列表第一屏为五个饮品；本地改为五行原创配方，食材及制法分组，表单与服务配置置后。",
-      "notesFile": "../src/free-blocks/previews/BASICS.md",
-      "evidence": "浏览器验证默认 OpenAI profile 收到 SDK JSON schema 与原始提示；错误字段拒绝、重试展示通过校验的完整菜单。服务端通过 BASICS_OPENAI_MODEL 选模型。",
-      "remaining": "OpenAI 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
-      "implementationGap": "OpenAI 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
+      "notesFile": "visual/free-basics-packages.md",
+      "evidence": "浏览器验证默认 OpenAI profile 收到 SDK JSON schema 与原始提示；错误字段拒绝、重试展示通过校验的完整菜单。服务端通过 BASICS_OPENAI_MODEL 选模型。 下载包经 shadcn 安装规划和严格 TypeScript 检查。独立 Next 的模拟 Gateway 接收 OpenAI 模型 ID、low 推理选项、用户提示和 schema，页面与 API 同步返回完整菜单。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "implementationGap": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1869,8 +1869,8 @@
         "interactivePreviewCommit": "30abcf8"
       },
       "browserCheck": {
-        "revision": "a07d955",
-        "script": "src/free-blocks/previews/basics.browser.mjs"
+        "revision": "06ef87f",
+        "script": "tests/next-basics-host/run.mjs"
       }
     },
     {
@@ -1887,8 +1887,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-claude-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "Anthropic 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1916,10 +1916,10 @@
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照逐行标题和微型标记，本地五条原创配方按制法与食材排列，表单置于结果之后。",
-      "notesFile": "../src/free-blocks/previews/BASICS.md",
-      "evidence": "浏览器验证默认 Anthropic profile 收到 SDK JSON schema 与输入；无效结构不会作为最终结果，重试生成对应服务模型的配方。",
-      "remaining": "Anthropic 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
-      "implementationGap": "Anthropic 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
+      "notesFile": "visual/free-basics-packages.md",
+      "evidence": "浏览器验证默认 Anthropic profile 收到 SDK JSON schema 与输入；无效结构不会作为最终结果，重试生成对应服务模型的配方。 下载包经 shadcn 安装规划和严格 TypeScript 检查。独立 Next 的模拟 Gateway 接收 Claude 模型 ID、用户提示和 schema，页面与 API 同步返回完整菜单。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "implementationGap": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1932,8 +1932,8 @@
         "interactivePreviewCommit": "30abcf8"
       },
       "browserCheck": {
-        "revision": "a07d955",
-        "script": "src/free-blocks/previews/basics.browser.mjs"
+        "revision": "06ef87f",
+        "script": "tests/next-basics-host/run.mjs"
       }
     },
     {
@@ -1950,8 +1950,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/r/styles/new-york-v4/basics-generate-object-google-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial",
-          "scopeReview": "Google 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+          "inventoryStatus": "verified",
+          "scopeReview": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -1979,10 +1979,10 @@
       },
       "inspection": "inspected-pair",
       "visualDifference": "对照逐行名称、食材和制法的五项列表；原创建模与本地配色保留。",
-      "notesFile": "../src/free-blocks/previews/BASICS.md",
-      "evidence": "浏览器验证默认 Google profile 收到 SDK JSON schema 与用户提示；可配置 BASICS_GOOGLE_MODEL，并已验证错误字段与重试。",
-      "remaining": "Google 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
-      "implementationGap": "Google 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
+      "notesFile": "visual/free-basics-packages.md",
+      "evidence": "浏览器验证默认 Google profile 收到 SDK JSON schema 与用户提示；可配置 BASICS_GOOGLE_MODEL，并已验证错误字段与重试。 下载包经 shadcn 安装规划和严格 TypeScript 检查。独立 Next 的模拟 Gateway 接收 Google 模型 ID、用户提示和 schema，页面与 API 同步返回完整菜单。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "implementationGap": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "hostRequirements": [
         "AI_GATEWAY_API_KEY"
       ],
@@ -1995,8 +1995,8 @@
         "interactivePreviewCommit": "30abcf8"
       },
       "browserCheck": {
-        "revision": "a07d955",
-        "script": "src/free-blocks/previews/basics.browser.mjs"
+        "revision": "06ef87f",
+        "script": "tests/next-basics-host/run.mjs"
       }
     },
     {
@@ -8409,7 +8409,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "三种笔刷、自由遮罩、撤销和可见选区已验证。公开组件的交付物还包括供 AI SDK 图像编辑调用使用的提示及独立遮罩；本站只导出处理后的图像，尚未提供这组编辑输入。"
+          "scopeReview": "三档笔刷、撤销、遮罩和提示交付均已实现；原站会员态其他交互及特定供应商返回的图像未观察。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8440,10 +8440,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
-      "evidence": "浏览器在自有 240×160 图上实际绘制自由笔刷，验证描线内变灰、外部像素保持原色。连续执行两次操作、撤销后对比第一次 PNG 字节一致，再重做。百分比框与原有导出一并回归。",
-      "remaining": "三种笔刷、自由遮罩、撤销和可见选区已验证。公开组件的交付物还包括供 AI SDK 图像编辑调用使用的提示及独立遮罩；本站只导出处理后的图像，尚未提供这组编辑输入。",
-      "implementationGap": "三种笔刷、自由遮罩、撤销和可见选区已验证。公开组件的交付物还包括供 AI SDK 图像编辑调用使用的提示及独立遮罩；本站只导出处理后的图像，尚未提供这组编辑输入。",
-      "visualDifference": "公开画笔遮罩改为蓝色可自由绘制的选区，展示原创风景并保留独立坐标输入。",
+      "evidence": "真实浏览器在 240×160 上传图测试矩形、三档画笔及编辑撤销。回读独立 PNG，核验选区透明、外侧不透明；自由提示与源图一起经实际 generateImage 送入本地离线测试模型，模型收到的 mask 与独立 PNG 逐字节一致。",
+      "remaining": "三档笔刷、撤销、遮罩和提示交付均已实现；原站会员态其他交互及特定供应商返回的图像未观察。",
+      "implementationGap": "三档笔刷、撤销、遮罩和提示交付均已实现；原站会员态其他交互及特定供应商返回的图像未观察。",
+      "visualDifference": "蓝色选区覆盖原创风景，保留百分比坐标和自由笔迹。主表单下方可分别导出遮罩和编辑请求。原图为纵向画作，笔刷栏浮于图上；本站为横向风景，笔刷栏位于图下。",
       "browserCheck": {
         "revision": "e589e2f",
         "script": "src/image-interactions/browser-check.mjs"
@@ -8464,7 +8464,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "点击定位、键盘按行标注及 OCR 证据导出已验证。公开说明还包含拖拽框选，并把标记绘制进图片、连同文字描述组装为 AI SDK 消息 parts；本地入口尚缺矩形标记和这类消息输出。"
+          "scopeReview": "公开描述的点标、拖框与 SDK 消息交付已实测。原站会员态的布局细节和模型回答未观察。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8489,10 +8489,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
-      "evidence": "向真实上传截图的 OCR 行添加标记，问题查看对应文本和测量置信度，导出 JSON 后验证源图像素坐标位于收据总计框内；示例板保留手点、按名称定位、移除和清空。",
-      "remaining": "点击定位、键盘按行标注及 OCR 证据导出已验证。公开说明还包含拖拽框选，并把标记绘制进图片、连同文字描述组装为 AI SDK 消息 parts；本地入口尚缺矩形标记和这类消息输出。",
-      "implementationGap": "点击定位、键盘按行标注及 OCR 证据导出已验证。公开说明还包含拖拽框选，并把标记绘制进图片、连同文字描述组装为 AI SDK 消息 parts；本地入口尚缺矩形标记和这类消息输出。",
-      "visualDifference": "按公开图使用蓝色编号标记叠加界面，本地增加选择识别行和导出证据。",
+      "evidence": "真实桌面浏览器测试示例板、660×340 上传截图点标及反向拖框。上传矩形覆盖三行 OCR，刷新后恢复。下载含绘制标记的源尺寸 PNG 与位置/识别文字的用户消息，经实际 AI SDK validateUIMessages 和 convertToModelMessages 验证。",
+      "remaining": "公开描述的点标、拖框与 SDK 消息交付已实测。原站会员态的布局细节和模型回答未观察。",
+      "implementationGap": "公开描述的点标、拖框与 SDK 消息交付已实测。原站会员态的布局细节和模型回答未观察。",
+      "visualDifference": "蓝色半透明矩形和编号圆点叠加在原创调度板或上传的截图上；支持按字段、识别行用键盘标记。原站公开首屏为中性支付板，本站保留原创暖色调度板及独立标记列表。",
       "browserCheck": {
         "revision": "e589e2f",
         "script": "src/image-interactions/browser-check.mjs"
@@ -8566,7 +8566,7 @@
           "thumbnailCaptured": true,
           "relation": "primary",
           "inventoryStatus": "partial",
-          "scopeReview": "指针和键盘分割、上传对比图和恢复本地视图均已验证。公开说明下方为真实编辑版本条，可回看此前的图像结果；本站缩略图是调色预设，保存的是当前图片组合的分割视图，还不能从 AI SDK 图像结果或编辑聊天累积版本。"
+          "scopeReview": "嵌入图像的 SDK 结果和聊天版本可切换、分割与导出。尚未对照原站会员态连续生成过程，远程 URL 类型附件未验收。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8595,10 +8595,10 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "visual/families/image-interactions.md",
-      "evidence": "上传红色 240×160 原图与蓝色 120×120 对比图，测试键盘分割、保存并恢复视图、鼠标拖动。回读合成 PNG，尺寸等于原图，左右抽样分别为原图和对比图颜色。",
-      "remaining": "指针和键盘分割、上传对比图和恢复本地视图均已验证。公开说明下方为真实编辑版本条，可回看此前的图像结果；本站缩略图是调色预设，保存的是当前图片组合的分割视图，还不能从 AI SDK 图像结果或编辑聊天累积版本。",
-      "implementationGap": "指针和键盘分割、上传对比图和恢复本地视图均已验证。公开说明下方为真实编辑版本条，可回看此前的图像结果；本站缩略图是调色预设，保存的是当前图片组合的分割视图，还不能从 AI SDK 图像结果或编辑聊天累积版本。",
-      "visualDifference": "分隔线、滑柄、处理缩略图及主操作对齐公开图，额外提供双图上传、合成导出与视图快照。",
+      "evidence": "使用真实上传图、编辑聊天 file part 和离线 generateImage 的实际结果建立 3 项缩略版本条。键盘选择红/蓝两个历史版本，分别回读导出 PNG 像素，恢复已保存分割时也切回原版本。",
+      "remaining": "嵌入图像的 SDK 结果和聊天版本可切换、分割与导出。尚未对照原站会员态连续生成过程，远程 URL 类型附件未验收。",
+      "implementationGap": "嵌入图像的 SDK 结果和聊天版本可切换、分割与导出。尚未对照原站会员态连续生成过程，远程 URL 类型附件未验收。",
+      "visualDifference": "可横向滚动的真实版本缩略条显示在分割图下方，可选中历史图，示例仍使用独立创作风景。原图为纵向画作，本站示例为横向风景并带可键盘操作的可见分割滑条。",
       "browserCheck": {
         "revision": "e589e2f",
         "script": "src/image-interactions/browser-check.mjs"
@@ -13522,7 +13522,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/mcp-server-list-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "现有两级开关按服务器生成 activeTools，本地新增连接放入固定 get_status。原组件还区分断线与凭据失效，并分别提供重连和登录；这两条恢复路径尚未实现。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13553,8 +13554,8 @@
       "visualDifference": "参考图用图标和说明区分服务器，本站以文字列表、逐项开关与底部 JSON 展示。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Stacked servers, tool toggles and a compact connection form. Connect a local server and control the individual tools it exposes.",
-      "remaining": "接入 MCP 传输，核验服务发现、认证和连接错误事件。",
-      "implementationGap": "接入 MCP 传输，核验服务发现、认证和连接错误事件。"
+      "remaining": "现有两级开关按服务器生成 activeTools，本地新增连接放入固定 get_status。原组件还区分断线与凭据失效，并分别提供重连和登录；这两条恢复路径尚未实现。",
+      "implementationGap": "现有两级开关按服务器生成 activeTools，本地新增连接放入固定 get_status。原组件还区分断线与凭据失效，并分别提供重连和登录；这两条恢复路径尚未实现。"
     },
     {
       "localId": "mcp-tool-inspector",
@@ -13570,7 +13571,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/mcp-tool-inspector-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可选内置工具、填写参数并查看执行结果。公开工具台还可浏览 Resources/Prompts、双向同步 JSON 与 schema 表单、确认破坏性调用、显示耗时/体积并复制 SDK 片段，当前均未覆盖。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13600,8 +13602,8 @@
       "visualDifference": "参考图含参数类型与调用证据并排的检查区，本站常驻工具搜索、示例参数及简化 JSON 结果。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Tool names, argument fields, schema and a result panel. Read a tool schema, supply arguments and inspect a local result.",
-      "remaining": "接入远端 schema 协商和实际流式工具结果。",
-      "implementationGap": "接入远端 schema 协商和实际流式工具结果。"
+      "remaining": "可选内置工具、填写参数并查看执行结果。公开工具台还可浏览 Resources/Prompts、双向同步 JSON 与 schema 表单、确认破坏性调用、显示耗时/体积并复制 SDK 片段，当前均未覆盖。",
+      "implementationGap": "可选内置工具、填写参数并查看执行结果。公开工具台还可浏览 Resources/Prompts、双向同步 JSON 与 schema 表单、确认破坏性调用、显示耗时/体积并复制 SDK 片段，当前均未覆盖。"
     },
     {
       "localId": "instructions-editor",
@@ -13617,7 +13619,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/instructions-editor-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "能定义缺失变量并预览替换后的文字。编辑区仍是普通文本，变量按钮追加到末尾；待补插入点上的变量芯片、输入双左括号后的 Tab 补全，以及按 token 计算的预算告警。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13647,8 +13650,8 @@
       "visualDifference": "公开展示在正文中标色的模板变量与行内告警，本站使用普通文本编辑框和下方的变量区。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "An editor paired with variable checks and preview controls. Resolve template variables and preview or validate a system prompt.",
-      "remaining": "补充指令版本的持久化，以及各模型提供商的参数校验。",
-      "implementationGap": "补充指令版本的持久化，以及各模型提供商的参数校验。"
+      "remaining": "能定义缺失变量并预览替换后的文字。编辑区仍是普通文本，变量按钮追加到末尾；待补插入点上的变量芯片、输入双左括号后的 Tab 补全，以及按 token 计算的预算告警。",
+      "implementationGap": "能定义缺失变量并预览替换后的文字。编辑区仍是普通文本，变量按钮追加到末尾；待补插入点上的变量芯片、输入双左括号后的 Tab 补全，以及按 token 计算的预算告警。"
     },
     {
       "localId": "tool-picker",
@@ -13664,7 +13667,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/tool-picker-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "本地固定工具可以按服务分组和开关，输出字段名为 enabledTools。尚未从传入的 AI SDK tool set 生成参数展开行、展示逐工具确认要求，以及同时返回 activeTools 和 toolApproval。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13696,8 +13700,8 @@
       "visualDifference": "本站将工具的角色说明压缩在名称下方，公开图每行带更多元信息和图标。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A searchable list with per-tool switches and a configuration summary. Search the studio tool collection and change the active tool set.",
-      "remaining": "从实际连接器动态发现工具，再检查选择结果。",
-      "implementationGap": "从实际连接器动态发现工具，再检查选择结果。"
+      "remaining": "本地固定工具可以按服务分组和开关，输出字段名为 enabledTools。尚未从传入的 AI SDK tool set 生成参数展开行、展示逐工具确认要求，以及同时返回 activeTools 和 toolApproval。",
+      "implementationGap": "本地固定工具可以按服务分组和开关，输出字段名为 enabledTools。尚未从传入的 AI SDK tool set 生成参数展开行、展示逐工具确认要求，以及同时返回 activeTools 和 toolApproval。"
     },
     {
       "localId": "tool-permissions",
@@ -13713,7 +13717,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/tool-permissions-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "逐工具 Always/Ask/Never 及批量改为 Ask 已可操作。当前导出工具名到规则的对象，尚未按公开契约从 SDK 工具集合输出 activeTools 和 toolApproval；显示的启用数也没有单独统计无需询问的工具。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13746,8 +13751,8 @@
       "visualDifference": "公开预览将状态紧凑排列，本站为每种工具留出单独一行和原生权限选择。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Tool rows, per-row policy selectors and a combined rule view. Set a per-tool rule or ask before every tool call.",
-      "remaining": "将浏览器内的规则应用到服务端，核验每次工具授权与审计。",
-      "implementationGap": "将浏览器内的规则应用到服务端，核验每次工具授权与审计。"
+      "remaining": "逐工具 Always/Ask/Never 及批量改为 Ask 已可操作。当前导出工具名到规则的对象，尚未按公开契约从 SDK 工具集合输出 activeTools 和 toolApproval；显示的启用数也没有单独统计无需询问的工具。",
+      "implementationGap": "逐工具 Always/Ask/Never 及批量改为 Ask 已可操作。当前导出工具名到规则的对象，尚未按公开契约从 SDK 工具集合输出 activeTools 和 toolApproval；显示的启用数也没有单独统计无需询问的工具。"
     },
     {
       "localId": "agent-list",
@@ -13763,7 +13768,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-list-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "搜索、创建草稿和展开状态已可用。失败代理目前是预置在首行，未按运行结果重排；列表还缺每行暂停、复制、删除的操作菜单。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13790,8 +13796,8 @@
       "visualDifference": "公开图的列表行带图标及右侧小型操作；本站用文字条目、独立搜索和状态按钮呈现。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A compact directory, status filters and a primary create control. Inspect failed runs, search the directory or create a draft agent.",
-      "remaining": "增加组织权限及持久存储，使草稿和搜索跨会话有效。",
-      "implementationGap": "增加组织权限及持久存储，使草稿和搜索跨会话有效。"
+      "remaining": "搜索、创建草稿和展开状态已可用。失败代理目前是预置在首行，未按运行结果重排；列表还缺每行暂停、复制、删除的操作菜单。",
+      "implementationGap": "搜索、创建草稿和展开状态已可用。失败代理目前是预置在首行，未按运行结果重排；列表还缺每行暂停、复制、删除的操作菜单。"
     },
     {
       "localId": "agent-create",
@@ -13807,7 +13813,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-create-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "一句描述可生成可编辑的名称、指令及工具草稿。完整的公开交付包含按流到达的字段、逐工具确认规则、模型和步数限制，并返回可直接构造 ToolLoopAgent 的设置；当前是本地模板草稿。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13834,8 +13841,8 @@
       "visualDifference": "公开图包含自然语言创建框、建议及建稿说明，本站以多行文本框和独立按钮呈现类似流程。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A short goal composer, suggestion buttons and a generated configuration. Turn a brief into an editable local assistant configuration.",
-      "remaining": "接入提供商辅助创建与配置实际代理的流程。",
-      "implementationGap": "接入提供商辅助创建与配置实际代理的流程。"
+      "remaining": "一句描述可生成可编辑的名称、指令及工具草稿。完整的公开交付包含按流到达的字段、逐工具确认规则、模型和步数限制，并返回可直接构造 ToolLoopAgent 的设置；当前是本地模板草稿。",
+      "implementationGap": "一句描述可生成可编辑的名称、指令及工具草稿。完整的公开交付包含按流到达的字段、逐工具确认规则、模型和步数限制，并返回可直接构造 ToolLoopAgent 的设置；当前是本地模板草稿。"
     },
     {
       "localId": "agent-summary",
@@ -13851,7 +13858,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/agent-summary-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可原位改名、暂停和查看十四天柱状图。柱值和故障提示取自预设场景，尚未从已存 SDK 运行聚合活动或定位需要用户决策的具体运行。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13878,8 +13886,8 @@
       "visualDifference": "公开图以图标、费用和最近运行趋势形成概览，本站使用文字摘要、简化柱形及独立重命名操作。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A status header, run history spark chart and health controls. Explore agent health, activation and the last fourteen days of runs.",
-      "remaining": "以真实运行遥测更新图表，接入共享配置。",
-      "implementationGap": "以真实运行遥测更新图表，接入共享配置。"
+      "remaining": "可原位改名、暂停和查看十四天柱状图。柱值和故障提示取自预设场景，尚未从已存 SDK 运行聚合活动或定位需要用户决策的具体运行。",
+      "implementationGap": "可原位改名、暂停和查看十四天柱状图。柱值和故障提示取自预设场景，尚未从已存 SDK 运行聚合活动或定位需要用户决策的具体运行。"
     },
     {
       "localId": "model-settings",
@@ -13895,7 +13903,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/model-settings-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已有模型、推理、步数、后备方案与高级温度设置。后备项是策略文案；仍需可调用的备用模型、输出长度以及根据模型能力隐藏或校验不支持的选项。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13925,8 +13934,8 @@
       "visualDifference": "参考把模型与提供商标记放在设置行；本站以原生选择器和 JSON 摘要展示本地选项。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Model parameters, toggles, step budget and a code-style summary. Configure reasoning budget, step limits, fallback and temperature.",
-      "remaining": "接入模型发现、可用性和提供商限制。",
-      "implementationGap": "接入模型发现、可用性和提供商限制。"
+      "remaining": "已有模型、推理、步数、后备方案与高级温度设置。后备项是策略文案；仍需可调用的备用模型、输出长度以及根据模型能力隐藏或校验不支持的选项。",
+      "implementationGap": "已有模型、推理、步数、后备方案与高级温度设置。后备项是策略文案；仍需可调用的备用模型、输出长度以及根据模型能力隐藏或校验不支持的选项。"
     },
     {
       "localId": "workflow-step",
@@ -13942,7 +13951,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/workflow-step-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "浏览器节点可显示分支、端口与执行结果，SQLite 自托管路径可恢复自定义图。公开节点还允许画布库注入连接手柄，并直接从 AI SDK 模型/工具/交接结果还原运行状态；本站仅消费自己的运行结构。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -13979,8 +13989,8 @@
       "visualDifference": "条件和结果现在直接显示在节点内部，被跳过节点淡化；本地印刷订单取代原展示例，编辑器和运行日志在图下方。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Chromium 1280px 和 390px 核对公开节点图。修改库存与签核，验证批准、挂起、无效三条本地执行记录。自定义 JSON 图可按任意标量字段判断，新增、重连和删除节点，刷新已暂停的运行后继续。",
-      "remaining": "可直接运行五种本地节点。嵌套/数组负载、托管身份和真实模型或外部工作流事件仍缺。",
-      "implementationGap": "可直接运行五种本地节点。嵌套/数组负载、托管身份和真实模型或外部工作流事件仍缺。",
+      "remaining": "浏览器节点可显示分支、端口与执行结果，SQLite 自托管路径可恢复自定义图。公开节点还允许画布库注入连接手柄，并直接从 AI SDK 模型/工具/交接结果还原运行状态；本站仅消费自己的运行结构。",
+      "implementationGap": "浏览器节点可显示分支、端口与执行结果，SQLite 自托管路径可恢复自定义图。公开节点还允许画布库注入连接手柄，并直接从 AI SDK 模型/工具/交接结果还原运行状态；本站仅消费自己的运行结构。",
       "comparisonNotes": "../src/agent-workspace/README.md"
     },
     {
@@ -13997,7 +14007,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/workflow-canvas-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "本地可移动节点、编辑连接、播放执行并恢复检查点。连接通过编辑目的节点完成，仍缺拖线建边、编辑撤销、一键整理布局和消费 AI SDK 流式 data parts 的入口。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14036,8 +14047,8 @@
       "visualDifference": "已有横向连接、端口、节点状态和选中输出。公开图工具栏在更大的点阵画布内，本站在画布下方提供编辑控件。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "1360px 原站公开缩略图与本站桌面、390px 实拍对照。实测动态添加节点、重连真假分支、合流、失联端口校验、平移、缩放及刷新续跑。两个独立浏览器创建共享草稿并验证版本冲突保留修改；SQLite 服务经进程重启续跑，关标签后任务继续。",
-      "remaining": "Pages 使用本地执行；SQLite 后台和共享草稿要启动本机 4319 服务。托管身份、字符级多人协同、真实外部活动和嵌套/数组负载仍缺。",
-      "implementationGap": "Pages 使用本地执行；SQLite 后台和共享草稿要启动本机 4319 服务。托管身份、字符级多人协同、真实外部活动和嵌套/数组负载仍缺。",
+      "remaining": "本地可移动节点、编辑连接、播放执行并恢复检查点。连接通过编辑目的节点完成，仍缺拖线建边、编辑撤销、一键整理布局和消费 AI SDK 流式 data parts 的入口。",
+      "implementationGap": "本地可移动节点、编辑连接、播放执行并恢复检查点。连接通过编辑目的节点完成，仍缺拖线建边、编辑撤销、一键整理布局和消费 AI SDK 流式 data parts 的入口。",
       "comparisonNotes": "../src/agent-workspace/README.md"
     },
     {
@@ -14054,7 +14065,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/step-picker-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可在 Add step 打开的面板中检索固定步骤和工具，并追加到本地列表。公开选择器还支持键盘方向导航、独立挂载及由传入的 SDK 工具集合建立工具行。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14085,8 +14097,8 @@
       "visualDifference": "公开是叠在画布上的紧凑搜索菜单，本站把步骤列表、搜索框及已选步骤平铺在面板中。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A search field and categorized actions in a small picker. Find model, condition and tool steps and append them to a sequence.",
-      "remaining": "接入实时工具发现与跨工作流步骤插入。",
-      "implementationGap": "接入实时工具发现与跨工作流步骤插入。"
+      "remaining": "可在 Add step 打开的面板中检索固定步骤和工具，并追加到本地列表。公开选择器还支持键盘方向导航、独立挂载及由传入的 SDK 工具集合建立工具行。",
+      "implementationGap": "可在 Add step 打开的面板中检索固定步骤和工具，并追加到本地列表。公开选择器还支持键盘方向导航、独立挂载及由传入的 SDK 工具集合建立工具行。"
     },
     {
       "localId": "step-inspector",
@@ -14102,7 +14114,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/step-inspector-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "类型切换、输入来源选择和本地试算已可用。工具字段仍是通用文本，需从各工具 JSON Schema 生成字段、逐字段绑定上游值、标出缺项并保留有名称的条件分支。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14132,8 +14145,8 @@
       "visualDifference": "参考用专门的字段和摘要表示步骤类型，本站用简化表单、选择器和本地测试按钮组织这些字段。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A form for editing a node binding with an adjacent sample output. Bind an input and test the output of a configured workflow step.",
-      "remaining": "补充运行时内省及通用输入绑定表达式。",
-      "implementationGap": "补充运行时内省及通用输入绑定表达式。"
+      "remaining": "类型切换、输入来源选择和本地试算已可用。工具字段仍是通用文本，需从各工具 JSON Schema 生成字段、逐字段绑定上游值、标出缺项并保留有名称的条件分支。",
+      "implementationGap": "类型切换、输入来源选择和本地试算已可用。工具字段仍是通用文本，需从各工具 JSON Schema 生成字段、逐字段绑定上游值、标出缺项并保留有名称的条件分支。"
     },
     {
       "localId": "version-history",
@@ -14149,7 +14162,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/version-history-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "能选择版本、查看预置说明和切换在线版本。需从两份真实代理设置计算指令、模型、工具的字段级差异，并生成可发布/可恢复的完整配置快照。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14175,8 +14189,8 @@
       "visualDifference": "参考列表还有作者图标、时间与颜色高亮差异，本站首屏只在选中版本下方显示简化对比。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A vertical version list with comparison and release actions. Compare a release against the current version and publish or restore it.",
-      "remaining": "将版本存至共享仓库，并核验并发发布与恢复的冲突。",
-      "implementationGap": "将版本存至共享仓库，并核验并发发布与恢复的冲突。"
+      "remaining": "能选择版本、查看预置说明和切换在线版本。需从两份真实代理设置计算指令、模型、工具的字段级差异，并生成可发布/可恢复的完整配置快照。",
+      "implementationGap": "能选择版本、查看预置说明和切换在线版本。需从两份真实代理设置计算指令、模型、工具的字段级差异，并生成可发布/可恢复的完整配置快照。"
     },
     {
       "localId": "source-ingest",
@@ -14192,7 +14206,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/source-ingest-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可导入文本文件或粘贴正文，点击 Index 后直接标记已索引。仍缺拖放、链接输入及上传/读取/分段/索引四阶段的 SDK 数据事件和具体失败原因。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14217,8 +14232,8 @@
       "visualDifference": "公开图包含拖放区以及文件、链接和代码仓库的来源状态；本站突出本地文件选择、文字粘贴和示例重试。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Source rows expose indexing state, errors and recovery actions. Import text files or pasted notes and handle failed indexing.",
-      "remaining": "接入远端抓取、后台索引和向量存储。",
-      "implementationGap": "接入远端抓取、后台索引和向量存储。"
+      "remaining": "可导入文本文件或粘贴正文，点击 Index 后直接标记已索引。仍缺拖放、链接输入及上传/读取/分段/索引四阶段的 SDK 数据事件和具体失败原因。",
+      "implementationGap": "可导入文本文件或粘贴正文，点击 Index 后直接标记已索引。仍缺拖放、链接输入及上传/读取/分段/索引四阶段的 SDK 数据事件和具体失败原因。"
     },
     {
       "localId": "retrieval-inspector",
@@ -14234,7 +14249,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/retrieval-inspector-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "词项评分和最低分阈值可改变本地 Used/Passed over 标签。公开诊断读取一次回答实际搜索结果及 citations；本站尚不能识别被回答跳过的更优段落，展开也未定位具体引用词句。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14262,8 +14278,8 @@
       "visualDifference": "参考首屏着重查询结果的引用与分数，本站在列表上方常驻检索框和阈值滑块。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A query field, score controls and a ranked passage list. Rank passages against a query, adjust the threshold and inspect the evidence.",
-      "remaining": "接入语义向量和远端集合，核验检索顺序。",
-      "implementationGap": "接入语义向量和远端集合，核验检索顺序。"
+      "remaining": "词项评分和最低分阈值可改变本地 Used/Passed over 标签。公开诊断读取一次回答实际搜索结果及 citations；本站尚不能识别被回答跳过的更优段落，展开也未定位具体引用词句。",
+      "implementationGap": "词项评分和最低分阈值可改变本地 Used/Passed over 标签。公开诊断读取一次回答实际搜索结果及 citations；本站尚不能识别被回答跳过的更优段落，展开也未定位具体引用词句。"
     },
     {
       "localId": "secrets-manager",
@@ -14279,7 +14295,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/secrets-manager-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可按环境添加、遮盖和移除示例值。还没有解析 .env 批量粘贴、按工具 contextSchema 找出缺少的字段并优先列出，或由只返回提示片段的写入接口处理替换。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14308,8 +14325,8 @@
       "visualDifference": "公开图显示缺失说明、各秘密键的掩码和时间信息，本站按绑定及示例值的操作分列。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Masked bindings show scope, missing values and update controls. Review missing environment bindings and rotate sample values.",
-      "remaining": "接入安全密钥库，验证实际轮换及向授权运行环境投递。",
-      "implementationGap": "接入安全密钥库，验证实际轮换及向授权运行环境投递。"
+      "remaining": "可按环境添加、遮盖和移除示例值。还没有解析 .env 批量粘贴、按工具 contextSchema 找出缺少的字段并优先列出，或由只返回提示片段的写入接口处理替换。",
+      "implementationGap": "可按环境添加、遮盖和移除示例值。还没有解析 .env 批量粘贴、按工具 contextSchema 找出缺少的字段并优先列出，或由只返回提示片段的写入接口处理替换。"
     },
     {
       "localId": "trigger-list",
@@ -14325,7 +14342,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/trigger-list-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可切换示例触发器、重试失败项和手动运行。重试和计数来自本地状态，尚未从 SDK 运行读取最近启动原因，也未在顶部摘要中指出具体故障。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14353,8 +14371,8 @@
       "visualDifference": "参考图以事件图标、近期状态和相对时间组织列表，本站用名称、文字状态及开关呈现。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Trigger rows carry state, switches and manual actions. Add, pause and retry triggers or start a local manual run.",
-      "remaining": "接入持久化排程与事件分发。",
-      "implementationGap": "接入持久化排程与事件分发。"
+      "remaining": "可切换示例触发器、重试失败项和手动运行。重试和计数来自本地状态，尚未从 SDK 运行读取最近启动原因，也未在顶部摘要中指出具体故障。",
+      "implementationGap": "可切换示例触发器、重试失败项和手动运行。重试和计数来自本地状态，尚未从 SDK 运行读取最近启动原因，也未在顶部摘要中指出具体故障。"
     },
     {
       "localId": "webhook-trigger",
@@ -14370,7 +14388,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/webhook-trigger-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可复制示例地址、编辑模板、轮换示例密钥并模拟投递。待补两次确认轮换、从实际载荷路径插入变量、展开最近五次投递的原始载荷，并在测试发送时保持列表高度。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14400,8 +14419,8 @@
       "visualDifference": "公开预览带请求细节和历史时间；本站以网址、可折叠的签名键、模板和小型状态表展示。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Endpoint and signing controls sit above a delivery log. Rotate a sample signing key, issue a local test delivery and filter outcomes.",
-      "remaining": "接入实际 HTTP 入站、签名验证与重试。",
-      "implementationGap": "接入实际 HTTP 入站、签名验证与重试。"
+      "remaining": "可复制示例地址、编辑模板、轮换示例密钥并模拟投递。待补两次确认轮换、从实际载荷路径插入变量、展开最近五次投递的原始载荷，并在测试发送时保持列表高度。",
+      "implementationGap": "可复制示例地址、编辑模板、轮换示例密钥并模拟投递。待补两次确认轮换、从实际载荷路径插入变量、展开最近五次投递的原始载荷，并在测试发送时保持列表高度。"
     },
     {
       "localId": "event-trigger",
@@ -14417,7 +14436,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/event-trigger-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可选团队、事件类型及附加条件，在样例事件上得到匹配计数。仍缺断开应用/条件不全时禁止启用并说明原因，以及可供 webhook 执行的匹配函数与提示模板。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14445,8 +14465,8 @@
       "visualDifference": "公开图把事件条件呈现在紧凑的语句内，本站将条件分行呈现为原生下拉控件。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A compact rule editor sits above an example event. Build a rule from event conditions and preview the matching payloads.",
-      "remaining": "接入实时流的订阅投递与重放。",
-      "implementationGap": "接入实时流的订阅投递与重放。"
+      "remaining": "可选团队、事件类型及附加条件，在样例事件上得到匹配计数。仍缺断开应用/条件不全时禁止启用并说明原因，以及可供 webhook 执行的匹配函数与提示模板。",
+      "implementationGap": "可选团队、事件类型及附加条件，在样例事件上得到匹配计数。仍缺断开应用/条件不全时禁止启用并说明原因，以及可供 webhook 执行的匹配函数与提示模板。"
     },
     {
       "localId": "publish-review",
@@ -14462,7 +14482,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/publish-review-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "回归和连接故障可挡住本地发布，用户可确认或修复再发布。公开卡片还从两份 SDK 设置导出变更、等待评测结束，并在非阻塞异常时要求同一发布动作二次确认。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14492,8 +14513,8 @@
       "visualDifference": "参考图在单卡内分组显示检查结果与发布位置，本站在列表后增加常驻的发布备注编辑区。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A checklist, draft changes and a release control. Inspect draft changes, resolve release checks and publish a local version.",
-      "remaining": "接入共享版本仓库与实际构建执行。",
-      "implementationGap": "接入共享版本仓库与实际构建执行。"
+      "remaining": "回归和连接故障可挡住本地发布，用户可确认或修复再发布。公开卡片还从两份 SDK 设置导出变更、等待评测结束，并在非阻塞异常时要求同一发布动作二次确认。",
+      "implementationGap": "回归和连接故障可挡住本地发布，用户可确认或修复再发布。公开卡片还从两份 SDK 设置导出变更、等待评测结束，并在非阻塞异常时要求同一发布动作二次确认。"
     },
     {
       "localId": "deploy-channels",
@@ -14509,7 +14530,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/deploy-channels-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "能在示例渠道上切换上线状态及模拟修复。尚未用 SDK 数据事件更新渠道，逐行展开地址和实际使用量，并把未配置渠道接到可完成的配置流程。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14536,8 +14558,8 @@
       "visualDifference": "参考用平台标志区分发布渠道，本站主要用文字、开关及修复/设置操作标识状态。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Channel rows expose status, repair and enable controls. Enable, repair and pause destinations for a published assistant.",
-      "remaining": "接入外部渠道安装并读取实际健康状态。",
-      "implementationGap": "接入外部渠道安装并读取实际健康状态。"
+      "remaining": "能在示例渠道上切换上线状态及模拟修复。尚未用 SDK 数据事件更新渠道，逐行展开地址和实际使用量，并把未配置渠道接到可完成的配置流程。",
+      "implementationGap": "能在示例渠道上切换上线状态及模拟修复。尚未用 SDK 数据事件更新渠道，逐行展开地址和实际使用量，并把未配置渠道接到可完成的配置流程。"
     },
     {
       "localId": "channel-setup",
@@ -14553,7 +14575,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/channel-setup-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "本地可连接工作区、选择回复方式和频道。尚未将所得规则应用到实际传入的消息并给出「是否应调用模型」的判断，渠道授权和消息派发也仅是演示。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14586,8 +14609,8 @@
       "visualDifference": "参考含带图标的渠道选择及空间设置，本站用简化的勾选行和单列保存呈现。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A connection panel groups reply settings and channel selection. Connect a workspace and choose its reply policy and permitted channels.",
-      "remaining": "接入 OAuth，核验实际频道授权。",
-      "implementationGap": "接入 OAuth，核验实际频道授权。"
+      "remaining": "本地可连接工作区、选择回复方式和频道。尚未将所得规则应用到实际传入的消息并给出「是否应调用模型」的判断，渠道授权和消息派发也仅是演示。",
+      "implementationGap": "本地可连接工作区、选择回复方式和频道。尚未将所得规则应用到实际传入的消息并给出「是否应调用模型」的判断，渠道授权和消息派发也仅是演示。"
     },
     {
       "localId": "embed-configurator",
@@ -14603,7 +14626,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/embed-configurator-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可调整名称、问候语、颜色、角落并生成可运行 iframe。当前安装 URL 内联设置；尚未以稳定代理 ID 读取已保存设置并传播更新，也缺配置允许嵌入站点和服务端来源校验。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14644,8 +14668,8 @@
       "visualDifference": "保留设置与右侧即时聊天预览，窄屏堆叠。本站额外提供可复制 iframe 安装代码与独立预览链接。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "重新对照原站公开配置卡、桌面和 390px 本站预览。刷新保留名称、首条消息、颜色和摆放位置；生成 iframe HTML 后在另一 HTTP origin 真实嵌入。验证引号、&、尖括号以普通配置文本安全展示，iframe 正确指向 Pages 子路径的 embed.html。",
-      "remaining": "生成配置随 iframe URL 发布；修改已安装网站需更新代码。集中管理、远程会话及模型服务仍待接入。",
-      "implementationGap": "生成配置随 iframe URL 发布；修改已安装网站需更新代码。集中管理、远程会话及模型服务仍待接入。"
+      "remaining": "可调整名称、问候语、颜色、角落并生成可运行 iframe。当前安装 URL 内联设置；尚未以稳定代理 ID 读取已保存设置并传播更新，也缺配置允许嵌入站点和服务端来源校验。",
+      "implementationGap": "可调整名称、问候语、颜色、角落并生成可运行 iframe。当前安装 URL 内联设置；尚未以稳定代理 ID 读取已保存设置并传播更新，也缺配置允许嵌入站点和服务端来源校验。"
     },
     {
       "localId": "embed-widget",
@@ -14661,7 +14685,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/embed-widget-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "安装后的小部件可展开、点建议、按 Enter 发送并保存会话。尚未完整按真实 useChat 状态处理用户向上滚动后的跟随、工具等待提示和关闭面板期间的新回复标记。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14689,8 +14714,8 @@
       "visualDifference": "公开缩略图中的紧凑浮动聊天、关闭按钮、底部输入和启动圆钮已在图库与独立入口共享；使用原创对话文案。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "生产构建包含独立 embed.html。用另一端口网站装入导出 iframe，在 390px 点击物流问题，刷新宿主后对话仍可读并可清除。验证真实 ReUI 卡片、按钮和输入，独立入口只渲染聊天与启动器。",
-      "remaining": "回复使用本地工作室规则。浏览器限制第三方存储时只能保留本次会话。服务端模型及跨设备会话仍缺。",
-      "implementationGap": "回复使用本地工作室规则。浏览器限制第三方存储时只能保留本次会话。服务端模型及跨设备会话仍缺。"
+      "remaining": "安装后的小部件可展开、点建议、按 Enter 发送并保存会话。尚未完整按真实 useChat 状态处理用户向上滚动后的跟随、工具等待提示和关闭面板期间的新回复标记。",
+      "implementationGap": "安装后的小部件可展开、点建议、按 Enter 发送并保存会话。尚未完整按真实 useChat 状态处理用户向上滚动后的跟随、工具等待提示和关闭面板期间的新回复标记。"
     },
     {
       "localId": "test-run-panel",
@@ -14706,7 +14731,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/test-run-panel-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可编辑指令并重新运行本地检索示例。答案和三步进度由固定逻辑驱动；每次回答尚未绑定生成它的草稿版本，也缺编辑后淡化旧答案和真实流式工具调用记录。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14731,8 +14757,8 @@
       "visualDifference": "公开图突出对话与测试转录，本站将测试输入、重跑按钮和逐步记录分成独立区域。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Draft instructions, a sample reply and run controls share a panel. Rerun a question against edited instructions and inspect the trace.",
-      "remaining": "接入任意模型调用与实际执行轨迹采集。",
-      "implementationGap": "接入任意模型调用与实际执行轨迹采集。"
+      "remaining": "可编辑指令并重新运行本地检索示例。答案和三步进度由固定逻辑驱动；每次回答尚未绑定生成它的草稿版本，也缺编辑后淡化旧答案和真实流式工具调用记录。",
+      "implementationGap": "可编辑指令并重新运行本地检索示例。答案和三步进度由固定逻辑驱动；每次回答尚未绑定生成它的草稿版本，也缺编辑后淡化旧答案和真实流式工具调用记录。"
     },
     {
       "localId": "review-queue",
@@ -14790,7 +14816,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/quality-drop-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "能按上传的时间序列计算相对基线的降幅，展开异常案例和评语。回滚切换到预设恢复数据；尚未关联真实发布变更、执行回退并跟踪随后到达的评测桶。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14822,8 +14849,8 @@
       "visualDifference": "已用两段真实分值折线替换柱图，呈现基准、改变位置、低分问题和原因；使用原创工作室数据。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "重新实拍公开折线与本地 1360px、390px。导入评分 90/92/45 的 JSON 后算出基准 91、末项低 46 分；点击第三项可定位原因，刷新后导入仍在，错误 JSON 获得提示。",
-      "remaining": "支持已有评分 JSON。本地回滚恢复示例状态；实时遥测订阅和供应商回滚 API 尚待接入。",
-      "implementationGap": "支持已有评分 JSON。本地回滚恢复示例状态；实时遥测订阅和供应商回滚 API 尚待接入。"
+      "remaining": "能按上传的时间序列计算相对基线的降幅，展开异常案例和评语。回滚切换到预设恢复数据；尚未关联真实发布变更、执行回退并跟踪随后到达的评测桶。",
+      "implementationGap": "能按上传的时间序列计算相对基线的降幅，展开异常案例和评语。回滚切换到预设恢复数据；尚未关联真实发布变更、执行回退并跟踪随后到达的评测桶。"
     },
     {
       "localId": "judge-sampling",
@@ -14890,7 +14917,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/task-pool-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可新增、认领并筛选任务。仍缺从 SDK 工具事件构建任务、显示持有人占用时长，以及失联/阻塞/失败任务自动展开和针对性处理提示。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14920,8 +14948,8 @@
       "visualDifference": "公开图用展开的当前任务解释认领上下文，本站首屏平铺短任务名、负责人及认领按钮。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Work rows group ownership, filters and claim controls. Claim, complete and filter the tasks assigned to a studio team.",
-      "remaining": "核验多用户同时认领时的原子性。",
-      "implementationGap": "核验多用户同时认领时的原子性。"
+      "remaining": "可新增、认领并筛选任务。仍缺从 SDK 工具事件构建任务、显示持有人占用时长，以及失联/阻塞/失败任务自动展开和针对性处理提示。",
+      "implementationGap": "可新增、认领并筛选任务。仍缺从 SDK 工具事件构建任务、显示持有人占用时长，以及失联/阻塞/失败任务自动展开和针对性处理提示。"
     },
     {
       "localId": "swarm-roster",
@@ -14937,7 +14965,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/swarm-roster-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可选工作场景、展开成员并重试失败示例。公开组件还从子代理消息与聊天状态派生工作者状态；本站未显示占用时钟、自动展开待确认操作、打开对应线程或二次确认停止。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14967,8 +14996,8 @@
       "visualDifference": "参考每位代理有身份图标、活动摘要和时间，本站以名字、角色和任务文字行呈现。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A worker roster pairs status and assignment details. Inspect worker assignments and resolve a failed worker or add capacity.",
-      "remaining": "接入实际 worker 调度及分布式健康状态。",
-      "implementationGap": "接入实际 worker 调度及分布式健康状态。"
+      "remaining": "可选工作场景、展开成员并重试失败示例。公开组件还从子代理消息与聊天状态派生工作者状态；本站未显示占用时钟、自动展开待确认操作、打开对应线程或二次确认停止。",
+      "implementationGap": "可选工作场景、展开成员并重试失败示例。公开组件还从子代理消息与聊天状态派生工作者状态；本站未显示占用时钟、自动展开待确认操作、打开对应线程或二次确认停止。"
     },
     {
       "localId": "task-thread",
@@ -14984,7 +15013,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/task-thread-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "能回复、切换等待状态和标记结束。当前是预置任务时间线，仍缺从 SDK 消息映射帖子与提问、连续同一作者合并、折叠工具活动和尊重手动滚动的跟随。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15013,8 +15043,8 @@
       "visualDifference": "参考页用头像与消息时间展现对话，本站将进度和回应保存在更短的单列文字线程中。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A chronological handoff conversation with a reply field. Follow a handoff, reply to the team and mark the task complete.",
-      "remaining": "接入真实参与者、消息订阅与投递。",
-      "implementationGap": "接入真实参与者、消息订阅与投递。"
+      "remaining": "能回复、切换等待状态和标记结束。当前是预置任务时间线，仍缺从 SDK 消息映射帖子与提问、连续同一作者合并、折叠工具活动和尊重手动滚动的跟随。",
+      "implementationGap": "能回复、切换等待状态和标记结束。当前是预置任务时间线，仍缺从 SDK 消息映射帖子与提问、连续同一作者合并、折叠工具活动和尊重手动滚动的跟随。"
     },
     {
       "localId": "research-job",
@@ -15030,7 +15060,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/research-job-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "本地进度播放、来源折叠和通知开关可操作。待从一条真实 SDK 消息逐步提取状态、阶段发现与来源，并在离开页面之后继续跟踪同一任务。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15059,8 +15090,8 @@
       "visualDifference": "公开图带来源图标和较长阶段摘要，本站以进度、可展开来源及简化通知操作呈现。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "Stage progress, source rows and notification controls. Track research stages, inspect sources and control a local progress run.",
-      "remaining": "接入外部研究和后台进度通知。",
-      "implementationGap": "接入外部研究和后台进度通知。"
+      "remaining": "本地进度播放、来源折叠和通知开关可操作。待从一条真实 SDK 消息逐步提取状态、阶段发现与来源，并在离开页面之后继续跟踪同一任务。",
+      "implementationGap": "本地进度播放、来源折叠和通知开关可操作。待从一条真实 SDK 消息逐步提取状态、阶段发现与来源，并在离开页面之后继续跟踪同一任务。"
     },
     {
       "localId": "task-tray",
@@ -15076,7 +15107,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/task-tray-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可打开任务、处理本地待办并折叠托盘。需按各聊天实际状态推导单条摘要的优先级，点开后显示每个后台任务的实际进度和最终结果。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15101,8 +15133,8 @@
       "visualDifference": "参考托盘浮在主区域角落，本站把任务窗口与启动器同时置于演示画布中。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A compact list of background tasks opens an approval detail. Open the tray, inspect a running task and act on a pending decision.",
-      "remaining": "接入跨页面持续执行的后台调度。",
-      "implementationGap": "接入跨页面持续执行的后台调度。"
+      "remaining": "可打开任务、处理本地待办并折叠托盘。需按各聊天实际状态推导单条摘要的优先级，点开后显示每个后台任务的实际进度和最终结果。",
+      "implementationGap": "可打开任务、处理本地待办并折叠托盘。需按各聊天实际状态推导单条摘要的优先级，点开后显示每个后台任务的实际进度和最终结果。"
     },
     {
       "localId": "browser-session",
@@ -15118,7 +15150,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/browser-session-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可逐步回放预置调度页面和模拟接管。公开组件从 SDK computer 工具调用复原操作、指针轨迹与当前页面；本站未接收该类调用或交还真实浏览器控制。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15145,8 +15178,8 @@
       "visualDifference": "公开图有多栏站点内容及过程记录；本站用模拟单据、位置说明和显式的上一帧/下一帧操作。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A session card groups a viewport, task state and human handoff. Review a local screen recording simulation or take over the dispatch view.",
-      "remaining": "当前仅回放预定页面；需接入可交互远端浏览器与真实接管。",
-      "implementationGap": "当前仅回放预定页面；需接入可交互远端浏览器与真实接管。"
+      "remaining": "可逐步回放预置调度页面和模拟接管。公开组件从 SDK computer 工具调用复原操作、指针轨迹与当前页面；本站未接收该类调用或交还真实浏览器控制。",
+      "implementationGap": "可逐步回放预置调度页面和模拟接管。公开组件从 SDK computer 工具调用复原操作、指针轨迹与当前页面；本站未接收该类调用或交还真实浏览器控制。"
     },
     {
       "localId": "run-recovery",
@@ -15162,7 +15195,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/run-recovery-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "IndexedDB 检查点支持改目的地、接着执行、过期重启，并对并发投递去重。公开卡片还可由 SDK 消息中的工具步骤生成；本站目前限定印刷派送，输入常显，尚未提供通用的原位 Change input 与 SDK 步骤映射。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15188,8 +15222,8 @@
       "visualDifference": "已组合失败原因、折叠响应、已完成步骤、待办与主操作区。本站默认展开目的地输入，并使用原创工作室派发文案。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "1360px 及 390px 对照公开恢复卡，修复手机外壳后实测卡片宽 332px。浏览器验证修改目的地、从第 4 步续跑、刷新读取回执、过期后重新生成摘要，并验证两个标签并发重试只写入一条 IndexedDB outbox 记录。",
-      "remaining": "本地 outbox 已原子记录投递。外部消息服务发件、消费确认和跨设备投递保障仍需接入。",
-      "implementationGap": "本地 outbox 已原子记录投递。外部消息服务发件、消费确认和跨设备投递保障仍需接入。"
+      "remaining": "IndexedDB 检查点支持改目的地、接着执行、过期重启，并对并发投递去重。公开卡片还可由 SDK 消息中的工具步骤生成；本站目前限定印刷派送，输入常显，尚未提供通用的原位 Change input 与 SDK 步骤映射。",
+      "implementationGap": "IndexedDB 检查点支持改目的地、接着执行、过期重启，并对并发投递去重。公开卡片还可由 SDK 消息中的工具步骤生成；本站目前限定印刷派送，输入常显，尚未提供通用的原位 Change input 与 SDK 步骤映射。"
     },
     {
       "localId": "agents-screen",

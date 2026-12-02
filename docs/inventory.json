@@ -104,12 +104,12 @@
       "group": "block",
       "label": "Generate Text",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "gateway-chat",
         "free-basics-generate-text"
       ],
-      "remaining": "SDK 原子文本、凭据拒绝和重试已通过真实 HTTP 受控模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "section": "Basics",
       "license": "MIT",
       "earlyBlockChecks": {
@@ -117,6 +117,15 @@
           "observed": "在 Pages 的提示框输入文字，浏览器运行真实 AI SDK generateText 和本地 fixture；确定结果一次显示。展开连接设置可以查看服务端变量和启动入口。",
           "remaining": "使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。"
         }
+      },
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "06ef87f",
+        "localIds": [
+          "free-basics-generate-text"
+        ],
+        "test": "tests/next-basics-host/run.mjs",
+        "notes": "docs/visual/free-basics-packages.md"
       }
     },
     {
@@ -124,13 +133,13 @@
       "group": "block",
       "label": "Stream Text",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "sdk-stream",
         "gateway-chat",
         "free-basics-stream-text"
       ],
-      "remaining": "SDK 流式文本、取消传至服务端、部分保留、缺失终帧和重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。",
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
       "section": "Basics",
       "license": "MIT",
       "earlyBlockChecks": {
@@ -142,6 +151,15 @@
           "observed": "在 Pages 的提示框输入文字，浏览器运行真实 AI SDK generateText 和本地 fixture；确定结果一次显示。展开连接设置可以查看服务端变量和启动入口。",
           "remaining": "使用真实服务端凭证核验网关授权、超时、主动取消和失败恢复。"
         }
+      },
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "06ef87f",
+        "localIds": [
+          "free-basics-stream-text"
+        ],
+        "test": "tests/next-basics-host/run.mjs",
+        "notes": "docs/visual/free-basics-packages.md"
       }
     },
     {
@@ -149,52 +167,88 @@
       "group": "block",
       "label": "Streaming Structured Output",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-basics-stream-object"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "部分字段、最终 schema、截断/错型、取消及重试已验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。 流式包使用的上游转换函数不由本库当前 AI SDK 版本导出，需验证兼容版本或适配。"
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "06ef87f",
+        "localIds": [
+          "free-basics-stream-object"
+        ],
+        "test": "tests/next-basics-host/run.mjs",
+        "notes": "docs/visual/free-basics-packages.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-openai",
       "group": "block",
       "label": "OpenAI Structured Output",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-basics-generate-object-openai"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "OpenAI 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "06ef87f",
+        "localIds": [
+          "free-basics-generate-object-openai"
+        ],
+        "test": "tests/next-basics-host/run.mjs",
+        "notes": "docs/visual/free-basics-packages.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-claude",
       "group": "block",
       "label": "Claude Structured Output",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-basics-generate-object-claude"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "Anthropic 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "06ef87f",
+        "localIds": [
+          "free-basics-generate-object-claude"
+        ],
+        "test": "tests/next-basics-host/run.mjs",
+        "notes": "docs/visual/free-basics-packages.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-object-google",
       "group": "block",
       "label": "Gemini Structured Output",
       "access": "free",
-      "status": "partial",
+      "status": "verified",
       "localIds": [
         "free-basics-generate-object-google"
       ],
       "section": "Basics",
       "license": "MIT",
-      "remaining": "Google 配置分派、新提示、错型拒收和重试已在受控 HTTP 模型验收。 本站分发的 MIT 包通过源码和安装计划检查；独立 Next.js 安装运行及实际商业模型响应仍待验收。"
+      "remaining": "公开前端、下载注册包与受控模型 HTTP 契约验收通过。真实商业提供商响应、配额和模型可用性需有效服务端凭据。",
+      "acceptance": {
+        "scope": "public-demo-interactions-and-licensed-source",
+        "commit": "06ef87f",
+        "localIds": [
+          "free-basics-generate-object-google"
+        ],
+        "test": "tests/next-basics-host/run.mjs",
+        "notes": "docs/visual/free-basics-packages.md"
+      }
     },
     {
       "url": "https://www.aisdkagents.com/patterns/basics-generate-image-openai",
@@ -2554,7 +2608,7 @@
         "edit-region"
       ],
       "section": "Images",
-      "remaining": "三种笔刷、自由遮罩、撤销和可见选区已验证。公开组件的交付物还包括供 AI SDK 图像编辑调用使用的提示及独立遮罩；本站只导出处理后的图像，尚未提供这组编辑输入。"
+      "remaining": "三档笔刷、撤销、遮罩和提示交付均已实现；原站会员态其他交互及特定供应商返回的图像未观察。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/point-and-ask",
@@ -2566,7 +2620,7 @@
         "point-and-ask"
       ],
       "section": "Images",
-      "remaining": "点击定位、键盘按行标注及 OCR 证据导出已验证。公开说明还包含拖拽框选，并把标记绘制进图片、连同文字描述组装为 AI SDK 消息 parts；本地入口尚缺矩形标记和这类消息输出。"
+      "remaining": "公开描述的点标、拖框与 SDK 消息交付已实测。原站会员态的布局细节和模型回答未观察。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/region-overlay",
@@ -2590,7 +2644,7 @@
         "before-after"
       ],
       "section": "Images",
-      "remaining": "指针和键盘分割、上传对比图和恢复本地视图均已验证。公开说明下方为真实编辑版本条，可回看此前的图像结果；本站缩略图是调色预设，保存的是当前图片组合的分割视图，还不能从 AI SDK 图像结果或编辑聊天累积版本。"
+      "remaining": "嵌入图像的 SDK 结果和聊天版本可切换、分割与导出。尚未对照原站会员态连续生成过程，远程 URL 类型附件未验收。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/image-results",
@@ -2793,7 +2847,7 @@
         "mcp-server-list"
       ],
       "section": "Configuration",
-      "remaining": "接入 MCP 传输，核验服务发现、认证和连接错误事件。"
+      "remaining": "现有两级开关按服务器生成 activeTools，本地新增连接放入固定 get_status。原组件还区分断线与凭据失效，并分别提供重连和登录；这两条恢复路径尚未实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/mcp-tool-inspector",
@@ -2805,7 +2859,7 @@
         "mcp-tool-inspector"
       ],
       "section": "Configuration",
-      "remaining": "接入远端 schema 协商和实际流式工具结果。"
+      "remaining": "可选内置工具、填写参数并查看执行结果。公开工具台还可浏览 Resources/Prompts、双向同步 JSON 与 schema 表单、确认破坏性调用、显示耗时/体积并复制 SDK 片段，当前均未覆盖。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/connector-sync",
@@ -2829,7 +2883,7 @@
         "instructions-editor"
       ],
       "section": "Configuration",
-      "remaining": "补充指令版本的持久化，以及各模型提供商的参数校验。"
+      "remaining": "能定义缺失变量并预览替换后的文字。编辑区仍是普通文本，变量按钮追加到末尾；待补插入点上的变量芯片、输入双左括号后的 Tab 补全，以及按 token 计算的预算告警。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-picker",
@@ -2841,7 +2895,7 @@
         "tool-picker"
       ],
       "section": "Configuration",
-      "remaining": "从实际连接器动态发现工具，再检查选择结果。"
+      "remaining": "本地固定工具可以按服务分组和开关，输出字段名为 enabledTools。尚未从传入的 AI SDK tool set 生成参数展开行、展示逐工具确认要求，以及同时返回 activeTools 和 toolApproval。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/tool-permissions",
@@ -2853,7 +2907,7 @@
         "tool-permissions"
       ],
       "section": "Configuration",
-      "remaining": "将浏览器内的规则应用到服务端，核验每次工具授权与审计。"
+      "remaining": "逐工具 Always/Ask/Never 及批量改为 Ask 已可操作。当前导出工具名到规则的对象，尚未按公开契约从 SDK 工具集合输出 activeTools 和 toolApproval；显示的启用数也没有单独统计无需询问的工具。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-list",
@@ -2865,7 +2919,7 @@
         "agent-list"
       ],
       "section": "Configuration",
-      "remaining": "增加组织权限及持久存储，使草稿和搜索跨会话有效。"
+      "remaining": "搜索、创建草稿和展开状态已可用。失败代理目前是预置在首行，未按运行结果重排；列表还缺每行暂停、复制、删除的操作菜单。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-create",
@@ -2877,7 +2931,7 @@
         "agent-create"
       ],
       "section": "Configuration",
-      "remaining": "接入提供商辅助创建与配置实际代理的流程。"
+      "remaining": "一句描述可生成可编辑的名称、指令及工具草稿。完整的公开交付包含按流到达的字段、逐工具确认规则、模型和步数限制，并返回可直接构造 ToolLoopAgent 的设置；当前是本地模板草稿。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-summary",
@@ -2889,7 +2943,7 @@
         "agent-summary"
       ],
       "section": "Configuration",
-      "remaining": "以真实运行遥测更新图表，接入共享配置。"
+      "remaining": "可原位改名、暂停和查看十四天柱状图。柱值和故障提示取自预设场景，尚未从已存 SDK 运行聚合活动或定位需要用户决策的具体运行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-settings",
@@ -2901,7 +2955,7 @@
         "model-settings"
       ],
       "section": "Configuration",
-      "remaining": "接入模型发现、可用性和提供商限制。"
+      "remaining": "已有模型、推理、步数、后备方案与高级温度设置。后备项是策略文案；仍需可调用的备用模型、输出长度以及根据模型能力隐藏或校验不支持的选项。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-step",
@@ -2913,7 +2967,7 @@
         "workflow-step"
       ],
       "section": "Configuration",
-      "remaining": "可直接运行五种本地节点。嵌套/数组负载、托管身份和真实模型或外部工作流事件仍缺。"
+      "remaining": "浏览器节点可显示分支、端口与执行结果，SQLite 自托管路径可恢复自定义图。公开节点还允许画布库注入连接手柄，并直接从 AI SDK 模型/工具/交接结果还原运行状态；本站仅消费自己的运行结构。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workflow-canvas",
@@ -2925,7 +2979,7 @@
         "workflow-canvas"
       ],
       "section": "Configuration",
-      "remaining": "Pages 使用本地执行；SQLite 后台和共享草稿要启动本机 4319 服务。托管身份、字符级多人协同、真实外部活动和嵌套/数组负载仍缺。"
+      "remaining": "本地可移动节点、编辑连接、播放执行并恢复检查点。连接通过编辑目的节点完成，仍缺拖线建边、编辑撤销、一键整理布局和消费 AI SDK 流式 data parts 的入口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-picker",
@@ -2937,7 +2991,7 @@
         "step-picker"
       ],
       "section": "Configuration",
-      "remaining": "接入实时工具发现与跨工作流步骤插入。"
+      "remaining": "可在 Add step 打开的面板中检索固定步骤和工具，并追加到本地列表。公开选择器还支持键盘方向导航、独立挂载及由传入的 SDK 工具集合建立工具行。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/step-inspector",
@@ -2949,7 +3003,7 @@
         "step-inspector"
       ],
       "section": "Configuration",
-      "remaining": "补充运行时内省及通用输入绑定表达式。"
+      "remaining": "类型切换、输入来源选择和本地试算已可用。工具字段仍是通用文本，需从各工具 JSON Schema 生成字段、逐字段绑定上游值、标出缺项并保留有名称的条件分支。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/version-history",
@@ -2961,7 +3015,7 @@
         "version-history"
       ],
       "section": "Configuration",
-      "remaining": "将版本存至共享仓库，并核验并发发布与恢复的冲突。"
+      "remaining": "能选择版本、查看预置说明和切换在线版本。需从两份真实代理设置计算指令、模型、工具的字段级差异，并生成可发布/可恢复的完整配置快照。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/source-ingest",
@@ -2973,7 +3027,7 @@
         "source-ingest"
       ],
       "section": "Configuration",
-      "remaining": "接入远端抓取、后台索引和向量存储。"
+      "remaining": "可导入文本文件或粘贴正文，点击 Index 后直接标记已索引。仍缺拖放、链接输入及上传/读取/分段/索引四阶段的 SDK 数据事件和具体失败原因。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/retrieval-inspector",
@@ -2985,7 +3039,7 @@
         "retrieval-inspector"
       ],
       "section": "Configuration",
-      "remaining": "接入语义向量和远端集合，核验检索顺序。"
+      "remaining": "词项评分和最低分阈值可改变本地 Used/Passed over 标签。公开诊断读取一次回答实际搜索结果及 citations；本站尚不能识别被回答跳过的更优段落，展开也未定位具体引用词句。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/secrets-manager",
@@ -2997,7 +3051,7 @@
         "secrets-manager"
       ],
       "section": "Configuration",
-      "remaining": "接入安全密钥库，验证实际轮换及向授权运行环境投递。"
+      "remaining": "可按环境添加、遮盖和移除示例值。还没有解析 .env 批量粘贴、按工具 contextSchema 找出缺少的字段并优先列出，或由只返回提示片段的写入接口处理替换。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trigger-list",
@@ -3009,7 +3063,7 @@
         "trigger-list"
       ],
       "section": "Triggers",
-      "remaining": "接入持久化排程与事件分发。"
+      "remaining": "可切换示例触发器、重试失败项和手动运行。重试和计数来自本地状态，尚未从 SDK 运行读取最近启动原因，也未在顶部摘要中指出具体故障。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/webhook-trigger",
@@ -3021,7 +3075,7 @@
         "webhook-trigger"
       ],
       "section": "Triggers",
-      "remaining": "接入实际 HTTP 入站、签名验证与重试。"
+      "remaining": "可复制示例地址、编辑模板、轮换示例密钥并模拟投递。待补两次确认轮换、从实际载荷路径插入变量、展开最近五次投递的原始载荷，并在测试发送时保持列表高度。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/event-trigger",
@@ -3033,7 +3087,7 @@
         "event-trigger"
       ],
       "section": "Triggers",
-      "remaining": "接入实时流的订阅投递与重放。"
+      "remaining": "可选团队、事件类型及附加条件，在样例事件上得到匹配计数。仍缺断开应用/条件不全时禁止启用并说明原因，以及可供 webhook 执行的匹配函数与提示模板。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/publish-review",
@@ -3045,7 +3099,7 @@
         "publish-review"
       ],
       "section": "Deploy",
-      "remaining": "接入共享版本仓库与实际构建执行。"
+      "remaining": "回归和连接故障可挡住本地发布，用户可确认或修复再发布。公开卡片还从两份 SDK 设置导出变更、等待评测结束，并在非阻塞异常时要求同一发布动作二次确认。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/deploy-channels",
@@ -3057,7 +3111,7 @@
         "deploy-channels"
       ],
       "section": "Deploy",
-      "remaining": "接入外部渠道安装并读取实际健康状态。"
+      "remaining": "能在示例渠道上切换上线状态及模拟修复。尚未用 SDK 数据事件更新渠道，逐行展开地址和实际使用量，并把未配置渠道接到可完成的配置流程。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/channel-setup",
@@ -3069,7 +3123,7 @@
         "channel-setup"
       ],
       "section": "Deploy",
-      "remaining": "接入 OAuth，核验实际频道授权。"
+      "remaining": "本地可连接工作区、选择回复方式和频道。尚未将所得规则应用到实际传入的消息并给出「是否应调用模型」的判断，渠道授权和消息派发也仅是演示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-configurator",
@@ -3081,7 +3135,7 @@
         "embed-configurator"
       ],
       "section": "Deploy",
-      "remaining": "生成配置随 iframe URL 发布；修改已安装网站需更新代码。集中管理、远程会话及模型服务仍待接入。"
+      "remaining": "可调整名称、问候语、颜色、角落并生成可运行 iframe。当前安装 URL 内联设置；尚未以稳定代理 ID 读取已保存设置并传播更新，也缺配置允许嵌入站点和服务端来源校验。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/embed-widget",
@@ -3093,7 +3147,7 @@
         "embed-widget"
       ],
       "section": "Deploy",
-      "remaining": "回复使用本地工作室规则。浏览器限制第三方存储时只能保留本次会话。服务端模型及跨设备会话仍缺。"
+      "remaining": "安装后的小部件可展开、点建议、按 Enter 发送并保存会话。尚未完整按真实 useChat 状态处理用户向上滚动后的跟随、工具等待提示和关闭面板期间的新回复标记。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/test-run-panel",
@@ -3105,7 +3159,7 @@
         "test-run-panel"
       ],
       "section": "Evals",
-      "remaining": "接入任意模型调用与实际执行轨迹采集。"
+      "remaining": "可编辑指令并重新运行本地检索示例。答案和三步进度由固定逻辑驱动；每次回答尚未绑定生成它的草稿版本，也缺编辑后淡化旧答案和真实流式工具调用记录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/review-queue",
@@ -3201,7 +3255,7 @@
         "quality-drop"
       ],
       "section": "Evals",
-      "remaining": "支持已有评分 JSON。本地回滚恢复示例状态；实时遥测订阅和供应商回滚 API 尚待接入。"
+      "remaining": "能按上传的时间序列计算相对基线的降幅，展开异常案例和评语。回滚切换到预设恢复数据；尚未关联真实发布变更、执行回退并跟踪随后到达的评测桶。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/change-impact",
@@ -3261,7 +3315,7 @@
         "task-pool"
       ],
       "section": "Progress",
-      "remaining": "核验多用户同时认领时的原子性。"
+      "remaining": "可新增、认领并筛选任务。仍缺从 SDK 工具事件构建任务、显示持有人占用时长，以及失联/阻塞/失败任务自动展开和针对性处理提示。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/swarm-roster",
@@ -3273,7 +3327,7 @@
         "swarm-roster"
       ],
       "section": "Progress",
-      "remaining": "接入实际 worker 调度及分布式健康状态。"
+      "remaining": "可选工作场景、展开成员并重试失败示例。公开组件还从子代理消息与聊天状态派生工作者状态；本站未显示占用时钟、自动展开待确认操作、打开对应线程或二次确认停止。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-thread",
@@ -3285,7 +3339,7 @@
         "task-thread"
       ],
       "section": "Progress",
-      "remaining": "接入真实参与者、消息订阅与投递。"
+      "remaining": "能回复、切换等待状态和标记结束。当前是预置任务时间线，仍缺从 SDK 消息映射帖子与提问、连续同一作者合并、折叠工具活动和尊重手动滚动的跟随。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/research-job",
@@ -3297,7 +3351,7 @@
         "research-job"
       ],
       "section": "Progress",
-      "remaining": "接入外部研究和后台进度通知。"
+      "remaining": "本地进度播放、来源折叠和通知开关可操作。待从一条真实 SDK 消息逐步提取状态、阶段发现与来源，并在离开页面之后继续跟踪同一任务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-tray",
@@ -3309,7 +3363,7 @@
         "task-tray"
       ],
       "section": "Progress",
-      "remaining": "接入跨页面持续执行的后台调度。"
+      "remaining": "可打开任务、处理本地待办并折叠托盘。需按各聊天实际状态推导单条摘要的优先级，点开后显示每个后台任务的实际进度和最终结果。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/browser-session",
@@ -3321,7 +3375,7 @@
         "browser-session"
       ],
       "section": "Progress",
-      "remaining": "当前仅回放预定页面；需接入可交互远端浏览器与真实接管。"
+      "remaining": "可逐步回放预置调度页面和模拟接管。公开组件从 SDK computer 工具调用复原操作、指针轨迹与当前页面；本站未接收该类调用或交还真实浏览器控制。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-recovery",
@@ -3333,7 +3387,7 @@
         "run-recovery"
       ],
       "section": "Progress",
-      "remaining": "本地 outbox 已原子记录投递。外部消息服务发件、消费确认和跨设备投递保障仍需接入。"
+      "remaining": "IndexedDB 检查点支持改目的地、接着执行、过期重启，并对并发投递去重。公开卡片还可由 SDK 消息中的工具步骤生成；本站目前限定印刷派送，输入常显，尚未提供通用的原位 Change input 与 SDK 步骤映射。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-run-tree",

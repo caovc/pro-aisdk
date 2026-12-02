@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [catalog, '1/3', '2/3', '3/3']
+        suite: [catalog, '1/3', '2/3', '3/3', next-packages]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -70,7 +70,15 @@ jobs:
       - run: npm exec -- playwright-core install --with-deps chromium
       - if: matrix.suite == 'catalog'
         run: node tests/browser.mjs
-      - if: matrix.suite != 'catalog'
+      - if: matrix.suite == 'next-packages'
+        name: Run the six downloadable Basics packages in isolated Next.js hosts
+        run: |
+          python3 -m http.server 4199 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/registry-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:4199/index.html --output /dev/null
+          node tests/next-basics-host/run.mjs http://127.0.0.1:4199/
+      - if: matrix.suite != 'catalog' && matrix.suite != 'next-packages'
         name: Exercise feature workflows on the Pages build
         env:
           FAMILY_SCOPE: ${{ (github.event_name != 'workflow_dispatch' || inputs.full_browser_checks) && 'all' || 'representative' }}

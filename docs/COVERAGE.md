@@ -26,11 +26,13 @@ Fieldwork 的付费功能对应项使用原创排版、文案、示例数据与�
 
 | 公开目录 | 部分实现 | 仅有源码 | 待实现 | 已逐项验收 |
 | --- | ---: | ---: | ---: | ---: |
-| Blocks | 151 | 0 | 0 | 3 |
+| Blocks | 145 | 0 | 0 | 9 |
 | Components | 229 | 0 | 0 | 4 |
 | Templates | 4 | 0 | 0 | 0 |
 
-在 391 项公开参考中，4 项 MIT 组件和 3 项免费聊天 Block 的公开前端与源码交付已验收，384 项仍为部分实现。四个组件提供五份注册包（提示组件有横、竖两版）；三种聊天 Block 还单独实测了附件、输入工具、历史切换及可选 Gateway。包内容、许可摘要与双视口行为可复跑。[三个聊天 Block](visual/free-chat.md)[四项验收记录](visual/families/licensed.md) · [固定版本的浏览器验收](https://github.com/caovc/pro-aisdk/blob/01fba2b/src/free/licensed.browser.mjs)
+在 391 项公开参考中，4 项 MIT 组件、3 项免费聊天 Block 与 6 项免费 Basics Block 已完成登记范围的验收，378 项仍为部分实现。六个 Basics 下载包均已在独立 Next.js 宿主用受控模型验证文本或对象响应，其中两项验证了增量流输出。[六个下载包的验收范围](visual/free-basics-packages.md)
+
+四个组件提供五份注册包（提示组件有横、竖两版）；三种聊天 Block 还单独实测了附件、输入工具、历史切换及可选 Gateway。包内容、许可摘要与双视口行为可复跑。[三个聊天 Block](visual/free-chat.md) · [四项验收记录](visual/families/licensed.md) · [固定版本的浏览器验收](https://github.com/caovc/pro-aisdk/blob/01fba2b/src/free/licensed.browser.mjs)
 
 按明确的 Pro 标记、免费筛选以外的组件及套餐模板合计 357 项，对应的 124 个 block、229 个组件和 4 个模板均能定位到本地演示。34 个免费条目均有带许可的源码入口，30 个免费 block 均提供独立的互动演示，四个免费组件也在本站运行。各个注册包仍能另外下载，真实提供商和宿主运行可依逐项缺口验收。
 
