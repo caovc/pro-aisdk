@@ -189,6 +189,9 @@ try {
     'review-queue': async () => {
       await demo.focus()
       await page.keyboard.press('p')
+      await page.reload()
+      await text('2 of 3').waitFor()
+      await demo.focus()
       await page.keyboard.press('f')
       await page.keyboard.press('s')
       await text('Review complete').waitFor()
@@ -198,6 +201,21 @@ try {
     'quality-drop': async () => {
       await button('Roll back model').click()
       await text('Previous model restored for this preview.').waitFor()
+      await text('Import review history').click()
+      const history=field('Review history JSON')
+      await history.setInputFiles({name:'studio-history.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([
+        {score:90,question:'Is the proof ready?',reason:'Cited the receipt.'},
+        {score:92,question:'Where is the press?',reason:'Named the floor.'},
+        {score:45,question:'Which cover weight?',reason:'Ignored the binding limit.'},
+      ]))})
+      await text('46 points lower').waitFor()
+      await demo.getByRole('button',{name:/Which cover weight/}).click()
+      await text('Review 3 scored 45 against the baseline of 91.').waitFor()
+      await history.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('[1]')})
+      await demo.getByRole('alert').getByText(/3–96 review records/).waitFor()
+      await page.reload()
+      await button('Imported').click()
+      await text('46 points lower').waitFor()
     },
     'judge-sampling': async () => {
       await button('25%').click()

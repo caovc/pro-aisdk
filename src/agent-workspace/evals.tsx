@@ -1,8 +1,9 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
-import { useState } from 'react'
-import { Field, Panel, Segments, Spark, Toggle, usePlayback } from './ui'
+import { useEffect, useState } from 'react'
+import { Field, Panel, Segments, Toggle, usePlayback } from './ui'
 
 export function TestRunPanel() {
   const [prompt, setPrompt] = useState('Where are the proof samples?'),
@@ -52,15 +53,18 @@ const reviews = [
   ['Where is the paper order?', 'The delivery record lists shelf B2.'],
 ]
 export function ReviewQueue() {
-  const [decisions, setDecisions] = useState<string[]>([]),
-    [position, setPosition] = useState(0)
+  const [decisions, setDecisions] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('fieldwork.review.grades.v1') || '[]')
+      return Array.isArray(saved) && saved.length <= reviews.length && saved.every(d => ['Pass', 'Fail', 'Skip'].includes(d)) ? saved : []
+    } catch { return [] }
+  })
+  const position = decisions.length
   const end = position >= reviews.length
-  const grade = (s: string) => {
-    if (!end) {
-      setDecisions([...decisions, s])
-      setPosition(position + 1)
-    }
-  }
+  useEffect(() => {
+    try { localStorage.setItem('fieldwork.review.grades.v1', JSON.stringify(decisions)) } catch { /* Session-only grades. */ }
+  }, [decisions])
+  const grade = (choice: string) => setDecisions(current => current.length < reviews.length ? [...current, choice] : current)
   return (
     <div
       className="aw-demo"
@@ -96,7 +100,6 @@ export function ReviewQueue() {
             ))}
             <Button size="sm" variant="outline"
               onClick={() => {
-                setPosition(0)
                 setDecisions([])
               }}
             >
@@ -122,55 +125,7 @@ export function ReviewQueue() {
     </div>
   )
 }
-export function QualityDrop() {
-  const [mode, setMode] = useState('Model change'),
-    [reverted, setReverted] = useState(false)
-  const healthy = reverted || mode === 'Steady',
-    scores = healthy ? [84, 85, 83, 86, 84, 86, 85] : [84, 86, 84, 83, 72, 70, 71]
-  return (
-    <div className="aw-demo">
-      <Segments
-        values={['Model change', 'No clear cause', 'Steady']}
-        value={mode}
-        onChange={(v) => {
-          setMode(v)
-          setReverted(false)
-        }}
-        label="Quality trend"
-      />
-      <Panel title="Quality trend">
-        <h4>
-          {scores.at(-1)} <small>usually 84</small>
-        </h4>
-        <Spark values={scores} label="Scores across seven reviews" />
-        <p>
-          {healthy
-            ? 'The latest results are within the normal range.'
-            : mode === 'Model change'
-              ? 'The decrease follows a switch to the fast model.'
-              : 'The review trend fell without a single matching change.'}
-        </p>
-        {!healthy && (
-          <>
-            <details>
-              <summary>Inspect two lower-scoring answers</summary>
-              <p>Cover stock recommendation · 70/100</p>
-              <p>Dispatch deadline explanation · 72/100</p>
-            </details>
-            <Button size="sm" variant="default"
-              className="aw-primary"
-              disabled={mode !== 'Model change'}
-              onClick={() => setReverted(true)}
-            >
-              Roll back model
-            </Button>
-          </>
-        )}
-        {reverted && <small role="status">Previous model restored for this preview.</small>}
-      </Panel>
-    </div>
-  )
-}
+export { QualityDrop } from './quality-trend'
 export function JudgeSampling() {
   const [rate, setRate] = useState(10),
     [criteria, setCriteria] = useState(['Accurate', 'Grounded']),
@@ -206,10 +161,10 @@ export function JudgeSampling() {
           </label>
         ))}
         <Field label="Judge model">
-          <select value={model} onChange={(e) => setModel(e.target.value)}>
-            <option>Fast judge</option>
-            <option>Detailed judge</option>
-          </select>
+          <NativeSelect size="sm" value={model} onChange={(e) => setModel(e.target.value)}>
+            <NativeSelectOption>Fast judge</NativeSelectOption>
+            <NativeSelectOption>Detailed judge</NativeSelectOption>
+          </NativeSelect>
         </Field>
         <div className="aw-row">
           <span>Include negative ratings</span>

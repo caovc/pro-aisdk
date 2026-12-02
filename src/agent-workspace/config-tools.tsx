@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -271,15 +272,15 @@ export function ToolPicker({ permissions = false }: { permissions?: boolean }) {
                     <small>{t}</small>
                   </div>
                   {permissions ? (
-                    <select
+                    <NativeSelect size="sm"
                       aria-label={display(t) + ' permission'}
                       value={rules[t] || 'Always'}
                       onChange={(e) => setRules({ ...rules, [t]: e.target.value })}
                     >
                       {['Always', 'Ask', 'Never'].map((v) => (
-                        <option key={v}>{v}</option>
+                        <NativeSelectOption key={v}>{v}</NativeSelectOption>
                       ))}
-                    </select>
+                    </NativeSelect>
                   ) : (
                     <Toggle
                       label={t}
@@ -313,11 +314,11 @@ export function ModelSettings() {
     <div className="aw-demo">
       <Panel title="Model settings">
         <Field label="Model">
-          <select value={model} onChange={(e) => setModel(e.target.value)}>
+          <NativeSelect size="sm" value={model} onChange={(e) => setModel(e.target.value)}>
             {['Studio balanced', 'Studio fast', 'Studio research'].map((s) => (
-              <option key={s}>{s}</option>
+              <NativeSelectOption key={s}>{s}</NativeSelectOption>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <small>
           {model === 'Studio fast' ? '64k' : model === 'Studio research' ? '256k' : '128k'} context · local
@@ -345,11 +346,11 @@ export function ModelSettings() {
           </div>
         </div>
         <Field label="Fallback">
-          <select value={fallback} onChange={(e) => setFallback(e.target.value)}>
+          <NativeSelect size="sm" value={fallback} onChange={(e) => setFallback(e.target.value)}>
             {['None', 'Retry fast model', 'Stop and notify'].map((s) => (
-              <option key={s}>{s}</option>
+              <NativeSelectOption key={s}>{s}</NativeSelectOption>
             ))}
-          </select>
+          </NativeSelect>
         </Field>
         <details>
           <summary>Advanced settings</summary>

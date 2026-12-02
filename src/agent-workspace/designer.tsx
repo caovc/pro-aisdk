@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -107,18 +108,18 @@ export function StepInspector() {
           />
         </Field>
         <Field label="Input binding">
-          <select value={source} onChange={(e) => setSource(e.target.value)}>
-            <option>Previous step</option>
-            <option>Trigger payload</option>
-            <option>Manual input</option>
-          </select>
+          <NativeSelect size="sm" value={source} onChange={(e) => setSource(e.target.value)}>
+            <NativeSelectOption>Previous step</NativeSelectOption>
+            <NativeSelectOption>Trigger payload</NativeSelectOption>
+            <NativeSelectOption>Manual input</NativeSelectOption>
+          </NativeSelect>
         </Field>
         <Field label={kind === 'Handoff' ? 'Assign to' : 'Destination'}>
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
-            <option>Editor desk</option>
-            <option>Archive</option>
-            <option>Press room</option>
-          </select>
+          <NativeSelect size="sm" value={target} onChange={(e) => setTarget(e.target.value)}>
+            <NativeSelectOption>Editor desk</NativeSelectOption>
+            <NativeSelectOption>Archive</NativeSelectOption>
+            <NativeSelectOption>Press room</NativeSelectOption>
+          </NativeSelect>
         </Field>
         <Button size="sm" variant="outline"
           disabled={!text.trim()}

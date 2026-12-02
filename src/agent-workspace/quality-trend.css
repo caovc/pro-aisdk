@@ -1,0 +1,12 @@
+.aw-quality-score, .aw-quality-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.aw-quality-score strong { font-size:22px; font-weight:600; }
+.aw-quality .aw-quality-chart { width:100%; height:auto; display:block; }
+.aw-quality .aw-quality-review { width:100%; display:flex; height:auto; align-items:start; justify-content:space-between; gap:10px; white-space:normal; padding:8px 0; text-align:left; border:0; background:transparent; }
+.aw-quality-review span, .aw-quality-review strong, .aw-quality-review small { display:block; }
+.aw-quality-review b { color:#ac532e; font-variant-numeric:tabular-nums; }
+.aw-quality-change p { border-radius:5px; background:#f3f4f3; padding:5px 8px; }
+.aw-quality details { font-size:11px; margin-top:8px; }
+.aw-quality summary { cursor:pointer; }
+.aw-quality-footer { margin-top:8px; padding-top:8px; border-top:1px solid #e2e5e2; }
+.aw-demo [data-slot='native-select-wrapper'] { min-width:0; max-width:100%; }
+.aw-demo [data-slot='native-select'] { width:100%; padding-right:22px; }

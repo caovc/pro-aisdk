@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -164,17 +165,17 @@ export function EventTrigger() {
       >
         <div className="aw-row">
           When an item is{' '}
-          <select aria-label="Event state" value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option>Approved</option>
-            <option>Received</option>
-          </select>
+          <NativeSelect size="sm" aria-label="Event state" value={kind} onChange={(e) => setKind(e.target.value)}>
+            <NativeSelectOption>Approved</NativeSelectOption>
+            <NativeSelectOption>Received</NativeSelectOption>
+          </NativeSelect>
         </div>
         <div className="aw-row">
           And team is{' '}
-          <select aria-label="Event team" value={team} onChange={(e) => setTeam(e.target.value)}>
-            <option>Press</option>
-            <option>Studio</option>
-          </select>
+          <NativeSelect size="sm" aria-label="Event team" value={team} onChange={(e) => setTeam(e.target.value)}>
+            <NativeSelectOption>Press</NativeSelectOption>
+            <NativeSelectOption>Studio</NativeSelectOption>
+          </NativeSelect>
         </div>
         {extra && (
           <Field label="Label contains">

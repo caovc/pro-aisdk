@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -79,7 +80,7 @@ export function GraphStudio({ storage }: { storage: string }) {
     select(start)
   }
   function nodeOptions() {
-    return <><option value="">Choose node</option>{graph.nodes.map(n => <option key={n.id} value={n.id}>{n.name || n.id}</option>)}</>
+    return <><NativeSelectOption value="">Choose node</NativeSelectOption>{graph.nodes.map(n => <NativeSelectOption key={n.id} value={n.id}>{n.name || n.id}</NativeSelectOption>)}</>
   }
   return <Panel title="Graph editor" aside={<Badge variant={run?.state === 'error' ? 'destructive' : run?.state === 'complete' ? 'success-light' : 'secondary'} role="status">{run?.state ?? 'Ready'}</Badge>}>
     <div className="aw-graph-viewport aw-studio-view" role="region" aria-label="Editable workflow canvas" tabIndex={0}>
@@ -127,26 +128,26 @@ export function GraphStudio({ storage }: { storage: string }) {
     </div>
     <fieldset className="aw-studio-form" disabled={running}>
       <legend>Graph settings</legend>
-      <label>Entry node<select value={graph.start} onChange={e => edit({ start: e.target.value })}>{nodeOptions()}</select></label>
-      <label>New node type<select value={newKind} onChange={e => setNewKind(e.target.value as Operation)}>
-        {operations.map(k => <option key={k} value={k}>{operationLabels[k]}</option>)}</select></label>
+      <label>Entry node<NativeSelect size="sm" value={graph.start} onChange={e => edit({ start: e.target.value })}>{nodeOptions()}</NativeSelect></label>
+      <label>New node type<NativeSelect size="sm" value={newKind} onChange={e => setNewKind(e.target.value as Operation)}>
+        {operations.map(k => <NativeSelectOption key={k} value={k}>{operationLabels[k]}</NativeSelectOption>)}</NativeSelect></label>
       <Button size="sm" variant="outline" onClick={add}>Add node</Button>
       <label className="aw-studio-full">Input JSON<Textarea rows={3} value={graph.input} onChange={e => edit({ input: e.target.value })} /></label>
     </fieldset>
     {chosen && <fieldset className="aw-studio-form" disabled={running}>
       <legend>Selected node</legend>
       <label>Node name<Input value={chosen.name} onChange={e => editNode({ name: e.target.value })} /></label>
-      <label>Operation<select value={chosen.kind} onChange={e => editNode({ kind: e.target.value as Operation })}>
-        {operations.map(k => <option key={k} value={k}>{operationLabels[k]}</option>)}</select></label>
+      <label>Operation<NativeSelect size="sm" value={chosen.kind} onChange={e => editNode({ kind: e.target.value as Operation })}>
+        {operations.map(k => <NativeSelectOption key={k} value={k}>{operationLabels[k]}</NativeSelectOption>)}</NativeSelect></label>
       {['assign','condition'].includes(chosen.kind) && <label>Field name<Input value={chosen.field} onChange={e => editNode({ field: e.target.value })} /></label>}
-      {chosen.kind === 'condition' && <label>Comparison<select value={chosen.operator} onChange={e => editNode({ operator: e.target.value as GraphNode['operator'] })}>
-        <option value="equals">Equals</option><option value="above">Greater than</option><option value="below">Less than</option><option value="exists">Exists</option>
-      </select></label>}
+      {chosen.kind === 'condition' && <label>Comparison<NativeSelect size="sm" value={chosen.operator} onChange={e => editNode({ operator: e.target.value as GraphNode['operator'] })}>
+        <NativeSelectOption value="equals">Equals</NativeSelectOption><NativeSelectOption value="above">Greater than</NativeSelectOption><NativeSelectOption value="below">Less than</NativeSelectOption><NativeSelectOption value="exists">Exists</NativeSelectOption>
+      </NativeSelect></label>}
       {(chosen.kind === 'assign' || chosen.kind === 'note' || chosen.kind === 'condition' && chosen.operator !== 'exists') &&
         <label>{chosen.kind === 'note' ? 'Journal text' : 'Value'}<Input value={chosen.value} onChange={e => editNode({ value: e.target.value })} /></label>}
       {chosen.kind !== 'end' && <label>{chosen.kind === 'condition' ? 'Yes destination' : 'Next node'}
-        <select value={chosen.next} onChange={e => editNode({ next: e.target.value })}>{nodeOptions()}</select></label>}
-      {chosen.kind === 'condition' && <label>No destination<select value={chosen.otherwise} onChange={e => editNode({ otherwise: e.target.value })}>{nodeOptions()}</select></label>}
+        <NativeSelect size="sm" value={chosen.next} onChange={e => editNode({ next: e.target.value })}>{nodeOptions()}</NativeSelect></label>}
+      {chosen.kind === 'condition' && <label>No destination<NativeSelect size="sm" value={chosen.otherwise} onChange={e => editNode({ otherwise: e.target.value })}>{nodeOptions()}</NativeSelect></label>}
       <Button size="sm" variant="outline" onClick={remove}>Remove node</Button>
     </fieldset>}
     <div className="aw-row">

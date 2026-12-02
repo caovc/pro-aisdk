@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
@@ -443,29 +444,29 @@ function EditionDiagram({ storage, single }: { storage: string; single: boolean 
             </label>
             <label>
               In-stock action
-              <select
+              <NativeSelect size="sm"
                 value={settings.within}
                 onChange={(e) => update({ within: e.target.value as GraphSettings['within'] })}
               >
                 {(['reserve', 'handoff', 'hold'] as const).map((a) => (
-                  <option value={a} key={a}>
+                  <NativeSelectOption value={a} key={a}>
                     {actionNames[a]}
-                  </option>
+                  </NativeSelectOption>
                 ))}
-              </select>
+              </NativeSelect>
             </label>
             <label>
               Review action
-              <select
+              <NativeSelect size="sm"
                 value={settings.over}
                 onChange={(e) => update({ over: e.target.value as GraphSettings['over'] })}
               >
                 {(['handoff', 'hold'] as const).map((a) => (
-                  <option value={a} key={a}>
+                  <NativeSelectOption value={a} key={a}>
                     {actionNames[a]}
-                  </option>
+                  </NativeSelectOption>
                 ))}
-              </select>
+              </NativeSelect>
             </label>
             <label>
               <input
