@@ -48,6 +48,7 @@ function Button({
   return (
     <Comp
       type={asChild ? undefined : "button"}
+      data-reui=""
       data-slot="button"
       data-variant={variant}
       data-size={size}

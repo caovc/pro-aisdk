@@ -59,6 +59,7 @@ function galleryIndexes(): Plugin {
 
 export default defineConfig({
   base: './',
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [galleryCatalog(), galleryIndexes(), tailwindcss()],
   server: {
     proxy: {

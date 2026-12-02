@@ -89,6 +89,7 @@ function Badge({
 
   return (
     <Comp
+      data-reui=""
       data-slot="badge"
       className={cn(badgeVariants({ variant, size, radius, className }))}
       {...props}

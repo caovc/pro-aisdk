@@ -11,3 +11,5 @@
 - `tabs.tsx` 提供 Tabs、TabsList、TabsTrigger 和 TabsContent，支持方向键、Home 和 End。文档入口在切到 Usage 后保留 Preview 内的编辑状态。
 
 MIT 授权的外部示例保留源码与版权声明。SVG、Canvas、PDF、地图和音频控件继续使用各自的渲染技术，周围的工具栏、表单和状态可以通过 ReUI 组合。
+
+`NativeSelect` 保留浏览器选项、键盘搜索和移动设备的系统选择器。`components.json` 配置了官方 `@reui` 注册表、Radix/Nova 样式和本地源码路径。运行 `npx shadcn@latest info --json` 可以核实位置和样式。[官方注册表](https://reui.io/r/radix-nova/badge.json)
