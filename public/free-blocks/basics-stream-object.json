@@ -31,7 +31,7 @@
       "path": "app/layout.tsx",
       "target": "app/layout.tsx",
       "type": "registry:page",
-      "content": "import \"./globals.css\";\nimport type { Metadata } from \"next\";\nimport type { ReactNode } from \"react\";\n\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\n\n\nexport const metadata: Metadata = {\n  description: \"Stream object using OpenAI's streaming API\",\n  title: \"Stream Object Demo\",\n};\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body\n        className=\"flex min-h-svh flex-col antialiased\"\n      >\n        <TooltipProvider delayDuration={0}>{children}</TooltipProvider>\n      </body>\n    </html>\n  );\n}\n"
+      "content": "import \"./globals.css\";\nimport type { Metadata } from \"next\";\nimport type { ReactNode } from \"react\";\n\nimport { TooltipProvider } from \"@/components/ui/tooltip\";\n\n\nexport const metadata: Metadata = {\n  description: \"Stream a structured menu from a server-side AI Gateway model.\",\n  title: \"Stream Object Demo\",\n};\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body\n        className=\"flex min-h-svh flex-col antialiased\"\n      >\n        <TooltipProvider delayDuration={0}>{children}</TooltipProvider>\n      </body>\n    </html>\n  );\n}\n"
     },
     {
       "path": "components/basic-stream-object-form.tsx",
