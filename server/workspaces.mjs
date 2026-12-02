@@ -6,6 +6,8 @@ import { dirname, join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
+import { initWritingCopies, readWritingCopy, writeWritingCopy } from './writing-copies.mjs'
+import { initThreadLibrary, listThreads, publishThread, sharedThread } from './thread-library.mjs'
 import { initNotebooks, readNotebook, writeNotebook } from './account-notebooks.mjs'
 import { initMembers, directory, inviteMember, joinLibrary, manageMember, memberRole } from './workspace-members.mjs'
 import { changeReservation, initSupplies, supplyStatus } from './supply-reservations.mjs'
@@ -32,6 +34,8 @@ export function openWorkspaces(path) {
   initMembers(db)
   initSupplies(db)
   initNotebooks(db)
+  initThreadLibrary(db)
+  initWritingCopies(db)
   return db
 }
 export function createInvite(db) {
@@ -137,6 +141,15 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
       } else if (['notebooks/branch','notebooks/retrieval'].includes(route) && ['GET','PUT'].includes(req.method)) {
         const kind = route.slice('notebooks/'.length)
         result = req.method === 'GET' ? readNotebook(db,session?.name,kind) : writeNotebook(db,session?.name,kind,await readBody(req))
+      } else if (route === 'thread-library' && req.method === 'GET') {
+        result = listThreads(db,session?.name)
+      } else if (route === 'thread-library' && req.method === 'POST') {
+        result = publishThread(db,session?.name,await readBody(req))
+      } else if (/^thread-library\/[0-9a-f-]{36}$/.test(route) && ['GET','DELETE'].includes(req.method)) {
+        result = sharedThread(db,session?.name,route.slice('thread-library/'.length),req.method==='DELETE')
+      } else if (['writing/history','writing/preferences'].includes(route) && ['GET','PUT'].includes(req.method)) {
+        const kind = route.slice('writing/'.length)
+        result = req.method === 'GET' ? readWritingCopy(db,session?.name,kind) : writeWritingCopy(db,session?.name,kind,await readBody(req))
       } else if (route === 'supplies' && req.method === 'GET') {
         result = supplyStatus(db,session?.name)
       } else if (route === 'reservations' && ['POST','DELETE'].includes(req.method)) {
