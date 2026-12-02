@@ -11536,9 +11536,9 @@
       "inspection": "inspected-pair",
       "visualDifference": "公开图由生成输入和 PDF 预览组成。本站保留可编辑标题、正文和独立预览区，在工具区新增主动选择的模型草拟。",
       "notesFile": "visual/families/artifacts.md",
-      "evidence": "本地 Gateway 的模型文本流可生成 PDF 正文草稿，采用后仍可编辑再导出。浏览器通过受控 AI SDK UIMessageStream，读取下载 PDF 并核对流式返回的正文。",
-      "remaining": "现有直接下载使用基础 PDF 字体，复杂排版、嵌入 Unicode 字体与真实供应商模型验证仍开放。",
-      "implementationGap": "现有直接下载使用基础 PDF 字体，复杂排版、嵌入 Unicode 字体与真实供应商模型验证仍开放。"
+      "evidence": "本地 Gateway 草稿经确认后可编辑、排版并下载。按字体实际宽度和纸张高度换行分页，支持 Letter、A4、内置拉丁/西里尔字体与用户本地静态 TTF/OTF。回读拉丁、俄文、中文、多页末尾文字，检查 PDF 的嵌入字体和 CFF 头；另用系统 Noto 中文字体下载真实 PDF，并用 Poppler 读回“种子交换手册”。",
+      "remaining": "缺少字形时会提示另外选择字体。当前版式为标题、段落和页脚；双向排版、字体集合、可变字体、复杂页眉页脚以及真实模型质量仍需验证。",
+      "implementationGap": "缺少字形时会提示另外选择字体。当前版式为标题、段落和页脚；双向排版、字体集合、可变字体、复杂页眉页脚以及真实模型质量仍需验证。"
     },
     {
       "localId": "agent-slides-artifact",
@@ -11889,11 +11889,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图可见提示词、源数据和 PDF 阅读器，本站主要是 JSON 编辑框与简化文档预览。",
-      "notesFile": "../src/artifact-patterns/README.md",
-      "evidence": "Spec and printable page preview side by side. Replace JSON sections and download a PDF containing the edited section.",
-      "remaining": "补充完整的渲染组件、复杂分页和 Unicode 字体。",
-      "implementationGap": "补充完整的渲染组件、复杂分页和 Unicode 字体。"
+      "visualDifference": "公开图左侧为示例和输入，中间 JSON，右侧为文档阅读器。本站采用较紧凑的双栏 JSON 和页面预览，导出区提供纸张和字体设置。",
+      "notesFile": "visual/families/artifacts.md",
+      "evidence": "JSON 中的标题、章节名和正文按对应层级写入 PDF，可选择 A4/Letter、现有 Geist 派生字体或用户提供的静态 TTF/OTF，PDF.js 实际读取了编辑后的文档文字。共用导出器另以中文、俄文、跨页文字与嵌入字体检查验证。",
+      "remaining": "规格目前支持文本章节；表格、图片、任意嵌套版式、内嵌 PDF 阅读器和模型驱动的完整布局生成仍开放。",
+      "implementationGap": "规格目前支持文本章节；表格、图片、任意嵌套版式、内嵌 PDF 阅读器和模型驱动的完整布局生成仍开放。"
     },
     {
       "localId": "json-render-image",

@@ -1382,7 +1382,7 @@
         "agent-pdf-artifact"
       ],
       "section": "Artifacts",
-      "remaining": "现有直接下载使用基础 PDF 字体，复杂排版、嵌入 Unicode 字体与真实供应商模型验证仍开放。"
+      "remaining": "缺少字形时会提示另外选择字体。当前版式为标题、段落和页脚；双向排版、字体集合、可变字体、复杂页眉页脚以及真实模型质量仍需验证。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/agent-slides-artifact",
@@ -1496,7 +1496,7 @@
         "json-render-pdf"
       ],
       "section": "Artifacts",
-      "remaining": "补充完整的渲染组件、复杂分页和 Unicode 字体。"
+      "remaining": "规格目前支持文本章节；表格、图片、任意嵌套版式、内嵌 PDF 阅读器和模型驱动的完整布局生成仍开放。"
     },
     {
       "url": "https://www.aisdkagents.com/patterns/json-render-image",

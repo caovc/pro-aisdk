@@ -22,7 +22,7 @@ npm run build -- --base /pro-aisdk/
 SMOKE_BASE_PATH=/pro-aisdk/ node scripts/check-composition.mjs
 ```
 
-设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
+GitHub Actions 在推送及拉取请求构建中运行此检查，手动全量模式另外执行各业务流程。设置 `UPDATE_COMPOSITION=1` 可重新采样；提交前核对变动的路由、基础组件和实测结果。使用系统 Chromium 时可设置 `CHROMIUM_PATH`。[浏览器采样脚本](../scripts/check-composition.mjs) · [基础组件源码与固定版本](../src/ui/README.md)
 
 ### 旧模块的复测记录
 

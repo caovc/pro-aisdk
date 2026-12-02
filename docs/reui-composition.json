@@ -231,17 +231,13 @@
         "button",
         "card",
         "card-content",
-        "card-header",
-        "input",
-        "textarea"
+        "card-header"
       ],
       "mobileSlots": [
         "button",
         "card",
         "card-content",
-        "card-header",
-        "input",
-        "textarea"
+        "card-header"
       ]
     },
     {
@@ -1511,6 +1507,7 @@
       "id": "commit-history",
       "slots": [
         "button",
+        "input",
         "native-select",
         "native-select-icon",
         "native-select-option",
@@ -1518,6 +1515,7 @@
       ],
       "mobileSlots": [
         "button",
+        "input",
         "native-select",
         "native-select-icon",
         "native-select-option",
@@ -2173,12 +2171,20 @@
         "button",
         "card",
         "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
         "card",
         "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -3361,12 +3367,20 @@
       "slots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ]
     },
     {
@@ -3808,14 +3822,22 @@
     {
       "id": "model-access",
       "slots": [
+        "badge",
         "card",
         "card-header",
-        "card-title"
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
+        "badge",
         "card",
         "card-header",
-        "card-title"
+        "card-title",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper"
       ]
     },
     {
@@ -3843,12 +3865,20 @@
       "slots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ]
     },
     {
@@ -4195,11 +4225,13 @@
     {
       "id": "quality-drop",
       "slots": [
+        "badge",
         "button",
         "card",
         "card-header"
       ],
       "mobileSlots": [
+        "badge",
         "button",
         "card",
         "card-header"
@@ -4259,7 +4291,8 @@
         "native-select",
         "native-select-icon",
         "native-select-option",
-        "native-select-wrapper"
+        "native-select-wrapper",
+        "textarea"
       ],
       "mobileSlots": [
         "button",
@@ -4267,7 +4300,8 @@
         "native-select",
         "native-select-icon",
         "native-select-option",
-        "native-select-wrapper"
+        "native-select-wrapper",
+        "textarea"
       ]
     },
     {
@@ -4813,12 +4847,20 @@
         "button",
         "card",
         "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
         "card",
         "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -4842,11 +4884,17 @@
       "slots": [
         "button",
         "card",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ],
       "mobileSlots": [
         "button",
         "card",
+        "native-select",
+        "native-select-icon",
+        "native-select-wrapper",
         "textarea"
       ]
     },
@@ -5203,12 +5251,20 @@
       "slots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "button",
         "card",
-        "card-header"
+        "card-header",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ]
     },
     {
@@ -5477,14 +5533,22 @@
         "button",
         "card",
         "card-header",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "badge",
         "button",
         "card",
         "card-header",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ]
     },
     {
@@ -5511,14 +5575,22 @@
         "button",
         "card",
         "card-header",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ],
       "mobileSlots": [
         "badge",
         "button",
         "card",
         "card-header",
-        "input"
+        "input",
+        "native-select",
+        "native-select-icon",
+        "native-select-option",
+        "native-select-wrapper"
       ]
     },
     {

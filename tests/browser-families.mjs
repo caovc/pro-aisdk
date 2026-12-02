@@ -4,13 +4,13 @@ import { preview } from 'vite'
 
 const extended = process.env.FAMILY_SCOPE === 'all'
 const suites = [
+  ['Shared ReUI inside every demo', 'scripts/check-composition.mjs'],
   ['Artifact editing and downloads', 'src/artifact-patterns/artifacts.browser.mjs'],
   ['Approval decisions and recovery', 'src/approval-workflows/approval-workflows.browser.mjs'],
   ['Writing revisions and mobile selections', 'src/writing/writing.browser.mjs'],
   ['SDK tools, citations and prompt editing', 'src/chat-patterns/browser-check.mjs'],
   ['Agent and utility workflows', 'src/agent-utilities/browser-check.mjs', ...(extended ? [] : ['ai-pdf-ingest', 'xlsx-csv-export', 'local-image-ingest', 'local-image-search'])],
   ...(extended ? [
-    ['Shared ReUI inside every demo', 'scripts/check-composition.mjs'],
     ['Answer surfaces', 'src/components/answers.browser.mjs'],
     ['Conversation and operations composition', 'src/components/components.browser.mjs'],
     ['Isolated workspace accounts and recovery', 'src/templates/server-account.browser.mjs'],
