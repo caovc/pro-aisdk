@@ -1,3 +1,5 @@
+import { loadSchedule, nextRun, scheduleZones } from './schedule'
+import { Input } from '../ui/input'
 import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Card } from '../ui/card'
 import { Button } from '../ui/button'
@@ -8,7 +10,7 @@ import {
   ScheduleCard, SpendBreakdown, TestRunResult,
 } from './operations'
 import type {
-  Decision, DiffFile, RunNode, ScheduleSettings, SpendRecord, TestCaseResult,
+  Decision, DecisionChoice, DiffFile, RunNode, SpendRecord, TestCaseResult,
 } from './operations'
 
 const runs: RunNode[] = [
@@ -26,10 +28,10 @@ const runs: RunNode[] = [
 ]
 
 const workloads = [
-  { label: 'Daily summary', group: 'Operations', model: 'Swift', amount: 18.42 },
-  { label: 'Research report', group: 'Research', model: 'Focus', amount: 72.26 },
-  { label: 'Citation checks', group: 'Research', model: 'Swift', amount: 31.15 },
-  { label: 'Support brief', group: 'Operations', model: 'Swift', amount: 9.60 },
+  { label: 'Daily summary', group: 'Operations', model: 'Swift', owner: 'Eli', amount: 18.42 },
+  { label: 'Research report', group: 'Research', model: 'Focus', owner: 'Noor', amount: 72.26 },
+  { label: 'Citation checks', group: 'Research', model: 'Swift', owner: 'Luca', amount: 31.15 },
+  { label: 'Support brief', group: 'Operations', model: 'Swift', owner: 'Eli', amount: 9.60 },
 ]
 const dailyScale = [0.42, 0.55, 0.65, 0.29, 0.65, 0.89, 0.97, 0.76, 0.52, 0.81]
 const costs = dailyScale.flatMap((scale, index) => workloads.map((workload, item) => ({
@@ -44,8 +46,6 @@ const decisions: Decision[] = [
   { id: 'archive', title: 'Archive draft', requestedBy: 'Writing assistant', description: 'Move the reviewed draft to the archive after the replacement is approved.',
     risk: 'low', inputs: [{ label: 'Document', value: 'April briefing draft' }, { label: 'Destination', value: 'Editorial archive' }] },
 ]
-
-const zones = ['UTC', 'Asia/Shanghai', 'Europe/Paris', 'America/New_York']
 
 const files: DiffFile[] = [
   { path: 'src/report.ts', lines: [
@@ -86,11 +86,16 @@ function testDigest(normalize: boolean, utc: boolean): TestCaseResult[] {
 }
 
 export function SpendDemo() {
-  const [period, setPeriod] = useState(10)
-  const [grouping, setGrouping] = useState<'Workload' | 'Model'>('Workload')
-  const visible = costs.filter(cost => cost.day > 21 - period)
-  const groups = grouping === 'Workload' ? ['Operations', 'Research'] : ['Swift', 'Focus']
-  const groupOf = (record: typeof costs[number]) => grouping === 'Workload' ? record.group : record.model
+  const [period, setPeriod] = useState('10')
+  const [range, setRange] = useState({ start: '2026-11-12', end: '2026-11-21' })
+  const [grouping, setGrouping] = useState<'Workload' | 'Model' | 'User'>('Workload')
+  const visible = costs.filter(cost => {
+    if (period !== 'custom') return cost.day > 21 - Number(period)
+    const day = '2026-11-' + cost.day
+    return range.start && range.end && day >= range.start && day <= range.end
+  })
+  const groupOf = (record: typeof costs[number]) => ({ Workload: record.group, Model: record.model, User: record.owner })[grouping]
+  const groups = [...new Set(visible.map(groupOf))]
   const dates = [...new Set(visible.map(cost => cost.day))]
   const series = dates.map(day => ({ day, segments: groups.map(group =>
     visible.filter(cost => cost.day === day && groupOf(cost) === group).reduce((sum, cost) => sum + cost.amount, 0)),
@@ -101,14 +106,19 @@ export function SpendDemo() {
   }))
   return <div className="aui-stack">
     <section className="aui-panel aui-stack" aria-label="Daily spend">
-      <div className="aui-row aui-between aui-wrap"><strong>Daily spend</strong><small>Nov {dates[0]}–{dates.at(-1)} · USD</small></div>
+      <div className="aui-row aui-between aui-wrap"><strong>Daily spend</strong><small>{dates.length ? 'Nov ' + dates[0] + '–' + dates.at(-1) + ' · ' : ''}USD</small></div>
       <div className="aui-form-columns">
-        <label className="aui-stack">Period<NativeSelect aria-label="Period" value={period} onChange={event => setPeriod(Number(event.currentTarget.value))}>
-          <NativeSelectOption value={4}>Last 4 days</NativeSelectOption><NativeSelectOption value={10}>Last 10 days</NativeSelectOption></NativeSelect></label>
+        <label className="aui-stack">Period<NativeSelect aria-label="Period" value={period} onChange={event => setPeriod(event.currentTarget.value)}>
+          <NativeSelectOption value={4}>Last 4 days</NativeSelectOption><NativeSelectOption value={10}>Last 10 days</NativeSelectOption><NativeSelectOption value="custom">Custom dates</NativeSelectOption></NativeSelect></label>
         <label className="aui-stack">Group by<NativeSelect aria-label="Group by" value={grouping}
-          onChange={event => setGrouping(event.currentTarget.value === 'Model' ? 'Model' : 'Workload')}>
-          <NativeSelectOption>Workload</NativeSelectOption><NativeSelectOption>Model</NativeSelectOption></NativeSelect></label>
+          onChange={event => { const g = event.currentTarget.value; if (g === 'Workload' || g === 'Model' || g === 'User') setGrouping(g) }}>
+          <NativeSelectOption>Workload</NativeSelectOption><NativeSelectOption>Model</NativeSelectOption><NativeSelectOption>User</NativeSelectOption></NativeSelect></label>
       </div>
+      {period === 'custom' && <div className="aui-form-columns">
+        <label>Start date<Input type="date" value={range.start} onChange={event => setRange({ ...range, start: event.target.value })} /></label>
+        <label>End date<Input type="date" value={range.end} onChange={event => setRange({ ...range, end: event.target.value })} /></label>
+      </div>}
+      {period === 'custom' && (!range.start || !range.end || range.end < range.start) && <p role="alert">Choose both dates with the end on or after the start.</p>}
       <ul className="aui-spend-chart" aria-label="Daily grouped charges">{series.map(point => <li key={point.day}>
         <div className="aui-spend-column" title={groups.map((group, index) => `${group}: ${dollars.format(point.segments[index])}`).join(' · ')}
           role="img" aria-label={`Nov ${point.day}: ${groups.map((group, index) => `${group} ${dollars.format(point.segments[index])}`).join(', ')}`}>
@@ -138,13 +148,30 @@ export function TestResultDemo() {
   </div>
 }
 
+const decisionKey = 'fieldwork.component.decisions.v1'
+function readDecisions(): Record<string, DecisionChoice> {
+  try {
+    const stored = JSON.parse(localStorage.getItem(decisionKey) || '{}')
+    return Object.fromEntries(decisions.filter(({ id }) => stored?.[id] === 'approved' || stored?.[id] === 'declined')
+      .map(({ id }) => [id, stored[id]]))
+  } catch { return {} }
+}
+
 export function DecisionDemo() {
-  const [requests, setRequests] = useState(decisions)
-  return (
-    <DecisionInbox requests={requests} onDecide={(id, choice) => {
-      setRequests((previous) => previous.map((request) => request.id === id ? { ...request, choice } : request))
-    }} />
-  )
+  const [choices, setChoices] = useState(readDecisions)
+  const requests = decisions.map(request => ({ ...request, choice: choices[request.id] }))
+  useEffect(() => {
+    const sync = (event: StorageEvent) => { if (event.key === decisionKey || event.key === null) setChoices(readDecisions()) }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+  return <DecisionInbox requests={requests} onDecide={(id, choice) => {
+    const current = { ...choices, ...readDecisions() }
+    if (current[id]) { setChoices(current); return }
+    const next = { ...current, [id]: choice }
+    setChoices(next)
+    try { localStorage.setItem(decisionKey, JSON.stringify(next)) } catch { /* Retain the decision in this session. */ }
+  }} />
 }
 
 export function EditBeforeRunDemo() {
@@ -164,32 +191,26 @@ export function EditBeforeRunDemo() {
   )
 }
 
-function nextScheduledDay(value: ScheduleSettings, now: number) {
-  if (!value.enabled || !value.time) return ''
-  const formatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: value.zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
-  })
-  const local = Object.fromEntries(formatter.formatToParts(now).map(part => [part.type, Number(part.value)]))
-  const [hour, minute] = value.time.split(':').map(Number)
-  const date = new Date(Date.UTC(local.year, local.month - 1, local.day))
-  if (hour * 60 + minute <= local.hour * 60 + local.minute) date.setUTCDate(date.getUTCDate() + 1)
-  const matches = (day: number) => value.frequency === 'daily' || (value.frequency === 'weekly' ? day === value.day : day > 0 && day < 6)
-  while (!matches(date.getUTCDay())) date.setUTCDate(date.getUTCDate() + 1)
-  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date)
-}
+const scheduleKey = 'fieldwork.component.schedule.v1'
 
 export function ScheduleDemo() {
-  const [value, setValue] = useState<ScheduleSettings>({ frequency: 'weekdays', time: '09:00', zone: 'UTC', enabled: true, day: 1 })
   const [now, setNow] = useState(Date.now)
-  const [history, setHistory] = useState(() => [
-    { id: 0, at: now - 86_400_000, status: 'finished' }, { id: -1, at: now - 172_800_000, status: 'failed' },
-  ])
-  const manualSequence = useRef(0)
+  const [schedule, setSchedule] = useState(() => {
+    try { return loadSchedule(localStorage.getItem(scheduleKey), now) }
+    catch { return loadSchedule(null, now) }
+  })
+  const { settings: value, history } = schedule
+  useEffect(() => {
+    try { localStorage.setItem(scheduleKey, JSON.stringify(schedule)) } catch { /* This session still retains the schedule. */ }
+  }, [schedule])
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 30_000)
     return () => clearInterval(id)
   }, [])
-  const nextDay = nextScheduledDay(value, now)
+  const nextAt = nextRun(value, now)
+  const nextDay = nextAt === undefined ? '' : new Intl.DateTimeFormat('en-US', {
+    weekday: 'short', month: 'short', day: 'numeric', timeZone: value.zone,
+  }).format(nextAt)
   const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'short', timeStyle: 'short', timeZone: value.zone })
   return <div className="aui-stack">
     <section className="aui-panel aui-stack" aria-label="Scheduled briefing">
@@ -198,8 +219,11 @@ export function ScheduleDemo() {
       <strong className="aui-next-occurrence">{nextDay ? `${nextDay} · ${value.time}` : value.enabled ? 'Choose a local time' : 'Paused'}</strong>
       <div className="aui-row aui-between aui-wrap"><small>{value.zone}</small>
         <Button type="button" className="aui-primary" onClick={() => {
-          const run = { id: ++manualSequence.current, at: Date.now(), status: 'finished' }
-          setHistory(current => [run, ...current].slice(0, 4))
+          const at = Date.now()
+          setSchedule(current => {
+            const id = Math.max(0, ...current.history.map(run => run.id)) + 1
+            return { ...current, history: [{ id, at, status: 'finished' as const }, ...current.history].slice(0, 4) }
+          })
         }}>Run now</Button></div>
       <strong>Recent executions</strong>
       <ul className="aui-operation-list">{history.map(run => <li key={run.id}>
@@ -208,7 +232,7 @@ export function ScheduleDemo() {
         <span className="aui-status" data-state={run.status}>{run.status}</span>
       </li>)}</ul>
     </section>
-    <ScheduleCard value={value} onChange={setValue} zones={zones} />
+    <ScheduleCard value={value} onChange={settings => setSchedule(current => ({ ...current, settings }))} zones={scheduleZones} />
   </div>
 }
 

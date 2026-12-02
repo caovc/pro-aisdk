@@ -33,3 +33,5 @@
 .aui-limit-notice { border-inline-start: 3px solid #b68a48; }
 .aui-limit-recovery { justify-content: space-between; }
 .aui-limit-recovery [role=timer] { color: var(--muted, #5f6269); font-variant-numeric: tabular-nums; }
+
+.aui-spend-column > span:nth-child(3), .aui-spend-key > li:nth-child(3)::before { background: #53866e; }

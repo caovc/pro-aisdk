@@ -1,3 +1,5 @@
+import type { ScheduleSettings } from './schedule'
+export type { ScheduleSettings } from './schedule'
 import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -19,7 +21,7 @@ export interface SpendRecord {
 export function SpendBreakdown({ records, currency = 'USD', groupLabel = 'Workload' }: {
   records: readonly SpendRecord[]
   currency?: string
-  groupLabel?: 'Workload' | 'Model'
+  groupLabel?: 'Workload' | 'Model' | 'User'
 }) {
   const groupId = useId()
   const [group, setGroup] = useState('')
@@ -153,14 +155,6 @@ export function EditBeforeRun({ initialValue, fields = [], onRun, onDecline }: {
       </div>
     </form>
   )
-}
-
-export interface ScheduleSettings {
-  frequency: 'weekdays' | 'daily' | 'weekly'
-  time: string
-  zone: string
-  enabled: boolean
-  day: number
 }
 
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
