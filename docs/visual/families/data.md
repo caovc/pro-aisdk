@@ -9,7 +9,7 @@
 | 本地 ID | 公开画面观察 | Fieldwork 处理与覆盖缺口 | 参考 |
 | --- | --- | --- | --- |
 | `prompt-input` | 双层输入框把消息和底部附件、发送动作分开，下方可切换轮廓密度。 | 独立输入卡片与附件区，支持键盘选择 `@` 来源和 `/` 动作、紧凑或宽松高度、发送和停止。来源检索、命令执行与文件上传待接入。 | [公开卡片](https://www.aisdkagents.com/ai-components/prompt-input) |
-| `context-window` | 会话预设、容量比例、彩色单元矩阵、文件展开和压缩动作集中于一张卡片。 | 加入几何矩阵和按源分类的用量，文件可展开。切换场景、压缩或清空模拟会话并调整文件预算。真实 tokenizer 和服务端历史同步待接入。 | [公开卡片](https://www.aisdkagents.com/ai-components/context-window) |
+| `context-window` | 会话预设、容量比例、彩色单元矩阵、文件展开和压缩动作集中于一张卡片。 | 加入几何矩阵和按源分类的用量，文件可展开。切换场景、压缩或清空模拟会话并调整文件预算。实测模式用 GPT‑4 或 GPT‑4o 的分词器读取文件和队列记录，输出预留单列。实时服务端历史同步仍待接入。[实测记录](queue-context.md) | [公开卡片](https://www.aisdkagents.com/ai-components/context-window) |
 
 ## 批量导入
 

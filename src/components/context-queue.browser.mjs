@@ -38,7 +38,8 @@ export async function checkMeasuredContext(page, site) {
     await view.getByText('Measured request',{exact:true}).click()
     await view.getByText(/Choose source files \(1\)/).click()
     await view.getByText(/Conversation history \(0\)/).click()
-    await view.screenshot({path:join(capture,'tokens.png')})
+    const chrome=await page.addStyleTag({content:'.mast{visibility:hidden!important}'})
+    try { await view.screenshot({path:join(capture,'tokens.png')}) } finally { await chrome.evaluate(node=>node.remove()) }
     await view.getByText(/Choose source files \(1\)/).click()
   }
   await view.getByRole('checkbox',{name:'symbols.txt'}).uncheck()

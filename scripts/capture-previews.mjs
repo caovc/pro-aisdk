@@ -62,6 +62,11 @@ async function setDemoState(id, view) {
     await draft.press('Control+Home')
     await draft.press('Control+Shift+ArrowRight')
     await view.getByRole('button', { name: 'Friendlier', exact: true }).waitFor()
+  } else if (id === 'message-queue') {
+    await view.getByRole('button', { name: 'Run next prompt' }).click()
+    await view.locator('.queue-answer').filter({hasText:'Use stop()'}).waitFor()
+  } else if (id === 'context-window') {
+    await view.getByRole('button', { name: 'Near capacity' }).click()
   } else if (id === 'report-output') {
     await view.getByRole('radio', { name: 'Incorrect information' }).check()
   } else if (id === 'supply-shop') {
