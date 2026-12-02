@@ -2,7 +2,8 @@ import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
+import { dailyChats,samplingStats,shouldJudge } from './review-sampling'
 import { Field, Panel, Segments, Toggle, usePlayback } from './ui'
 
 export function TestRunPanel() {
@@ -47,97 +48,20 @@ export function TestRunPanel() {
     </div>
   )
 }
-const reviews = [
-  ['Can I have a binding sample?', 'Two samples are available at the studio desk.'],
-  ['Is the edition ready?', 'The proof is approved. Dispatch is awaiting the cover sheet.'],
-  ['Where is the paper order?', 'The delivery record lists shelf B2.'],
-]
-export function ReviewQueue() {
-  const [decisions, setDecisions] = useState<string[]>(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('fieldwork.review.grades.v1') || '[]')
-      return Array.isArray(saved) && saved.length <= reviews.length && saved.every(d => ['Pass', 'Fail', 'Skip'].includes(d)) ? saved : []
-    } catch { return [] }
-  })
-  const position = decisions.length
-  const end = position >= reviews.length
-  useEffect(() => {
-    try { localStorage.setItem('fieldwork.review.grades.v1', JSON.stringify(decisions)) } catch { /* Session-only grades. */ }
-  }, [decisions])
-  const grade = (choice: string) => setDecisions(current => current.length < reviews.length ? [...current, choice] : current)
-  return (
-    <div
-      className="aw-demo"
-      tabIndex={0}
-      aria-label="Output review, P passes, F fails, S skips"
-      onKeyDown={(e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
-        const decision = ({ p: 'Pass', f: 'Fail', s: 'Skip' } as Record<string, string>)[
-          e.key.toLowerCase()
-        ]
-        if (decision) {
-          e.preventDefault()
-          grade(decision)
-        }
-      }}
-    >
-      <Panel
-        title="Output review"
-        aside={
-          <small>
-            {Math.min(position + 1, reviews.length)} of {reviews.length}
-          </small>
-        }
-      >
-        {end ? (
-          <>
-            <h4>Review complete</h4>
-            {decisions.map((d, i) => (
-              <div className="aw-row" key={i}>
-                <span>{reviews[i][0]}</span>
-                <strong>{d}</strong>
-              </div>
-            ))}
-            <Button size="sm" variant="outline"
-              onClick={() => {
-                setDecisions([])
-              }}
-            >
-              Start over
-            </Button>
-          </>
-        ) : (
-          <>
-            <small>{reviews[position][0]}</small>
-            <p>{reviews[position][1]}</p>
-            <div className="aw-row">
-              <Button size="sm" variant="outline" onClick={() => grade('Skip')}>Skip · S</Button>
-              <div className="aw-tools">
-                <Button size="sm" variant="outline" onClick={() => grade('Fail')}>Fail · F</Button>
-                <Button size="sm" variant="default" className="aw-primary" onClick={() => grade('Pass')}>
-                  Pass · P
-                </Button>
-              </div>
-            </div>
-          </>
-        )}
-      </Panel>
-    </div>
-  )
-}
+export { ReviewQueue } from './review-queue'
 export { QualityDrop } from './quality-trend'
 export function JudgeSampling() {
   const [rate, setRate] = useState(10),
     [criteria, setCriteria] = useState(['Accurate', 'Grounded']),
     [model, setModel] = useState('Fast judge'),
     [down, setDown] = useState(true)
-  const volume = 2400,
-    count = Math.round((volume * rate) / 100) + (down ? 18 : 0),
-    cost = count * criteria.length * (model === 'Fast judge' ? 0.0007 : 0.002)
+  const [chatId,setChatId]=useState('studio-chat-18'),[negative,setNegative]=useState(false)
+  const {sampled:count,cost,drop}=useMemo(()=>samplingStats(rate,down,criteria.length,model==='Fast judge'?.0007:.002),[rate,down,criteria.length,model])
+  const volume=dailyChats.length
   return (
-    <div className="aw-demo">
+    <div className="aw-demo aw-sampling">
       <Panel title="Judge sampling">
-        <strong>${cost.toFixed(2)} a day</strong>
+        <strong className="aw-sampling-cost">${cost.toFixed(2)} <small>a day</small></strong>
         <p>
           {count.toLocaleString()} of {volume.toLocaleString()} daily replies inspected
         </p>
@@ -150,7 +74,7 @@ export function JudgeSampling() {
         <h4>Score for</h4>
         {['Accurate', 'Grounded', 'Followed guidance', 'Tone'].map((c) => (
           <label className="aw-row" key={c}>
-            <span>{c}</span>
+            <span>{c}</span><small>{criteria.includes(c) ? '' : '+'}${(count*(model==='Fast judge'?.0007:.002)).toFixed(2)}</small>
             <input
               type="checkbox"
               checked={criteria.includes(c)}
@@ -170,7 +94,12 @@ export function JudgeSampling() {
           <span>Include negative ratings</span>
           <Toggle label="Always judge negative ratings" on={down} change={() => setDown(!down)} />
         </div>
-        <small>Estimate from a fixed sample dataset.</small>
+        <p>{drop===null?'Choose a criterion to estimate sensitivity.':'Detectable daily drop · '+drop.toFixed(1)+' percentage points'}</p>
+        <details><summary>Sampling method</summary><small>Two independent daily pass rates at a 90% baseline, 95% confidence and 80% power. The estimate uses the hash-selected cohort before forced negative reviews. Prices use the demo judge rates.</small></details>
+        <details><summary>Check a chat ID</summary><Field label="Chat ID"><Input value={chatId} maxLength={160} onChange={e=>setChatId(e.target.value)}/></Field>
+          <label><input type="checkbox" checked={negative} onChange={e=>setNegative(e.target.checked)}/> This chat received a thumbs down</label>
+          <output aria-label="Sampling decision">{!chatId.trim()?'Enter a chat ID.':shouldJudge(chatId,rate,negative,down)?'Selected for judging':'Outside this sample'}</output>
+        </details>
       </Panel>
     </div>
   )

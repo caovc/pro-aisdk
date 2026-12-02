@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import {samplingStats} from './review-sampling.ts'
 import { chromium } from 'playwright-core'
 import { verifyInstalledWidget } from './installed-widget.browser.mjs'
 
@@ -194,16 +196,28 @@ try {
       await text('The two paper samples are on shelf B2. [Delivery record, p. 2]').waitFor()
     },
     'review-queue': async () => {
-      await demo.focus()
-      await page.keyboard.press('p')
-      await page.reload()
-      await text('2 of 3').waitFor()
-      await demo.focus()
-      await page.keyboard.press('f')
-      await page.keyboard.press('s')
-      await text('Review complete').waitFor()
-      await button('Start over').click()
-      await text('1 of 3').waitFor()
+      await demo.focus();await page.keyboard.press('p')
+      await page.reload();await text('2 of 3').waitFor()
+      await demo.focus();await page.keyboard.press('f')
+      assert.ok(await button('Save failure').isDisabled())
+      await field('Failure reason').fill('Scope is incomplete')
+      await button('Save failure').click()
+      await page.keyboard.press('s');await text('Review complete').waitFor()
+      await button('Back').click();await text('Previous decision · Skip').waitFor()
+      await demo.focus();await page.keyboard.press('p')
+      const downloaded=page.waitForEvent('download');await button('Export labeled rows').click()
+      const rows=(await readFile(await (await downloaded).path(),'utf8')).trim().split('\n').map(line=>JSON.parse(line))
+      assert.deepEqual(rows.map(row=>[row.messageId,row.label,row.reason]),[['proof-0','pass',''],['proof-1','fail','Scope is incomplete'],['proof-2','pass','']])
+      await button('Start over').click();await text('1 of 3').waitFor()
+      await text('Review other messages').click()
+      const file=field('Import AI SDK messages')
+      await file.setInputFiles({name:'chat.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([
+        {id:'in',role:'user',parts:[{type:'text',text:'Delivery day?'}]},{id:'out',role:'assistant',parts:[{type:'text',text:'Tuesday afternoon.'}]}
+      ]))})
+      await text('Tuesday afternoon.').waitFor()
+      await file.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('[]')})
+      await demo.getByRole('alert').waitFor()
+      await page.reload();await text('Tuesday afternoon.').waitFor()
     },
     'quality-drop': async () => {
       await button('Roll back model').click()
@@ -227,8 +241,18 @@ try {
     'judge-sampling': async () => {
       await button('25%').click()
       await field('Judge model').selectOption('Detailed judge')
-      await expectText('618 of')
-      await expectText('$2.47')
+      const expected=samplingStats(25,true,2,.002)
+      await expectText(expected.sampled+' of')
+      await expectText('$'+expected.cost.toFixed(2))
+      await button('100%').click()
+      await expectText('2,400 of 2,400')
+      await expectText('Detectable daily drop')
+      await text('Check a chat ID').click()
+      await field('Chat ID').fill('studio-chat-18')
+      await text('Selected for judging').waitFor()
+      await button('1%').click();await text('Outside this sample').waitFor()
+      await field('This chat received a thumbs down').check();await text('Selected for judging').waitFor()
+      await toggle('Always judge negative ratings').click();await text('Outside this sample').waitFor()
     },
     'task-pool': async () => {
       await button('Unclaimed').click()
@@ -325,6 +349,18 @@ try {
       ),
       id + ' overflows at 390px',
     )
+    if(id==='review-queue'){
+      await button('Fail · F').click()
+      await field('Failure reason').fill('Missing delivery time')
+      await button('Save failure').click()
+      await text('Fail · Missing delivery time').waitFor()
+      await button('Back').click()
+      await text('Previous decision · Fail · Missing delivery time').waitFor()
+    } else if(id==='judge-sampling'){
+      await button('100%').click()
+      await text('Selected for judging').waitFor()
+      await expectText('2,400 of 2,400')
+    }
     await page.setViewportSize({ width: 1280, height: 850 })
   }
   assert.deepEqual(errors, [])

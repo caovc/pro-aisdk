@@ -398,3 +398,11 @@
 .aw-demo .aw-toggle { min-width: 0; padding: 0; }
 
 .aw-widget > .aw-widget-panel { padding: 0; gap: 0; }
+.aw-review .aw-primary { border-radius: 999px; }
+.aw-review details, .aw-sampling details { color: var(--aw-muted); font-size: .78rem; }
+.aw-review summary, .aw-sampling summary { cursor: pointer; }
+.aw-review form { display: grid; gap: .6rem; }
+.aw-sampling .aw-sampling-cost { font-size: 1.45rem; line-height: 1.2; }
+.aw-sampling-cost small { font-size: .8rem; font-weight: 400; }
+.aw-sampling label.aw-row span { flex: 1; }
+.aw-sampling label.aw-row input { order: -1; }
