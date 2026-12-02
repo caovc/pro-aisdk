@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 're
 import { createRoot } from 'react-dom/client'
 import { catalog, groups } from './gallery-index'
 import Gallery from './Gallery'
+import './ui/theme.css'
 import './site.css'
 
 const repo = 'https://github.com/caovc/pro-aisdk'

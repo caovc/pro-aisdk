@@ -87,7 +87,7 @@ button { cursor: pointer; } button:disabled { cursor: default; }
 .demo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 10px; font-size: 13px; }
 .view-switch { display: flex; padding: 2px; border-radius: 9px; background: #eeeef0; }
 .view-switch button { border: 0; background: transparent; padding: 6px 12px; font-size: 13px; }
-.view-switch button[aria-pressed=true] { background: white; color: var(--ink); box-shadow: 0 1px 4px #2121301a; font-weight: 600; }
+.view-switch button[aria-selected=true] { background: white; color: var(--ink); box-shadow: 0 1px 4px #2121301a; font-weight: 600; }
 .preview { min-width: 0; min-height: min(65vh,660px); align-content: center; background: #fcfcfc; border: 1px solid #e4e4e6; border-radius: 17px; padding: clamp(20px,3.5vw,54px); }
 .preview > * { max-width: 850px; margin-inline: auto; }
 .preview > .free-block-source,.preview > .sdk-stream { background-color: white; }
