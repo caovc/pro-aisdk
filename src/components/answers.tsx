@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
 import { Card } from '../ui/card'
 import { Textarea } from '../ui/textarea'
 import { Button } from '../ui/button'
@@ -161,9 +162,9 @@ export function ReportOutput({ reasons, onSubmit, details = {}, excerpt, inline 
           {reasons.map(item => <label key={item}><input type="radio" name={id} checked={reason === item}
             onChange={() => { setReason(item); setDetail('') }} />{item}</label>)}
         </fieldset>
-        {details[reason]?.length > 0 && <label>Specific issue<select value={detail} onChange={event => setDetail(event.target.value)}>
-          <option value="">Choose a detail (optional)</option>{details[reason].map(item => <option key={item}>{item}</option>)}
-        </select></label>}
+        {details[reason]?.length > 0 && <label>Specific issue<NativeSelect value={detail} onChange={event => setDetail(event.target.value)}>
+          <NativeSelectOption value="">Choose a detail (optional)</NativeSelectOption>{details[reason].map(item => <NativeSelectOption key={item}>{item}</NativeSelectOption>)}
+        </NativeSelect></label>}
         <label>Notes (optional)<Textarea value={notes} onChange={event => setNotes(event.target.value)} maxLength={500} rows={2} /></label>
         <div className="aui-row aui-between"><Button variant="ghost" size="sm" type="button" onClick={reset}>Start over</Button>
           <Button size="sm" type="submit" className="aui-primary" disabled={!reason}>Submit report</Button></div>

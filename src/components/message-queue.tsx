@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import './message-queue.css'
 
@@ -25,12 +26,12 @@ export function MessageQueue({ items, onMove, onRemove, onDispatch, onDropBefore
           onDragStart={event=>{event.dataTransfer.setData('text/plain',item.id);event.dataTransfer.effectAllowed='move';setGrabbed(item.id)}}
           onDragEnd={()=>setGrabbed(null)}>{index+1}</span>
         <span>{item.content}</span><div className="queue-row-actions">
-          <button type="button" disabled={index===0} aria-label={`Move ${item.content} up`} onClick={()=>onMove(item.id,-1)}>↑</button>
-          <button type="button" disabled={index===items.length-1} aria-label={`Move ${item.content} down`} onClick={()=>onMove(item.id,1)}>↓</button>
-          <button type="button" aria-label={`Remove ${item.content}`} onClick={()=>onRemove(item.id)}>×</button>
+          <Button variant="outline" type="button" disabled={index===0} aria-label={`Move ${item.content} up`} onClick={()=>onMove(item.id,-1)}>↑</Button>
+          <Button variant="outline" type="button" disabled={index===items.length-1} aria-label={`Move ${item.content} down`} onClick={()=>onMove(item.id,1)}>↓</Button>
+          <Button variant="outline" type="button" aria-label={`Remove ${item.content}`} onClick={()=>onRemove(item.id)}>×</Button>
         </div>
       </li>)}</ol> : <p className="queue-empty">The queue is empty.</p>}
     </details>
-    <div className="queue-dispatch"><button type="button" onClick={onDispatch} disabled={busy || !items.length}>Run next prompt</button></div>
+    <div className="queue-dispatch"><Button variant="outline" type="button" onClick={onDispatch} disabled={busy || !items.length}>Run next prompt</Button></div>
   </section>
 }

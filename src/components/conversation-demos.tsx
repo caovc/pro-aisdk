@@ -1,7 +1,13 @@
+import { KnowledgeSources } from './knowledge-sources'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs'
+import { Button } from '../ui/button'
+import { Card } from '../ui/card'
+import { Textarea } from '../ui/textarea'
+import { Badge } from '../ui/badge'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import {
   AttachmentPicker, MessageThread, ModelPicker, PromptInput, ReasoningDisclosure,
-  SourceList, TokenMeter, ToolTimeline,
+  TokenMeter, ToolTimeline,
 } from './conversation'
 import type { Citation, MessageData, ModelOption, ToolCall } from './conversation'
 import './conversation-workbench.css'
@@ -84,8 +90,11 @@ export function ThreadDemo() {
       <div ref={latest}><MessageThread messages={messages} /></div>
       <form className="fw-thread-composer" onSubmit={(event) => { event.preventDefault(); submit() }}>
         <label htmlFor={promptId} className="aui-visually-hidden">Prompt</label>
-        <input id={promptId} value={draft} placeholder="Ask about a release check…" onChange={(event) => setDraft(event.currentTarget.value)} />
-        <button className="aui-primary" type="submit" disabled={!draft.trim()}>Send</button>
+        <Textarea id={promptId} rows={1} value={draft} placeholder="Ask about a release check…" onChange={event => setDraft(event.currentTarget.value)}
+          onKeyDown={event => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); submit() }
+          }} />
+        <Button className="aui-primary" type="submit" disabled={!draft.trim()}>Send</Button>
       </form>
     </section>
   )
@@ -131,9 +140,9 @@ export function ComposerDemo() {
         tools={(
           <details ref={attachmentTray} className="aui-composer-attachments">
             <summary>+ Attach{files.length ? ` (${files.length})` : ''}</summary>
-            <div className="aui-panel aui-stack">
+            <Card className="aui-panel aui-stack">
               <AttachmentPicker files={files} onChange={setFiles} accept=".pdf,.txt,.md,.csv,image/*" limit={3} />
-            </div>
+            </Card>
           </details>
         )}
         onSubmit={(value) => {
@@ -152,7 +161,7 @@ export function ComposerDemo() {
       />
       <div className="aui-segmented" role="group" aria-label="Composer density">
         {(['compact', 'roomy'] as const).map((variant) => (
-          <button key={variant} type="button" aria-pressed={density === variant} onClick={() => setDensity(variant)}>{variant}</button>
+          <Button variant="outline" key={variant} type="button" aria-pressed={density === variant} onClick={() => setDensity(variant)}>{variant}</Button>
         ))}
       </div>
       <p className="aui-demo-status" role="status">{status}</p>
@@ -178,7 +187,7 @@ export function ModelPickerDemo() {
       <div className="aui-row aui-between aui-wrap">
         <strong>Response effort</strong>
         <div className="aui-segmented" role="group" aria-label="Response effort">
-          {effortLevels.map((item) => <button key={item} type="button" aria-pressed={effort === item} onClick={() => setEffort(item)}>{item}</button>)}
+          {effortLevels.map((item) => <Button variant="outline" key={item} type="button" aria-pressed={effort === item} onClick={() => setEffort(item)}>{item}</Button>)}
         </div>
       </div>
       <output className="fw-model-selection">{modelOptions.find((model) => model.id === selected)?.name} · {effort}</output>
@@ -211,21 +220,21 @@ export function SuggestionsDemo() {
     <section className="aui-panel aui-stack fw-starters-demo" aria-label="Starter ideas">
       <div className="aui-row aui-wrap fw-source-controls" role="group" aria-label="Available prompt sources">
         {promptSources.map((source) => (
-          <button key={source} type="button" aria-pressed={enabled.includes(source)} onClick={() => setEnabled((previous) => (
+          <Button variant="outline" key={source} type="button" aria-pressed={enabled.includes(source)} onClick={() => setEnabled((previous) => (
             previous.includes(source) ? previous.filter((item) => item !== source) : [...previous, source]
-          ))}>{source}</button>
+          ))}>{source}</Button>
         ))}
       </div>
       <strong>Pick a starting point</strong>
       <ul className="fw-prompt-list" aria-label="Suggested prompts">
-        {ideas.map((idea) => <li key={idea.text}><button type="button" onClick={() => {
+        {ideas.map((idea) => <li key={idea.text}><Button variant="outline" type="button" onClick={() => {
           setDraft(idea.text)
           target.current?.focus({ preventScroll: true })
-        }}><span>{idea.text}</span><small>{idea.source}</small></button></li>)}
+        }}><span>{idea.text}</span><small>{idea.source}</small></Button></li>)}
       </ul>
-      <button className="fw-more-prompts" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Fewer ideas' : 'More ideas'}</button>
+      <Button variant="outline" className="fw-more-prompts" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Fewer ideas' : 'More ideas'}</Button>
       <label htmlFor={id}>Draft prompt</label>
-      <textarea ref={target} id={id} value={draft} rows={2} onChange={(event) => setDraft(event.currentTarget.value)} />
+      <Textarea ref={target} id={id} value={draft} rows={2} onChange={(event) => setDraft(event.currentTarget.value)} />
     </section>
   )
 }
@@ -255,10 +264,10 @@ export function ReasoningDemo() {
   return (
     <div className="aui-stack fw-reasoning-demo">
       <div className="aui-row aui-between aui-wrap">
-        <span className="fw-work-badge" role="status">{status}</span>
+        <Badge variant="outline" className="fw-work-badge" role="status">{status}</Badge>
         <div className="aui-row">
-          {playing ? <button type="button" onClick={() => setPlaying(false)}>Pause replay</button> : null}
-          <button type="button" onClick={() => { setFinished(0); setPlaying(true) }}>{playing ? 'Restart replay' : 'Replay steps'}</button>
+          {playing ? <Button variant="outline" type="button" onClick={() => setPlaying(false)}>Pause replay</Button> : null}
+          <Button variant="outline" type="button" onClick={() => { setFinished(0); setPlaying(true) }}>{playing ? 'Restart replay' : 'Replay steps'}</Button>
         </div>
       </div>
       <ReasoningDisclosure title="Work timeline" initiallyOpen>
@@ -269,7 +278,7 @@ export function ReasoningDemo() {
 }
 
 export function SourcesDemo() {
-  return <SourceList sources={sources} />
+  return <KnowledgeSources initial={sources} />
 }
 
 type AttachmentState = 'ready' | 'processing' | 'error'
@@ -362,7 +371,7 @@ function AttachmentTile({ entry, readOnly = false, onRemove }: {
         <strong>{file.name}</strong>
         <small>{state === 'ready' ? `Ready · ${fileSize(file.size)}` : state === 'processing' ? 'Processing locally' : entry.error}</small>
       </div>
-      {!readOnly ? <button type="button" className="aui-compact" aria-label={`Remove ${file.name}`} onClick={() => onRemove(file)}>Remove</button> : null}
+      {!readOnly ? <Button variant="outline" type="button" className="aui-compact" aria-label={`Remove ${file.name}`} onClick={() => onRemove(file)}>Remove</Button> : null}
     </li>
   )
 }
@@ -384,15 +393,16 @@ export function AttachmentDemo() {
   }
 
   return (
-    <div className="aui-stack fw-attachments-demo">
+    <Tabs className="aui-stack fw-attachments-demo" value={view} onValueChange={next => setView(next === 'sent' ? 'sent' : 'draft')}>
       {items.filter((item) => item.state === 'processing').map((item) => (
         <AttachmentProcessing key={attachmentKey(item.file)} file={item.file} onComplete={complete} />
       ))}
-      <div className="aui-segmented" role="group" aria-label="Attachment view">
-        <button type="button" aria-pressed={view === 'draft'} onClick={() => setView('draft')}>Draft</button>
-        <button type="button" aria-pressed={view === 'sent'} onClick={() => setView('sent')}>Sent preview</button>
-      </div>
-      <section className="aui-panel aui-stack" aria-label="Attachment tray">
+      <TabsList aria-label="Attachment view">
+        <TabsTrigger value="draft">Draft</TabsTrigger>
+        <TabsTrigger value="sent">Sent preview</TabsTrigger>
+      </TabsList>
+      <TabsContent value={view}>
+      <Card className="aui-panel aui-stack" role="region" aria-label="Attachment tray">
         <div className="aui-row aui-between aui-wrap">
           <strong>{view === 'draft' ? 'Attachments' : 'Ready to include'}</strong>
           <small role="status">{view === 'draft' ? `${ready.length} ready · ${processing} processing · ${errors} failed` : `${ready.length} files`}</small>
@@ -409,8 +419,9 @@ export function AttachmentDemo() {
         {shown.length ? <ul className="fw-attachment-tiles">
           {shown.map((item) => <AttachmentTile key={attachmentKey(item.file)} entry={item} readOnly={view === 'sent'} onRemove={remove} />)}
         </ul> : <small>Nothing attached.</small>}
-      </section>
-    </div>
+      </Card>
+      </TabsContent>
+    </Tabs>
   )
 }
 
@@ -438,7 +449,7 @@ export function ContextDemo() {
     <div className="aui-stack aui-context-demo">
       <div className="aui-segmented" role="group" aria-label="Context scenarios">
         {contextScenarios.map((example) => (
-          <button
+          <Button variant="outline"
             key={example.id}
             type="button"
             aria-pressed={scenario === example.id}
@@ -448,10 +459,10 @@ export function ContextDemo() {
               setHistory(example.history)
               setStatus('')
             }}
-          >{example.label}</button>
+          >{example.label}</Button>
         ))}
       </div>
-      <div className="aui-panel aui-stack aui-context-panel">
+      <Card className="aui-panel aui-stack aui-context-panel">
         <TokenMeter variant="matrix" model="Demo model · 64K" limit={contextLimit} segments={[
           { label: 'Instructions', tokens: 3600 },
           { label: 'Tools', tokens: 8100 },
@@ -466,15 +477,15 @@ export function ContextDemo() {
         <div className="aui-context-actions aui-row aui-between aui-wrap">
           <small>{remaining.toLocaleString('en')} tokens available</small>
           <div className="aui-row aui-wrap">
-            <button type="button" disabled={!history} onClick={() => {
+            <Button variant="outline" type="button" disabled={!history} onClick={() => {
               setHistory(0)
               setStatus('Conversation cleared.')
-            }}>Clear history</button>
-            <button type="button" className="aui-primary" disabled={history <= 1200} onClick={() => {
+            }}>Clear history</Button>
+            <Button type="button" className="aui-primary" disabled={history <= 1200} onClick={() => {
               const compacted = Math.max(1200, Math.floor(history * .45))
               setHistory(compacted)
               setStatus(`Reclaimed ${(history - compacted).toLocaleString('en')} tokens from the conversation.`)
-            }}>Compact</button>
+            }}>Compact</Button>
           </div>
         </div>
         <details className="aui-context-adjust">
@@ -485,7 +496,7 @@ export function ContextDemo() {
             setStatus('')
           }} />
         </details>
-      </div>
+      </Card>
       <p className="aui-demo-status" role="status">{status}</p>
     </div>
   )

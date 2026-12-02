@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useEffect, useId, useState } from 'react'
 import type { ReactNode } from 'react'
 import './workspace-review.css'
@@ -61,8 +62,8 @@ export function RunTree({ runs, replay = false }: { runs: readonly RunNode[]; re
   return <section className="aui-panel aui-stack aui-review" aria-label="Run tree">
     <RunBranches nodes={runs} active={playing ? current : undefined} />
     {replay && frameCount ? <div className="aui-row aui-wrap">
-      {playing ? <button type="button" onClick={() => { setPlaying(false); setStep(undefined) }}>Stop replay</button>
-        : <button type="button" onClick={() => { setStep(0); setPlaying(true) }}>Replay trace</button>}
+      {playing ? <Button variant="outline" type="button" onClick={() => { setPlaying(false); setStep(undefined) }}>Stop replay</Button>
+        : <Button variant="outline" type="button" onClick={() => { setStep(0); setPlaying(true) }}>Replay trace</Button>}
       <p role="status">{current ? playing ? `Step ${step! + 1} of ${frameCount}: ${current.title}` : 'Trace replay complete.' : ''}</p>
     </div> : null}
   </section>
@@ -118,12 +119,12 @@ function DiffPanel({ file, changesOnly, initialOpen }: { file: DiffFile; changes
 
   return <article className="aui-panel aui-stack aui-diff-file" aria-label={file.path}>
     <div className="aui-row aui-between aui-wrap">
-      <button type="button" className="aui-diff-file-name" aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
+      <Button variant="outline" type="button" className="aui-diff-file-name" aria-controls={id} aria-expanded={open} onClick={() => setOpen(value => !value)}>
         <span aria-hidden="true">{open ? '▾' : '▸'}</span> {file.path}
-      </button>
+      </Button>
       <div className="aui-row aui-wrap">
         <small aria-label={`${added} added, ${removed} removed`}><span className="aui-diff-add">+{added}</span> <span className="aui-diff-remove">−{removed}</span></small>
-        <button type="button" aria-label={`Copy diff for ${file.path}`} onClick={copy} disabled={!file.lines.length}>Copy diff</button>
+        <Button variant="outline" type="button" aria-label={`Copy diff for ${file.path}`} onClick={copy} disabled={!file.lines.length}>Copy diff</Button>
       </div>
     </div>
     <div id={id} hidden={!open}>
@@ -207,7 +208,7 @@ export function TestRunResult({ results, onRerun }: {
       <label className="aui-toggle"><input type="checkbox" checked={failedOnly} onChange={event => setFailedOnly(event.currentTarget.checked)} />Failures only</label>
     </div>
     {onRerun ? <div className="aui-row aui-wrap">
-      <button type="button" disabled={running || !failed.length} onClick={() => rerun(failed.map(item => item.id))}>Rerun failed</button>
+      <Button variant="outline" type="button" disabled={running || !failed.length} onClick={() => rerun(failed.map(item => item.id))}>Rerun failed</Button>
       <p className="aui-copy-status" role="status">{message}</p>
     </div> : null}
     {[...suites].map(([suite, items]) => <article className="aui-panel aui-stack" key={suite} aria-label={suite}>
@@ -221,7 +222,7 @@ export function TestRunResult({ results, onRerun }: {
             {result.actual !== undefined ? <div data-assertion="actual"><dt>Actual</dt><dd><pre>{result.actual}</pre></dd></div> : null}
           </dl> : result.details ?? 'No additional output.'}
           {(result.expected !== undefined || result.actual !== undefined) && result.details ? result.details : null}
-          {onRerun && result.status === 'failed' ? <button type="button" aria-label={`Rerun ${result.name}`} disabled={running} onClick={() => rerun([result.id])}>Rerun case</button> : null}
+          {onRerun && result.status === 'failed' ? <Button variant="outline" type="button" aria-label={`Rerun ${result.name}`} disabled={running} onClick={() => rerun([result.id])}>Rerun case</Button> : null}
         </div>
       </details>)}
     </article>)}

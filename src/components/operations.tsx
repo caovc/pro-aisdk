@@ -1,3 +1,7 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Textarea } from '../ui/textarea'
 import { useId, useState } from 'react'
 import './components.css'
 import './operations-review.css'
@@ -29,10 +33,10 @@ export function SpendBreakdown({ records, currency = 'USD', groupLabel = 'Worklo
   return (
     <section className="aui-stack aui-panel" aria-label="Spend breakdown">
       <label htmlFor={groupId}>{groupLabel}</label>
-      <select id={groupId} value={selectedGroup} onChange={(event) => setGroup(event.currentTarget.value)}>
-        <option value="">All {groupLabel.toLowerCase()}s</option>
-        {groups.map((name) => <option key={name}>{name}</option>)}
-      </select>
+      <NativeSelect id={groupId} value={selectedGroup} onChange={(event) => setGroup(event.currentTarget.value)}>
+        <NativeSelectOption value="">All {groupLabel.toLowerCase()}s</NativeSelectOption>
+        {groups.map((name) => <NativeSelectOption key={name}>{name}</NativeSelectOption>)}
+      </NativeSelect>
       <div className="aui-row aui-between"><strong>Total spend</strong><output>{currencyFormat.format(total)}</output></div>
       <ul className="aui-spend-list">
         {visible.map((record) => (
@@ -74,8 +78,8 @@ export function DecisionInbox({
   return (
     <div className="aui-stack">
       <div className="aui-row aui-wrap" role="group" aria-label="Decision filters">
-        <button type="button" aria-pressed={view === 'pending'} onClick={() => setView('pending')}>Pending ({pendingCount})</button>
-        <button type="button" aria-pressed={view === 'decided'} onClick={() => setView('decided')}>Decided ({requests.length - pendingCount})</button>
+        <Button variant="outline" type="button" aria-pressed={view === 'pending'} onClick={() => setView('pending')}>Pending ({pendingCount})</Button>
+        <Button variant="outline" type="button" aria-pressed={view === 'decided'} onClick={() => setView('decided')}>Decided ({requests.length - pendingCount})</Button>
       </div>
       {request ? (
         <article className="aui-panel aui-stack" aria-label="Decision details">
@@ -87,14 +91,14 @@ export function DecisionInbox({
           </div>)}</dl> : null}
           {request.choice ? <span className="aui-status">{request.choice}</span> : (
             <div className="aui-row aui-wrap">
-              <button type="button" className="aui-primary" onClick={() => onDecide(request.id, 'approved')}>Approve {request.title.toLowerCase()}</button>
-              <button type="button" onClick={() => onDecide(request.id, 'declined')}>Decline {request.title.toLowerCase()}</button>
+              <Button type="button" className="aui-primary" onClick={() => onDecide(request.id, 'approved')}>Approve {request.title.toLowerCase()}</Button>
+              <Button variant="outline" type="button" onClick={() => onDecide(request.id, 'declined')}>Decline {request.title.toLowerCase()}</Button>
             </div>
           )}
           <div className="aui-row aui-wrap" role="group" aria-label="Review requests">
-            <button type="button" disabled={index === 0} onClick={() => setFocused(visible[index - 1].id)}>Previous request</button>
+            <Button variant="outline" type="button" disabled={index === 0} onClick={() => setFocused(visible[index - 1].id)}>Previous request</Button>
             <small role="status">{index + 1} of {visible.length}</small>
-            <button type="button" disabled={index === visible.length - 1} onClick={() => setFocused(visible[index + 1].id)}>Next request</button>
+            <Button variant="outline" type="button" disabled={index === visible.length - 1} onClick={() => setFocused(visible[index + 1].id)}>Next request</Button>
           </div>
         </article>
       ) : <p role="status">{view === 'pending' ? 'No pending decisions.' : 'No decisions yet.'}</p>}
@@ -136,16 +140,16 @@ export function EditBeforeRun({ initialValue, fields = [], onRun, onDecline }: {
       {fields.length ? <div className="aui-form-columns">{fields.map(field => <label className="aui-stack" key={field.id}>
         <span>{field.label}</span>
         {field.kind === 'checkbox' ? <input type="checkbox" checked={inputs[field.id] === true} onChange={event => setInput(field.id, event.currentTarget.checked)} /> :
-          field.kind === 'select' ? <select aria-label={field.label} value={String(inputs[field.id])} onChange={event => setInput(field.id, event.currentTarget.value)}>
-            {field.options.map(option => <option key={option}>{option}</option>)}
-          </select> : <input value={String(inputs[field.id] ?? '')} onChange={event => setInput(field.id, event.currentTarget.value)} required />}
+          field.kind === 'select' ? <NativeSelect aria-label={field.label} value={String(inputs[field.id])} onChange={event => setInput(field.id, event.currentTarget.value)}>
+            {field.options.map(option => <NativeSelectOption key={option}>{option}</NativeSelectOption>)}
+          </NativeSelect> : <Input value={String(inputs[field.id] ?? '')} onChange={event => setInput(field.id, event.currentTarget.value)} required />}
       </label>)}</div> : null}
       <label htmlFor={id}>Run instructions</label>
-      <textarea id={id} rows={4} value={value} onChange={(event) => setValue(event.currentTarget.value)} />
+      <Textarea id={id} rows={4} value={value} onChange={(event) => setValue(event.currentTarget.value)} />
       <div className="aui-row aui-wrap">
-        <button type="button" disabled={!changed} onClick={reset}>Restore original</button>
-        {onDecline && <button type="button" onClick={onDecline}>Decline run</button>}
-        <button type="submit" className="aui-primary" disabled={!valid}>Use these instructions</button>
+        <Button variant="outline" type="button" disabled={!changed} onClick={reset}>Restore original</Button>
+        {onDecline && <Button variant="outline" type="button" onClick={onDecline}>Decline run</Button>}
+        <Button type="submit" className="aui-primary" disabled={!valid}>Use these instructions</Button>
       </div>
     </form>
   )
@@ -177,26 +181,26 @@ export function ScheduleCard({
         Enabled
       </label>
       <label htmlFor={`${id}-frequency`}>Frequency</label>
-      <select id={`${id}-frequency`} value={value.frequency} onChange={(event) => {
+      <NativeSelect id={`${id}-frequency`} value={value.frequency} onChange={(event) => {
         const next = event.currentTarget.value
         if (next === 'daily' || next === 'weekdays' || next === 'weekly') onChange({ ...value, frequency: next })
       }}>
-        <option value="weekdays">Weekdays</option><option value="daily">Daily</option><option value="weekly">Weekly</option>
-      </select>
+        <NativeSelectOption value="weekdays">Weekdays</NativeSelectOption><NativeSelectOption value="daily">Daily</NativeSelectOption><NativeSelectOption value="weekly">Weekly</NativeSelectOption>
+      </NativeSelect>
       {value.frequency === 'weekly' ? (
         <div className="aui-stack">
           <label htmlFor={`${id}-day`}>Day of week</label>
-          <select id={`${id}-day`} value={value.day} onChange={(event) => onChange({ ...value, day: Number(event.currentTarget.value) })}>
-            {days.map((day, index) => <option key={day} value={index}>{day}</option>)}
-          </select>
+          <NativeSelect id={`${id}-day`} value={value.day} onChange={(event) => onChange({ ...value, day: Number(event.currentTarget.value) })}>
+            {days.map((day, index) => <NativeSelectOption key={day} value={index}>{day}</NativeSelectOption>)}
+          </NativeSelect>
         </div>
       ) : null}
       <label htmlFor={`${id}-time`}>Local time</label>
-      <input type="time" id={`${id}-time`} value={value.time} onChange={(event) => onChange({ ...value, time: event.currentTarget.value })} />
+      <Input type="time" id={`${id}-time`} value={value.time} onChange={(event) => onChange({ ...value, time: event.currentTarget.value })} />
       <label htmlFor={`${id}-zone`}>Time zone</label>
-      <select id={`${id}-zone`} value={value.zone} onChange={(event) => onChange({ ...value, zone: event.currentTarget.value })}>
-        {zones.map((zone) => <option key={zone}>{zone}</option>)}
-      </select>
+      <NativeSelect id={`${id}-zone`} value={value.zone} onChange={(event) => onChange({ ...value, zone: event.currentTarget.value })}>
+        {zones.map((zone) => <NativeSelectOption key={zone}>{zone}</NativeSelectOption>)}
+      </NativeSelect>
       <output>{value.enabled ? `${value.frequency === 'weekly' ? days[value.day] : value.frequency === 'daily' ? 'Every day' : 'Monday–Friday'} at ${value.time || 'an unset time'} (${value.zone})` : 'Schedule paused.'}</output>
     </fieldset>
   )
@@ -220,7 +224,7 @@ export function ConnectorSync({
       <p>{itemCount} indexed {itemCount === 1 ? 'document' : 'documents'}</p>
       <small>{lastSynced ? `Last synced ${lastSynced}` : 'No successful sync yet.'}</small>
       {error ? <p className="aui-warning" role="alert">{error}</p> : null}
-      <button type="button" onClick={onSync} disabled={state === 'running'}>{state === 'running' ? 'Syncing…' : state === 'failed' ? 'Retry sync' : 'Sync now'}</button>
+      <Button variant="outline" type="button" onClick={onSync} disabled={state === 'running'}>{state === 'running' ? 'Syncing…' : state === 'failed' ? 'Retry sync' : 'Sync now'}</Button>
     </section>
   )
 }
@@ -249,7 +253,7 @@ export function LimitNotice({
           <p>{description}</p>
           <div className="aui-row aui-wrap aui-limit-recovery">
             {remaining > 0 ? <p role="timer" aria-label="Time until reset">{minutes} min {seconds} sec</p> : null}
-            {onRequestAccess ? <button type="button" onClick={onRequestAccess}>{actionLabel}</button> : null}
+            {onRequestAccess ? <Button variant="outline" type="button" onClick={onRequestAccess}>{actionLabel}</Button> : null}
           </div>
         </>
       ) : <p role="status">You can submit a new request now.</p>}

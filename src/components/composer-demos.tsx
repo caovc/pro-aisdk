@@ -1,3 +1,5 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { ComposerMenu, ContextPicker, ModeSwitcher, PromptEnhancer } from './composer-tools'
 
@@ -47,6 +49,9 @@ const contextItems = [
   { id: 'brief', label: 'Product brief', type: 'Document', tokens: 1700 },
   { id: 'notes', label: 'Interview notes', type: 'Document', tokens: 5700 },
   { id: 'issues', label: 'Open issues', type: 'Page', tokens: 3400 },
+  { id: 'budget', label: 'Budget notes', type: 'Document', tokens: 760 },
+  { id: 'shipping', label: 'Shipping checklist', type: 'Page', tokens: 920 },
+  { id: 'changes', label: 'Release changelog', type: 'Document', tokens: 1250 },
 ]
 const workModes = [
   { id: 'explain', label: 'Explain', description: 'Capture a read-only note for this conversation.', capabilities: ['Read context'], tools:['readContext'] },
@@ -61,7 +66,7 @@ export function MentionDemo() {
   }}/>
 }
 export function SlashCommandDemo() {
-  return <ComposerMenu choices={commandChoices} trigger="/" label="Run a prompt command" initial="/" trackRecent onSubmit={runCommand}/>
+  return <ComposerMenu choices={commandChoices} trigger="/" label="Run a prompt command" initial="/" trackRecent recentStorageKey="fieldwork.commands.recent.v1" onSubmit={runCommand}/>
 }
 export function AgentMentionDemo() {
   return <ComposerMenu choices={agentChoices} trigger="@" label="Choose a teammate" initial="Ask @" placement="below" onSubmit={draft=>{
@@ -92,8 +97,8 @@ export function ContextPickerDemo() {
       const included = contextItems.filter(item=>selected.includes(item.id))
       setPacket(JSON.stringify({prompt:draft.trim(),context:included.map(item=>item.id),tokens:included.reduce((total,item)=>total+item.tokens,0)},null,2))
     }}>
-      <textarea aria-label="Prompt with context" placeholder="Ask about the selected sources…" rows={2} value={draft} onChange={event=>setDraft(event.currentTarget.value)}/>
-      <div className="cm-footer"><small>{selected.length} selected</small><button type="submit" disabled={!draft.trim()}>Build request</button></div>
+      <Textarea aria-label="Prompt with context" placeholder="Ask about the selected sources…" rows={2} value={draft} onChange={event=>setDraft(event.currentTarget.value)}/>
+      <div className="cm-footer"><small>{selected.length} selected</small><Button variant="outline" type="submit" disabled={!draft.trim()}>Build request</Button></div>
     </form>
     {packet && <details className="cm-json" open><summary>Prepared request</summary><pre>{packet}</pre></details>}
   </ContextPicker>
@@ -121,15 +126,15 @@ export function ModeDemo() {
   return <ModeSwitcher modes={workModes} value={mode} onChange={setMode}>
     <form className="cm-draft" onSubmit={event=>{event.preventDefault();send()}}>
       <label className="aui-visually-hidden" htmlFor="mode-demo-prompt">Mode prompt</label>
-      <textarea id="mode-demo-prompt" rows={2} value={draft} onChange={event=>setDraft(event.currentTarget.value)}
+      <Textarea id="mode-demo-prompt" rows={2} value={draft} onChange={event=>setDraft(event.currentTarget.value)}
         placeholder={mode==='research' ? 'Find the product brief or interview notes…' : mode==='review' ? 'Describe a change to review…' : 'Add a note about the current task…'}
         onKeyDown={event=>{if((event.ctrlKey || event.metaKey) && event.key==='Enter' && !event.nativeEvent.isComposing){event.preventDefault();send()}}}/>
       <div className="cm-footer"><small>{request.permission==='read-only' ? 'Read only' : 'Review required'}</small>
-        <button type="submit" aria-label="Run mode request" disabled={!draft.trim()}>↑</button></div>
+        <Button variant="outline" type="submit" aria-label="Run mode request" disabled={!draft.trim()}>↑</Button></div>
     </form>
     <details className="cm-json"><summary>Inspect request parameters</summary><pre>{JSON.stringify(request,null,2)}</pre></details>
     {submitted && <div role="status" className="cm-receipt"><strong>{submitted.mode} request</strong><p>{submitted.result}</p>
-      {submitted.approval==='pending' && <button type="button" onClick={()=>setSubmitted({...submitted,approval:'approved'})}>Approve local proposal</button>}
+      {submitted.approval==='pending' && <Button variant="outline" type="button" onClick={()=>setSubmitted({...submitted,approval:'approved'})}>Approve local proposal</Button>}
       {submitted.approval==='approved' && <small>Proposal approved for this session.</small>}
       <details className="cm-json"><summary>Submitted request</summary><pre>{submitted.parameters}</pre></details></div>}
   </ModeSwitcher>

@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
+import { Card } from '../ui/card'
 import { useId, useState } from 'react'
 import { MessageThread, ResponseFeedback, type ResponseVote } from './conversation'
 import './answer-actions-demo.css'
@@ -41,12 +44,12 @@ function AnswerActions({ example }: { example: typeof examples[number] }) {
 
   return <section className="aui-stack aui-feedback-answer" aria-label={'Answer about ' + example.id}>
     {editing ? <div className="aui-stack">
-      <label htmlFor={id}>Edit answer</label><textarea id={id} value={reply} onChange={event => setReply(event.currentTarget.value)} />
+      <label htmlFor={id}>Edit answer</label><Textarea id={id} value={reply} onChange={event => setReply(event.currentTarget.value)} />
     </div> : <p>{reply}</p>}
     <div className="aui-row aui-wrap aui-feedback-toolbar" role="group" aria-label={'Actions for ' + example.id + ' answer'}>
-      <button type="button" onClick={copy}>Copy</button>
-      <button type="button" onClick={() => setEditing(!editing)}>{editing ? 'Finish editing' : 'Edit'}</button>
-      <button type="button" onClick={tryAnother}>Try another draft</button>
+      <Button variant="outline" type="button" onClick={copy}>Copy</Button>
+      <Button variant="outline" type="button" onClick={() => setEditing(!editing)}>{editing ? 'Finish editing' : 'Edit'}</Button>
+      <Button variant="outline" type="button" onClick={tryAnother}>Try another draft</Button>
       <ResponseFeedback value={vote} onChange={setVote} />
       <small className="aui-feedback-model">{version ? 'Focus' : 'Swift'}</small>
     </div>
@@ -55,8 +58,8 @@ function AnswerActions({ example }: { example: typeof examples[number] }) {
 }
 
 export function FeedbackDemo() {
-  return <div className="aui-panel aui-feedback-demo"><MessageThread messages={examples.flatMap(example => [
+  return <Card className="aui-panel aui-feedback-demo"><MessageThread messages={examples.flatMap(example => [
     { id: example.id + '-prompt', role: 'user', content: example.prompt },
     { id: example.id + '-answer', role: 'assistant', content: <AnswerActions example={example} /> },
-  ])} /></div>
+  ])} /></Card>
 }

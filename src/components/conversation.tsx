@@ -1,3 +1,5 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
+import { Textarea } from '../ui/textarea'
 import { Button } from '../ui/button'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
@@ -117,7 +119,7 @@ export function PromptInput({
   return (
     <form ref={form} aria-label={label} className="aui-panel aui-composer" data-density={density} onSubmit={submit}>
       <label className={density ? 'aui-visually-hidden' : undefined} htmlFor={id}>{label}</label>
-      <textarea
+      <Textarea
         ref={input}
         id={id}
         value={value}
@@ -142,13 +144,13 @@ export function PromptInput({
       {matching.length ? (
         <div id={`${id}-suggestions`} className="aui-composer-options aui-stack" role="group" aria-label="Prompt suggestions">
           {matching.map((suggestion, index) => (
-            <button
+            <Button variant="outline"
               type="button"
               key={suggestion.insert}
               className="aui-choice"
               aria-current={index === cursor ? 'true' : undefined}
               onClick={() => choose(suggestion)}
-            ><span>{suggestion.title}</span><small>{suggestion.insert}</small></button>
+            ><span>{suggestion.title}</span><small>{suggestion.insert}</small></Button>
           ))}
           {selected ? <span className="aui-visually-hidden" role="status">{selected.title} selected.</span> : null}
         </div>
@@ -156,9 +158,9 @@ export function PromptInput({
       <div className="aui-row aui-between aui-wrap aui-composer-toolbar">
         <div className="aui-composer-tools">{tools}<small id={`${id}-shortcut`}>Ctrl or ⌘ + Enter to send</small></div>
         {pending && onStop ? (
-          <button type="button" className="aui-button" onClick={onStop}>Stop</button>
+          <Button variant="outline" type="button" className="aui-button" onClick={onStop}>Stop</Button>
         ) : (
-          <button type="submit" className="aui-button aui-primary" disabled={!value.trim() || pending}>Send</button>
+          <Button type="submit" className="aui-button aui-primary" disabled={!value.trim() || pending}>Send</Button>
         )}
       </div>
     </form>
@@ -221,17 +223,17 @@ export function ModelPicker({
   return (
     <div className="aui-stack">
       <label htmlFor={id}>Model</label>
-      <select
+      <NativeSelect
         id={id}
         aria-describedby={`${id}-description`}
         value={selected}
         onChange={(event) => onChange(event.currentTarget.value)}
         disabled={disabled || models.length === 0}
       >
-        {models.length ? models.map((item) => <option key={item.id} value={item.id}>{item.name}</option>) : (
-          <option value="">No models available</option>
+        {models.length ? models.map((item) => <NativeSelectOption key={item.id} value={item.id}>{item.name}</NativeSelectOption>) : (
+          <NativeSelectOption value="">No models available</NativeSelectOption>
         )}
-      </select>
+      </NativeSelect>
       <small id={`${id}-description`}>{model?.description ?? 'Load a model to continue.'}</small>
     </div>
   )
@@ -243,7 +245,7 @@ export function PromptSuggestions({
   return (
     <ul className="aui-suggestions" aria-label="Suggested prompts">
       {prompts.map((prompt) => (
-        <li key={prompt}><button type="button" className="aui-button" onClick={() => onSelect(prompt)}>{prompt}</button></li>
+        <li key={prompt}><Button variant="outline" type="button" className="aui-button" onClick={() => onSelect(prompt)}>{prompt}</Button></li>
       ))}
     </ul>
   )
@@ -348,7 +350,7 @@ export function AttachmentPicker({
   return (
     <div className="aui-stack">
       <div className="aui-row aui-between">
-        <button type="button" className="aui-button" onClick={() => input.current?.click()}>Add files</button>
+        <Button variant="outline" type="button" className="aui-button" onClick={() => input.current?.click()}>Add files</Button>
         <small>{files.length} / {limit} attached</small>
       </div>
       <input ref={input} type="file" hidden multiple accept={accept} onChange={addFiles} />
@@ -358,7 +360,7 @@ export function AttachmentPicker({
           {files.map((file) => (
             <li key={fileKey(file)}>
               <span title={file.name}>{file.name}</span>
-              <button
+              <Button variant="outline"
                 type="button"
                 className="aui-button aui-compact"
                 aria-label={`Remove ${file.name}`}
@@ -366,7 +368,7 @@ export function AttachmentPicker({
                   onChange(files.filter((other) => fileKey(other) !== fileKey(file)))
                   setNotice('')
                 }}
-              >Remove</button>
+              >Remove</Button>
             </li>
           ))}
         </ul>

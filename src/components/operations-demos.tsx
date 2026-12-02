@@ -1,3 +1,7 @@
+import { NativeSelect, NativeSelectOption } from '../ui/native-select'
+import { Card } from '../ui/card'
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import { useEffect, useRef, useState } from 'react'
 import {
   ConnectorSync, DecisionInbox, EditBeforeRun, FileDiff, LimitNotice, RunTree,
@@ -99,11 +103,11 @@ export function SpendDemo() {
     <section className="aui-panel aui-stack" aria-label="Daily spend">
       <div className="aui-row aui-between aui-wrap"><strong>Daily spend</strong><small>Nov {dates[0]}–{dates.at(-1)} · USD</small></div>
       <div className="aui-form-columns">
-        <label className="aui-stack">Period<select aria-label="Period" value={period} onChange={event => setPeriod(Number(event.currentTarget.value))}>
-          <option value={4}>Last 4 days</option><option value={10}>Last 10 days</option></select></label>
-        <label className="aui-stack">Group by<select aria-label="Group by" value={grouping}
+        <label className="aui-stack">Period<NativeSelect aria-label="Period" value={period} onChange={event => setPeriod(Number(event.currentTarget.value))}>
+          <NativeSelectOption value={4}>Last 4 days</NativeSelectOption><NativeSelectOption value={10}>Last 10 days</NativeSelectOption></NativeSelect></label>
+        <label className="aui-stack">Group by<NativeSelect aria-label="Group by" value={grouping}
           onChange={event => setGrouping(event.currentTarget.value === 'Model' ? 'Model' : 'Workload')}>
-          <option>Workload</option><option>Model</option></select></label>
+          <NativeSelectOption>Workload</NativeSelectOption><NativeSelectOption>Model</NativeSelectOption></NativeSelect></label>
       </div>
       <ul className="aui-spend-chart" aria-label="Daily grouped charges">{series.map(point => <li key={point.day}>
         <div className="aui-spend-column" title={groups.map((group, index) => `${group}: ${dollars.format(point.segments[index])}`).join(' · ')}
@@ -123,10 +127,10 @@ export function TestResultDemo() {
   const [results, setResults] = useState(() => testDigest(false, false))
 
   return <div className="aui-stack">
-    <div className="aui-panel aui-row aui-wrap" role="group" aria-label="Rerun setup">
+    <Card className="aui-panel aui-row aui-wrap" role="group" aria-label="Rerun setup">
       <label className="aui-toggle"><input type="checkbox" checked={normalize} onChange={event => setNormalize(event.currentTarget.checked)} />Normalize recipients</label>
       <label className="aui-toggle"><input type="checkbox" checked={utc} onChange={event => setUtc(event.currentTarget.checked)} />Use UTC for schedule</label>
-    </div>
+    </Card>
     <TestRunResult results={results} onRerun={ids => {
       const updated = testDigest(normalize, utc)
       setResults(previous => previous.map((item, index) => ids.includes(item.id) ? updated[index] : item))
@@ -145,12 +149,12 @@ export function DecisionDemo() {
 
 export function EditBeforeRunDemo() {
   const [decision, setDecision] = useState<{ instructions: string; inputs: Record<string, string | boolean> } | 'declined'>()
-  if (decision) return <div className="aui-panel aui-stack">
+  if (decision) return <Card className="aui-panel aui-stack">
     <p role="status">{decision === 'declined' ? 'Run declined.' : 'Run queued locally.'}</p>
     {decision !== 'declined' && <><p>{decision.instructions}</p><dl className="aui-run-inputs">{Object.entries(decision.inputs).map(([key, value]) =>
       <div key={key}><dt>{key}</dt><dd>{typeof value === 'boolean' ? value ? 'Yes' : 'No' : value}</dd></div>)}</dl></>}
-    <button type="button" onClick={() => setDecision(undefined)}>Review another run</button>
-  </div>
+    <Button variant="outline" type="button" onClick={() => setDecision(undefined)}>Review another run</Button>
+  </Card>
   return (
     <EditBeforeRun initialValue="Summarize the feedback on the last release and sort it by impact." fields={[
       { id: 'Source', label: 'Feedback source', kind: 'text', value: 'Release survey' },
@@ -193,10 +197,10 @@ export function ScheduleDemo() {
       <small>Next occurrence</small>
       <strong className="aui-next-occurrence">{nextDay ? `${nextDay} · ${value.time}` : value.enabled ? 'Choose a local time' : 'Paused'}</strong>
       <div className="aui-row aui-between aui-wrap"><small>{value.zone}</small>
-        <button type="button" className="aui-primary" onClick={() => {
+        <Button type="button" className="aui-primary" onClick={() => {
           const run = { id: ++manualSequence.current, at: Date.now(), status: 'finished' }
           setHistory(current => [run, ...current].slice(0, 4))
-        }}>Run now</button></div>
+        }}>Run now</Button></div>
       <strong>Recent executions</strong>
       <ul className="aui-operation-list">{history.map(run => <li key={run.id}>
         <time dateTime={new Date(run.at).toISOString()}>{formatter.format(run.at)}</time>
@@ -246,16 +250,16 @@ export function ConnectorDemo() {
     pending.current.set(source.label, timer)
   }
 
-  return <div className="aui-stack aui-panel" aria-label="Knowledge connectors">
+  return <Card className="aui-stack aui-panel" aria-label="Knowledge connectors">
     <div className="aui-row aui-between aui-wrap"><strong>Knowledge connectors</strong>
       <small>{sources.reduce((count, source) => count + source.count, 0)} indexed · UTC</small></div>
     <p className="aui-muted">{sources.filter(source => source.state === 'finished').length} of {sources.length} up to date</p>
     <div className="aui-connector-grid">{sources.map(source => <ConnectorSync key={source.label}
       label={source.label} state={source.state} itemCount={source.count} lastSynced={source.synced}
       error={source.error} onSync={() => sync(source)} />)}</div>
-    <div className="aui-row"><button type="button" disabled={sources.every(source => source.state === 'running')}
-      onClick={() => sources.forEach(sync)}>Sync all</button></div>
-  </div>
+    <div className="aui-row"><Button variant="outline" type="button" disabled={sources.every(source => source.state === 'running')}
+      onClick={() => sources.forEach(sync)}>Sync all</Button></div>
+  </Card>
 }
 
 const limits = [
@@ -290,9 +294,9 @@ export function LimitDemo() {
   return (
     <div className="aui-stack">
       <div className="aui-row aui-wrap" role="group" aria-label="Limit scenarios">{limits.map(option => (
-        <button key={option.id} type="button" aria-pressed={scenario.id === option.id} onClick={() => choose(option)}>{option.name}</button>
+        <Button variant="outline" key={option.id} type="button" aria-pressed={scenario.id === option.id} onClick={() => choose(option)}>{option.name}</Button>
       ))}</div>
-      <label className="aui-stack aui-panel">Saved request<textarea aria-label="Saved request" rows={2} value={draft}
+      <label className="aui-stack aui-panel">Saved request<Textarea aria-label="Saved request" rows={2} value={draft}
         onChange={event => setDraft(event.currentTarget.value)} /></label>
       <LimitNotice label={scenario.label} description={scenario.description} now={now} resetAt={resetAt}
         actionLabel={scenario.action ?? undefined} onRequestAccess={scenario.action ? () => {
@@ -303,9 +307,9 @@ export function LimitDemo() {
         } : undefined} />
       {status ? <p role="status">{status}</p> : null}
       <div className="aui-row aui-wrap">
-        <button type="button" className="aui-primary" disabled={!available || !draft.trim() || status === 'Request submitted locally.'}
-          onClick={() => setStatus('Request submitted locally.')}>Send saved request</button>
-        <button type="button" onClick={() => choose(scenario)}>Reset demo window</button>
+        <Button type="button" className="aui-primary" disabled={!available || !draft.trim() || status === 'Request submitted locally.'}
+          onClick={() => setStatus('Request submitted locally.')}>Send saved request</Button>
+        <Button variant="outline" type="button" onClick={() => choose(scenario)}>Reset demo window</Button>
       </div>
     </div>
   )

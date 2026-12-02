@@ -1,3 +1,5 @@
+import { Button } from '../ui/button'
+import { Textarea } from '../ui/textarea'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useChat } from '@ai-sdk/react'
 import type { ChatTransport, UIMessage, UIMessageChunk } from 'ai'
@@ -87,17 +89,17 @@ export function QueueDemo() {
     </span></header>
     <div className="queue-turn"><p className="queue-user">{messageText(lastUser)}</p>
       <p className="queue-answer">{answer || (busy ? 'Opening the reply…' : 'Awaiting a reply.')}</p></div>
-    {busy && <div className="queue-tools"><button type="button" onClick={()=>void stop()}>Stop reply</button>
-      <button type="button" onClick={()=>{fail.current=true}}>Test interruption</button></div>}
+    {busy && <div className="queue-tools"><Button variant="outline" type="button" onClick={()=>void stop()}>Stop reply</Button>
+      <Button variant="outline" type="button" onClick={()=>{fail.current=true}}>Test interruption</Button></div>}
     {(stopped || error) && !busy && <div className="queue-tools"><small>{error?.message || 'The current reply was stopped.'}</small>
-      <button type="button" onClick={()=>{if(locked.current)return;locked.current=true;setStopped(false);void regenerate()}}>Retry reply</button></div>}
+      <Button variant="outline" type="button" onClick={()=>{if(locked.current)return;locked.current=true;setStopped(false);void regenerate()}}>Retry reply</Button></div>}
     <label className="queue-auto"><input type="checkbox" checked={automatic} onChange={e=>setAutomatic(e.target.checked)}/>Continue queue after a successful reply</label>
     <MessageQueue items={items} busy={busy} onDispatch={runNext} onMove={move} onDropBefore={moveBefore}
       onRemove={id=>setItems(old=>old.filter(item=>item.id!==id))}/>
     <form className="queue-compose" onSubmit={e=>{e.preventDefault();add()}}>
-      <label>Queue a follow-up<textarea value={draft} maxLength={1000} rows={2} placeholder="Add the next question…"
+      <label>Queue a follow-up<Textarea value={draft} maxLength={1000} rows={2} placeholder="Add the next question…"
         onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();add()}}}/></label>
-      <button type="submit" disabled={!draft.trim()}>Add to queue</button>
+      <Button variant="outline" type="submit" disabled={!draft.trim()}>Add to queue</Button>
     </form>
   </section>
 }
