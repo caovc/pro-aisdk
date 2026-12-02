@@ -1,3 +1,4 @@
+import { LibraryMembers } from './LibraryMembers'
 import { GatewayDraft } from './GatewayDraft'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
@@ -42,10 +43,16 @@ export function TeamChat() {
   useEffect(() => {
     if (!resuming) return
     let active = true
-    void workspaceRequest('session').then(data => {
+    void workspaceRequest('session').then(async data => {
       if (!active) return
-      if (data) setSession(readSession(data))
-      else rememberSession(false)
+      if (!data) { rememberSession(false); return }
+      const home = readSession(data)
+      let next = home
+      try {
+        const owner = sessionStorage.getItem('fieldwork.commonroom.library.' + home.name)
+        if (owner && owner !== home.name) next = readSession(await workspaceRequest('library/' + encodeURIComponent(owner)))
+      } catch { /* Reopen the private library if shared access changed. */ }
+      if (active) setSession(next)
     }).catch(() => { if (active) setHint('Could not reconnect. Your server workspace can be reopened from Server account.') })
       .finally(() => { if (active) setResuming(false) })
     return () => { active = false }
@@ -95,8 +102,12 @@ export function TeamChat() {
     } catch (error) { setHint(error instanceof SyntaxError ? 'Invalid Commonroom backup.' : error instanceof Error ? error.message : 'Could not open backup.') }
   }
   if (resuming) return <Template title="Commonroom" label="Team chat"><p role="status">Opening saved session…</p></Template>
-  if (session) return <Template title="Commonroom" label="Team chat"><ServerRoom initial={session} leave={() => { setSession(null); setAccount(false); setServerForm(false) }} /></Template>
-  if (serverForm) return <Template title="Commonroom" label="Team chat"><ServerAccount back={() => setServerForm(false)} onEnter={setSession} /></Template>
+  function switchLibrary(next: AccountSession) {
+    try { sessionStorage.setItem('fieldwork.commonroom.library.' + next.name,next.owner ?? next.name) } catch { /* Switching still works in this tab. */ }
+    setSession(next)
+  }
+  if (session) return <Template title="Commonroom" label="Team chat"><ServerRoom key={session.name + '/' + (session.owner ?? session.name) + '/' + (session.role ?? 'owner')} initial={session} switchTo={switchLibrary} leave={() => { setSession(null); setAccount(false); setServerForm(false) }} /></Template>
+  if (serverForm) return <Template title="Commonroom" label="Team chat"><ServerAccount back={() => setServerForm(false)} onEnter={switchLibrary} /></Template>
   return (
     <Template title="Commonroom" label="Team chat">
       <div hidden={account}>
@@ -193,8 +204,8 @@ export function TeamChat() {
     </Template>
   )
 }
-function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange, managed = false }: {
-  profile: Profile; onAccount: () => void; initialThreads?: Threads; onChange?: (groups: Threads) => void; onLocalChange?: (groups: Threads) => void; managed?: boolean
+function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange, managed = false, readOnly = false }: {
+  profile: Profile; onAccount: () => void; initialThreads?: Threads; onChange?: (groups: Threads) => void; onLocalChange?: (groups: Threads) => void; managed?: boolean; readOnly?: boolean
 }) {
   const key = profile.id === 'guest' ? storageKey : storageKey + '.' + profile.id
   const [groups, setGroups] = useState(() => initialThreads ?? loadThreads(key))
@@ -206,10 +217,11 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
   const threads = groups[team]
   const active = threads.find((t) => t.id === selected) ?? threads[0]
   const artifactIndex = inspection?.team === team && inspection.thread === active.id ? inspection.turn : -1
-  const artifact = active.turns[artifactIndex]?.artifact
+  const inspected = active.turns[artifactIndex]
+  const artifact = inspected?.artifact ?? (readOnly && inspected ? createChatArtifact(inspected.question,team) : undefined)
   function openArtifact(i: number) {
     const turn = active.turns[i]
-    if (!turn.artifact) {
+    if (!readOnly && !turn.artifact) {
       const generated = createChatArtifact(turn.question, team)
       persist(
         threads.map((t) =>
@@ -222,7 +234,7 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
     setInspection({ team, thread: active.id, turn: i })
   }
   function updateArtifact(body: string) {
-    if (!artifact) return
+    if (!artifact || readOnly) return
     persist(
       threads.map((t) =>
         t.id !== active.id
@@ -250,7 +262,7 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
   }
   function send() {
     const question = draft.trim()
-    if (!question) return
+    if (!question || readOnly) return
     const answer =
       team === teams[0]
         ? 'Studio checklist for “' +
@@ -314,7 +326,7 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
             {t.name}
           </Button>
         ))}
-        <Button variant="outline"
+        <Button variant="outline" disabled={readOnly}
           onClick={() => {
             const id = crypto.randomUUID()
             persist([...threads, { id, name: 'New conversation', turns: [] }])
@@ -334,11 +346,11 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
               <p className="lab-question">{v.question}</p>
               <small>{team} assistant</small>
               <p className="lab-answer">{v.answer}</p>
-              <GatewayDraft key={team + '/' + active.id + '/' + i} label="Model reply"
+              {!readOnly && <GatewayDraft key={team + '/' + active.id + '/' + i} label="Model reply"
                 prompt={'Write a helpful reply for the ' + team + ' workspace. Request: ' + v.question}
                 accept={answer => persist(threads.map(t => t.id !== active.id ? t : {
                   ...t, turns:t.turns.map((turn,n) => n === i ? { ...turn, answer } : turn),
-                }))} />
+                }))} />}
               <Button variant="outline"
                 className="lab-attachment"
                 onClick={() => openArtifact(i)}
@@ -368,9 +380,9 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
         >
           <label>
             Message
-            <Textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} />
+            <Textarea disabled={readOnly} aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} />
           </label>
-          <Button type="submit" className="lab-primary" disabled={!draft.trim()}>
+          <Button type="submit" className="lab-primary" disabled={readOnly || !draft.trim()}>
             Send message
           </Button>
         </form>
@@ -396,6 +408,7 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
       {artifact && (
         <ConversationArtifact
           key={active.id + '-' + artifactIndex}
+          readOnly={readOnly}
           artifact={artifact}
           onChange={updateArtifact}
           close={() => setInspection(null)}
@@ -405,12 +418,14 @@ function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange,
   )
 }
 
-function ServerRoom({ initial, leave }: { initial: AccountSession; leave: () => void }) {
-  const draftKey = 'fieldwork.commonroom.draft.' + initial.name
+function ServerRoom({ initial, leave, switchTo }: { initial: AccountSession; leave: () => void; switchTo: (next: AccountSession) => void }) {
+  const owner = initial.owner ?? initial.name
+  const readOnly = initial.role === 'reader'
+  const draftKey = 'fieldwork.commonroom.draft.' + initial.name + (owner === initial.name ? '' : '/' + owner)
   const [draft] = useState(() => {
     try {
       const stored = JSON.parse(sessionStorage.getItem(draftKey) || 'null')
-      if (stored && isThreads(stored.threads) && Number.isSafeInteger(stored.revision) && stored.revision >= 0)
+      if (!readOnly && stored && isThreads(stored.threads) && Number.isSafeInteger(stored.revision) && stored.revision >= 0)
         return stored as { threads: Threads; revision: number }
     } catch { /* The account still opens without per-tab storage. */ }
     return null
@@ -434,19 +449,24 @@ function ServerRoom({ initial, leave }: { initial: AccountSession; leave: () => 
     setNotice('')
     try {
       if (action === 'save') {
-        const result = await workspaceRequest('threads','PUT',{name:saved.name,revision:saved.revision,threads})
+        const result = await workspaceRequest('threads','PUT',{name:saved.name,owner,revision:saved.revision,threads})
         setSaved({ ...saved, revision:result.revision, threads })
         setNotice('Saved on the server.')
       } else if (action === 'load') {
-        const next = readSession(await workspaceRequest('session'))
+        const next = readSession(await workspaceRequest('library/' + encodeURIComponent(owner)))
         if (next.name !== saved.name) throw new Error('The signed-in account changed. Reopen the workspace.')
+        if (next.role !== initial.role && (next.role !== 'owner' || initial.role !== undefined)) { switchTo(next); return }
         setSaved(next)
         setThreads(next.threads)
         setGeneration(value => value + 1)
         setNotice('Loaded the latest server version.')
       } else {
         await workspaceRequest('logout','POST')
-        try { sessionStorage.removeItem(draftKey) } catch { /* Storage may be unavailable. */ }
+        try {
+          sessionStorage.removeItem('fieldwork.commonroom.library.' + saved.name)
+          for (const key of Object.keys(sessionStorage)) if (key === 'fieldwork.commonroom.draft.' + saved.name ||
+            key.startsWith('fieldwork.commonroom.draft.' + saved.name + '/')) sessionStorage.removeItem(key)
+        } catch { /* Storage may be unavailable. */ }
         rememberSession(false)
         leave()
       }
@@ -455,8 +475,8 @@ function ServerRoom({ initial, leave }: { initial: AccountSession; leave: () => 
   }
   return <>
     <div className="lab-workspace-sync">
-      <span><strong>{saved.name}</strong> · {dirty ? 'Unpublished edits' : 'Saved version ' + saved.revision}</span>
-      <Button variant="outline" disabled={!dirty || busy} onClick={() => void act('save')}>Publish changes</Button>
+      <span><strong>{owner}</strong>{owner !== saved.name && ' · ' + initial.role} · {dirty ? 'Unpublished edits' : 'Saved version ' + saved.revision}</span>
+      <Button variant="outline" disabled={readOnly || !dirty || busy} onClick={() => void act('save')}>Publish changes</Button>
       <Button variant="outline" disabled={busy} aria-expanded={open} onClick={() => setOpen(!open)}>Account settings</Button>
     </div>
     {open && <div className="lab-workspace-sync lab-account-tools">
@@ -464,8 +484,9 @@ function ServerRoom({ initial, leave }: { initial: AccountSession; leave: () => 
       <Button variant="outline" disabled={busy} onClick={() => { if (!dirty || confirm('Replace unpublished edits with the server version?')) void act('load') }}>Load server version</Button>
       <Button variant="outline" disabled={busy} onClick={() => { if (!dirty || confirm('Sign out and discard unpublished edits?')) void act('logout') }}>Sign out</Button>
     </div>}
+    {open && <LibraryMembers session={saved} switchTo={switchTo} />}
     {notice && <p className="lab-sync-status" role="status">{notice}</p>}
-    <div inert={busy}><ChatRoom key={generation} managed profile={{id:saved.name,name:saved.name}}
+    <div inert={busy}><ChatRoom key={generation} managed readOnly={readOnly} profile={{id:saved.name,name:saved.name}}
       onAccount={() => setOpen(true)} initialThreads={threads} onChange={setThreads} /></div>
   </>
 }

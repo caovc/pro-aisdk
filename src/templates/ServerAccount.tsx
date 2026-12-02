@@ -4,7 +4,7 @@ import { Button } from '../ui/button'
 import { useState } from 'react'
 import { isThreads, type Threads } from './chat-data'
 
-export type AccountSession = { name: string; revision: number; threads: Threads }
+export type AccountSession = { name: string; owner?: string; role?: 'owner' | 'editor' | 'reader'; revision: number; threads: Threads }
 export const workspaceService = import.meta.env.VITE_WORKSPACE_ACCOUNTS === '1' ||
   (typeof location !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname))
 const resumeKey = 'fieldwork.team-chat.resume-session'

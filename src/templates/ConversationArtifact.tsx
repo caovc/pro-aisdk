@@ -25,10 +25,12 @@ export function ConversationArtifact({
   artifact,
   onChange,
   close,
+  readOnly = false,
 }: {
   artifact: ChatArtifact
   onChange: (body: string) => void
   close: () => void
+  readOnly?: boolean
 }) {
   const [editing, setEditing] = useState(false),
     [notice, setNotice] = useState('')
@@ -37,7 +39,7 @@ export function ConversationArtifact({
       await navigator.clipboard.writeText(artifact.body)
       setNotice('Artifact copied.')
     } catch {
-      setEditing(true)
+      setEditing(!readOnly)
       setNotice('Select the artifact text to copy it.')
     }
   }
@@ -56,7 +58,7 @@ export function ConversationArtifact({
         <Button variant="outline" aria-pressed={!editing} onClick={() => setEditing(false)}>
           Preview
         </Button>
-        <Button variant="outline" aria-pressed={editing} onClick={() => setEditing(true)}>
+        <Button variant="outline" disabled={readOnly} aria-pressed={editing} onClick={() => setEditing(true)}>
           Edit artifact
         </Button>
       </div>

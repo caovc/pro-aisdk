@@ -6,6 +6,8 @@ import { dirname, join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
+import { initNotebooks, readNotebook, writeNotebook } from './account-notebooks.mjs'
+import { initMembers, directory, inviteMember, joinLibrary, manageMember, memberRole } from './workspace-members.mjs'
 import { changeReservation, initSupplies, supplyStatus } from './supply-reservations.mjs'
 import { archiveLimit, emptyThreads, isThreads } from '../src/templates/chat-data.ts'
 
@@ -27,7 +29,9 @@ export function openWorkspaces(path) {
     );
     CREATE TABLE IF NOT EXISTS invites (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, name TEXT NOT NULL REFERENCES accounts(name), expires INTEGER NOT NULL);`)
+  initMembers(db)
   initSupplies(db)
+  initNotebooks(db)
   return db
 }
 export function createInvite(db) {
@@ -117,6 +121,22 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
       let result
       if (req.method === 'POST' && ['register','login'].includes(route)) {
         result = await auth(req, res, await readBody(req), route === 'register')
+      } else if (route === 'libraries' && req.method === 'GET') {
+        result = directory(db,session?.name)
+      } else if (route.startsWith('library/') && req.method === 'GET') {
+        const owner = route.slice('library/'.length)
+        const role = memberRole(db,session?.name,owner)
+        result = {...snapshot(owner),name:session.name,owner,role}
+      } else if (['member-invite','accept-invite','members'].includes(route) && req.method === 'POST') {
+        if (!session) throw failure(401,'Sign in to a server account.')
+        const body = await readBody(req)
+        if (body.name !== session.name) throw failure(409,'The signed-in account changed. Reopen the workspace.')
+        if (route === 'member-invite') result = inviteMember(db,session.name,body.role)
+        if (route === 'accept-invite') result = joinLibrary(db,session.name,body.invite)
+        if (route === 'members') result = manageMember(db,session.name,body)
+      } else if (['notebooks/branch','notebooks/retrieval'].includes(route) && ['GET','PUT'].includes(req.method)) {
+        const kind = route.slice('notebooks/'.length)
+        result = req.method === 'GET' ? readNotebook(db,session?.name,kind) : writeNotebook(db,session?.name,kind,await readBody(req))
       } else if (route === 'supplies' && req.method === 'GET') {
         result = supplyStatus(db,session?.name)
       } else if (route === 'reservations' && ['POST','DELETE'].includes(req.method)) {
@@ -129,11 +149,14 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
         result = { ok: true }
       } else if (route === 'threads' && req.method === 'PUT') {
         if (!session) throw failure(401, 'Sign in again to save this workspace.')
-        const { name, revision, threads } = await readBody(req)
+        const { name, owner = session.name, revision, threads } = await readBody(req)
         if (name !== session.name) throw failure(409, 'The signed-in account changed. Reopen the workspace.')
+        if (typeof owner !== 'string' || memberRole(db, session.name, owner) === 'reader') throw failure(403, 'Your library access is read-only.')
         if (!Number.isSafeInteger(revision) || revision < 0 || !isThreads(threads)) throw failure(400, 'Invalid workspace document.')
-        const write = db.prepare('UPDATE accounts SET threads=?, revision=revision+1 WHERE name=? AND revision=?')
-          .run(JSON.stringify(threads), session.name, revision)
+        const write = db.prepare(`UPDATE accounts SET threads=?, revision=revision+1
+          WHERE name=? AND revision=? AND (name=? OR EXISTS (
+            SELECT 1 FROM members WHERE members.owner=accounts.name AND member=? AND role='editor'
+          ))`).run(JSON.stringify(threads), owner, revision, session.name, session.name)
         if (!write.changes) throw failure(409, 'A newer version exists. Download your edits before loading the server version.')
         result = { revision: revision + 1 }
       } else throw failure(404, 'Unknown route.')

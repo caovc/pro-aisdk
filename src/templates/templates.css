@@ -199,3 +199,10 @@
 .lab-template .lab-model-text { white-space:pre-wrap; }
 .lab-template .lab-order-list { display:grid; gap:.55rem; margin-top:.5rem; }
 .lab-template .lab-order { padding:.65rem .8rem; gap:.2rem; border:1px solid var(--lab-line); }
+
+.lab-template .lab-library-access { margin:.55rem .85rem; }
+.lab-template .lab-library-access summary { cursor:pointer; }
+.lab-template .lab-library-grid { display:grid; gap:.6rem; padding-top:.6rem; }
+.lab-template .lab-library-grid label { margin:0; }
+.lab-template .lab-membership { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.lab-template .lab-membership select { width:auto; }
