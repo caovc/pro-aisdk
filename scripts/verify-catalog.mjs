@@ -22,11 +22,12 @@ const earlyIds = [...earlyLog.matchAll(/^\| \[[^\]]+\]\(https:\/\/caovc\.github\
 assert.equal(new Set(earlyIds).size, 51, 'Every baseline Block needs an entry in the historical review.')
 for (const id of earlyIds) assert.ok(catalog.some(entry => entry.id === id && entry.group === 'Blocks'), 'Lost historical Block #' + id)
 await access(resolve(root, 'public/qa/early-blocks.pdf'))
-const upstream = new Set(inventory.entries.map(row => row.url))
+const upstream = new Map(inventory.entries.map(row => [row.url, row.status]))
 assert.equal(upstream.size, inventory.entries.length, 'Every reference must appear once in the development ledger.')
 for (const row of inventory.entries) {
   if (row.status === 'verified') {
     assert.ok(row.acceptance?.scope && /^[a-f0-9]{7,40}$/.test(row.acceptance.commit), row.url + ' needs a scoped, versioned acceptance record.')
+    assert.ok(row.acceptance.localIds?.length && row.acceptance.localIds.every(id => row.localIds.includes(id)), row.url + ' needs the exact demos used for acceptance.')
     await Promise.all([row.acceptance.test,row.acceptance.notes].map(file => access(resolve(root,file))))
   }
   for (const id of row.localIds) assert.ok(ids.has(id), row.url + ' points to unknown #' + id)
@@ -40,6 +41,9 @@ await Promise.all(previews.map(item => access(resolve(root,'public/previews/' + 
 for (const row of visual.entries) {
   assert.ok(row.evidence?.trim() && row.remaining?.trim(), row.localId + ' is missing visual observations or the remaining scope.')
   await access(resolve(root,'docs',row.notesFile))
-  for (const ref of row.publicReferences) assert.ok(upstream.has(ref.detail), row.localId + ' has a missing public reference.')
+  for (const ref of row.publicReferences) {
+    assert.ok(upstream.has(ref.detail), row.localId + ' has a missing public reference.')
+    assert.equal(ref.inventoryStatus, upstream.get(ref.detail), row.localId + ' has a stale reference status.')
+  }
 }
 console.log(catalog.length + ' entries, ' + expected.length + ' visual records, ' + previews.length + ' preview images and ' + upstream.size + ' public references verified.')

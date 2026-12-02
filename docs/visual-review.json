@@ -3572,7 +3572,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/chat-thread-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -3695,7 +3695,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/starter-prompts-vertical-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -3744,7 +3744,7 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/tool-call-card-light.png",
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "verified"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",

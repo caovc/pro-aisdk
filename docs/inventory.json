@@ -2169,7 +2169,10 @@
         "scope": "public-frontend-and-licensed-source",
         "commit": "01fba2b",
         "test": "src/free/licensed.browser.mjs",
-        "notes": "docs/visual/families/licensed.md"
+        "notes": "docs/visual/families/licensed.md",
+        "localIds": [
+          "free-starter-prompts"
+        ]
       }
     },
     {
@@ -2508,7 +2511,10 @@
         "scope": "public-frontend-and-licensed-source",
         "commit": "01fba2b",
         "test": "src/free/licensed.browser.mjs",
-        "notes": "docs/visual/families/licensed.md"
+        "notes": "docs/visual/families/licensed.md",
+        "localIds": [
+          "free-markdown"
+        ]
       }
     },
     {
@@ -2660,7 +2666,10 @@
         "scope": "public-frontend-and-licensed-source",
         "commit": "01fba2b",
         "test": "src/free/licensed.browser.mjs",
-        "notes": "docs/visual/families/licensed.md"
+        "notes": "docs/visual/families/licensed.md",
+        "localIds": [
+          "free-chat-thread"
+        ]
       }
     },
     {
@@ -3328,7 +3337,10 @@
         "scope": "public-frontend-and-licensed-source",
         "commit": "01fba2b",
         "test": "src/free/licensed.browser.mjs",
-        "notes": "docs/visual/families/licensed.md"
+        "notes": "docs/visual/families/licensed.md",
+        "localIds": [
+          "free-tool-call-card"
+        ]
       }
     },
     {

@@ -91,7 +91,7 @@ export default function ProjectNotes() {
       <td><span className="ledger-column-label" aria-hidden="true">Access</span>{pretty(item.access)}</td>
       <td><span className="ledger-column-label" aria-hidden="true">Status</span><details><summary><i data-tone={item.status} aria-hidden="true"/>{pretty(item.status)}</summary>
         <p>{meanings[item.status]} {item.remaining && <span lang="zh-CN">{item.remaining}</span>}</p>
-        {'acceptance' in item && item.acceptance && <p><a href={'https://github.com/caovc/pro-aisdk/blob/' + item.acceptance.commit + '/' + item.acceptance.test}>Acceptance test · {item.acceptance.commit} ↗</a></p>}
+        {'acceptance' in item && item.acceptance && <p><a href={'https://github.com/caovc/pro-aisdk/blob/' + item.acceptance.commit + '/' + item.acceptance.test}>Acceptance test · {item.acceptance.localIds.join(', ')} · {item.acceptance.commit} ↗</a></p>}
         {item.localIds.map(id => {
           const observed = primitivesById.get(id)
           return observed && <section key={'reui-' + id} className="ledger-review"><strong>ReUI · {id}</strong>
