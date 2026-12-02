@@ -1,7 +1,7 @@
 import type { LanguageModel } from 'ai'
 
 // Implement only generation for this local SDK provider. No browser key or service is involved.
-type LocalModel = Exclude<LanguageModel, string | { specificationVersion: 'v2' }>
+export type LocalModel = Exclude<LanguageModel, string | { specificationVersion: 'v2' }>
 type Call = Parameters<LocalModel['doGenerate']>[0]
 type Part = Awaited<ReturnType<LocalModel['doGenerate']>>['content'][number]
 

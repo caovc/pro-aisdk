@@ -4,6 +4,7 @@ import { pipeline } from 'node:stream/promises'
 import { recordingDiagnostics } from './recording-diagnostics.mjs'
 import { mediaHandler } from './media.mjs'
 import { streamText } from 'ai'
+import { executeControl } from './agent-controls.mjs'
 
 const maxBytes = 32768
 const localHost = /^127\.0\.0\.1$|^localhost$|^\[::1\]$/
@@ -30,8 +31,9 @@ export function createChatServer(model, inferMedia) {
   let active = 0
   return createServer(async (req, res) => {
     if (req.url?.startsWith('/api/media/')) return handleMedia(req, res)
+    const control = req.url?.match(/^\/api\/chat\/controls\/([a-z]+)$/)?.[1]
     const diagnostics = req.url === '/api/chat/diagnostics'
-    if (req.url !== '/api/chat' && !diagnostics) return reject(res, 404, 'Unknown route.')
+    if (req.url !== '/api/chat' && !diagnostics && !control) return reject(res, 404, 'Unknown route.')
     if (!diagnostics && req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
     try {
       if (!localHost.test(new URL('http://' + req.headers.host).hostname) ||
@@ -41,7 +43,7 @@ export function createChatServer(model, inferMedia) {
     } catch { return reject(res, 403, 'Invalid request origin.') }
     if (diagnostics) return diagnose(req, res)
     if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return reject(res, 415, 'Expected JSON.')
-    if (!model) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
+    if (!model && !control) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
     if (active >= 2) return reject(res, 429, 'Two replies are running. Try again shortly.')
     active++
     const abort = new AbortController()
@@ -58,6 +60,15 @@ export function createChatServer(model, inferMedia) {
       let body
       try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')) }
       catch { return reject(res, 400, 'Could not parse the JSON request.') }
+      if (control) {
+        try {
+          const result = await executeControl(control, body, model, abort.signal)
+          if (res.destroyed) return
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+          return res.end(JSON.stringify({result}))
+        } catch (issue) { if (!res.destroyed) return reject(res, issue.status || 502, issue.message) }
+        return
+      }
       const messages = textMessages(body)
       if (!messages) return reject(res, 400, 'Send 1–24 nonempty text messages, each under 4,001 characters, ending in a user message.')
       const result = streamText({
