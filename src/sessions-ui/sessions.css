@@ -84,3 +84,16 @@
   .fws-chat-screen .fws-session-sidebar { border-inline:0; border-block:1px solid var(--line,#e4e5e7); padding:.5rem; }
   .fws-chat-screen[data-sidebar=false] .fws-session-sidebar { display:none; }
 }
+.fws-account-library{border-top:1px solid var(--line);padding-top:.55rem}
+.fws-account-library summary{cursor:pointer;margin-bottom:.5rem;font-size:.8rem}
+.fws-account-library .fws-stack{margin-top:.45rem}
+.fws-library-row{display:flex;justify-content:space-between;align-items:center;gap:.45rem}
+.fws-library-row a{overflow-wrap:anywhere}
+.fws-library-row small{display:block;color:var(--muted)}
+.fws-popout{font-size:.8rem;color:var(--muted)}
+.fws-heading-info{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.fws-heading-info h3{margin:0}
+.fws-heading-info .fws-meta{font-size:.74rem}
+.fws-session-sidebar .fws-primary[aria-label="New thread"],.fws-primary[aria-label="New tab"]{min-width:2.1rem;font-size:1.1rem;line-height:1}
+.fws-row-list button{height:auto;min-height:2.8rem;justify-content:flex-start}
+.fws-row-list button strong,.fws-row-list button small{white-space:normal}

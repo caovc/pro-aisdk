@@ -59,7 +59,7 @@ function galleryIndexes(): Plugin {
 
 export default defineConfig({
   base: './',
-  build: { rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), widget: fileURLToPath(new URL('./embed.html', import.meta.url)) } } },
+  build: { rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), widget: fileURLToPath(new URL('./embed.html', import.meta.url)), thread: fileURLToPath(new URL('./thread.html', import.meta.url)) } } },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [galleryCatalog(), galleryIndexes(), tailwindcss()],
   server: {

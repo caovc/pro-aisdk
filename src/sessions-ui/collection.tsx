@@ -1,3 +1,4 @@
+import { AccountThreads } from './share-tools'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useEffect, useId, useRef, useState } from 'react'
@@ -117,7 +118,9 @@ export function SessionSidebar({ state, update }: {
   const search = useId()
   const edit = useId()
   const selected = state.sessions.find((session) => session.id === state.active)
-  const entries = selectVisibleSessions(state.sessions, { query })
+  const [pageSize,setPageSize]=useState(8)
+  const results = selectVisibleSessions(state.sessions,{query})
+  const entries=results.slice(0,pageSize)
   const groups = ['Pinned', 'Today', 'Yesterday', 'Past week', 'Older']
 
   return <aside className="fws-session-sidebar fws-stack" aria-label="Sessions">
@@ -128,7 +131,7 @@ export function SessionSidebar({ state, update }: {
         setQuery('')
         setEditing(false)
         update(createSession)
-      }}>New thread</Button>
+      }} aria-label="New thread">＋</Button>
     </div>
     <div className="fws-groups">
       {groups.map((group) => {
@@ -142,6 +145,7 @@ export function SessionSidebar({ state, update }: {
           }}><span>{session.title}</span>{session.unread ? <i aria-label="Unread" /> : null}</Button>)}
         </section>
       })}
+      {results.length>entries.length&&<Button variant="ghost" size="sm" onClick={()=>setPageSize(pageSize+8)}>Show older conversations ({results.length-entries.length})</Button>}
       {!entries.length ? <p className="fws-empty">No matching sessions.</p> : null}
     </div>
     {selected && entries.some((session) => session.id === selected.id) ? <div className="fws-session-actions fws-stack">
@@ -160,6 +164,7 @@ export function SessionSidebar({ state, update }: {
         <Button variant="outline" type="button" onClick={() => { setTitle(selected.title); setEditing(true) }}>Rename</Button>
       </div>}
     </div> : null}
+    <AccountThreads/>
   </aside>
 }
 
@@ -238,12 +243,13 @@ export function SessionTabs() {
           </div>
         })}
       </div>
-      <Button variant="outline" type="button" className="fws-primary" onClick={() => update(createSession)}>New tab</Button>
+      <Button variant="outline" type="button" className="fws-primary" onClick={() => update(createSession)} aria-label="New tab">＋</Button>
     </div>
     {selected ? <div className="fws-tab-content fws-stack" role="tabpanel" id={`${label}-panel`} aria-labelledby={`${label}-${selected.id}`}>
       <div><h3>{selected.title}</h3><SessionMeta session={selected} /></div>
       <p>{selected.messages.at(-1)?.text || 'Ready for the first message.'}</p>
       <div className="fws-row">
+        <a className="fws-popout" href={'?detachedThread='+encodeURIComponent(selected.id)+'#chat-screen'} target="_blank" rel="noreferrer">Open in new window</a>
         <Button variant="outline" type="button" disabled={selectedIndex === 0} onClick={() => shift(selectedIndex - 1)}>Move left</Button>
         <Button variant="outline" type="button" disabled={selectedIndex === state.tabs.length - 1} onClick={() => shift(selectedIndex + 1)}>Move right</Button>
       </div>

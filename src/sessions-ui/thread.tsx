@@ -1,3 +1,6 @@
+import { Badge } from '../ui/badge'
+import { ShareTools } from './share-tools'
+import { GatewayDraft } from '../templates/GatewayDraft'
 import { Button } from '../ui/button'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
@@ -16,7 +19,7 @@ function ThreadHeading({ session, update }: { session: Session; update: Update }
 
   return <>
     <header className="fws-row fws-between fws-thread-header">
-      <div><h3>{session.title}</h3><small className="fws-meta">{session.model} · {session.workspace}</small></div>
+      <div className="fws-heading-info"><h3>{session.title}</h3><Badge variant="outline">{session.model}</Badge><small className="fws-meta">{session.workspace}</small></div>
       <div className="fws-row">
         <Button variant="outline" type="button" aria-expanded={sharing} aria-controls={`${id}-share`} onClick={() => { setSharing(!sharing); setCopyStatus('') }}>Share</Button>
         <Button variant="outline" type="button" aria-expanded={details} aria-controls={`${id}-details`} onClick={() => setDetails(!details)}>Details</Button>
@@ -31,6 +34,7 @@ function ThreadHeading({ session, update }: { session: Session; update: Update }
           catch { setCopyStatus('Clipboard unavailable. Select the transcript to copy it.') }
         }}>Copy transcript</Button><small role="status">{copyStatus}</small>
       </div>
+      <ShareTools thread={session}/>
     </section> : null}
     {details ? <section id={`${id}-details`} className="fws-panel fws-stack" aria-label="Thread details">
       <div className="fws-row fws-between">
@@ -103,7 +107,7 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
   }
 
   function decide(outcome: NonNullable<Session['approval']>) {
-    update((previous) => updateSession(previous, session.id, (item) => ({ ...item, approval: outcome })))
+    update((previous) => updateSession(previous, session.id, (item) => ({ ...item, approval: outcome,approvalAt:Date.now() })))
   }
 
   return <section className="fws-chat-pane fws-stack" aria-label="Active conversation">
@@ -135,6 +139,9 @@ function ChatPane({ session, update }: { session: Session; update: Update }) {
       </ol>
       {!session.messages.length ? <p className="fws-meta">Start a local conversation about a project task.</p> : null}
     </div>
+    {session.approvalAt&&<small className="fws-meta">Handoff decision · <time dateTime={new Date(session.approvalAt).toISOString()}>{new Date(session.approvalAt).toLocaleString()}</time></small>}
+    {session.messages.some(m=>m.role==='user')&&<GatewayDraft label="Model follow-up" prompt={session.messages.slice(-6).map(m=>m.role+': '+m.text).join('\n').slice(-3200)+'\nGive a concise next step for this conversation.'}
+      accept={text=>update(previous=>updateSession(previous,session.id,item=>({...item,updatedAt:Date.now(),messages:[...item.messages,{id:crypto.randomUUID(),role:'assistant',text}]})))}/>}
     <form className="fws-chat-composer fws-stack" onSubmit={(event) => { event.preventDefault(); send() }}>
       <div className="fws-row">
         <label htmlFor={input} className="fws-sr">Prompt</label>
@@ -150,6 +157,10 @@ export function ChatScreen() {
   const { state, update } = useSessionsStore()
   const [sidebar, setSidebar] = useState(false)
   const session = state.sessions.find((item) => item.id === state.active) ?? state.sessions[0]
+  const detached=typeof location==='undefined'?null:new URLSearchParams(location.search).get('detachedThread')
+  if(detached){const item=state.sessions.find(row=>row.id===detached);return <section className="fws-surface" aria-label="Detached conversation">
+    {item?<ChatPane key={item.id} session={item} update={update}/>:<p>This conversation is unavailable in this browser.</p>}
+  </section>}
   return <section className="fws-chat-screen fws-surface" aria-label="Chat workspace" data-sidebar={sidebar}>
     <Button variant="outline" className="fws-sidebar-toggle" type="button" aria-expanded={sidebar} onClick={() => setSidebar(!sidebar)}>Sessions</Button>
     <SessionSidebar state={state} update={(transform) => {

@@ -1,6 +1,6 @@
 # Workspace membership components
 
-Each component is a standalone React preview with fictional records and local state. All email addresses use example domains. These previews can be imported by name from the directory index. Mount a fresh instance to restart a scenario.
+Each component can be imported by name from the directory index. Pages uses a persistent browser directory with fictional example-domain addresses. Self-hosted previews can also operate on authenticated Commonroom accounts. The table below records the original coverage baseline; the dated browser and service follow-up below supersedes its integration column.
 
 | Public description | Local route and interaction check | Remaining integration |
 | --- | --- | --- |
@@ -12,3 +12,13 @@ Each component is a standalone React preview with fictional records and local st
 | [Invite accept](https://www.aisdkagents.com/ai-components/invite-accept) | `#invite-accept` · Try a mismatched identity and inactive invite. Match the recipient and redeem the pending local invitation once. | Server-validated invite tokens, expiry timestamps, authenticated identity and redirect |
 
 Reference scope derives from the six publicly visible descriptions observed on 2026-12-02. The demos have original layouts, rules, copy and fixtures. Each route has a usage snippet. Five membership unit tests cover roster invariants, email normalization, redemption, naming and spending limits. Chromium checked six workflows including invalid inputs, local transitions and a 360 px viewport.
+
+## Roster, invitations and account decisions
+
+The six public thumbnails were opened again in Chromium. The roster groups members separately from outstanding invitations, the invitation card displays removable address chips and available seats, the acceptance screen leads with the inviter and access level, and the narrow workspace menu keeps creation and failure controls in disclosures. The role matrix displays a separate custom column after duplication. The access card leads with the requirement, reviewer and reason. Original names, role terminology and workspace records differ from the public examples. The account and simulation controls add extra rows when expanded.
+
+The Pages demos share a per-workspace local roster. Creating a valid batch reserves available seats and issues individual 24-hour links for the current browser profile. A recipient mismatch, revocation, expiry or second redemption prevents reuse. Renewing an invitation replaces its old link. The owner safeguard applies to active members. Saved custom policies and assignments, requests and reviewer decisions, and the selected workspace survive reload. Use **Switch options** to exercise a failed selection and **New workspace** to create a separate roster. Browser-profile invitation links work only with that local directory.
+
+With the optional Commonroom API, open **Account library → Connect signed-in account** to operate on authenticated records. The members table edits or removes existing members. The invitation route issues a single-use reader/editor code. The accept route redeems that code, and the switcher opens an authorized library in Team Chat. Access requests reach the named owner, who can decline with a reason or grant real editing rights in the same SQLite transaction as the decision. The user can resubmit after a decline. There is no SMTP delivery, custom-policy metering, SSO or off-site notification. The hosted Pages site keeps the on-device flows. [Account service](../templates/README.md) · [Library request service](../../server/library-requests.mjs) · [Role and policy tests](membership.test.ts)
+
+Use Node 24, build with `npm run build -- --base /pro-aisdk/`, and run `node src/workspace-members/members-and-threads.browser.mjs` to reproduce the eleven public-mapped routes, including two independently authenticated browsers and a 390 px viewport. `SMOKE_BASE_PATH`, `MEMBERS_BUILD`, and `CHROMIUM_PATH` select the base, output directory and browser executable. [Browser acceptance test](members-and-threads.browser.mjs)

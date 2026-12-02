@@ -18,6 +18,7 @@ export interface Session {
   artifacts: string[]
   messages: SessionMessage[]
   approval?: 'approved' | 'declined'
+  approvalAt?: number
 }
 
 export interface SessionsState {
@@ -66,6 +67,7 @@ function isSession(value: unknown): value is Session {
     && typeof session.pinned === 'boolean' && typeof session.unread === 'boolean'
     && Array.isArray(session.artifacts) && session.artifacts.every((artifact) => typeof artifact === 'string')
     && Array.isArray(session.messages) && session.messages.every(isMessage)
+    && (session.approvalAt === undefined || (typeof session.approvalAt==='number' && Number.isFinite(session.approvalAt) && Math.abs(session.approvalAt)<=8.64e15))
     && (session.approval === undefined || ['approved', 'declined'].includes(session.approval))
 }
 
@@ -105,7 +107,9 @@ export function useSessionsStore() {
   }, [])
 
   function update(transform: (state: SessionsState) => SessionsState) {
-    const next = transform(current.current)
+    let latest=current.current
+    try { latest=decodeState(localStorage.getItem(storageKey))??latest } catch { /* Use the in-memory copy. */ }
+    const next = transform(latest)
     current.current = next
     try { localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* Session remains usable in this view. */ }
     setState(next)
@@ -176,18 +180,35 @@ export function sessionGroup(session: Session, now = Date.now()) {
   return 'Older'
 }
 
+const normalize = (text:string) => text.normalize('NFKD').replace(/\p{M}+/gu,'').toLowerCase()
+function nearby(word:string,target:string) {
+  if (word.length<4 || target.length<4 || Math.abs(word.length-target.length)>1) return false
+  let first=0
+  while(first<word.length && word[first]===target[first]) first++
+  if(word.length===target.length){
+    if(word.slice(first+1)===target.slice(first+1))return true
+    return word[first]===target[first+1] && word[first+1]===target[first] && word.slice(first+2)===target.slice(first+2)
+  }
+  return word.length>target.length ? word.slice(first+1)===target.slice(first) : target.slice(first+1)===word.slice(first)
+}
 export function selectVisibleSessions(sessions: readonly Session[], state: {
   query: string; model?: string; workspace?: string; since?: string; artifacts?: boolean
 }, now = Date.now()) {
-  const terms = state.query.toLocaleLowerCase('en').trim().split(/\s+/).filter(Boolean)
-  return [...sessions].filter((session) => {
-    const text = [session.title, session.workspace, session.model, ...session.artifacts, ...session.messages.map((item) => item.text)].join(' ').toLocaleLowerCase('en')
-    return terms.every((term) => text.includes(term))
-      && (!state.model || state.model === session.model)
-      && (!state.workspace || state.workspace === session.workspace)
-      && (!state.since || now - session.updatedAt <= day * Number(state.since))
-      && (!state.artifacts || session.artifacts.length > 0)
-  }).sort((left, right) => right.updatedAt - left.updatedAt)
+  const terms=normalize(state.query).trim().split(/\s+/).filter(Boolean)
+  return sessions.filter(session=>(!state.model || state.model===session.model) && (!state.workspace || state.workspace===session.workspace) &&
+    (!state.since || now-session.updatedAt<=day*Number(state.since)) && (!state.artifacts || session.artifacts.length>0))
+    .map(session=>{
+      const fields=[session.title,session.artifacts.join(' '),session.workspace+' '+session.model,session.messages.map(m=>m.text).join(' ')].map(normalize)
+      const words=fields.join(' ').match(/[\p{L}\p{N}]+/gu)??[]
+      let score=0
+      for(const term of terms){
+        const index=fields.findIndex(field=>field.includes(term))
+        if(index>=0)score+=[12,8,6,4][index]
+        else if(words.some(word=>nearby(term,word)))score+=1
+        else return {session,score:-1}
+      }
+      return {session,score}
+    }).filter(row=>row.score>=0).sort((a,b)=>b.score-a.score||b.session.updatedAt-a.session.updatedAt).map(row=>row.session)
 }
 
 export function sessionTranscript(session: Session) {

@@ -1,6 +1,6 @@
 # Session and thread previews
 
-The five routes share browser-local conversations, selection, metadata, open tabs, and approval state. A fresh browser starts with six original sample threads. Opening a result selects that thread in the chat workspace. The workspace builds deterministic follow-ups from the sample context.
+The five routes share browser-local conversations, selection, metadata, open tabs and approval state. The table records the initial implementation; the subsequent browser and service checks below document the current scope. A fresh browser starts with six original sample threads. Opening a result selects that thread in the chat workspace. The workspace builds deterministic follow-ups from the sample context.
 
 | Route | Public visual reference | Fieldwork behavior and remaining scope |
 | --- | --- | --- |
@@ -13,3 +13,13 @@ The five routes share browser-local conversations, selection, metadata, open tab
 The review used Chromium renders of the public thumbnails linked above and of the local routes on desktop and mobile. The comparison covered panel hierarchy, label placement, status cues and available actions. Fieldwork renders original UI and content.
 
 The production build passed interaction tests for all five routes in Chromium. The 1366 px and 390 px rendering checks found no page overflow. Tests exercised native tab dragging and keyboard movement, browser reload, clipboard contents, thread selection, and approval persistence.
+
+## Search, detached windows and share links
+
+Reopened the five public thumbnails and compared the old and new gallery renders at 1360 and 390 px. The search preview keeps filters, results and an adjacent transcript. The compact rail retains date groups and an icon add action. The tab strip has close and add controls above a separate active panel, with its pop-out action below the excerpt. The header keeps title, model and sharing actions together. The full chat keeps the sidebar, tool result, approval and composer. Our fixtures, textual actions, inspection controls and mobile disclosures remain distinct from the public product.
+
+Search now ranks title matches above attachments, workspace/model labels and message text. It normalizes accents and tolerates a single substitution, insertion, deletion or transposition in words of at least four letters. The list exposes additional conversations in pages of eight. **Open in new window** detaches the selected thread by ID, preserving which thread the original window is displaying and reflecting subsequent edits. On the chat screen approving or declining writes a timestamp into the saved conversation. Localhost can stream a follow-up through the configured Gateway using recent thread messages and retain an accepted draft. The browser check exercises the HTTP/AI SDK stream with an injected deterministic provider, verifies the recent prompt reached it, and accepts the returned text. Real provider output requires a configured credential.
+
+Every Pages deployment builds `thread.html`. **Share → Create portable link** serializes a read-only copy into the URL fragment. Anyone given that link can read the contents, and the copy stays available independently of subsequent changes. Long conversations can be downloaded in Markdown. The viewer displays escaped text, evidence filenames and the recorded approval without writing the source conversation into the recipient’s browser.
+
+For a revocable link, connect the optional Commonroom service from **Account thread library**. Owners and editors can publish immutable snapshots. Members can browse snapshots from the session list; the viewer checks current membership on each open. Owners and publishing editors can revoke their links. The receipt and messages are stored in SQLite. Continuous cloud sync of open tabs, semantic search, remote tool execution and live updates to an already-open snapshot remain open. [Snapshot service](../../server/thread-library.mjs) · [Server tests](../../server/thread-library.test.mjs) · [Eleven-route browser test](../workspace-members/members-and-threads.browser.mjs)

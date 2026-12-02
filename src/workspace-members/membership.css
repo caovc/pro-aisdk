@@ -31,3 +31,33 @@
 .wm-policy-matrix :is(td,th){padding:.36rem;border-bottom:1px solid var(--line);text-align:left;}
 .wm-panel[aria-label="Join the print studio"]>button,.wm-panel[aria-label="Publishing access"]>button,.wm-panel[aria-label="Invite to the studio"]>button:enabled{background:var(--accent,#6945c0);border-color:var(--accent,#6945c0);color:#fff;}
 .wm-panel[aria-label="Join the print studio"]>fieldset{margin-top:.3rem;}
+.wm-panel {padding:1.1rem;gap:.7rem;min-width:0;box-shadow:0 4px 18px #1418200a}
+.wm-panel .wm-heading {padding:0;gap:0}
+.wm-subhead {display:flex;align-items:center;gap:.4rem;margin-bottom:.15rem}
+.wm-roster-group {display:grid;gap:.25rem;min-width:0}
+.wm-roster-group .wm-row {padding:.43rem 0;min-height:3rem;border-bottom:0}
+.wm-person {min-width:0;flex-wrap:wrap}
+.wm-person>div {overflow-wrap:anywhere}
+.wm-panel .wm-person>span {border-radius:50%;width:1.8rem;height:1.8rem;display:grid;place-items:center;padding:0}
+.wm-activity {margin-inline-start:auto}
+.wm-managed,.wm-links {display:grid;gap:.4rem;border-top:1px solid var(--line);padding-top:.6rem}
+.wm-managed summary {cursor:pointer;margin-bottom:.45rem}
+.wm-managed section {display:grid;gap:.5rem}
+.wm-links a {overflow-wrap:anywhere}
+@media(max-width:640px){.wm-activity{display:none!important}}
+.wm-panel[aria-label="Join the print studio"] {max-width:23rem}
+.wm-panel[aria-label="Workspace directory"] {max-width:21rem}
+.wm-invite-logo{width:2.55rem;height:2.55rem;border-radius:.7rem;background:#eee9d7;display:grid;place-items:center;color:#615129;font-weight:700}
+.wm-scenarios {border-top:1px solid var(--line);padding-top:.5rem}
+.wm-scenarios summary {cursor:pointer;font-weight:550}
+.wm-scenarios[open] summary{margin-bottom:.45rem}
+.wm-request-record{padding-block:.45rem;border-bottom:1px solid var(--line)}
+.wm-workspaces button{min-width:0;justify-content:flex-start;gap:.65rem;height:auto;padding:.6rem}
+.wm-panel .wm-workspaces button[aria-pressed=true]::after{content:'✓';margin-left:auto}
+.wm-space-mark{width:1.55rem;height:1.55rem;display:grid;place-items:center;border-radius:.4rem;font-size:.72rem;font-weight:700}
+.wm-space-mark.tone-0{background:#ede5cd;color:#69533a}.wm-space-mark.tone-1{background:#dbefdf;color:#42664f}.wm-space-mark.tone-2{background:#deebf5;color:#435e74}
+.wm-email-chips li{display:inline-flex;gap:.3rem;align-items:center;max-width:100%;overflow-wrap:anywhere}
+.wm-email-chips li small{font-size:.65rem}
+.wm-email-chips li button{padding:0;min-width:1.2rem;height:1.2rem}
+.wm-request-summary{display:flex;align-items:center;gap:.6rem}.wm-request-summary>span{display:grid;place-items:center;border-radius:.45rem;width:2rem;height:2rem;background:#f1f0f7}
+.wm-panel .cn-native-select-wrapper{max-width:100%}
