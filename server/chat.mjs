@@ -2,8 +2,10 @@ import { createServer } from 'node:http'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { recordingDiagnostics } from './recording-diagnostics.mjs'
+import { sendBasics } from './basics.mjs'
 import { mediaHandler } from './media.mjs'
 import { streamText } from 'ai'
+import { sendLifecycle } from './tool-lifecycle.mjs'
 import { executeControl } from './agent-controls.mjs'
 
 const maxBytes = 32768
@@ -25,15 +27,17 @@ function textMessages(body) {
   if (result.at(-1).role === 'user') return result
 }
 
-export function createChatServer(model, inferMedia) {
+export function createChatServer(model, inferMedia, basicsModels = {default:model}) {
   const handleMedia = mediaHandler(inferMedia)
   const diagnose = recordingDiagnostics()
   let active = 0
   return createServer(async (req, res) => {
     if (req.url?.startsWith('/api/media/')) return handleMedia(req, res)
     const control = req.url?.match(/^\/api\/chat\/controls\/([a-z]+)$/)?.[1]
+    const basics = req.url === '/api/chat/basics'
+    const lifecycle = req.url === '/api/chat/tool-lifecycle'
     const diagnostics = req.url === '/api/chat/diagnostics'
-    if (req.url !== '/api/chat' && !diagnostics && !control) return reject(res, 404, 'Unknown route.')
+    if (req.url !== '/api/chat' && !diagnostics && !control && !lifecycle && !basics) return reject(res, 404, 'Unknown route.')
     if (!diagnostics && req.method !== 'POST') return reject(res, 405, 'POST a chat request.')
     try {
       if (!localHost.test(new URL('http://' + req.headers.host).hostname) ||
@@ -43,7 +47,7 @@ export function createChatServer(model, inferMedia) {
     } catch { return reject(res, 403, 'Invalid request origin.') }
     if (diagnostics) return diagnose(req, res)
     if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return reject(res, 415, 'Expected JSON.')
-    if (!model && !control) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
+    if (!model && !control && !lifecycle && !basics) return reject(res, 503, 'Configure AI_GATEWAY_API_KEY and restart the local API.')
     if (active >= 2) return reject(res, 429, 'Two replies are running. Try again shortly.')
     active++
     const abort = new AbortController()
@@ -60,6 +64,8 @@ export function createChatServer(model, inferMedia) {
       let body
       try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')) }
       catch { return reject(res, 400, 'Could not parse the JSON request.') }
+      if (basics) return await sendBasics(body,basicsModels,res,abort.signal)
+      if (lifecycle) return await sendLifecycle(body,res,abort.signal)
       if (control) {
         try {
           const result = await executeControl(control, body, model, abort.signal)
