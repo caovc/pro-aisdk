@@ -474,3 +474,15 @@
 .fwb-account-copy { margin-top: .7rem; }
 .fwb-account-copy .fwb-actions { margin-block: .65rem; }
 .fwb-account-copy [type=file][hidden] { display: none; }
+
+.fwb-shared-confirmations > :where(.fwb-form, .fwb-actions, section, p) { margin: 12px 0; }
+.fwb-shared-confirmations label { display: grid; gap: 5px; }
+.fwb-shared-confirmations label:has(> input[type=checkbox]) { display:flex; align-items:center; gap:8px; }
+.fwb-shared-confirmations .fwb-approval-card { margin-top: 8px; }
+.fwb-shared-confirmations h4 { margin: 0; overflow-wrap: anywhere; }
+.fwb-shared-confirmations p, .fwb-shared-confirmations li { overflow-wrap: anywhere; }
+.fwb-confirm-start { padding: 35px 16px 48px; text-align: center; }
+.fwb-confirm-start > div { display: flex; justify-content: center; margin-bottom: 12px; }
+.fwb-confirm-start > div span { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--fw-border, #ddd); border-radius: 50%; background: white; margin-inline: -2px; }
+.fwb-confirm-start h3 { margin: 0; }
+.fwb-confirm-start p { max-width: 36ch; margin: 8px auto 22px; color: var(--fw-muted, #666); }

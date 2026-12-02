@@ -4,6 +4,7 @@ import { once } from 'node:events'
 import { simulateStreamingMiddleware, wrapLanguageModel } from 'ai'
 import { fixtureModel, latestUserText } from '../agent-controls/model.ts'
 import { createChatServer } from '../../server/chat.mjs'
+import { checkSharedConfirmations } from './confirmations.browser.mjs'
 import { checkAccountNotebooks } from './account-notebooks.browser.mjs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -117,6 +118,11 @@ try {
   await text('3 sources found.').waitFor()
 
   await open('approval-queue')
+  await button('Confirmation').click()
+  await block.getByRole('heading',{name:'Review a file operation'}).waitFor()
+  await button('Request sample archive').click()
+  assert.ok(await block.getByRole('button',{name:/Approve draft/}).isDisabled())
+  await button('Request').click()
   await field('Draft subject').fill('A second dock review')
   await field('Draft subject').press('Control+Enter')
   await text('Awaiting review').waitFor()
@@ -273,6 +279,7 @@ try {
     }
   }
   await checkAccountNotebooks(browser,site)
+  await checkSharedConfirmations(browser,site)
   assert.equal(routes.length, 6)
   assert.deepEqual(errors, [])
   console.log('All six first Blocks passed browser interaction and 390px layout checks.')

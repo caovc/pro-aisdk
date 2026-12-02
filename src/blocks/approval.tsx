@@ -1,10 +1,13 @@
+import { SharedConfirmations } from './shared-confirmations'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
 import { Card } from '../ui/card'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
 import { useReviewDesk } from './approval-desk'
-import { useEffect, useId } from 'react'
+import { ShieldKeyIcon, Tick02Icon, AlertCircleIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { useEffect, useId, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { reviewSeconds } from './approval-model'
 import type { ApprovalOutcome, ApprovalView, ReviewScenario } from './approval-model'
@@ -29,6 +32,7 @@ const stateLabels: Record<ApprovalView, string> = {
 
 export function ApprovalQueue() {
   const instanceId = useId()
+  const [intro, setIntro] = useState(false)
   const { state, dispatch, archive, error, refresh } = useReviewDesk()
   const { draft, view, records } = state
   const impact = draft?.scenario === 'high-impact'
@@ -53,7 +57,7 @@ export function ApprovalQueue() {
   }
 
   function keyboardDecision(event: KeyboardEvent<HTMLElement>) {
-    if (view !== 'pending' || !draft || event.defaultPrevented || event.repeat || event.nativeEvent.isComposing) return
+    if (intro || view !== 'pending' || !draft || event.defaultPrevented || event.repeat || event.nativeEvent.isComposing) return
     const target = event.target
     if (!(target instanceof HTMLElement) || target.closest('input, textarea, select, [contenteditable], summary, [role="tab"]')) return
     if (event.altKey || event.shiftKey) return
@@ -84,11 +88,18 @@ export function ApprovalQueue() {
 
   return <Card role="region" className="fw-block fwb-approval" aria-label="Tool approval queue demo" onKeyDown={keyboardDecision}>
     <div className="fwb-actions fwb-review-scenarios" role="group" aria-label="Review scenarios">
-      {scenarios.map(scenario => <Button key={scenario.value} type="button" aria-pressed={view === 'pending' && (draft?.scenario ?? 'request') === scenario.value}
-        onClick={() => dispatch({ type: 'scenario', scenario: scenario.value, now: Date.now() })}>{scenario.label}</Button>)}
-      <Button type="button" aria-pressed={view !== 'pending'} onClick={() => dispatch({ type: 'view', view: records.at(-1)?.outcome ?? 'approved' })}>Records</Button>
+      {scenarios.map(scenario => <Button key={scenario.value} type="button" aria-pressed={!intro && view === 'pending' && (draft?.scenario ?? 'request') === scenario.value}
+        onClick={() => { setIntro(false); dispatch({ type: 'scenario', scenario: scenario.value, now: Date.now() }) }}>{scenario.label}</Button>)}
+      <Button type="button" aria-pressed={intro} onClick={() => setIntro(true)}>Confirmation</Button>
+      <Button type="button" aria-pressed={!intro && view !== 'pending'} onClick={() => { setIntro(false); dispatch({ type: 'view', view: records.at(-1)?.outcome ?? 'approved' }) }}>Records</Button>
     </div>
-    <div hidden={view === 'pending'} className="fwb-approval-tabs" role="tablist" aria-label="Review states">
+    {intro && <section className="fwb-confirm-start" aria-label="Confirmation example">
+      <div aria-hidden="true">{[ShieldKeyIcon, AlertCircleIcon, Tick02Icon].map((icon, index) => <span key={index}><HugeiconsIcon icon={icon} size={16}/></span>)}</div>
+      <h3>Review a file operation</h3>
+      <p>The North Dock sample can be archived after you review the request. Open the proposed action to inspect its destination and decide.</p>
+      <Button onClick={() => { setIntro(false); dispatch({ type: 'scenario', scenario: 'high-impact', now: Date.now() }) }}>Request sample archive</Button>
+    </section>}
+    <div hidden={intro || view === 'pending'} className="fwb-approval-tabs" role="tablist" aria-label="Review states">
       {tabs.map(({ value, label }, index) => <Button type="button" role="tab"
         key={value} id={instanceId + '-' + value} aria-selected={value === view}
         aria-controls={instanceId + '-panel'} tabIndex={value === view ? 0 : -1}
@@ -98,7 +109,7 @@ export function ApprovalQueue() {
       </Button>)}
     </div>
 
-    <div className="fwb-body" role="tabpanel" id={instanceId + '-panel'} aria-labelledby={instanceId + '-' + view} tabIndex={0}>
+    <div hidden={intro} className="fwb-body" role="tabpanel" id={instanceId + '-panel'} aria-labelledby={instanceId + '-' + view} tabIndex={0}>
       {view === 'pending' && draft ? <>
         <div className="fwb-request">
           <strong>Request from you</strong>
@@ -186,5 +197,6 @@ export function ApprovalQueue() {
         {record.outcome === 'approved' ? `Approved draft: ${record.subject}` : record.outcome === 'denied' ? 'Declined draft request' : 'Draft review expired'}{record.reason ? <span> · {record.reason}</span> : null}
       </li>)}</ol></section> : null}
     </div>
+    <SharedConfirmations />
   </Card>
 }

@@ -26,7 +26,7 @@ export const blockEntries: DemoEntry[] = [
     title: 'Tool approval',
     description: 'Review and edit a proposed tool call, record a decision or let a timed request expire.',
     Demo: ApprovalQueue,
-    usage: 'import { ApprovalQueue } from "./blocks"\n\n<ApprovalQueue />\n\n// Approved tools and their audit records commit together to IndexedDB.',
+    usage: 'import { ApprovalQueue } from "./blocks"\n\n<ApprovalQueue />\n\n// Tool actions and audit receipts commit together on this device or in the shared library.',
   },
   {
     id: 'branch-history',
