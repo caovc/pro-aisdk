@@ -176,7 +176,7 @@
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
           "inventoryStatus": "partial",
-          "scopeReview": "可载入三个预构建示例或上传实际下载的索引，直接使用存储向量浏览器内排序并定位 PDF 页、工作表行和文本行；本地 Gateway 的 AI SDK 流式草稿可使用带编号引用的答案。生产构建验证了协议夹具；真实提供商调用需要凭据，静态 Pages 输出引文摘录。本站从既有笔记模式切入索引检索，初始布局与公开样本选择页有差异。"
+          "scopeReview": "三个预构建样本和实际导出的 v1/v2 索引可在独立浏览器检索定位原文。v2 采用档案指定的编码器嵌入问题并计算有符号余弦，相同维度但不同模型会拒绝查询。生产构建验证本地 Gateway 的流式答案与编号引用。Pages 提供离线编码与摘录，远程模型需相同 Gateway 配置和凭据，未执行计费调用。无已载入索引时保留原田野笔记起始屏。"
         },
         {
           "detail": "https://www.aisdkagents.com/ai-components/source-viewer",
@@ -214,11 +214,11 @@
       },
       "inspection": "inspected-pair",
       "publicDetailRuntime": "The sampled detail showed a loading or click-to-interact placeholder. Visible anatomy comes from the public catalog thumbnail.",
-      "visualDifference": "公开预览以三行可选样本开场，本站在 Load a passage index 按三行列出原创索引，支持上传文件。保留原田野笔记模式与工作区文档筛选、附近原文和编号引文。",
+      "visualDifference": "公开页以三个样本列表开场。本站保留两种笔记模式；已导入索引可从摄入向导直接进入检索，其余场景可展开三行样本选择器或上传文件。",
       "notesFile": "../src/templates/KNOWLEDGE-INDEX.md",
-      "evidence": "独立未登录浏览器打开下载的真实索引，重载后仍能高亮 PDF 第 2 页、工作表 Night shift 第 2 行及 Markdown 第 3 行。三组原创预构建样本逐个查询可命中；本地双增量 AI SDK 协议夹具确认点击模型答案中的 [1] 会回到带原始位置的段落。",
-      "remaining": "已验证本地文档引文能打开并高亮原始段落。公开契约还包括 Perplexity Sonar 检索回答和可点击的网页来源链接，待接入并验证外部网页查证流程。",
-      "implementationGap": "已验证本地文档引文能打开并高亮原始段落。公开契约还包括 Perplexity Sonar 检索回答和可点击的网页来源链接，待接入并验证外部网页查证流程。",
+      "evidence": "独立浏览器用导出模型向量和同模型查询向量进行余弦排名，golden 在低维可替换模型中命中 MDX 原文 saffron 第 3 行；不同模型 ID 拒绝查询。离线 256 维 SDK 模型可重开文件定位第 5 行。保留预构建三样本、TF–IDF v1、旧源文件迁移、工作表与 PDF 引用及流式答案编号。",
+      "remaining": "静态 Pages 可本地检索和定位；服务模型生成答案、远程学习型查询嵌入及其效果需配置匹配模型和密钥。默认无索引时仍显示田野笔记。",
+      "implementationGap": "静态 Pages 可本地检索和定位；服务模型生成答案、远程学习型查询嵌入及其效果需配置匹配模型和密钥。默认无索引时仍显示田野笔记。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "e61ff34",

@@ -604,7 +604,7 @@
       "localIds": [
         "retrieval-notebook"
       ],
-      "remaining": "已验证本地文档引文能打开并高亮原始段落。公开契约还包括 Perplexity Sonar 检索回答和可点击的网页来源链接，待接入并验证外部网页查证流程。",
+      "remaining": "静态 Pages 可本地检索和定位；服务模型生成答案、远程学习型查询嵌入及其效果需配置匹配模型和密钥。默认无索引时仍显示田野笔记。",
       "section": "Chat UIs",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -1702,7 +1702,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "已验证多格式导入、独立浏览器传送现成稀疏向量/词表/分块位置、维度与版本校验、旧源快照迁移。公开截图另有三阶段向导及 embedMany 的可恢复分批嵌入；本站采用确定性 TF–IDF，本轮未实现学习型向量或断点续跑。",
+      "remaining": "已从初始步骤验收来源、分批嵌入与导出三阶段。真实 SDK embedMany 可切换离线 token hash 和服务器指定 Gateway 模型；两段落盘后关闭整个 Chromium，重开、模拟失败和续跑，仅完成剩余三段。支持直接打开现存索引、旧版迁移与含位置和模型 ID 的计算结果导出。静态 Pages 可运行本地模型；商业嵌入质量/计费未用真密钥实测。入口由组合模板的 Index builder 标签打开。",
       "section": "Tools & Utilities"
     },
     {
@@ -1727,7 +1727,7 @@
         "retrieval-notebook",
         "knowledge-workbench"
       ],
-      "remaining": "可载入三个预构建示例或上传实际下载的索引，直接使用存储向量浏览器内排序并定位 PDF 页、工作表行和文本行；本地 Gateway 的 AI SDK 流式草稿可使用带编号引用的答案。生产构建验证了协议夹具；真实提供商调用需要凭据，静态 Pages 输出引文摘录。本站从既有笔记模式切入索引检索，初始布局与公开样本选择页有差异。",
+      "remaining": "三个预构建样本和实际导出的 v1/v2 索引可在独立浏览器检索定位原文。v2 采用档案指定的编码器嵌入问题并计算有符号余弦，相同维度但不同模型会拒绝查询。生产构建验证本地 Gateway 的流式答案与编号引用。Pages 提供离线编码与摘录，远程模型需相同 Gateway 配置和凭据，未执行计费调用。无已载入索引时保留原田野笔记起始屏。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "retrieval-notebook": {
@@ -5041,7 +5041,7 @@
       "localIds": [
         "knowledge-workbench"
       ],
-      "remaining": "已验证账号级源快照、代理配置、多格式上传、作用域检索、引用定位及可选的 Gateway 草拟。模板声明的网站抓取入库、pgvector 嵌入存储、服务端逐文档授权及代理发布仍待实现和部署验收。",
+      "remaining": "组合模板的默认页仍是代理配置，三阶段向导从 Index builder 进入。真实商业嵌入质量、用量/计费需要供应商凭据。另一个 Agent Platform 模板仍需网站入库、pgvector、服务端逐文档权限及代理部署。",
       "localChecks": {
         "knowledge-workbench": {
           "revision": "f6ea961",
