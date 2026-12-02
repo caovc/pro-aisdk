@@ -1,7 +1,8 @@
 import { Button } from '../ui/button'
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   detectDelimiter,
+  asJsonRecords,
   markdownTable,
   parseTable,
   readDelimited,
@@ -35,35 +36,57 @@ export function FormatWorkbench() {
     [target, setTarget] = useState<Output>('json'),
     [text, setText] = useState(sample),
     [header, setHeader] = useState(true)
-  let rows: Table = [],
-    error = ''
-  const json = source === 'json',
-    delimiter =
-      source === 'auto'
-        ? detectDelimiter(text)
-        : source === 'tsv'
-          ? '\t'
-          : source === 'semicolon'
-            ? ';'
-            : ','
-  try {
-    if (json) rows = readStructuredTable(text)
-    else if (delimiter === ';') {
-      rows = readDelimited(text, ';')
-      if (!rows.length || rows.some((r) => r.length !== rows[0].length))
-        throw new Error('Use the same number of cells in every row.')
-    } else rows = parseTable(text, delimiter === '\t' ? 'tsv' : 'csv')
-  } catch (e) {
-    error = e instanceof Error ? e.message : 'Cannot read table'
-    rows = []
+  const [recordOutput, setRecordOutput] = useState(false)
+  const [page, setPage] = useState(0)
+  const [fileStatus, setFileStatus] = useState('')
+  const loading = useRef<AbortController | null>(null)
+  useEffect(() => () => loading.current?.abort(), [])
+  const json = source === 'json'
+  const delimiter = useMemo(() => source === 'auto' ? detectDelimiter(text) : source === 'tsv' ? '\t' : source === 'semicolon' ? ';' : ',', [source, text])
+  const parsed = useMemo(() => {
+    try {
+      const rows: Table = json ? readStructuredTable(text) : delimiter === ';' ? readDelimited(text, ';') : parseTable(text, delimiter === '\t' ? 'tsv' : 'csv')
+      if (!rows.length || rows.some(row => row.length !== rows[0].length)) throw new Error('Use the same number of cells in every row.')
+      return { rows, error: '' }
+    } catch (failure) { return { rows: [], error: failure instanceof Error ? failure.message : 'Cannot read table.' } }
+  }, [json, text, delimiter])
+  const { rows } = parsed
+  let error = parsed.error, output = ''
+  if (rows.length) {
+    try {
+      output = target === 'md' ? markdownTable(rows, header) : target === 'json' && recordOutput
+        ? asJsonRecords(rows, header, json ? text : undefined) : serializeTable(rows, target)
+    } catch (failure) { error = (failure as Error).message }
   }
-  const headers = rows[0]?.map((x, i) => (header && x ? x : 'Column ' + (i + 1))) ?? [],
-    data = header ? rows.slice(1) : rows
-  const output = rows.length
-    ? target === 'md'
-      ? markdownTable(rows, header)
-      : serializeTable(rows, target)
-    : ''
+  const headers = rows[0]?.map((x, i) => header && x ? x : 'Column ' + (i + 1)) ?? []
+  const data = header ? rows.slice(1) : rows
+  const shownPage = Math.min(page, Math.max(0, Math.ceil(data.length / 6) - 1))
+
+  async function importFile(file?: File) {
+    loading.current?.abort()
+    if (!file) return
+    if (file.size > 1024 * 1024) { setFileStatus('Choose a UTF-8 file up to 1 MB.'); return }
+    const controller = new AbortController()
+    loading.current = controller
+    const reader = file.stream().getReader(), decoder = new TextDecoder('utf-8', { fatal: true })
+    const stop = () => { void reader.cancel() }
+    controller.signal.addEventListener('abort', stop, { once: true })
+    try {
+      let content = '', size = 0
+      for (;;) {
+        const next = await reader.read()
+        if (controller.signal.aborted) return
+        if (next.done) break
+        content += decoder.decode(next.value, { stream: true })
+        size += next.value.length; setFileStatus('Reading ' + Math.round(size / Math.max(1, file.size) * 100) + '%')
+      }
+      content += decoder.decode()
+      if (content.includes('\0')) throw new Error()
+      const isJson = /\.json$/i.test(file.name) || /^\s*\[/.test(content)
+      setSource(isJson ? 'json' : 'auto'); setRecordOutput(isJson); setText(content); setPage(0); setFileStatus(file.name)
+    } catch { if (!controller.signal.aborted) setFileStatus('Could not read this UTF-8 text file.') }
+    finally { controller.signal.removeEventListener('abort', stop); reader.releaseLock() }
+  }
   return (
     <Workbench>
       <header className="art-lead">
@@ -85,6 +108,7 @@ export function FormatWorkbench() {
                 aria-pressed={i === Number(json)}
                 onClick={() => {
                   if (i !== Number(json)) {
+                    loading.current?.abort(); setFileStatus(''); setPage(0)
                     setSource(i ? 'json' : 'auto')
                     setText(i ? jsonSample : sample)
                   }
@@ -116,7 +140,9 @@ export function FormatWorkbench() {
               First row is a header in preview
             </label>
           </div>
-          <Field title="Source table" value={text} onChange={setText} rows={8} />
+          <Field title="Source table" value={text} onChange={value => { loading.current?.abort(); setText(value); setPage(0); setFileStatus('') }} rows={8} maxLength={1048576} />
+          <label>Import a table<input type="file" accept=".csv,.tsv,.txt,.json,text/csv,application/json" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void importFile(file) }} /></label>
+          {fileStatus ? <small role="status">{fileStatus}</small> : null}
         </section>
         <section className="art-pane" aria-label="Converter output">
           <h2>Output</h2>
@@ -132,6 +158,7 @@ export function FormatWorkbench() {
               </Button>
             ))}
           </div>
+          {target === 'json' ? <label>JSON output<select value={recordOutput ? 'records' : 'rows'} onChange={e => setRecordOutput(e.target.value === 'records')}><option value="rows">Row arrays</option><option value="records">Named records</option></select></label> : null}
           {error ? (
             <p role="alert" className="art-error">
               {error}
@@ -151,7 +178,7 @@ export function FormatWorkbench() {
                     </tr>
                   </thead>
                   <tbody>
-                    {data.slice(0, 6).map((r, i) => (
+                    {data.slice(shownPage * 6, shownPage * 6 + 6).map((r, i) => (
                       <tr key={i}>
                         {r.map((v, j) => (
                           <td key={j}>{v}</td>
@@ -161,6 +188,8 @@ export function FormatWorkbench() {
                   </tbody>
                 </table>
               </div>
+              {data.length > 6 ? <div className="art-actions"><Button variant="ghost" disabled={shownPage === 0} onClick={() => setPage(shownPage - 1)}>Previous rows</Button>
+                <small>{shownPage + 1} / {Math.ceil(data.length / 6)}</small><Button variant="ghost" disabled={(shownPage + 1) * 6 >= data.length} onClick={() => setPage(shownPage + 1)}>Next rows</Button></div> : null}
               <details>
                 <summary>Converted source</summary>
                 <pre aria-label="Converted table">{output}</pre>

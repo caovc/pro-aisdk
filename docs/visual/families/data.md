@@ -39,10 +39,12 @@
 
 | 本地 ID | 公开画面观察 | Fieldwork 处理与覆盖缺口 | 参考 |
 | --- | --- | --- | --- |
-| `format-workbench` | 输入与输出并排，表格预览与导出格式同行。 | 在双栏转换器读取带引号的 CSV/TSV、分号表与 JSON 记录，自动识别分隔符及表头，导出转义的 Markdown，拒绝行长不齐的输入。 分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。 | [公开缩略图](https://www.aisdkagents.com/patterns/csv-tsv-json-export) |
-| `markdown-brief` | 可阅读文档是视觉焦点，编辑或导出动作在周边。 | 进入时显示原创文档；编辑标题、摘要与任务，保存修订，下载对应 Markdown，再恢复、关闭和重新打开。 接入模型起草、通用 Markdown 编辑及持久版本库。 | [公开缩略图](https://www.aisdkagents.com/patterns/agent-text-artifact) |
-| `data-bars` | 面板包含摘要指标、图表及数据明细。 | 编辑六个月的收入和支出，核对净额、月度及平均现金消耗和资金跑道；切换折线/柱图，添加月份并导出实际 CSV。 接入真实财务账户、模型分析及远端产物更新。 | [公开缩略图](https://www.aisdkagents.com/patterns/ai-artifact-chart) |
-| `chunk-inspector` | 一份文档用若干策略切分，从查询进入排名。 | 输入查询或选择预设，以本地 TF–IDF 稀疏向量及余弦相似度比较三类分块的最佳段落与匹配词；替换原文后可重新查询。 接入学习型语义嵌入，并建立带标注的相关性基准。 | [公开缩略图](https://www.aisdkagents.com/patterns/local-rag-chunk-compare) |
-| `document-extract` | 本地原创条目。 | 上传文本、定位同一时间或邮箱的全部原文行，并导出去重结果；已测试重复位置的高亮和下载值。 补充 OCR 与通用实体抽取。该原创工具没有直接对应的公开目录项。 | [本地演示](https://caovc.github.io/pro-aisdk/#document-extract) |
+| `format-workbench` | 公开预览将输入类型、分隔符和表头放在左栏，将输出格式和表格放在右栏。本站保持双栏并增加文件入口、命名记录选项和多页预览，手机堆叠显示。 | CSV、TSV、JSON 可粘贴或从本地 UTF-8 文件流读取。最多取 16 条逻辑记录检测分隔符，预览可翻页。浏览器导入九条含嵌套对象、数组、数值、布尔和 null 的记录，翻到第九条并将下载的 JSON 与原始结构逐项比对，也验证了带引号换行的 TSV 和无效输入。 单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。 | [公开缩略图](https://www.aisdkagents.com/patterns/csv-tsv-json-export) |
+| `markdown-brief` | 公开文本产物默认突出文档标题、任务和正文，背景对话退居后方。本站保留原创纸张预览、淡化背景，新加完整 Markdown 编辑、文件导入及非破坏式版本选择。 | 保留原有标题、任务与概述的快速编辑，同时支持导入和编辑完整 Markdown。浏览器确认表格和加粗文本实际渲染，下载内容逐字节还原，并在刷新后恢复任一已存修订。可配置本地 Gateway 生成需确认的 Markdown 草稿。 最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。 | [公开缩略图](https://www.aisdkagents.com/patterns/agent-text-artifact) |
+| `data-bars` | 公开财务产物以蓝色趋势图、指标和逐期收支明细为主。本站将原来的紫色图线改为蓝色，加入可选月份与逐行账目，支持小额美元显示。 | 可导入按月表、含正负金额的交易流水或独立 Debit/Credit 列，按分汇总每月收入和支出。折线/柱状图和收支明细共用选中月份，跨刷新保存。浏览器验证 2000 美元收入与 725 美元支出、导出 CSV 以及无效日期不会覆盖上次成功导入。 由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。 | [公开缩略图](https://www.aisdkagents.com/patterns/ai-artifact-chart) |
+| `chunk-inspector` | 公开查询卡片在标题旁显示块数，下方有预设问题和圆形提交。本站调整为轻边框紧凑卡片与圆形提交，保留带匹配词和余弦值的三栏结果；高级评测折叠在设置中。 | 三种切块策略可在 TF–IDF 和上传的等长词向量上比较。导入自有词向量后，查询 grove 命中没有该词的 orchard 段落；一条命中、一条未命中的金标集在下载报告中返回 [1, null] 和 0.50 MRR。支持自定义标注和逐策略导出。 词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。 | [公开缩略图](https://www.aisdkagents.com/patterns/local-rag-chunk-compare) |
+| `document-extract` | 这是本站原创工具，没有对应公开预览。本轮扩展原双栏输入与结果面板，增加文件读取状态和取消入口，来源证据明确标注 PDF 页及文本行。 | 支持 UTF-8 文本、Markdown、原生 PDF 和扫描 PDF。浏览器从 PDF 第 1 页的 10:30 读取页号、行列和原文证据，对真实扫描页执行本地 OCR 并识别 blue lantern；支持去重时间、邮箱、有效 ISO 日期和币额，下载逐次命中 JSON。 本地 OCR 使用英语语言包；PDF 限 12 页、12 MB，输出最多 6 万字符。任意实体识别、复杂表格重建与多语 OCR 尚未提供。 | [本地演示](https://caovc.github.io/pro-aisdk/#document-extract) |
 
 生产构建的 21 个路由已在 Chromium 的 1366 px 和 390 px 宽度下渲染，浏览器无运行错误，页面无横向溢出。宽表格在自身区域滚动。验证了聊天输入与上下文的组合操作、6 个导入交互，以及 13 个决策和产物交互。读取了 7 份浏览器下载结果，覆盖导入、表格、文档和派生列。导入与派生规则另有独立的算法测试。[批量导入说明](../../../src/imports/README.md)
+
+本轮额外在 1150px 和 390px 浏览器复核以上五个早期产物；原站四个公开预览均直接打开，原创识别工具没有公开映射。下载回读覆盖 JSON、Markdown、收支 CSV、基准报告及 PDF 来源证据。[复验命令](../../../src/artifacts/README.md) · [五条浏览器流程](../../../src/artifacts/browser-check.mjs)

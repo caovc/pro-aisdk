@@ -74,32 +74,64 @@ export function chunkText(text: string, width: number, aligned: boolean) {
 export type Delimiter = ',' | '\t' | ';'
 export function detectDelimiter(input: string): Delimiter {
   const choices: Delimiter[] = [',', '\t', ';']
-  const counts = new Map(choices.map(delimiter => [delimiter, 0]))
-  let quoted = false
-  for (let i = 0; i < input.length; i++) {
+  const samples: number[][] = []
+  let counts = [0, 0, 0], quoted = false, content = false
+  for (let i = 0; i < input.length && samples.length < 16; i++) {
     const c = input[i]
     if (c === '"') {
       if (quoted && input[i + 1] === '"') i++
       else quoted = !quoted
+    } else if (!quoted && (c === '\n' || c === '\r')) {
+      if (content) samples.push(counts)
+      counts = [0, 0, 0]; content = false
+      if (c === '\r' && input[i + 1] === '\n') i++
+      continue
     } else if (!quoted) {
-      if (c === '\n' || c === '\r') break
-      if (counts.has(c as Delimiter)) counts.set(c as Delimiter, counts.get(c as Delimiter)! + 1)
+      const index = choices.indexOf(c as Delimiter)
+      if (index >= 0) counts[index]++
     }
+    content = true
   }
-  return choices.sort((a,b) => counts.get(b)! - counts.get(a)!)[0]
+  if (content) samples.push(counts)
+  const scores = choices.map((delimiter, i) => {
+    const positive = samples.map(s => s[i]).filter(n => n > 0)
+    const frequency = new Map<number, number>()
+    for (const count of positive) frequency.set(count, (frequency.get(count) ?? 0) + 1)
+    return { delimiter, agreement: Math.max(0, ...frequency.values()), present: positive.length, count: positive.reduce((a, n) => a + n, 0) }
+  })
+  return scores.sort((a, b) => b.agreement - a.agreement || b.present - a.present || b.count - a.count)[0].delimiter
 }
 
 export function readStructuredTable(input: string): Table {
   const parsed: unknown = JSON.parse(input)
-  if (!Array.isArray(parsed) || !parsed.length || Array.isArray(parsed[0])) return parseTable(input, 'json')
+  if (Array.isArray(parsed) && parsed.length && Array.isArray(parsed[0])) {
+    if (!parsed.every(row => Array.isArray(row) && row.length === parsed[0].length) || !parsed[0].length) throw new Error('Use the same number of cells in every row.')
+    return parsed.map(row => row.map(tableCell))
+  }
+  if (!Array.isArray(parsed) || !parsed.length) throw new Error('Use a nonempty array of records or row arrays.')
   if (!parsed.every(row => row !== null && typeof row === 'object' && !Array.isArray(row))) throw new Error('Use an array of records or row arrays.')
   const headers = [...new Set(parsed.flatMap(row => Object.keys(row)))]
   if (!headers.length) throw new Error('At least one record needs a field.')
+  if (headers.length > 500 || headers.length * parsed.length > 250000) throw new Error('Use at most 500 record keys and 250,000 rectangular cells.')
   return [headers, ...parsed.map(row => headers.map(header => {
     const value = Object.hasOwn(row,header) ? row[header] : null
-    if (value !== null && typeof value === 'object') throw new Error('Nested objects are not table cells.')
-    return value == null ? '' : String(value)
+    return tableCell(value)
   }))]
+}
+
+function tableCell(value: unknown) {
+  return value === null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value)
+}
+
+export function asJsonRecords(rows: Table, header: boolean, original?: string) {
+  if (original) {
+    const source = JSON.parse(original)
+    if (Array.isArray(source) && source.every(row => row && typeof row === 'object' && !Array.isArray(row))) return JSON.stringify(source, null, 2)
+  }
+  const names = rows[0].map((cell, i) => header ? cell.trim() : 'Column ' + (i + 1))
+  if (names.some(name => !name) || new Set(names).size !== names.length) throw new Error('Record keys require distinct, nonempty column names.')
+  const values = header ? rows.slice(1) : rows
+  return JSON.stringify(values.map(row => Object.fromEntries(names.map((key, i) => [key, row[i]]))), null, 2)
 }
 
 export function markdownTable(table:Table, header:boolean) {

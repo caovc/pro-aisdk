@@ -3,8 +3,8 @@ import { Input } from '../ui/input'
 import { useEffect, useRef, useState } from 'react'
 import { Download, Workbench } from './ui'
 import { serializeTable } from './data'
+import { financialMonths, type Month } from './finance-data'
 
-type Month = { id: number; label: string; value: string; income: string }
 const periods = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
 const initial = periods.map((label, i) => ({
   id: i + 1,
@@ -12,11 +12,12 @@ const initial = periods.map((label, i) => ({
   value: String([18, 21, 20, 23, 24, 25][i]),
   income: String([14, 16, 15, 19, 22, 24][i]),
 }))
-const amount = (value: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(
-    value,
-  ) + 'k'
-function Trend({ values, mode }: { values: number[]; mode: string }) {
+function amount(value: number) {
+  const cents = Math.round(value * 100000)
+  if (cents % 10000 === 0) return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(value) + 'k'
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100)
+}
+function Trend({ values, mode, selected, choose }: { values: number[]; mode: string; selected: number; choose: (i: number) => void }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const c = ref.current?.getContext('2d')
@@ -39,14 +40,14 @@ function Trend({ values, mode }: { values: number[]; mode: string }) {
     if (mode === 'Bars') {
       const slot = w / values.length
       values.forEach((v, i) => {
-        c.fillStyle = '#8071b4'
+        c.fillStyle = i === selected ? '#3266ab' : '#98b9e1'
         c.fillRect(i * slot + slot * 0.2, y(v), slot * 0.6, baseline - y(v))
       })
       return
     }
     const fill = c.createLinearGradient(0, 15, 0, baseline)
-    fill.addColorStop(0, '#c9c5ec')
-    fill.addColorStop(1, '#f9f8fc')
+    fill.addColorStop(0, '#c5dbf5')
+    fill.addColorStop(1, '#f8fbff')
     c.beginPath()
     c.moveTo(x(0), baseline)
     values.forEach((v, i) => c.lineTo(x(i), y(v)))
@@ -56,38 +57,71 @@ function Trend({ values, mode }: { values: number[]; mode: string }) {
     c.fill()
     c.beginPath()
     values.forEach((v, i) => (i ? c.lineTo(x(i), y(v)) : c.moveTo(x(i), y(v))))
-    c.strokeStyle = '#635394'
+    c.strokeStyle = '#538ccd'
     c.lineWidth = 3
     c.stroke()
     for (let i = 0; i < values.length; i++) {
       c.beginPath()
-      c.arc(x(i), y(values[i]), 3.5, 0, Math.PI * 2)
-      c.fillStyle = '#635394'
+      c.arc(x(i), y(values[i]), i === selected ? 5 : 2.5, 0, Math.PI * 2)
+      c.fillStyle = i === selected ? '#275a97' : '#538ccd'
       c.fill()
     }
-  }, [values, mode])
+  }, [values, mode, selected])
   return (
     <canvas
       width={560}
       height={155}
       aria-label={mode + ' chart of monthly burn in thousands: ' + values.join(', ')}
       role="img"
+      onPointerDown={event => {
+        const rect = event.currentTarget.getBoundingClientRect(), x = (event.clientX - rect.left) / rect.width
+        const index = mode === 'Bars' ? Math.floor(x * values.length) : Math.round((x * 560 - 20) / 520 * (values.length - 1))
+        choose(Math.max(0, Math.min(values.length - 1, index)))
+      }}
       ref={ref}
     />
   )
 }
+const ledgerKey = 'fieldwork.artifacts.finance.v1'
+function loadLedger(): { rows: Month[]; cash: number } {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ledgerKey) ?? 'null')
+    if (Array.isArray(saved?.rows) && saved.rows.length > 0 && saved.rows.length <= 120 &&
+      new Set(saved.rows.map((r: Month) => r.id)).size === saved.rows.length &&
+      saved.rows.every((r: Month) => r && Number.isSafeInteger(r.id) && typeof r.label === 'string' && [r.income, r.value].every(v => typeof v === 'string' && Number.isFinite(Number(v)) && Number(v) >= 0)) &&
+      Number.isFinite(saved.cash) && saved.cash >= 0) return saved
+  } catch { /* The sample is available when device storage is unavailable. */ }
+  return { rows: initial, cash: 45 }
+}
 export function DataBars() {
-  const [rows, setRows] = useState<Month[]>(initial),
+  const [saved] = useState(loadLedger)
+  const [rows, setRows] = useState<Month[]>(saved.rows),
     [mode, setMode] = useState('Trend'),
     [open, setOpen] = useState(true),
     [month, setMonth] = useState(1),
-    [cash, setCash] = useState(45)
+    [cash, setCash] = useState(saved.cash)
+  const [message, setMessage] = useState(''), [error, setError] = useState('')
+  const readTicket = useRef(0)
+  useEffect(() => () => { readTicket.current++ }, [])
+  useEffect(() => { try { localStorage.setItem(ledgerKey, JSON.stringify({ rows, cash })) } catch { /* The sheet remains editable. */ } }, [rows, cash])
+  async function importStatement(file?: File) {
+    const ticket = ++readTicket.current
+    if (!file) return
+    setError(''); setMessage('')
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('Choose a statement under 2 MB.')
+      const next = financialMonths(await file.text())
+      if (readTicket.current !== ticket) return
+      setRows(next); setMonth(next[0].id); setMessage('Imported ' + next.length + ' periods from ' + file.name + '.')
+    } catch (failure) { if (readTicket.current === ticket) setError((failure as Error).message) }
+  }
   const revenues = rows.reduce((s, r) => s + Number(r.income), 0),
     costs = rows.reduce((s, r) => s + Number(r.value), 0),
     burn = rows.map((r) => Math.max(0, Number(r.value) - Number(r.income))),
     average = Math.max(0, (costs - revenues) / rows.length),
     active = rows.find((r) => r.id === month) ?? rows[0]
   function edit(id: number, key: keyof Omit<Month, 'id'>, value: string) {
+    readTicket.current++
     setRows(rows.map((r) => (r.id === id ? { ...r, [key]: value } : r)))
   }
   return (
@@ -129,9 +163,9 @@ export function DataBars() {
                 ))}
               </div>
             </div>
-            <Trend values={burn} mode={mode} />
+            <Trend values={burn} mode={mode} selected={rows.indexOf(active)} choose={i => setMonth(rows[i].id)} />
             <div className="art-months">
-              {rows.map((r) => (
+              {rows.length > 12 ? <label>Selected period<select value={active.id} onChange={event => setMonth(Number(event.target.value))}>{rows.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label> : rows.map((r) => (
                 <Button variant="ghost" key={r.id} aria-pressed={active.id === r.id} onClick={() => setMonth(r.id)}>
                   {r.label || 'Untitled'}
                 </Button>
@@ -151,8 +185,16 @@ export function DataBars() {
                 <small>Estimated runway</small>
               </div>
             </div>
+            <section className="art-ledger-breakdown" aria-label="Period breakdown">
+              <h3>Income and expense breakdown</h3>
+              <div className="art-scroll"><table><thead><tr><th>Period</th><th>Income</th><th>Expense</th><th>Net</th></tr></thead>
+                <tbody>{rows.map(r => <tr key={r.id} aria-selected={r.id === active.id}><th scope="row">{r.label}</th><td>{amount(Number(r.income))}</td><td>{amount(Number(r.value))}</td><td>{amount(Number(r.income) - Number(r.value))}</td></tr>)}</tbody></table></div>
+            </section>
             <details>
               <summary>Chart data · {rows.length} months</summary>
+              <label>Import statement CSV or TSV<input type="file" accept=".csv,.tsv,.txt" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void importStatement(file) }} /></label>
+              <p className="art-file-hint">Import ISO-dated transactions in dollars with Amount or Debit and Credit columns, or reopen an exported monthly CSV.</p>
+              {message ? <small role="status">{message}</small> : null}{error ? <p role="alert" className="art-error">{error}</p> : null}
               <label>
                 Cash reserve ($k)
                 <Input
@@ -194,7 +236,7 @@ export function DataBars() {
                 </div>
               ))}
               <Button variant="outline"
-                disabled={rows.length >= 10}
+                disabled={rows.length >= 120}
                 onClick={() =>
                   setRows([
                     ...rows,

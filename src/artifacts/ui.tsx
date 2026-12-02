@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
 import { useId } from 'react'
 import './artifacts.css'
 
-export function Field({title, value, onChange, rows = 4}: {title: string, value: string, onChange: (next: string) => void, rows?: number}) {
+export function Field({title, value, onChange, rows = 4, maxLength = 12000}: {title: string, value: string, onChange: (next: string) => void, rows?: number, maxLength?: number}) {
   const id = useId()
-  return <div className="art-field"><label htmlFor={id}>{title}</label><Textarea id={id} maxLength={12000} rows={rows} value={value} onChange={event => onChange(event.target.value)} /></div>
+  return <div className="art-field"><label htmlFor={id}>{title}</label><Textarea id={id} maxLength={maxLength} rows={rows} value={value} onChange={event => onChange(event.target.value)} /></div>
 }
 export function Workbench({children}: {children: ReactNode}) {
   return <section className="art-workbench">{children}</section>
