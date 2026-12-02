@@ -1,0 +1,10 @@
+.lab-rag-drop{padding:.85rem;border:1px dashed var(--line);border-radius:9px;background:var(--surface-subtle)}
+.lab-rag-drop:focus-within{border-color:var(--accent)}
+.lab-rag-review{max-height:12rem;overflow:auto;padding-left:1.2rem}
+.lab-rag-review li{padding:.3rem;overflow-wrap:anywhere}
+.lab-rag-review small{display:block}
+.fwb-rag{display:grid;gap:.8rem}
+.fwb-rag .fwb-heading,.fwb-rag-sources button{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.fwb-rag-sources{display:grid;gap:.3rem;margin-top:.5rem}
+.fwb-rag-sources button{height:auto;white-space:normal;text-align:left}
+.fwb-rag .fwb-cited-excerpt small{display:block}

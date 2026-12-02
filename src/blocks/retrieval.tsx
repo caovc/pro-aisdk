@@ -1,3 +1,4 @@
+import { IndexedNotebook } from './indexed-notebook'
 import { AccountNotebook } from './account-notebook'
 import { Input } from '../ui/input'
 import { Card } from '../ui/card'
@@ -54,6 +55,7 @@ function NotebookAnswer({ exchange }: { exchange: NotebookExchange }) {
 
 export function RetrievalNotebook() {
   const queryId = useId()
+  const [indexed,setIndexed]=useState(false)
   const [exchanges, setExchanges] = useTabMemory('fieldwork.retrieval-notebook.v1', initialQuestions, validHistory)
   const current = exchanges[exchanges.length - 1]
   const [query, setQuery] = useState('')
@@ -65,7 +67,9 @@ export function RetrievalNotebook() {
 
   return <Card role="region" className="fw-block fwb-notebook" aria-label="Retrieval notebook demo">
     <div className="fwb-body fwb-inquiry">
-      <div className="fwb-notebook-stage">
+      <div className="fwb-actions" aria-label="Notebook sources"><Button variant="ghost" size="sm" aria-pressed={!indexed} onClick={()=>setIndexed(false)}>Field notes</Button>
+        <Button variant="ghost" size="sm" aria-pressed={indexed} onClick={()=>setIndexed(true)}>Workspace index</Button></div>
+      {indexed?<IndexedNotebook/>:<><div className="fwb-notebook-stage">
         {exchanges.length > 1 && <details className="fwb-evidence fwb-past-queries"><summary>Earlier questions · {exchanges.length - 1}</summary>
           {exchanges.slice(0, -1).map((item, index) => <NotebookAnswer key={index} exchange={item} />)}</details>}
         <NotebookAnswer key={exchanges.length} exchange={current} />
@@ -81,7 +85,7 @@ export function RetrievalNotebook() {
           <Button type="submit" className="fwb-primary" aria-label="Retrieve" title="Retrieve sources">↑</Button>
         </div>
       </form>
-      <AccountNotebook kind="retrieval" value={exchanges} load={setExchanges} valid={validHistory}/>
+      <AccountNotebook kind="retrieval" value={exchanges} load={setExchanges} valid={validHistory}/></>}
     </div>
   </Card>
 }

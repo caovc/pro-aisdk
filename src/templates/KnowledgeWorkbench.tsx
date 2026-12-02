@@ -1,3 +1,6 @@
+import './knowledge-import.css'
+import { importKnowledge } from './knowledge-import'
+import { AccountNotebook } from '../blocks/account-notebook'
 import { GatewayDraft } from './GatewayDraft'
 import { Textarea } from '../ui/textarea'
 import { Input } from '../ui/input'
@@ -8,6 +11,8 @@ import {
   initialWorkspace,
   knowledgeKey,
   loadKnowledge,
+  locatedPassages,
+  validKnowledge,
   passages,
   indexSources,
   rankPassages,
@@ -48,6 +53,25 @@ export function KnowledgeWorkbench() {
       null,
     ),
     fileSequence = useRef(0)
+  const [fileState,setFileState]=useState(''), [busy,setBusy]=useState(false), [locations,setLocations]=useState<string[]>()
+  const controller=useRef<AbortController|null>(null), lastFile=useRef<File|null>(null)
+  useEffect(()=>()=>{fileSequence.current++;controller.current?.abort()},[])
+  function cancelRead() {
+    fileSequence.current++;controller.current?.abort();setBusy(false)
+  }
+  async function read(file:File) {
+    cancelRead()
+    const sequence=fileSequence.current, job=new AbortController()
+    controller.current=job;lastFile.current=file
+    setBusy(true);setError('');setFileState('Reading '+file.name);setBody('');setName('');setLocations(undefined)
+    try {
+      const source=await importKnowledge(file,job.signal,msg=>{if(sequence===fileSequence.current)setFileState(msg)})
+      if(sequence!==fileSequence.current)return
+      setName(source.name);setBody(source.body);setLocations(source.locations);setFileState('Ready to index '+file.name)
+    } catch(err) {
+      if(sequence===fileSequence.current){setFileState('');setError(err instanceof Error?err.message:'Could not read this document.')}
+    } finally {if(sequence===fileSequence.current)setBusy(false)}
+  }
   const active = workspace.sources.find((s) => s.name === reference?.source),
     turns = conversations[current.id] ?? [],
     dirty = newAgent || JSON.stringify(current) !== JSON.stringify(draft)
@@ -92,7 +116,7 @@ export function KnowledgeWorkbench() {
     setReference(null)
   }
   function addDocument() {
-    const source = { name: name.trim(), body: body.trim() }
+    const source = { name: name.trim(), body: body.trim(), ...(locations?{locations}:{}) }
     if (!source.name || !source.body || workspace.sources.some((s) => s.name === source.name)) return
     const saved = { ...current, sources: [...current.sources, source.name] }
     persist(
@@ -104,7 +128,7 @@ export function KnowledgeWorkbench() {
       dirty ? 'Document indexed. Save the draft to enable this source.' : 'Document indexed for ' + current.name + '.',
     )
     setDraft({ ...draft, sources: [...draft.sources, source.name] })
-    setBody('')
+    setBody(''); setLocations(undefined);setFileState('');lastFile.current=null
     setName('')
     setError('')
     setReference({ source: source.name })
@@ -254,33 +278,18 @@ export function KnowledgeWorkbench() {
                 <small>{passages(s).length} passages</small>
               </Button>
             ))}
-            <label>
-              Import text file
-              <Input
-                type="file"
-                accept=".txt,.md,text/plain,text/markdown"
-                onChange={async (e) => {
-                  const seq = ++fileSequence.current,
-                    file = e.target.files?.[0]
-                  if (!file) return
-                  setError('')
-                  if (file.size > 100000) {
-                    setError('Choose a file under 100 KB.')
-                    return
-                  }
-                  try {
-                    const content = await file.text()
-                    if (seq === fileSequence.current) {
-                      setBody(content)
-                      setName(file.name)
-                    }
-                  } catch {
-                    if (seq === fileSequence.current) setError('The file could not be read.')
-                  }
-                }}
-              />
-            </label>
-            {error && <p role="alert">{error}</p>}
+            <div className="lab-rag-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{
+              e.preventDefault();const file=e.dataTransfer.files[0];if(file)void read(file)
+            }}><label>
+              Add a source document
+              <Input type="file" aria-label="Import text file" accept=".txt,.md,.pdf,.csv,.tsv,.json,.xlsx"
+                onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void read(file)}}/>
+              <small>Choose or drop PDF, text, Markdown, CSV, TSV, JSON or Excel.</small>
+            </label></div>
+            {busy&&<Button variant="outline" onClick={()=>{cancelRead();setFileState('Import canceled.')}}>Cancel import</Button>}
+            {fileState&&<small role="status">{fileState}</small>}
+            {error&&<p role="alert">{error}</p>}
+            {error&&lastFile.current&&<Button variant="outline" onClick={()=>void read(lastFile.current!)}>Retry import</Button>}
           </div>
           <div className="lab-pane">
             <label>
@@ -288,7 +297,7 @@ export function KnowledgeWorkbench() {
               <Input
                 value={name}
                 onChange={(e) => {
-                  fileSequence.current++
+                  cancelRead();setFileState('');setError('')
                   setName(e.target.value)
                 }}
               />
@@ -298,19 +307,27 @@ export function KnowledgeWorkbench() {
               <Textarea
                 value={body}
                 onChange={(e) => {
-                  fileSequence.current++
+                  cancelRead();setLocations(undefined);setFileState('');setError('')
                   setBody(e.target.value)
                 }}
               />
             </label>
+            {body.trim()&&<details className="lab-agent-options"><summary>Review passages · {locatedPassages({name,body,locations}).length}</summary>
+              <ol className="lab-rag-review">{locatedPassages({name,body,locations}).map((row,i)=><li key={i}><small>{row.location}</small>{row.sentence}</li>)}</ol></details>}
+            {name.trim()&&workspace.sources.some(s=>s.name===name.trim())&&<small>Choose a different name to keep both versions.</small>}
             <Button variant="outline"
               disabled={
-                !name.trim() || !body.trim() || workspace.sources.some((s) => s.name === name.trim())
+                busy || !name.trim() || !body.trim() || workspace.sources.some((s) => s.name === name.trim())
               }
               onClick={addDocument}
             >
               Index document
             </Button>
+            <AccountNotebook kind="source-index" label="Save or transfer index" value={workspace} valid={validKnowledge}
+              load={next=>{
+                cancelRead();persist(next,'Index restored.');setDraft(next.agents.find(a=>a.id===next.selected)!)
+                setNewAgent(false);setReference(null);setConversations({});setName('');setBody('');setLocations(undefined);setFileState('');setError('')
+              }}/>
           </div>
         </section>
         <aside className="lab-test lab-agent-test" aria-label="Agent test chat">
@@ -352,7 +369,7 @@ export function KnowledgeWorkbench() {
                     >
                       [{r.source}]
                     </Button>
-                    <small> · Passage {r.index + 1}</small>
+                    <small> · {r.location} · Passage {r.index + 1}</small>
                   </div>
                 ))}
               </div>
@@ -397,9 +414,9 @@ export function KnowledgeWorkbench() {
             <Button variant="outline" onClick={() => setReference(null)}>Close source</Button>
           </div>
           <ol>
-            {passages(active).map((sentence, i) => (
+            {locatedPassages(active).map(({sentence,location}, i) => (
               <li key={i} data-cited={reference?.index === i}>
-                {reference?.index === i ? <mark>{sentence}</mark> : sentence}
+                <small>{location} · </small>{reference?.index === i ? <mark>{sentence}</mark> : sentence}
               </li>
             ))}
           </ol>
