@@ -5285,10 +5285,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Searchable examples with failure state, short metadata and dataset actions. List and search receive priority; local add/edit form opens on demand.",
-      "remaining": "Dense row summaries, actual model execution, JSONL import and durable storage.",
-      "implementationGap": "可编辑和导出本地精确匹配数据集；团队共享、版本管理及外部评估器待集成。"
+      "notesFile": "../src/observability/QUALITY.md",
+      "evidence": "Chromium 上传坏 JSONL，确认原四例保留；上传两个真实用例并逐行比对导出，刷新仍保留两例。",
+      "remaining": "账号级数据集同步和在线模型批量生成。",
+      "implementationGap": "账号级数据集同步和在线模型批量生成。",
+      "visualDifference": "改为可展开的紧凑行；搜索置顶，导入导出折叠。保留独立的取件示例。"
     },
     {
       "localId": "eval-run-history",
@@ -5327,10 +5328,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Snapshot score, historical line and prior-run list. Rate line computes from editable run snapshots; selector drills into mismatches.",
-      "remaining": "Release timestamps, actual evaluation history and baseline regression counts.",
-      "implementationGap": "支持本地快照和历史比较；真实评估任务、持久化和重试待集成。"
+      "notesFile": "../src/observability/QUALITY.md",
+      "evidence": "读取命名评测 JSON 和时区，导出再导入快照不重复；新建精确匹配运行，按相同 ID 与目标计算 -50 个百分点；跨标签页验证历史快照不可变。",
+      "remaining": "服务端采集提供商运行、发布版本号与账号历史。",
+      "implementationGap": "服务端采集提供商运行、发布版本号与账号历史。",
+      "visualDifference": "主得分、按真实时间定位的折线、可选择的历史行和基线选择器；配色和数据为本地实现。"
     },
     {
       "localId": "failure-clusters",
@@ -5369,10 +5371,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Ranked topics with failure bars, percentages and expanded details. Count and share meter sit on each selectable cluster row; matched cases below.",
-      "remaining": "Historical change and live clustering. Local bars divide failures in a group by all cases.",
-      "implementationGap": "可按错误类别分组；真实评估故障采集及自动聚类待接入。"
+      "notesFile": "../src/observability/QUALITY.md",
+      "evidence": "第二标签页实时响应历史选择；按错误总数计算组内占比，手改观察结果后另存修订快照，原快照保留。",
+      "remaining": "语义主题聚类、服务端聚合与线上流量接入。",
+      "implementationGap": "语义主题聚类、服务端聚合与线上流量接入。",
+      "visualDifference": "橙色比例条、组内失败占比和相对基线的数量变化并排，点击展开案例。"
     },
     {
       "localId": "quality-trend",
@@ -5410,10 +5413,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Range selection, score line and metric list. Accessible rate line plus labeled run meters update with the chosen range.",
-      "remaining": "Date axis, multiple evaluation metrics and live scores.",
-      "implementationGap": "可切换观察区间计算样本通过率；真实运行数据和长期趋势存储待接入。"
+      "notesFile": "../src/observability/QUALITY.md",
+      "evidence": "同一组已保存运行按 UTC 时间排序；验证最近两次运行的 50 个百分点上升、时间标签、失败数和通过率。",
+      "remaining": "外部延迟、费用及评审评分的多指标时间序列。",
+      "implementationGap": "外部延迟、费用及评审评分的多指标时间序列。",
+      "visualDifference": "突出当前得分和日期范围；时间轴使用真实间隔，底部显示逐次运行指标。"
     },
     {
       "localId": "quality-alerts",
@@ -5451,10 +5455,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Rule criteria plus active-alert summary and state. Outstanding count, threshold control and acknowledgment actions use measured fixture results.",
-      "remaining": "Multi-rule editor, notification recipients and background delivery.",
-      "implementationGap": "可设置阈值、确认和重新打开告警；后端告警产生、推送和持久化待接入。"
+      "notesFile": "../src/observability/QUALITY.md",
+      "evidence": "浏览器联动基线和阈值，验证最新运行下降 50 个百分点触发，确认后刷新保留，重新打开恢复一条未处理告警。",
+      "remaining": "后台监控、收件人管理和真实通知投递。",
+      "implementationGap": "后台监控、收件人管理和真实通知投递。",
+      "visualDifference": "规则和待处理数集中在卡片上方；独立规则说明和确认操作显示在触发的运行项。"
     },
     {
       "localId": "audit-log",

@@ -3087,7 +3087,7 @@
         "eval-dataset"
       ],
       "section": "Evals",
-      "remaining": "可编辑和导出本地精确匹配数据集；团队共享、版本管理及外部评估器待集成。"
+      "remaining": "账号级数据集同步和在线模型批量生成。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-case-editor",
@@ -3123,7 +3123,7 @@
         "eval-run-history"
       ],
       "section": "Evals",
-      "remaining": "支持本地快照和历史比较；真实评估任务、持久化和重试待集成。"
+      "remaining": "服务端采集提供商运行、发布版本号与账号历史。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-trend",
@@ -3135,7 +3135,7 @@
         "quality-trend"
       ],
       "section": "Evals",
-      "remaining": "可切换观察区间计算样本通过率；真实运行数据和长期趋势存储待接入。"
+      "remaining": "外部延迟、费用及评审评分的多指标时间序列。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-drop",
@@ -3171,7 +3171,7 @@
         "failure-clusters"
       ],
       "section": "Evals",
-      "remaining": "可按错误类别分组；真实评估故障采集及自动聚类待接入。"
+      "remaining": "语义主题聚类、服务端聚合与线上流量接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/quality-alerts",
@@ -3183,7 +3183,7 @@
         "quality-alerts"
       ],
       "section": "Evals",
-      "remaining": "可设置阈值、确认和重新打开告警；后端告警产生、推送和持久化待接入。"
+      "remaining": "后台监控、收件人管理和真实通知投递。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/judge-sampling",
