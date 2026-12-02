@@ -2692,7 +2692,7 @@
         "session-list"
       ],
       "section": "Sessions",
-      "remaining": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。"
+      "remaining": "日期分组、搜索、置顶、内联改名及会话持久保存已覆盖；公开合同还要求删除前确认及运行中会话的独立标记。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/session-tabs",
@@ -2704,7 +2704,7 @@
         "session-tabs"
       ],
       "section": "Sessions",
-      "remaining": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。"
+      "remaining": "支持拖放、键盘切换、未读标记、关闭和新增。公开顶部栏还有标签内改名、运行中标记、滑动选中线和溢出边缘渐隐。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agents-screen",
@@ -2775,7 +2775,7 @@
         "thread-header"
       ],
       "section": "Screens",
-      "remaining": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。"
+      "remaining": "标题、模型、分享、详情均可使用。仍需统一可插入的模型控件，模型生成标题进入时的动画，以及随线程滚动显示的细分隔线。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-screen",
@@ -2787,7 +2787,7 @@
         "chat-screen"
       ],
       "section": "Screens",
-      "remaining": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。"
+      "remaining": "侧栏、标题、输入和右侧资料共用选定会话。现有 Gateway 可采纳流式追问，主消息列表仍需直接接收 useChat 的 status、stop 与 regenerate。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/prose-diff",
@@ -3566,7 +3566,7 @@
         "run-estimate"
       ],
       "section": "Bulk runs",
-      "remaining": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。"
+      "remaining": "样本费用、上下限、串行时间、可容纳行数及本地补足余额均已验证。真实并发调度时长和实际付费账户的充值不在本地演示范围。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cell-inspector",
@@ -4119,7 +4119,7 @@
         "invite-accept"
       ],
       "section": "Onboarding",
-      "remaining": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。"
+      "remaining": "可核验签入账号、一次性代码、撤销/过期/已用状态；本机接受先写入持久名册，再显示可刷新恢复的成功状态。公开图的邀请者资料与工作区标识需进一步逐状态对照。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/whats-new",
@@ -4227,7 +4227,7 @@
         "invite-members"
       ],
       "section": "Team",
-      "remaining": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。"
+      "remaining": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/members-table",
@@ -4239,7 +4239,7 @@
         "members-table"
       ],
       "section": "Team",
-      "remaining": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。"
+      "remaining": "同页展示活跃成员、活动时间及待处理邀请，能改角色、续邀、撤销和保护最后一位所有者。角色与移除操作目前分为两个控件，公开图将操作集中在行菜单。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/access-request",
@@ -4251,7 +4251,7 @@
         "access-request"
       ],
       "section": "Team",
-      "remaining": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。"
+      "remaining": "申请人与指定所有者在真实账户服务完成权限申请、批准或带理由拒绝。需从 useChat 实际的权限错误预填所需操作并自动送到决策收件箱。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/workspace-switcher",
@@ -4263,7 +4263,7 @@
         "workspace-switcher"
       ],
       "section": "Team",
-      "remaining": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。"
+      "remaining": "按键选择、建立及加入工作区后会切换成员与策略数据，账号权限也用于过滤可选空间。尚需在变更失败时验证界面的乐观切换与回滚。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/profile-settings",
@@ -4347,7 +4347,7 @@
         "plan-picker"
       ],
       "section": "Billing",
-      "remaining": "金额以美分在本地估算，真实税费、支付授权、发票号、供应商按比例计费及对账仍需外部接入。"
+      "remaining": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-banner",
@@ -4359,7 +4359,7 @@
         "trial-banner"
       ],
       "section": "Billing",
-      "remaining": "试用时钟由访客推进，支付方式是本地标记。接入真实卡、支付授权与提供商试用通知仍需要外部账户和服务端。"
+      "remaining": "通过模拟日期观察按天、时、分变化和付款方式对紧急色的影响。还需匹配顶栏/侧栏两种布局、展示用量并对照到期后的可见性。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/trial-ended",
@@ -4371,7 +4371,7 @@
         "trial-ended"
       ],
       "section": "Billing",
-      "remaining": "浏览器保存在途草稿和本地消息；真实 AI 会话、跨设备历史和提供商续时授权仍需接入。"
+      "remaining": "套餐恢复、单次延长、免费路径和取回待发送消息已本地验证。尚需由实际 useChat 的试用到期错误触发这一流程。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/subscription-status",
@@ -4383,7 +4383,7 @@
         "subscription-status"
       ],
       "section": "Billing",
-      "remaining": "本地账本依靠可推进的 UTC 时钟。闭页自动调度、跨设备鉴权、提供商续费与 webhook 对账仍需服务器。"
+      "remaining": "日期、暂停时长、撤回与恢复已经本地测量；当前使用本站账本，需要适配真实或可导入的 Stripe Subscription 对象以验证原站的数据接口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/downgrade-impact",
@@ -4395,7 +4395,7 @@
         "downgrade-impact"
       ],
       "section": "Billing",
-      "remaining": "编辑席位、代理和额度在本浏览器执行本地规则。真实组织成员、云端代理运维、服务端强制授权与账单供应商仍需接入。"
+      "remaining": "可两次确认缩减计划，选择保留席位并撤回；生效后的实际本地成员与代理权限有回归。还需用 SDK token 回执而非样例执行量汇总超限，并由套餐选择器直接转入影响说明。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/cancel-flow",
@@ -4407,7 +4407,7 @@
         "cancel-flow"
       ],
       "section": "Billing",
-      "remaining": "保留报价采用规则匹配。真实挽留谈判、客服处理、支付退款和服务端注销仍需外部接入。"
+      "remaining": "理由、匹配报价、日期和撤回均有本地状态验收。其他原因的自由文本仍需模型分类并带回正确的单项挽留选择。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/share-thread",
@@ -4803,7 +4803,7 @@
         "audit-log"
       ],
       "section": "Governance",
-      "remaining": "可追加、过滤和导出样本事件；服务端权限、可靠事件源及不可篡改存储待接入。"
+      "remaining": "可记录、过滤与导出本机工作区事件。仍缺逐日分组、变更前后值及长文本差异视图，也未从 SDK 工具消息还原操作者与审批人。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/moderation-queue",
@@ -4875,7 +4875,7 @@
         "role-editor"
       ],
       "section": "Governance",
-      "remaining": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。"
+      "remaining": "可从内建角色复制可变策略并显示权限变化数与受影响成员。公开合同的逐单元格差异标记、按角色展示可调用模型和同一份规则的 SDK 服务端 roleCheck 还需联通。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/domain-verification",

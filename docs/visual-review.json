@@ -6233,7 +6233,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/audit-log-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可记录、过滤与导出本机工作区事件。仍缺逐日分组、变更前后值及长文本差异视图，也未从 SDK 工具消息还原操作者与审批人。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6257,8 +6258,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/operations.md",
       "evidence": "Filtered chronological events with actor, time and change detail. Dataset recording form collapses; filter and event history lead. JSON export stays available.",
-      "remaining": "Day grouping, field-level diffs and server-authenticated audit records.",
-      "implementationGap": "可追加、过滤和导出样本事件；服务端权限、可靠事件源及不可篡改存储待接入。"
+      "remaining": "可记录、过滤与导出本机工作区事件。仍缺逐日分组、变更前后值及长文本差异视图，也未从 SDK 工具消息还原操作者与审批人。",
+      "implementationGap": "可记录、过滤与导出本机工作区事件。仍缺逐日分组、变更前后值及长文本差异视图，也未从 SDK 工具消息还原操作者与审批人。"
     },
     {
       "localId": "run-estimate",
@@ -6274,7 +6275,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/run-estimate-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "样本费用、上下限、串行时间、可容纳行数及本地补足余额均已验证。真实并发调度时长和实际付费账户的充值不在本地演示范围。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6303,8 +6305,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/observability/ESTIMATES.md",
       "evidence": "1360px 与 390px 导入两份带金额或 token 的 SDK 回执，单行分别耗时 1 秒与 3 秒。十行估价 0.15 美元、预计串行 20 秒。余额 14 分时可缩至 9 行或补足 1 分。选择 4 行预留 6 分，刷新后保留 8 分可用，下载 JSON 后可撤回。",
-      "remaining": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。",
-      "implementationGap": "已验证用户输入和回执中的实际费率、浏览器持久余额与可撤回预留。实时提供商定价、支付账本和真实执行预留仍需相应服务。",
+      "remaining": "样本费用、上下限、串行时间、可容纳行数及本地补足余额均已验证。真实并发调度时长和实际付费账户的充值不在本地演示范围。",
+      "implementationGap": "样本费用、上下限、串行时间、可容纳行数及本地补足余额均已验证。真实并发调度时长和实际付费账户的充值不在本地演示范围。",
       "visualDifference": "按公开图的金额、样本范围、行选择、余额与动作垂直排布。本站允许美元/积分切换，把测量值和价格详情放入折叠区。",
       "browserCheck": {
         "revision": "9688b78",
@@ -6757,7 +6759,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/members-table-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "同页展示活跃成员、活动时间及待处理邀请，能改角色、续邀、撤销和保护最后一位所有者。角色与移除操作目前分为两个控件，公开图将操作集中在行菜单。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6787,8 +6790,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "按公开分组将活跃成员和待处理邀请分开展示。保护最后一位所有者，更新角色、续邀及撤销；相同本机工作区的接受记录会自动出现在成员表。可选账户服务可实际撤销或调整已加入的库成员。",
-      "remaining": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。",
-      "implementationGap": "真实组织目录、SSO、邮件投递与外部审计导出仍待接入。",
+      "remaining": "同页展示活跃成员、活动时间及待处理邀请，能改角色、续邀、撤销和保护最后一位所有者。角色与移除操作目前分为两个控件，公开图将操作集中在行菜单。",
+      "implementationGap": "同页展示活跃成员、活动时间及待处理邀请，能改角色、续邀、撤销和保护最后一位所有者。角色与移除操作目前分为两个控件，公开图将操作集中在行菜单。",
       "visualDifference": "公开预览用头像、活动时间、角色选择和独立邀请组；本站用原创姓名缩写，保留搜索、邀请链接与显式移除操作。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -6809,7 +6812,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/invite-members-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6836,8 +6840,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "从预填地址开始，逐个移除地址、规范化粘贴、检查重复和非法地址，超过可用席位无法提交。新邀请占座，生成限时可在本浏览器目录中接受的链接。自托管入口签发真实一次性编辑或阅读代码。",
-      "remaining": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。",
-      "implementationGap": "真实账单席位和邮件服务未连接；浏览器邀请仅属于本机目录，跨设备使用服务端邀请。",
+      "remaining": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。",
+      "implementationGap": "可批量粘贴，识别已有成员与重复地址，显示新增席位，本机及账户服务可签发邀请。真实邀请邮件投递需邮件服务。",
       "visualDifference": "复现已录入地址芯片、角色选择、席位和主要操作的层级，本站批量结果给每个地址一个独立链接。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -6858,7 +6862,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/role-editor-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可从内建角色复制可变策略并显示权限变化数与受影响成员。公开合同的逐单元格差异标记、按角色展示可调用模型和同一份规则的 SDK 服务端 roleCheck 还需联通。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6881,8 +6886,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "复制内建策略后，权限矩阵出现可比较的自定义列。修改许可和额度、验证高级模型的预算约束、保存并分配，刷新仍可再次编辑同一角色。策略按工作区隔离。",
-      "remaining": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。",
-      "implementationGap": "自定义策略仍保存在浏览器；真实服务执行所有者、编辑及阅读三种权限，未执行自定义模型额度。",
+      "remaining": "可从内建角色复制可变策略并显示权限变化数与受影响成员。公开合同的逐单元格差异标记、按角色展示可调用模型和同一份规则的 SDK 服务端 roleCheck 还需联通。",
+      "implementationGap": "可从内建角色复制可变策略并显示权限变化数与受影响成员。公开合同的逐单元格差异标记、按角色展示可调用模型和同一份规则的 SDK 服务端 roleCheck 还需联通。",
       "visualDifference": "公开预览为多角色权限矩阵；本站展示四种能力与副本比较，编辑表单只在复制后展开。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -6903,7 +6908,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/access-request-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "申请人与指定所有者在真实账户服务完成权限申请、批准或带理由拒绝。需从 useChat 实际的权限错误预填所需操作并自动送到决策收件箱。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6928,8 +6934,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "浏览器保留申请、复核人、原因和审批过程。自托管后可提交给指定库所有者，所有者同一事务记录决定并授予真实编辑权限。拒绝须注明理由，申请人可修改后再次提交。",
-      "remaining": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。",
-      "implementationGap": "缺少邮件或推送通知及从外部模型授权错误自动触发的申请。",
+      "remaining": "申请人与指定所有者在真实账户服务完成权限申请、批准或带理由拒绝。需从 useChat 实际的权限错误预填所需操作并自动送到决策收件箱。",
+      "implementationGap": "申请人与指定所有者在真实账户服务完成权限申请、批准或带理由拒绝。需从 useChat 实际的权限错误预填所需操作并自动送到决策收件箱。",
       "visualDifference": "参考画面在小卡片里并列权限说明、复核人及申请操作；本站有独立复核及历史记录区，可选服务操作收在详情中。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -6950,7 +6956,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/workspace-switcher-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "按键选择、建立及加入工作区后会切换成员与策略数据，账号权限也用于过滤可选空间。尚需在变更失败时验证界面的乐观切换与回滚。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -6977,8 +6984,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "工作区选择、加入及创建跨刷新保留，可用方向键移动；切换到新的空间后成员、策略、请求均隔离。可选服务读取签入账号真正有权打开的库，跳转到该库的团队聊天。",
-      "remaining": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。",
-      "implementationGap": "商业套餐、供应商工作区开通和跨设备默认库偏好未接入。",
+      "remaining": "按键选择、建立及加入工作区后会切换成员与策略数据，账号权限也用于过滤可选空间。尚需在变更失败时验证界面的乐观切换与回滚。",
+      "implementationGap": "按键选择、建立及加入工作区后会切换成员与策略数据，账号权限也用于过滤可选空间。尚需在变更失败时验证界面的乐观切换与回滚。",
       "visualDifference": "参考是窄型工作区菜单；本站增加原创颜色标记和选中符号，将新建和切换失败演示折叠。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -6999,7 +7006,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/invite-accept-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可核验签入账号、一次性代码、撤销/过期/已用状态；本机接受先写入持久名册，再显示可刷新恢复的成功状态。公开图的邀请者资料与工作区标识需进一步逐状态对照。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7023,8 +7031,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "根据邀请链接读取目标空间、地址、角色和截止时间。实际验证错误地址、首次接受、刷新后重复使用不可再接受。不匹配、过期或撤销均禁用动作；自托管下可将阅读邀请码兑换为真实成员资格。",
-      "remaining": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。",
-      "implementationGap": "邮箱实际所有权校验、邀请邮件和身份提供商回调未接入。",
+      "remaining": "可核验签入账号、一次性代码、撤销/过期/已用状态；本机接受先写入持久名册，再显示可刷新恢复的成功状态。公开图的邀请者资料与工作区标识需进一步逐状态对照。",
+      "implementationGap": "可核验签入账号、一次性代码、撤销/过期/已用状态；本机接受先写入持久名册，再显示可刷新恢复的成功状态。公开图的邀请者资料与工作区标识需进一步逐状态对照。",
       "visualDifference": "参照窄卡、品牌标记、邀请人和角色摘要；本站把演示状态选择折叠，保留独立账号服务兑换入口。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -7687,7 +7695,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/trial-banner-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "通过模拟日期观察按天、时、分变化和付款方式对紧急色的影响。还需匹配顶栏/侧栏两种布局、展示用量并对照到期后的可见性。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7710,8 +7719,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "在最后一分钟添加模拟卡；刷新仍有卡，跨过 12 月 15 日到期边界后解锁 Studio，再刷新仍为已转化。模型测试同时覆盖无卡时转为只读。",
-      "remaining": "试用时钟由访客推进，支付方式是本地标记。接入真实卡、支付授权与提供商试用通知仍需要外部账户和服务端。",
-      "implementationGap": "试用时钟由访客推进，支付方式是本地标记。接入真实卡、支付授权与提供商试用通知仍需要外部账户和服务端。",
+      "remaining": "通过模拟日期观察按天、时、分变化和付款方式对紧急色的影响。还需匹配顶栏/侧栏两种布局、展示用量并对照到期后的可见性。",
+      "implementationGap": "通过模拟日期观察按天、时、分变化和付款方式对紧急色的影响。还需匹配顶栏/侧栏两种布局、展示用量并对照到期后的可见性。",
       "visualDifference": "公开图用顶部情景切换与窄倒计时条；本站保留圆形倒计时与行内操作，把可持续读回的时钟放在折叠区。",
       "browserCheck": {
         "revision": "3777f27",
@@ -7732,7 +7741,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/trial-ended-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "套餐恢复、单次延长、免费路径和取回待发送消息已本地验证。尚需由实际 useChat 的试用到期错误触发这一流程。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7757,8 +7767,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "写入草稿并续用三天，在 12 月 18 日前发送第一条消息；到期后刷新看见消息和第二份草稿，不能再次续期，切换 Free 后可发送第二条。",
-      "remaining": "浏览器保存在途草稿和本地消息；真实 AI 会话、跨设备历史和提供商续时授权仍需接入。",
-      "implementationGap": "浏览器保存在途草稿和本地消息；真实 AI 会话、跨设备历史和提供商续时授权仍需接入。",
+      "remaining": "套餐恢复、单次延长、免费路径和取回待发送消息已本地验证。尚需由实际 useChat 的试用到期错误触发这一流程。",
+      "implementationGap": "套餐恢复、单次延长、免费路径和取回待发送消息已本地验证。尚需由实际 useChat 的试用到期错误触发这一流程。",
       "visualDifference": "保存的内容在恢复操作上方，主要恢复操作突出；本站用可直接编辑的草稿输入框，公开图采用静态草稿摘要与独立价格行。",
       "browserCheck": {
         "revision": "3777f27",
@@ -7779,7 +7789,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/subscription-status-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "日期、暂停时长、撤回与恢复已经本地测量；当前使用本站账本，需要适配真实或可导入的 Stripe Subscription 对象以验证原站的数据接口。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7803,8 +7814,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "两标签交叉操作，两个月暂停可在生效前撤回；重新预定后 12 月 31 日仍为待执行，1 月 1 日暂停，刷新后仍显示 3 月 1 日重开，并能按期恢复一次。",
-      "remaining": "本地账本依靠可推进的 UTC 时钟。闭页自动调度、跨设备鉴权、提供商续费与 webhook 对账仍需服务器。",
-      "implementationGap": "本地账本依靠可推进的 UTC 时钟。闭页自动调度、跨设备鉴权、提供商续费与 webhook 对账仍需服务器。",
+      "remaining": "日期、暂停时长、撤回与恢复已经本地测量；当前使用本站账本，需要适配真实或可导入的 Stripe Subscription 对象以验证原站的数据接口。",
+      "implementationGap": "日期、暂停时长、撤回与恢复已经本地测量；当前使用本站账本，需要适配真实或可导入的 Stripe Subscription 对象以验证原站的数据接口。",
       "visualDifference": "状态、日期与撤回操作集中在紧凑卡片；默认展示有效订阅，公开图默认展示取消排期，并在卡片外切换样例。",
       "browserCheck": {
         "revision": "3777f27",
@@ -7825,7 +7836,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/downgrade-impact-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可两次确认缩减计划，选择保留席位并撤回；生效后的实际本地成员与代理权限有回归。还需用 SDK token 回执而非样例执行量汇总超限，并由套餐选择器直接转入影响说明。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7851,8 +7863,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "选择保留所有者的 Free 套餐、撤销再确认；生效后 Dara 只能读取，Source checker 暂停。所有者运行一次占用 5,000/8,000 额度，第二次受限；恢复 Collective 后 Dara 可执行，刷新仍显示 10,000 已用。",
-      "remaining": "编辑席位、代理和额度在本浏览器执行本地规则。真实组织成员、云端代理运维、服务端强制授权与账单供应商仍需接入。",
-      "implementationGap": "编辑席位、代理和额度在本浏览器执行本地规则。真实组织成员、云端代理运维、服务端强制授权与账单供应商仍需接入。",
+      "remaining": "可两次确认缩减计划，选择保留席位并撤回；生效后的实际本地成员与代理权限有回归。还需用 SDK token 回执而非样例执行量汇总超限，并由套餐选择器直接转入影响说明。",
+      "implementationGap": "可两次确认缩减计划，选择保留席位并撤回；生效后的实际本地成员与代理权限有回归。还需用 SDK token 回执而非样例执行量汇总超限，并由套餐选择器直接转入影响说明。",
       "visualDifference": "按公开布局分列席位、代理、用量并折叠保留名单。本站提供可执行的权限验证区，名单、配额及恢复报价使用独立示例。",
       "browserCheck": {
         "revision": "3777f27",
@@ -7873,7 +7885,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/cancel-flow-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "理由、匹配报价、日期和撤回均有本地状态验收。其他原因的自由文本仍需模型分类并带回正确的单项挽留选择。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7900,8 +7913,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "接受减半报价后，在 4 月和 5 月续期分别产生 $12 和 $24 的本地记录；刷新可恢复取消说明，在另一标签确认取消已生效后重新开通。暂停与撤回也和状态页同步。",
-      "remaining": "保留报价采用规则匹配。真实挽留谈判、客服处理、支付退款和服务端注销仍需外部接入。",
-      "implementationGap": "保留报价采用规则匹配。真实挽留谈判、客服处理、支付退款和服务端注销仍需外部接入。",
+      "remaining": "理由、匹配报价、日期和撤回均有本地状态验收。其他原因的自由文本仍需模型分类并带回正确的单项挽留选择。",
+      "implementationGap": "理由、匹配报价、日期和撤回均有本地状态验收。其他原因的自由文本仍需模型分类并带回正确的单项挽留选择。",
       "visualDifference": "原因纵向单选、初始主操作禁用并与当前价格并排；选择理由后展开备注。公开样例展示不同的原因和操作文案。",
       "browserCheck": {
         "revision": "3777f27",
@@ -7922,7 +7935,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/plan-picker-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -7949,8 +7963,8 @@
       "inspection": "inspected-pair",
       "notesFile": "../src/subscriptions/README.md",
       "evidence": "验算 31 天周期剩余 17 天的 $19.74 升级；两标签同时确认也只生成一笔记录，刷新可读回。年度切换可撤回；重新确认后 1 月 1 日才切为年付，状态页读回下一次续期为 2028 年 1 月 1 日。",
-      "remaining": "金额以美分在本地估算，真实税费、支付授权、发票号、供应商按比例计费及对账仍需外部接入。",
-      "implementationGap": "金额以美分在本地估算，真实税费、支付授权、发票号、供应商按比例计费及对账仍需外部接入。",
+      "remaining": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。",
+      "implementationGap": "可比较月/年费、当期比例金额、下次付款与降级日。真实支付和订阅账单需要部署方账户；前端账单采用本地记录。",
       "visualDifference": "保留三档价格、用量条和选中边框。本站采用紧凑的原生计费周期选择和单独报价确认，公开图为分段切换与底部摘要。",
       "browserCheck": {
         "revision": "3777f27",
@@ -8811,7 +8825,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/session-list-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "日期分组、搜索、置顶、内联改名及会话持久保存已覆盖；公开合同还要求删除前确认及运行中会话的独立标记。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8847,8 +8862,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "保留按日期和置顶分组，8 条一页；新增会话跨过页界后展开旧记录、改名并从搜索找回。额外的账号库可从另一设备读取允许访问的对话快照。",
-      "remaining": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。",
-      "implementationGap": "活动会话按浏览器保存。服务端库支持已发布快照，持续双向同步、实时游标分页未接入。",
+      "remaining": "日期分组、搜索、置顶、内联改名及会话持久保存已覆盖；公开合同还要求删除前确认及运行中会话的独立标记。",
+      "implementationGap": "日期分组、搜索、置顶、内联改名及会话持久保存已覆盖；公开合同还要求删除前确认及运行中会话的独立标记。",
       "visualDifference": "公开预览是窄型会话导航；本站把新建缩为图标，保留改名、分组和可折叠的服务端快照列表。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -8869,7 +8884,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/session-tabs-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "支持拖放、键盘切换、未读标记、关闭和新增。公开顶部栏还有标签内改名、运行中标记、滑动选中线和溢出边缘渐隐。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8902,8 +8918,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "从所选标签打开独立窗口，在该线程输入消息，原页面能读取新消息；弹窗仍绑定原线程。保留拖放、键盘选择、排序和关闭。",
-      "remaining": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。",
-      "implementationGap": "跨设备实时同步已打开的标签、浏览器窗口位置恢复尚未接入。",
+      "remaining": "支持拖放、键盘切换、未读标记、关闭和新增。公开顶部栏还有标签内改名、运行中标记、滑动选中线和溢出边缘渐隐。",
+      "implementationGap": "支持拖放、键盘切换、未读标记、关闭和新增。公开顶部栏还有标签内改名、运行中标记、滑动选中线和溢出边缘渐隐。",
       "visualDifference": "公开标签条包含加号、关闭及活动内容面板；本站压缩加号并把窗口及键盘排序动作放在内容区。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -8924,7 +8940,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/thread-header-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "标题、模型、分享、详情均可使用。仍需统一可插入的模型控件，模型生成标题进入时的动画，以及随线程滚动显示的细分隔线。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -8947,8 +8964,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "静态 Pages 能生成内容仅放 URL fragment 的便携只读快照，另一设备可读取消息和同意记录。服务端版本仅当前授权成员可读，发布者或所有者撤销后同一链接立即无效，亦支持下载 Markdown。",
-      "remaining": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。",
-      "implementationGap": "便携快照不可撤销且有长度上限；可撤销模式需部署账户服务。文件内容仍是名称引用。",
+      "remaining": "标题、模型、分享、详情均可使用。仍需统一可插入的模型控件，模型生成标题进入时的动画，以及随线程滚动显示的细分隔线。",
+      "implementationGap": "标题、模型、分享、详情均可使用。仍需统一可插入的模型控件，模型生成标题进入时的动画，以及随线程滚动显示的细分隔线。",
       "visualDifference": "公开标题、模型与分享同行；本站使用 ReUI 模型徽标及独立详情，分享区展开后提供本地与受控链接。",
       "browserCheck": {
         "revision": "d47c6fb",
@@ -8969,7 +8986,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/chat-screen-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "侧栏、标题、输入和右侧资料共用选定会话。现有 Gateway 可采纳流式追问，主消息列表仍需直接接收 useChat 的 status、stop 与 regenerate。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -9015,8 +9033,8 @@
       "inspection": "inspected-pair",
       "notesFile": "visual/families/members-sessions.md",
       "evidence": "打开窗口后在同一保存线程继续编辑，审批写入实际时间，自包含链接能展示决定。可选本机 Gateway 使用最近六条消息流式生成可采纳的追问结果。 使用测试模型验证真实 HTTP 流和采纳结果。",
-      "remaining": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。",
-      "implementationGap": "在线工具执行、不可抵赖的审批日志、持续托管流和中断后续传仍缺少。",
+      "remaining": "侧栏、标题、输入和右侧资料共用选定会话。现有 Gateway 可采纳流式追问，主消息列表仍需直接接收 useChat 的 status、stop 与 regenerate。",
+      "implementationGap": "侧栏、标题、输入和右侧资料共用选定会话。现有 Gateway 可采纳流式追问，主消息列表仍需直接接收 useChat 的 status、stop 与 regenerate。",
       "visualDifference": "保留原站侧栏、工具折叠、审批、正文及底部输入；手机侧栏可收起，原创建议和文字操作与参考不同。",
       "browserCheck": {
         "revision": "d47c6fb",
