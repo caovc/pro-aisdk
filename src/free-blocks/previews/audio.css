@@ -28,3 +28,25 @@
 .fwa-signal { display: flex; align-items: center; gap: 2px; height: 1.15rem; margin-top: .45rem; color: var(--accent, #583fb2); }
 .fwa-signal:empty { display: none; }
 .fwa-signal i { flex: 1; min-width: 0; border-radius: 2px; background: currentColor; opacity: .68; }
+.fwa-transcriber {width:min(100%,32rem);}
+.fwa-transcriber header {gap:.55rem;}
+.fwa-transcriber header>span {width:1.8rem;height:1.8rem;font-size:1rem;border-radius:.45rem;}
+.fwa-transcriber .fwa-recording-label {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;}
+.fwa-recording {border:1px solid var(--line,#d5dad7);border-radius:.5rem;background:white;margin:.4rem 0 1rem;padding:.65rem .8rem;}
+.fwa-transport {display:flex;align-items:center;gap:.55rem;}
+.fwa .fwa-play {width:2.15rem;height:2.15rem;background:#2947ac;color:white;font-size:1.15rem;line-height:1;padding:0;}
+.fwa-clock {font:500 .78rem/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+.fwa-clock small {font-size:inherit;}
+.fwa-settings {position:relative;margin-left:auto;}
+.fwa-settings summary {list-style:none;display:grid;place-items:center;width:2rem;height:2rem;cursor:pointer;border-radius:5px;}
+.fwa-settings summary::-webkit-details-marker {display:none;}
+.fwa-settings summary:hover,.fwa-settings[open] summary {background:#edf1f5;}
+.fwa-settings>div {display:grid;gap:.45rem;position:absolute;z-index:3;right:0;top:100%;width:min(13rem,57vw);padding:.65rem;background:white;border:1px solid var(--line,#d6d9db);border-radius:.45rem;box-shadow:0 6px 18px #17213a22;}
+.fwa-settings a {font-size:.75rem;}
+.fwa-seek {position:relative;padding:3px 0;border-radius:3px;}
+.fwa-seek:focus-within {outline:2px solid #566fb1;outline-offset:2px;}
+.fwa-seek .fwa-signal {height:1.1rem;color:#363d47;gap:2px;pointer-events:none;}
+.fwa-seek .fwa-signal i {opacity:.85;min-height:2px;}
+.fwa-seek .fwa-signal i[data-played=true] {background:#345bc2;}
+.fwa-seek input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.fwa-transcriber .fwa-submit {background:#2947ac;min-height:2.35rem;}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import cues from './audio-fixtures/cues.json'
 import waveforms from './audio-fixtures/waveforms.json'
 import './audio.css'
@@ -109,23 +109,187 @@ function Speak({ initialVoice }: { initialVoice: Voice }) {
   </>
 }
 
+function Recording({
+  voice,
+  index,
+  select,
+}: {
+  voice: Voice
+  index: number
+  select: (i: number) => void
+}) {
+  const track = sample(voice, index)
+  const audio = useRef<HTMLAudioElement>(null)
+  const [duration, setDuration] = useState(0)
+  const [position, setPosition] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [rate, setRate] = useState(1)
+  const [issue, setIssue] = useState('')
+  useEffect(() => {
+    const player = audio.current
+    if (!player) return
+    const measure = () => {
+      if (Number.isFinite(player.duration)) setDuration(player.duration)
+    }
+    player.addEventListener('loadedmetadata', measure)
+    player.addEventListener('durationchange', measure)
+    measure()
+    return () => {
+      player.removeEventListener('loadedmetadata', measure)
+      player.removeEventListener('durationchange', measure)
+    }
+  }, [track.src])
+  const stamp = (seconds: number) =>
+    Math.floor(seconds / 60) + ':' + String(Math.floor(seconds) % 60).padStart(2, '0')
+  async function toggle() {
+    const player = audio.current
+    if (!player) return
+    if (!player.paused) {
+      player.pause()
+      return
+    }
+    try {
+      await player.play()
+      setIssue('')
+    } catch {
+      setIssue('Playback could not start. Try the play button again.')
+    }
+  }
+  return (
+    <div className="fwa-recording">
+      <div className="fwa-transport">
+        <button
+          type="button"
+          className="fwa-play"
+          aria-label={playing ? 'Pause recording' : 'Play recording'}
+          onClick={() => void toggle()}
+        >
+          <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>
+        </button>
+        <span className="fwa-clock">
+          {stamp(position)} <small>/ {duration ? stamp(duration) : '–:––'}</small>
+        </span>
+        <details className="fwa-settings">
+          <summary aria-label="Player settings" title="Player settings">
+            <span aria-hidden="true">⚙</span>
+          </summary>
+          <div>
+            <label>
+              Sample audio
+              <select value={index} onChange={(e) => select(Number(e.target.value))}>
+                {titles.map((name, i) => (
+                  <option key={name} value={i}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Playback speed
+              <select
+                value={rate}
+                onChange={(e) => {
+                  const value = Number(e.target.value)
+                  setRate(value)
+                  if (audio.current) audio.current.playbackRate = value
+                }}
+              >
+                {[0.75, 1, 1.25, 1.5, 2].map((speed) => (
+                  <option key={speed} value={speed}>
+                    {speed}×
+                  </option>
+                ))}
+              </select>
+            </label>
+            <a
+              download={'fieldwork-' + track.name.toLowerCase().replaceAll(' ', '-') + '.mp3'}
+              href={track.src}
+            >
+              Download MP3
+            </a>
+          </div>
+        </details>
+      </div>
+      <div className="fwa-seek">
+        <div className="fwa-signal" aria-hidden="true">
+          {track.waveform?.map((height, i, all) => (
+            <i
+              key={i}
+              data-played={duration > 0 && i / all.length <= position / duration}
+              style={{ height: height + '%' }}
+            />
+          ))}
+        </div>
+        <input
+          aria-label="Seek recording"
+          type="range"
+          min={0}
+          max={duration || 0}
+          step={0.01}
+          value={position}
+          disabled={!duration}
+          aria-valuetext={stamp(position) + ' of ' + stamp(duration)}
+          onChange={(e) => {
+            const value = Number(e.target.value)
+            if (audio.current) audio.current.currentTime = value
+            setPosition(value)
+          }}
+        />
+      </div>
+      <audio
+        ref={audio}
+        aria-label="Sample recording"
+        preload="metadata"
+        src={track.src}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+        onTimeUpdate={(e) => setPosition(e.currentTarget.currentTime)}
+        onError={() => setIssue('The sample recording could not be loaded.')}
+      />
+      {issue && <small role="alert">{issue}</small>}
+    </div>
+  )
+}
 function Transcribe({ voice }: { voice: Voice }) {
   const [index, setIndex] = useState(voice === 'mica' ? 1 : 0)
   const [visible, setVisible] = useState(false)
-  return <>
-    <p>Play a bundled recording, then reveal its prepared transcript.</p>
-    <label>Sample audio<select value={index} onChange={e => {setIndex(Number(e.target.value));setVisible(false)}}>{titles.map((title,i) => <option key={title} value={i}>{title}</option>)}</select></label>
-    <Player track={sample(voice, index)} label="Sample recording"/>
-    <button className="fwa-submit" disabled={visible} onClick={() => setVisible(true)}>Transcribe sample</button>
-    <div aria-live="polite">{visible && <div className="fwa-transcript"><small>Sample transcript · English</small><p>{scripts[index]}</p></div>}</div>
-  </>
+  return (
+    <>
+      <p>Play a studio recording and reveal its prepared English transcript.</p>
+      <div className="fwa-recording-label">
+        <strong>Sample audio</strong>
+        <small>{titles[index]}</small>
+      </div>
+      <Recording
+        key={index}
+        voice={voice}
+        index={index}
+        select={(value) => {
+          setIndex(value)
+          setVisible(false)
+        }}
+      />
+      <button className="fwa-submit" disabled={visible} onClick={() => setVisible(true)}>
+        Transcribe sample
+      </button>
+      <div aria-live="polite">
+        {visible && (
+          <div className="fwa-transcript">
+            <small>Sample transcript · English</small>
+            <p>{scripts[index]}</p>
+          </div>
+        )}
+      </div>
+    </>
+  )
 }
 
 export default function AudioPreview({ slug }: { slug: string }) {
   const generate = slug.startsWith('basics-generate-speech')
   const eleven = slug.endsWith('elevenlabs')
   const voice: Voice = eleven ? 'mica' : 'cedar'
-  return <section key={slug} className="fwa" aria-label={generate ? 'Speech generator' : 'Audio transcription'}>
+  return <section key={slug} className={generate?'fwa':'fwa fwa-transcriber'} aria-label={generate ? 'Speech generator' : 'Audio transcription'}>
     <header><span aria-hidden="true">♫</span><div><small>{eleven ? 'ElevenLabs' : 'OpenAI'} pattern · local audio</small><h3>{generate ? 'Speech studio' : 'Audio transcript'}</h3></div></header>
     {generate ? <Speak initialVoice={voice}/> : <Transcribe voice={voice}/>}
   </section>

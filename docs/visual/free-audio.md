@@ -16,3 +16,9 @@ The project wrote three English sentences and synthesized the recordings locally
 For an edited English script, the browser assembles the bundled word sounds, spells other words letter by letter and reads digits individually. It exports mono 16-bit PCM WAV. Exact presets return their full-sentence MP3. Both local transcription routes reveal the prepared text for the selected sample. The provider-specific upstream server bundles remain available from each route's installation details for developers who need inference on arbitrary recordings.
 
 The browser checks observed positive media playback time on all four production routes, checked each at a 375 px viewport, and saw zero external HTTP requests. No account, microphone permission or speech service is needed for these previews.
+
+## Waveform transport
+
+The public OpenAI and ElevenLabs transcription cards place play, elapsed time, settings and the waveform inside one compact player. Chromium comparison with the earlier local cards showed two competing progress indicators around a native audio control. Both revised transcription routes now present a single measured waveform. Click the waveform or use its arrow keys to seek the original MP3. Open player settings to change the sample, select a playback rate from 0.75× to 2× or download the track. Switching samples clears the previous transcript. The public OpenAI thumbnail shows a faded player. The local player enables seeking once the file's duration is available.
+
+The two routes continue to return prepared transcripts for their three original recordings. Run `CHROMIUM_PATH=/usr/bin/chromium node src/free-blocks/previews/audio.browser.mjs http://127.0.0.1:5173/` to exercise playback, actual seek time, playback rate, transcript replacement and page width in Chromium.

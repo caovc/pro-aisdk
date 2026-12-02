@@ -4,20 +4,20 @@
 
 | 本地 ID 与公开详情 | 公开预览可见结构 | 本地交互及可观察结果 | 具体缺口 |
 | --- | --- | --- | --- |
-| [eve-memory-agent](https://www.aisdkagents.com/patterns/eve-memory-agent) | 租户记忆卡、事实与验证记录。 | 在两个工作区各自写入、检索、删除事实。localStorage 按租户隔离，在页面刷新后保留。 | 没有 Eve 的持久化服务、会话压缩或服务端身份校验。 |
-| [eve-triage-orchestrator-agent](https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent) | 工单分诊、专员列表及验证列。 | 输入账单或配送工单，经 SDK 分类和派发工具得到专员名称、任务及原始执行记录。 | 本地规则和专员不会在真实客服队列创建工单。 |
-| [eve-scheduled-digest-agent](https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent) | 定时摘要、主动投递与运行证据。 | 添加事件、选择投递小时并推进时钟；到点生成摘要并清空已投递项。 | 时钟由操作推进，未接入后台定时器或消息推送。 |
-| [eve-simple-agent](https://www.aisdkagents.com/patterns/eve-simple-agent) | 天气 agent、工具文件列表和验证输出。 | 输入 Harbor、Hilltop 或未知测站；真实 ToolLoopAgent 调用本地天气工具并展示返回值。 | 测站读数是固定示例，不包含在线天气与 Eve 服务端文件。 |
-| [ai-agents-routing](https://www.aisdkagents.com/patterns/ai-agents-routing) | 输入建议、路由卡、专业回答和底部输入框。 | 根据请求分到设计、账务、配送等队列，依次返回路由决策和对应处理建议。 | 路由规则和回答生成由本地工具负责。 |
-| [ai-agents-parallel-processing](https://www.aisdkagents.com/patterns/ai-agents-parallel-processing) | 产品构想的示例问题和并行分析聊天输入。 | 输入一个构想，同时运行市场、产品、运营三个 SDK 工具并汇总独立结果。 | 没有多模型并发推理或外部市场资料。 |
-| [ai-chat-agent-multi-step-tool-pattern](https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern) | 搜索过程时间线、已完成工具及最终回答。 | 以关键词检索三个来源、读取命中文档，再取出发现；每一步可展开检查，执行中可停止。 | 检索范围仅限随站发布的文档。 |
-| [ai-chat-agent-orchestrater-pattern](https://www.aisdkagents.com/patterns/ai-chat-agent-orchestrater-pattern) | 用户简报、可展开的工作节点和编排结果。 | 以分号或换行划分任务，动态建立最多八个 worker，并将执行建议合成清单。 | 任务拆分采用分隔符，不会自动生成软件或部署任务。 |
-| [ai-chat-agent-evaluator-optimizer-pattern](https://www.aisdkagents.com/patterns/ai-chat-agent-evaluator-optimizer-pattern) | 原始任务、评审和改进的分阶段工具记录。 | 检查草稿负责人、截止日期和验收标准，补全缺失项后重新评分并输出修订稿。 | 仅演示三个固定指标和一轮修订。 |
+| [eve-memory-agent](https://www.aisdkagents.com/patterns/eve-memory-agent) | 持久事实、动态上下文及租户范围卡，与深色验证终端并排。 | 能力列表和终端默认展示。运行样本会使用独立存储键写入并重读事实，检查另一工作区是否可见，随后删除测试事实。在手动区可保存、查询和删除自己的浏览器样本。 | 工作区选择器使用本地逻辑，服务端认证、动态上下文注入及审批删除待接入。 |
+| [eve-triage-orchestrator-agent](https://www.aisdkagents.com/patterns/eve-triage-orchestrator-agent) | 三条专员卡、左侧能力列与右侧验证终端。 | 样本将重复扣款请求送入实际 SDK 分类与派发步骤，验证账务专员和账单调整草稿建议。手动区还可提交配送、技术等请求并检查工具记录。 | 专员由本地词表匹配，真实客服队列、人工升级和并行子模型待接入。 |
+| [eve-scheduled-digest-agent](https://www.aisdkagents.com/patterns/eve-scheduled-digest-agent) | 每日摘要、主动投递、动态提醒卡，与深色验证终端并排。 | 样本使用手动区同一套时钟逻辑，检查 09:00 前等待、到点投递、投递后清除未读。可手动添加事件、换投递小时和查看历史。 | 时钟由按钮推进，后台调度、租约和通知渠道待接入。 |
+| [eve-simple-agent](https://www.aisdkagents.com/patterns/eve-simple-agent) | 四个构成文件的清单与单工具 eval 终端。 | 展开本地文件清单可读职责与调用片段。运行 Harbor 样本，终端检查实际 SDK 工具调用数和返回值。手动区接受 Hilltop 或未知测站。 | 测站数据为固定样本，在线天气、服务端文件和供应商 eval 尚未接入。 |
+| [ai-agents-routing](https://www.aisdkagents.com/patterns/ai-agents-routing) | 输入建议、路由卡、专业回答和底部输入框。 | 首屏用本地 SDK 回放一个配送请求，显示输入、分诊轨迹和专员回复。可选建议或输入新请求后重新分类、派发并查看每次工具返回。 | 路由规则和回答生成由本地工具负责。 |
+| [ai-agents-parallel-processing](https://www.aisdkagents.com/patterns/ai-agents-parallel-processing) | 产品构想的示例问题和并行分析聊天输入。 | 首屏介绍市场、产品和运营三个工作台，并提供提问建议。输入构想后并发运行三个 SDK 工具，展开各自记录，查看合并结论。 | 没有多模型并发推理或外部市场资料。 |
+| [ai-chat-agent-multi-step-tool-pattern](https://www.aisdkagents.com/patterns/ai-chat-agent-multi-step-tool-pattern) | 搜索过程时间线、已完成工具及最终回答。 | 首屏用随站文档回放示例研究并显示来源、工具轨迹和研究结论。可改关键词重新搜索、读取文档并摘取发现，逐步展开或中止。 | 检索范围仅限随站发布的文档。 |
+| [ai-chat-agent-orchestrater-pattern](https://www.aisdkagents.com/patterns/ai-chat-agent-orchestrater-pattern) | 用户简报、可展开的工作节点和编排结果。 | 首屏显示规划、专员、统筹三个角色与建议简报。提交后按分号或换行划分最多八项工作，并行分派，逐项展开结果再查看汇总。 | 任务拆分采用分隔符，不会自动生成软件或部署任务。 |
+| [ai-chat-agent-evaluator-optimizer-pattern](https://www.aisdkagents.com/patterns/ai-chat-agent-evaluator-optimizer-pattern) | 原始任务、评审和改进的分阶段工具记录。 | 示例首屏回放评审、修订、复核三个真实 SDK 工具并给出修订稿。可改稿重跑，检查各阶段原始输出。 | 仅演示三个固定指标和一轮修订。 |
 | [agent-api-experimental-context-tools](https://www.aisdkagents.com/patterns/agent-api-experimental-context-tools) | 工作区身份选择、工具上下文和输入动作。 | 切换印刷间或装订间；真正的 SDK experimental_context 在相同空参数调用中返回不同排班。 | 选择器模拟租户，尚无认证或权限服务。 |
-| [sub-agent-orchestrator](https://www.aisdkagents.com/patterns/sub-agent-orchestrator) | 可展开的委派输入和子 agent 研究结果。 | 根据问题检索本地来源，最多两个子工具并行提取摘要，合并后显示独立执行记录。 | 研究范围、并发度和模型回复均有本地边界。 |
-| [agent-pattern-just-bash](https://www.aisdkagents.com/patterns/agent-pattern-just-bash) | 命令式输入、技能目录和文本回复。 | 列出文档、读取正文、统计字数，逐条保留操作及结果。 | 仅有三个文档操作，未提供 shell 解释器或宿主文件系统。 |
-| [agent-gateway-cache-openai](https://www.aisdkagents.com/patterns/agent-gateway-cache-openai) | 两次请求步骤、重置、输入与命中指标。 | 修改问题并重用相同前缀会命中；修改前缀会冷启动。每轮记录读取、写入和输入估算。 | 缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。 |
-| [agent-gateway-cache-anthropic](https://www.aisdkagents.com/patterns/agent-gateway-cache-anthropic) | 显式缓存控制、回合读写量和最新请求。 | 开关缓存断点、预热、重复请求和重置，可比较每一轮的读写计数。 | 未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。 |
+| [sub-agent-orchestrator](https://www.aisdkagents.com/patterns/sub-agent-orchestrator) | 可展开的委派输入和子 agent 研究结果。 | 首屏回放已委派的工作并展开首位研究员结果。可自选主题，从最多两个并行子工具取得来源提要、再查看研究简报。 | 研究范围、并发度和模型回复均有本地边界。 |
+| [agent-pattern-just-bash](https://www.aisdkagents.com/patterns/agent-pattern-just-bash) | 命令式输入、技能目录和文本回复。 | 首屏列出真实本地文件作为示例，保留命令气泡、文本结果与底部输入；可列出、读取或计数，自行执行后查看操作历史。 | 仅有三个文档操作，未提供 shell 解释器或宿主文件系统。 |
+| [agent-gateway-cache-openai](https://www.aisdkagents.com/patterns/agent-gateway-cache-openai) | 两次请求步骤、重置、输入与命中指标。 | 首屏有两步说明、一个明确标记的示例快照与读写指标。预热、重复、改前缀或重置，检查实际会话的命中、最新回答和历史。 | 缓存是内存表，估算按空白分词，不代表 OpenAI 的计费。 |
+| [agent-gateway-cache-anthropic](https://www.aisdkagents.com/patterns/agent-gateway-cache-anthropic) | 显式缓存控制、回合读写量和最新请求。 | 首屏有预热及命中两步、示例读写快照和最近回答。设置缓存断点后运行与重复请求；可展开每轮记录并重置。 | 未调用 Anthropic，也未模拟其 TTL、计费或服务端淘汰。 |
 | [cheerio-scraper](https://www.aisdkagents.com/patterns/cheerio-scraper) | URL 输入、示例和提取动作。 | 从真实静态 HTML 中提取正文、链接和图像地址，三个结果页可切换。 | 使用浏览器惰性 DOM 解析，只接受三个本地来源。 |
 | [jina-scraper](https://www.aisdkagents.com/patterns/jina-scraper) | 阅读器 URL 输入、示例域名及抓取按钮。 | 选取本地 HTML 后查看提要、日期、字数，再展开分节正文。 | 未接入 Jina Reader、远程页面解析或网络清洗。 |
 | [markdown-new-scraper](https://www.aisdkagents.com/patterns/markdown-new-scraper) | 页面转 Markdown 的地址表单及示例。 | 读取本地 HTML 的标题、段落和列表，预览并下载 Markdown 文件。 | 未接入 Cloudflare 的远程转换服务。 |
@@ -43,3 +43,5 @@
 | [jev-semantic-clustering](https://www.aisdkagents.com/patterns/jev-semantic-clustering) | 一栏问题或反馈、另一栏主题和成员。 | 修改每行反馈，自动分组后展开查看组内原文和数量；未知内容归入其他。 | 采用原创词典，没有模型嵌入或开放主题发现。 |
 
 从仓库根目录运行 `node src/agent-utilities/browser-check.mjs http://127.0.0.1:5173/`，检查桌面和 390 像素宽度，或在 URL 后追加需要单独检查的 ID。设置 `SCREENSHOT_DIR` 可保存本地预览。PDF、XLSX、缩略图及资料均为项目自有样例。文档和图像上传仅在当前浏览器处理。
+
+四个 Eve 演示的默认画面列出即将执行的检查。点击 **Run sample** 后，终端报告实际结果，手动操作区仍可独立运行。已在 Chromium 对照公开目录图和本地默认画面，验证桌面与 390 像素布局和通过结果。

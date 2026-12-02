@@ -3,8 +3,10 @@ import {jsonSchema,stepCountIs,tool,ToolLoopAgent} from 'ai'
 import {fixtureModel,requestTool} from '../agent-controls/model'
 import {runToolContext,rooms} from '../agent-controls/controls'
 import type {DemoEntry} from '../catalog-types'
+import {PatternView,hasPatternView} from './pattern-view'
 import {Panel,Prompt,useNotes} from './shared'
 import {searchNotes,type Note} from '../free-blocks/previews/web-corpus'
+import {VerificationWorkbench, type VerificationSpec} from './eve-workbench'
 const profiles={
  'eve-triage-orchestrator-agent':['Triage orchestrator','New ticket','Invoice charged twice','Triage ticket'],
  'eve-simple-agent':['Single-tool weather agent','Station','Harbor','Get reading'],
@@ -28,11 +30,11 @@ const specialist=(text:string)=>/invoice|charge|refund/i.test(text)?'Billing':/d
 function nextAction(team:string){
  return ({Billing:'Review the invoice and create an adjustment draft.',Dispatch:'Look up the parcel and send a tracking update.',Design:'Prepare the layout for a design review.',Technical:'Collect the failure details and reproduce the issue.',General:'Clarify the owner and requested outcome.'} as Record<string,string>)[team]
 }
-async function runFlow(kind:Flow,input:string,notes:Note[],signal:AbortSignal,log:(row:RecordRow)=>void){
+async function runFlow(kind:Flow,input:string,notes:Note[],signal:AbortSignal,log:(row:RecordRow)=>void,delay=180){
  async function stage(name:string,value:string,fn:(item:string)=>string){
    signal.throwIfAborted()
    const result=await callWorker(name,value,fn,signal)
-   await new Promise(resolve=>setTimeout(resolve,180))
+   if(delay)await new Promise(resolve=>setTimeout(resolve,delay))
    signal.throwIfAborted();log({label:name,value:result});return result
  }
  switch(kind){
@@ -78,6 +80,51 @@ async function runFlow(kind:Flow,input:string,notes:Note[],signal:AbortSignal,lo
   }
  }
 }
+
+const eveVerification = {
+ 'eve-triage-orchestrator-agent': {
+  description:'Classify a support request and hand it to a specialist with the next action.',
+  listTitle:'Specialist desks',
+  items:[
+   {name:'Billing',description:'Invoice corrections and payment queries'},
+   {name:'Dispatch',description:'Tracking and shipping handoffs'},
+   {name:'Technical',description:'Error reports and reproduction details'},
+  ],
+  command:'verify support routing',
+  checks:['Read the sample invoice request','Resolve its specialist desk','Return an actionable handoff'],
+  async verify(signal) {
+   const trace: RecordRow[] = []
+   const answer = await runFlow('eve-triage-orchestrator-agent', profiles['eve-triage-orchestrator-agent'][2], [], signal, row => trace.push(row))
+   return [
+    {label:'classifyRequest → Billing',passed:trace[0]?.label === 'classifyRequest' && trace[0].value === 'Billing'},
+    {label:'dispatchToDesk',passed:trace[1]?.label === 'dispatchToDesk' && trace[1].value.startsWith('Assigned specialist · Billing'),detail:trace[1]?.value},
+    {label:'Adjustment draft action returned',passed:answer.includes('create an adjustment draft')},
+   ]
+  },
+ },
+ 'eve-simple-agent': {
+  description:'Query a studio weather station through one typed SDK tool and inspect the returned reading.',
+  listTitle:'Source files',
+  items:[
+   {name:'agents.tsx',description:'Agent setup and the sample station readings',excerpt:'callWorker(name, input, work, signal)'},
+   {name:'agent-controls/model.ts',description:'Local fixture model that emits SDK tool calls',excerpt:'fixtureModel(() => requestTool(name, 0, { input }))'},
+   {name:'eve-workbench.tsx',description:'Browser sample verifier and output display',excerpt:'verify(signal: AbortSignal)'},
+   {name:'browser-check.mjs',description:'Sample-run and manual request regression checks',excerpt:'eve-simple-agent → Get reading'},
+  ],
+  command:'verify station Harbor',
+  checks:['Accept the Harbor station argument','Execute the local weather tool','Check the returned station reading'],
+  async verify(signal) {
+   const trace: RecordRow[] = []
+   const answer = await runFlow('eve-simple-agent', profiles['eve-simple-agent'][2], [], signal, row => trace.push(row))
+   return [
+    {label:'readWeather',passed:trace[0]?.label === 'readWeather',detail:trace[0]?.value},
+    {label:'Exactly one tool call',passed:trace.length === 1},
+    {label:'Harbor reading returned',passed:answer.startsWith('Harbor · 18 °C')},
+   ]
+  },
+ },
+} satisfies Partial<Record<Flow, VerificationSpec>>
+
 export function AgentFlow({kind}:{kind:Flow}){
  const [title,label,initial,action]=profiles[kind]
  const {notes,notice}=useNotes()
@@ -94,10 +141,14 @@ export function AgentFlow({kind}:{kind:Flow}){
     if(!controller.signal.aborted)setOutput(answer)}catch{if(!controller.signal.aborted)setOutput('The local worker failed.')}
   finally{if(work.current===controller){setBusy(false);work.current=null}}
  }
- return <Panel title={title} subtitle={kind.startsWith('eve-')?'Local SDK execution · Eve-style verification view':'Local SDK tools · deterministic agents'}>
- <Prompt label={label} value={input} set={setInput} onRun={()=>void run()} action={action} disabled={busy||!notes.length}/>{notice}
+ if(hasPatternView(kind))return <PatternView kind={kind} title={title} label={label} initial={initial} action={action} input={input} setInput={setInput}
+  notes={notes} notice={notice} rows={rows} output={output} busy={busy} run={()=>void run()} execute={runFlow}
+  stop={()=>{work.current?.abort();work.current=null;setBusy(false);setOutput('Run stopped.')}} />
+ return <Panel title={title}>
+ <VerificationWorkbench spec={eveVerification[kind]}/>
+ <Prompt label={label} value={input} set={setInput} onRun={()=>void run()} action={action} disabled={busy}/>
  {busy&&<button onClick={()=>{work.current?.abort();work.current=null;setBusy(false);setOutput('Run stopped.')}}>Stop agents</button>}
- {rows.length>0&&<div className={kind==='ai-agents-parallel-processing'?'au-pair':'au-result'} aria-label="Worker trace">{rows.map((row,i)=><details key={i} open={kind==='eve-simple-agent'||kind==='eve-triage-orchestrator-agent'}><summary>{row.label} · completed</summary><pre>{row.value}</pre></details>)}</div>}
+ {rows.length>0&&<div className="au-result" aria-label="Worker trace">{rows.map((row,i)=><details key={i} open><summary>{row.label} · completed</summary><pre>{row.value}</pre></details>)}</div>}
  {output&&<output className="au-result"><strong>Run result</strong><pre>{output}</pre></output>}
  </Panel>
 }
@@ -119,10 +170,12 @@ export function Scratch(){
   const value=verb==='list'?notes.map(item=>item.file).join('\n'):verb==='read'&&note?note.markdown:verb==='count'&&note?String(note.markdown.split(/\s+/).length)+' words':'Use list, read <sample file>, or count <sample file>.'
   setHistory(old=>[...old,{label:cmd,value}])
  }
+ const records=history.length?history:notes.length?[{label:'list',value:notes.map(item=>item.file).join('\n')}]:[]
  return <Panel title="Studio skill notebook" subtitle="Three local read-only actions over bundled files">
- <div className="au-presets">{['list','read binding.html','count edition.html'].map(s=><button key={s} onClick={()=>setCmd(s)}>{s}</button>)}</div>
- <Prompt label="Notebook action" value={cmd} set={setCmd} onRun={run} disabled={!notes.length}/>{notice}
- {history.map((row,i)=><details key={i} open={i===history.length-1}><summary>{row.label}</summary><pre>{row.value}</pre></details>)}
+ <div className="au-pattern-history"><div className="au-pattern-request"><small>{history.length?'Latest action':'Example action'}</small><p>{records.at(-1)?.label||'list'}</p></div>
+ {records.map((row,i)=><details className="au-skill-record" key={i} open={i===records.length-1}><summary>Notebook · {row.label}</summary><pre>{row.value}</pre></details>)}</div>
+ <div className="au-pattern-compose"><div className="au-presets">{['list','read binding.html','count edition.html'].map(s=><button key={s} onClick={()=>setCmd(s)}>{s}</button>)}</div>
+ <Prompt label="Notebook action" value={cmd} set={setCmd} onRun={run} disabled={!notes.length}/>{notice}</div>
  </Panel>
 }
 export const agentFlowEntries:DemoEntry[]=[

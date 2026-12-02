@@ -14,10 +14,31 @@ const click=name=>panel.getByRole('button',{name,exact:true}).click()
 const errors=[]
 page.setDefaultTimeout(10000)
 page.on('pageerror',e=>errors.push(e.message))
+const eveSamples = {
+  'eve-memory-agent': ['Recall survives reload', 'Workspace separation'],
+  'eve-triage-orchestrator-agent': ['dispatchToDesk', 'Assigned specialist · Billing'],
+  'eve-scheduled-digest-agent': ['Delivered at 09:00', 'Unread queue cleared'],
+  'eve-simple-agent': ['readWeather', 'Harbor · 18 °C'],
+}
+
+async function checkVerificationTerminal(id) {
+  const expectations = eveSamples[id]
+  if (!expectations) return
+  const terminal = panel.getByRole('region', { name: 'Verification terminal', exact: true })
+  await terminal.waitFor()
+  assert.match(await terminal.getAttribute('class') ?? '', /\bau-terminal\b/)
+  const initial = await terminal.innerText()
+  await click('Run sample')
+  for (const line of [...expectations, '3 of 3 checks passed']) await terminal.filter({ hasText: line }).waitFor()
+  assert.notEqual(await terminal.innerText(), initial, id + ' sample should update its verification evidence')
+}
+
 let count=0
 async function check(id,fn){
  if(selected.size&&!selected.has(id))return
- base.hash=id;await page.goto(base.href,{waitUntil:'domcontentloaded'});await panel.waitFor();await fn()
+ base.hash=id;await page.goto(base.href,{waitUntil:'domcontentloaded'});await panel.waitFor()
+ await checkVerificationTerminal(id)
+ await fn()
  if(snap)await panel.screenshot({path:path.join(snap,id+'.png')})
  await page.setViewportSize({width:390,height:820})
  assert.ok(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth+1),id+' panel overflow')
@@ -50,7 +71,7 @@ try{
   await click('Recall');await panel.getByRole('button',{name:'Forget'}).first().waitFor()
   if(id==='eve-memory-agent'){await panel.getByLabel('Workspace').selectOption('Studio B');await panel.getByText('No matching saved facts.').waitFor();await panel.getByLabel('Workspace').selectOption('Studio A')}
  })
- await check('eve-scheduled-digest-agent',async()=>{await click('Advance one hour');await panel.getByText('Digest 1',{exact:true}).waitFor();await panel.getByText('New proof arrived',{exact:true}).waitFor()})
+ await check('eve-scheduled-digest-agent',async()=>{await click('Advance one hour');await panel.getByText('Digest 1',{exact:true}).waitFor();await panel.locator('.au-result').getByText('New proof arrived',{exact:true}).waitFor()})
  for(const id of ['agent-gateway-cache-openai','agent-gateway-cache-anthropic'])await check(id,async()=>{
   await click('Warm cache');await panel.getByText('Turn 1 · Cache miss').waitFor();await click('Repeat request');await panel.getByText('Turn 2 · Cache hit').waitFor()
  })
