@@ -1,3 +1,5 @@
+import { MerchantStatement, VendorQuery } from './finance-demos'
+import { NativeSelect } from '../ui/native-select'
 import { Textarea } from '../ui/textarea'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -355,7 +357,7 @@ export function EmailTags() {
   </Sheet>
 }
 
-export function EntityResolution() {
+function OrganizationMatching() {
   const [records, setRecords] = useState('East Café\nCafe East\nEastern Cafe\nWest Bindery')
   const [directory, setDirectory] = useState('East Cafe\nWest Bindery\nRiverside Press')
   const [threshold, setThreshold] = useState(65)
@@ -377,7 +379,7 @@ export function EntityResolution() {
     setCompared(true)
   }
 
-  return <Sheet>
+  return <>
     <div className="decision-split">
       <Panel title="Source records">
         <ol className="decision-rows decision-records">{rows.map((row) => <li key={row}>{row}</li>)}</ol>
@@ -419,10 +421,10 @@ export function EntityResolution() {
       {compared && !pairs.length ? <p className="decision-empty">No records reach this similarity threshold.</p> : null}
       <small>Scores measure overlap between normalized character trigrams.</small>
     </Panel>
-  </Sheet>
+  </>
 }
 
-export function TableQuery() {
+function StockQuery() {
   const [site, setSite] = useState('All')
   const [minimum, setMinimum] = useState(0)
   const [phrase, setPhrase] = useState('')
@@ -433,7 +435,7 @@ export function TableQuery() {
   const matched = new Set(result.rows.map((row) => row.item))
   const id = useId()
 
-  return <Sheet>
+  return <>
     <Panel title="Stock query">
       <label>Item or site phrase<Input value={phrase} onChange={(event) => setPhrase(event.currentTarget.value)} placeholder="Try paper or north" /></label>
       <div className="decision-actions" role="group" aria-label="Example phrases">
@@ -466,5 +468,27 @@ export function TableQuery() {
       </div>
       {result.rows.length ? null : <p className="decision-empty">No stock matches these filters.</p>}
     </Panel>
+  </>
+}
+
+export function EntityResolution() {
+  const [dataset,setDataset] = useState('statement')
+  return <Sheet><header className="decision-ledger-head"><div><h3>Merchant reconciliation</h3><p>Trace each line on a card statement back to a merchant.</p></div>
+    <NativeSelect aria-label="Matching dataset" value={dataset} onChange={event => setDataset(event.target.value)}>
+      <option value="statement">Card statement</option><option value="names">Organization names</option>
+    </NativeSelect></header>
+    <div hidden={dataset !== 'statement'} className="decision-dataset"><MerchantStatement/></div>
+    <div hidden={dataset !== 'names'} className="decision-dataset"><OrganizationMatching/></div>
+  </Sheet>
+}
+
+export function TableQuery() {
+  const [dataset,setDataset] = useState('vendor')
+  return <Sheet><header className="decision-ledger-head"><div><h3>Vendor register</h3><p>Find matching records or bring them to the top.</p></div>
+    <NativeSelect aria-label="Query dataset" value={dataset} onChange={event => setDataset(event.target.value)}>
+      <option value="vendor">Vendor records</option><option value="stock">Stock inventory</option>
+    </NativeSelect></header>
+    <div hidden={dataset !== 'vendor'} className="decision-dataset"><VendorQuery/></div>
+    <div hidden={dataset !== 'stock'} className="decision-dataset"><StockQuery/></div>
   </Sheet>
 }
