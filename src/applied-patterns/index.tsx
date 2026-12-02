@@ -1,7 +1,8 @@
 import type { DemoEntry } from '../catalog-types'
 import { BrandImage } from './boards'
 import { BrandReport, CommunityValidation, CompetitorReport, DataAnalysis, PageAudit, ReportPdf } from './research'
-import { CampaignPlan, FormGenerator, MarketingWorkspace, PlanningWizard, ProfileEnrichment, PromptImprover } from './writing'
+import { CampaignPlan, FormGenerator, MarketingWorkspace, ProfileEnrichment, PromptImprover } from './writing'
+import { PlanningWizard } from './PlanningWizard'
 import './styles.css'
 
 export const appliedPatternEntries: DemoEntry[] = [

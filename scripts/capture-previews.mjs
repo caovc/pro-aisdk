@@ -149,7 +149,8 @@ try {
     }
     await setDemoState(entry.id, view)
     const workflow = entry.id.startsWith('free-wdk-workflows-')
-    const previewWidth = entry.directory === 'templates' || entry.id === 'agent-docx-artifact' || workflow ? 760 : 528
+    const levee = ['levee-brand-strategy', 'levee-user-research'].includes(entry.id)
+    const previewWidth = levee ? 920 : entry.directory === 'templates' || entry.id === 'agent-docx-artifact' || workflow ? 760 : 528
     await view.evaluate(async (node, width) => {
       // Keep template workspaces wide enough to show their neighboring panes.
       const mast = document.querySelector('.mast')
@@ -163,14 +164,15 @@ try {
       await view.locator('.fwd-pdf-sheet canvas[data-rendered="true"]').first().waitFor()
       await view.locator('.fwd-pdf-pages canvas[data-rendered="true"]').first().waitFor()
     }
-    const clip = await view.evaluate((node, {width, workflow}) => {
-      const target = (workflow ? node.querySelector('.fwk-canvas') : null) ?? node.querySelector('.registry-stage, .free-block-canvas') ?? (node.children.length === 1 ? node.firstElementChild : node)
+    const clip = await view.evaluate((node, {width, workflow, levee}) => {
+      const workspace = levee ? node.querySelector('.fwp-ra-levee') : workflow ? node.querySelector('.fwk-canvas') : null
+      const target = workspace ?? node.querySelector('.registry-stage, .free-block-canvas') ?? (node.children.length === 1 ? node.firstElementChild : node)
       const box = target.getBoundingClientRect()
       return {
         x: Math.max(0, Math.floor(box.left + scrollX)), y: Math.max(0, Math.floor(box.top + scrollY)),
         width: Math.min(width, Math.ceil(box.width)), height: Math.min(760, Math.ceil(box.height)), scale: width > 528 ? 0.85 : 1.08,
       }
-    }, {width:previewWidth, workflow})
+    }, {width:previewWidth, workflow, levee})
     if (clip.height < 35 || clip.width < 100) throw new Error('Unexpected preview dimensions for ' + entry.id)
     const { data } = await cdp.send('Page.captureScreenshot', {
       format: 'webp', quality: 78, clip, fromSurface: true, captureBeyondViewport: true,
