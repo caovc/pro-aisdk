@@ -272,7 +272,7 @@ async function verifyGatewaySample(page, url) {
   await gateway.getByRole('button', { name: 'Generate', exact: true }).click()
   await gateway.getByText('Generation complete', { exact: true }).waitFor()
   assert.ok((await gateway.getByLabel('Result', { exact: true }).innerText()).trim())
-  await gateway.locator('summary').click()
+  await gateway.getByText('Connect a Gateway model locally', { exact: true }).click()
   await gateway.getByText('AI_GATEWAY_API_KEY', { exact: true }).waitFor()
 }
 
