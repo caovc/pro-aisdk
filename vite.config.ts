@@ -60,5 +60,12 @@ function galleryIndexes(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [galleryCatalog(), galleryIndexes(), tailwindcss()],
-  server: { proxy: { '/api/chat': 'http://127.0.0.1:4317' } },
+  server: {
+    proxy: {
+      '/api/chat': 'http://127.0.0.1:4317',
+      '/api/media': 'http://127.0.0.1:4317',
+      '/api/workspaces': 'http://127.0.0.1:4318',
+      '/api/workflow-runs': 'http://127.0.0.1:4319',
+    },
+  },
 })
