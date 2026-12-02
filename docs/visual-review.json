@@ -109,7 +109,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/interrupted-reply-light.png",
           "thumbnailCaptured": true,
           "relation": "additional-inventory-mapping",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5338,7 +5339,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/interrupted-reply-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5360,11 +5362,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/source-answers.md",
-      "evidence": "真实 TCP 服务器发送含 UTF-8 的一条完整 NDJSON 记录和下一条部分字节后断开。Chromium 刷新后发送精确 Range，从已确认偏移恢复并与原始文件逐字比对；覆盖跨包汉字、无重复/跳片。单测覆盖 200 回退检查已收前缀、缺号、重排和短响应。",
-      "remaining": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
-      "implementationGap": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
-      "visualDifference": "保留公开图的停止、断线、限长和继续按钮。额外 HTTP stream 面板显示已收分片与字节数，错误后保留原正文与恢复入口。",
+      "notesFile": "visual/families/reply-actions.md",
+      "evidence": "三种真实 useChat onFinish 结果；人工停止、网络错误和长度限制均保留 SDK 消息前缀，继续后与完整文本逐字相同。手机另用 TCP 物理断流后触发浏览器 online，检查 Range 精确续传及 UTF-8 结果。",
+      "remaining": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。",
+      "implementationGap": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。",
+      "visualDifference": "对照公开的三种原因、问答、末尾圆点和下方继续按钮；增设独立 SDK/HTTP 操作用于核验，当系统设置减少动画时停用呼吸动画。",
       "browserCheck": {
         "revision": "ac1a79b",
         "script": "src/components/answer-evidence.browser.mjs"
@@ -5427,7 +5429,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/report-output-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "公开举报组件交互已验证。接入应用可用 onSubmit 向自己的审核系统提交，本站演示储存在当前浏览器。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5452,11 +5455,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/answers.md",
-      "evidence": "选择类别与细分原因，填写备注；行内和原生模态视图共享草稿，Escape 回到触发按钮。提交后刷新仍可读到本设备上最近一次报告。",
-      "remaining": "集中审核、用户鉴权与跨设备队列需服务端。",
-      "implementationGap": "集中审核、用户鉴权与跨设备队列需服务端。",
-      "visualDifference": "公开卡片带问题回复摘录、单选原因、重置和对话框入口。旧版在折叠区选择单层原因。"
+      "notesFile": "visual/families/reply-actions.md",
+      "evidence": "行内与对话框、分类备注、紧急求助入口、聊天分享许可、隐藏/显示及原地确认。Chromium 1360/390 像素检查实际持久结果；单元测试验证目标回复之后的文字、系统、文件和推理不会进入报告。",
+      "remaining": "公开举报组件交互已验证。接入应用可用 onSubmit 向自己的审核系统提交，本站演示储存在当前浏览器。",
+      "implementationGap": "公开举报组件交互已验证。接入应用可用 onSubmit 向自己的审核系统提交，本站演示储存在当前浏览器。",
+      "visualDifference": "复核公开卡片的标记、摘录、分类及细分说明；桌面缩窄卡片，手机隐藏分类辅助词和保留同一提交表单。"
     },
     {
       "localId": "model-compare",
@@ -5472,7 +5475,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/model-compare-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "公开比较器与所选回复续聊已验证。延时、价格和模型输出为标注的示例；应用接真实模型后可传入自己的指标。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5495,11 +5499,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/answers.md",
-      "evidence": "三种本地模型按不同节奏显示回复；单列失败可以独立重试，其他列及偏好保持可操作。在手机宽度依次排列。",
-      "remaining": "费用和延时为公开标识的本地示例指标，生产计量需模型回执。",
-      "implementationGap": "费用和延时为公开标识的本地示例指标，生产计量需模型回执。",
-      "visualDifference": "公开比较卡为三列响应并列，标有延时、费用和单模型失败。旧版两个回答只给出延时。"
+      "notesFile": "visual/families/reply-actions.md",
+      "evidence": "双列与三列、并行分段更新、单列重试、最快/最低费用标记。双视口测试确认选中的原文进入新的 useChat 消息上下文，实际发出的新问题取得本地流式续答。",
+      "remaining": "公开比较器与所选回复续聊已验证。延时、价格和模型输出为标注的示例；应用接真实模型后可传入自己的指标。",
+      "implementationGap": "公开比较器与所选回复续聊已验证。延时、价格和模型输出为标注的示例；应用接真实模型后可传入自己的指标。",
+      "visualDifference": "公开预览并排三栏、耗时与价格位于底端。保留手机纵排，新增两条结果及完成列排名。"
     },
     {
       "localId": "follow-up-suggestions",
@@ -5515,7 +5519,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/follow-up-suggestions-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "公开增量建议和一次派发已验证。调用方可提供自己的建议生成接口，Pages 使用原创录制 JSON。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5537,11 +5542,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/answers.md",
-      "evidence": "点击建议或键入提问并按 Enter 会追加完整问答。按发布检查、责任人及回滚主题检索本地答复；未知主题会要求澄清。",
-      "remaining": "开放领域生成和跨设备会话仍需模型与存储。",
-      "implementationGap": "开放领域生成和跨设备会话仍需模型与存储。",
-      "visualDifference": "公开布局将原始问题、回答、逐行建议及自由输入放在同一处。旧版点击建议只追加一条用户消息。"
+      "notesFile": "visual/families/reply-actions.md",
+      "evidence": "AI SDK useObject 接收分段 JSON，三个建议位稳定。Chromium 1360/390 像素验证第一项完成、下一项禁用时立即派发一次，显式重新生成恢复可选；自由输入独立发送。",
+      "remaining": "公开增量建议和一次派发已验证。调用方可提供自己的建议生成接口，Pages 使用原创录制 JSON。",
+      "implementationGap": "公开增量建议和一次派发已验证。调用方可提供自己的建议生成接口，Pages 使用原创录制 JSON。",
+      "visualDifference": "对照公开的靠右问题、正文、逐行建议和底部输入；流期间以占位保留待生成行。"
     },
     {
       "localId": "eval-case-editor",
@@ -5557,7 +5562,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/eval-case-editor-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "页面内保存、同设备两标签冲突和导入导出已有测试。不同账号同时修改同一用例仍需部署服务。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5591,12 +5597,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
-      "evidence": "1360px 与 390px 均成功复制用例、修改输入与标签、生成候选、切换只读、保存快照、导出并在刷新后读回。",
-      "remaining": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。",
-      "implementationGap": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。",
+      "evidence": "桌面与手机复制用例，提示输入重复，切换嵌入行，使用 HTTP 生成候选；独立标签修改后保留本地工作副本，导出与刷新读回。",
+      "remaining": "页面内保存、同设备两标签冲突和导入导出已有测试。不同账号同时修改同一用例仍需部署服务。",
+      "implementationGap": "页面内保存、同设备两标签冲突和导入导出已有测试。不同账号同时修改同一用例仍需部署服务。",
       "visualDifference": "采用公开图中纵排的输入、输出、期望和标签；额外提供用例选择及运行快照。",
       "browserCheck": {
-        "revision": "8080b97",
+        "revision": "553f868",
         "script": "src/evaluation/browser-check.mjs"
       }
     },
@@ -5614,7 +5620,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/eval-criteria-editor-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "三类题型和映射在固定 SDK 版本通过。公开图同时展示多条标准，本站用选择器逐项编辑；提供商判断质量尚无真账号测试。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5643,12 +5650,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
-      "evidence": "两个视口均把裁判权重调到 100%，录入 96 分，再通过实际本地 HTTP Gateway 与确定性模型接受 92 分及理由。",
-      "remaining": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。",
-      "implementationGap": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。",
-      "visualDifference": "保留分组标准、权重与配置入口，本站使用手动和 Gateway 裁判，控件较公开图宽。",
+      "evidence": "两视口创建命名选项，拒绝重复键，调整顺序量表通过线。文件带三种 SDK 问题和分值映射，实际 experimental_evaluate 用受控决策模型接收。",
+      "remaining": "三类题型和映射在固定 SDK 版本通过。公开图同时展示多条标准，本站用选择器逐项编辑；提供商判断质量尚无真账号测试。",
+      "implementationGap": "三类题型和映射在固定 SDK 版本通过。公开图同时展示多条标准，本站用选择器逐项编辑；提供商判断质量尚无真账号测试。",
+      "visualDifference": "保留通过线、分层标准和导出。本站一次展开一项，用原生选择器切换，同一题型内可编辑描述及分值。",
       "browserCheck": {
-        "revision": "8080b97",
+        "revision": "553f868",
         "script": "src/evaluation/browser-check.mjs"
       }
     },
@@ -5666,7 +5673,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/eval-scorecard-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "通过与退步由已存快照和已录用例测量计算。界面采用逐项展开和可下载的历史；跨账号汇总尚无实际服务。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5691,12 +5699,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
-      "evidence": "两个视口均展开单项耗时 730 ms，显示通过用例，重算 4 条保存的用例并记录运行快照。",
-      "remaining": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。",
-      "implementationGap": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。",
+      "evidence": "两视口核对展开用例中的输入、候选、耗时、打分理由，对已评用例计算每标准平均得分，查看相对前次快照的通过状态变化并保存。",
+      "remaining": "通过与退步由已存快照和已录用例测量计算。界面采用逐项展开和可下载的历史；跨账号汇总尚无实际服务。",
+      "implementationGap": "通过与退步由已存快照和已录用例测量计算。界面采用逐项展开和可下载的历史；跨账号汇总尚无实际服务。",
       "visualDifference": "采用通过数、紧凑结果条和失败用例的纵向层次，本站展开行展示词集分、裁判分与耗时。",
       "browserCheck": {
-        "revision": "8080b97",
+        "revision": "553f868",
         "script": "src/evaluation/browser-check.mjs"
       }
     },
@@ -5714,7 +5722,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/change-impact-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已验证配对质量、耗时与用户反馈的本地分析。发布/回滚目前下载决策记录，执行真实版本变更及采集用户流量仍需部署方连接。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -5738,12 +5747,12 @@
       },
       "inspection": "inspected-pair",
       "notesFile": "../src/evaluation/README.md",
-      "evidence": "两个视口均拒绝错误 JSON，再导入单独运行作为基线；共同样本从 3 变为 4，读回 420 → 730 ms，计算当前通过率的 95% Wilson 区间。",
-      "remaining": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。",
-      "implementationGap": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。",
-      "visualDifference": "参考图以两点显示前后变化，本站同样按行画出两个实测点，可在质量、重合度与延迟之间切换。",
+      "evidence": "双视口导入历史运行，核对 4 个配对案例和 420→730ms。下载的决策记录包含每项的样本数、建议、变化量与 95% 配对区间，另显示整体通过率 Wilson 区间。",
+      "remaining": "已验证配对质量、耗时与用户反馈的本地分析。发布/回滚目前下载决策记录，执行真实版本变更及采集用户流量仍需部署方连接。",
+      "implementationGap": "已验证配对质量、耗时与用户反馈的本地分析。发布/回滚目前下载决策记录，执行真实版本变更及采集用户流量仍需部署方连接。",
+      "visualDifference": "公开目录图按指标并列绘制多组点和区间。本站提供指标切换、前后点与区间带，同时列出配对样本。",
       "browserCheck": {
-        "revision": "8080b97",
+        "revision": "553f868",
         "script": "src/evaluation/browser-check.mjs"
       }
     },
@@ -14774,7 +14783,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/review-queue-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已从 AI SDK 消息配对问题/回答，以键盘通过、带理由拒绝、跳过、回退和改判；JSONL 导出保留原消息 ID 并排除跳过项。默认仍为原创样例，其他对话经导入文件进入队列，未与线上对话源自动订阅。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14799,8 +14809,8 @@
       "visualDifference": "保留卡内进度与键盘评分按钮；本站使用数量更少、文案更短的工作室样本。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "复核公开评分卡并在 Chromium 用 P/F/S 提交，第一次打分后刷新仍处于第 2 项，完成后可重置。",
-      "remaining": "评分保存在当前浏览器。跨设备队列分配、团队聚合仍依赖服务。",
-      "implementationGap": "评分保存在当前浏览器。跨设备队列分配、团队聚合仍依赖服务。"
+      "remaining": "已从 AI SDK 消息配对问题/回答，以键盘通过、带理由拒绝、跳过、回退和改判；JSONL 导出保留原消息 ID 并排除跳过项。默认仍为原创样例，其他对话经导入文件进入队列，未与线上对话源自动订阅。",
+      "implementationGap": "已从 AI SDK 消息配对问题/回答，以键盘通过、带理由拒绝、跳过、回退和改判；JSONL 导出保留原消息 ID 并排除跳过项。默认仍为原创样例，其他对话经导入文件进入队列，未与线上对话源自动订阅。"
     },
     {
       "localId": "quality-drop",
@@ -14866,7 +14876,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/judge-sampling-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "新增按聊天 ID 稳定取样的 shouldJudge，负反馈强制入样只计一次；成本和可检测降幅按本地样本计算，并以真实 SDK onFinish 验证选择。生产流量、实际判断调用、价格和质量基线仍需部署方输入。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -14900,8 +14911,8 @@
       "visualDifference": "参考图显示逐项评估成本，本站以采样比例、条件勾选和总估算为主。",
       "notesFile": "../src/agent-workspace/README.md",
       "evidence": "A sampling percentage, judge selector and costs share a panel. Estimate daily review costs from a sample rate, criteria and judge model.",
-      "remaining": "执行实际抽样评估，并与账单费用对账。",
-      "implementationGap": "执行实际抽样评估，并与账单费用对账。"
+      "remaining": "新增按聊天 ID 稳定取样的 shouldJudge，负反馈强制入样只计一次；成本和可检测降幅按本地样本计算，并以真实 SDK onFinish 验证选择。生产流量、实际判断调用、价格和质量基线仍需部署方输入。",
+      "implementationGap": "新增按聊天 ID 稳定取样的 shouldJudge，负反馈强制入样只计一次；成本和可检测降幅按本地样本计算，并以真实 SDK onFinish 验证选择。生产流量、实际判断调用、价格和质量基线仍需部署方输入。"
     },
     {
       "localId": "task-pool",
@@ -15331,7 +15342,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/panel-dock-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已在本站复核文档、来源、浏览器预览的开启、切换与关闭。切换标签时浏览器页面和未提交的输入保留，关闭后重新打开才重置；公开说明内无已知交互缺口。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15360,11 +15372,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图以标签嵌入一张窄卡片，本站提供可关闭的多个标签、显式面板选择器和可勾选内容。",
+      "visualDifference": "公开缩略图是低对比标签栏与单页文档。本站采用紧凑标签栏、自有校对清单和可操作的新增面板选择器。",
       "notesFile": "../src/workspace-patterns/README.md",
-      "evidence": "Document tabs with an active content panel and close controls. Close and reopen sample panels; check an item in the release document.",
-      "remaining": "接入文件摄取和外部资源链接。",
-      "implementationGap": "接入文件摄取和外部资源链接。"
+      "evidence": "桌面浏览器打开来源、清单与独立浏览器页，在浏览器页录入边距后切到清单再返回，同一 iframe 节点及其值保留；关闭后重开为空。390px 入页无横向溢出。",
+      "remaining": "已在本站复核文档、来源、浏览器预览的开启、切换与关闭。切换标签时浏览器页面和未提交的输入保留，关闭后重新打开才重置；公开说明内无已知交互缺口。",
+      "implementationGap": "已在本站复核文档、来源、浏览器预览的开启、切换与关闭。切换标签时浏览器页面和未提交的输入保留，关闭后重新打开才重置；公开说明内无已知交互缺口。"
     },
     {
       "localId": "command-bar",
@@ -15479,7 +15491,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/app-sidebar-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已复核新建聊天、搜索、导航、近期聊天、用量与账户入口。收合时保留图标原位与提示文字；公开说明内无已知演示交互缺口。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15504,11 +15517,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考图侧栏包含图标与会话分组，本站用自有导航名称、文字链接和可折叠菜单。",
+      "visualDifference": "保留产品标记、图标列、近期会话、用量及末端账户。本站使用 Fieldwork 品牌和当前本地会话标题，步骤与用量文本为自有内容。",
       "notesFile": "../src/workspace-patterns/README.md",
-      "evidence": "Navigation, recent work and a message quota indicator. Follow navigation, create a local chat and collapse recent work. The quota is illustrative.",
-      "remaining": "接入服务端权限与实际用量统计。",
-      "implementationGap": "接入服务端权限与实际用量统计。"
+      "evidence": "桌面展开与收起前后检查 Chats 图标的屏幕坐标；窄栏仍提供名称与提示，账户可见。从近期记录打开同一对话，并从 New chat 创建和进入空白会话。390px 入页无横向溢出。",
+      "remaining": "已复核新建聊天、搜索、导航、近期聊天、用量与账户入口。收合时保留图标原位与提示文字；公开说明内无已知演示交互缺口。",
+      "implementationGap": "已复核新建聊天、搜索、导航、近期聊天、用量与账户入口。收合时保留图标原位与提示文字；公开说明内无已知演示交互缺口。"
     },
     {
       "localId": "chat-layout",
@@ -15524,7 +15537,8 @@
           "publicThumbnail": "https://www.aisdkagents.com/ai-components/thumbnails/chat-layout-light.png",
           "thumbnailCaptured": true,
           "relation": "primary",
-          "inventoryStatus": "partial"
+          "inventoryStatus": "partial",
+          "scopeReview": "已复核桌面拖动分隔线、双击复位、键盘调节、窄屏导航和笔记覆层。隐藏或换屏时原笔记节点及预览状态保留；公开说明内无已知演示交互缺口。"
         }
       ],
       "referenceVisual": "public-gallery-thumbnail",
@@ -15548,11 +15562,11 @@
         "revision": "f7a6993"
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考呈现完整的对话布局与侧边信息，本站把可编辑笔记放进右栏并常驻用于调宽的滑块。",
+      "visualDifference": "保留三栏与可拖动间隙，小屏收为覆于对话上的面板；本站采用交接线程、可编辑笔记和额外的键盘宽度控件。",
       "notesFile": "../src/workspace-patterns/README.md",
-      "evidence": "Navigation, central thread and a resizable notes pane. Resize notes with a range control, hide or restore the panel and persist note text.",
-      "remaining": "补充任意拆分停靠，并接入云端协同编辑。",
-      "implementationGap": "补充任意拆分停靠，并接入云端协同编辑。"
+      "evidence": "拖动分栏改变笔记宽度，双击复位并可由键盘调至边界；390px 下打开导航与笔记覆层、Escape 关闭，保留同一笔记节点和输入，焦点返回原按钮。",
+      "remaining": "已复核桌面拖动分隔线、双击复位、键盘调节、窄屏导航和笔记覆层。隐藏或换屏时原笔记节点及预览状态保留；公开说明内无已知演示交互缺口。",
+      "implementationGap": "已复核桌面拖动分隔线、双击复位、键盘调节、窄屏导航和笔记覆层。隐藏或换屏时原笔记节点及预览状态保留；公开说明内无已知演示交互缺口。"
     },
     {
       "localId": "notification-channels",

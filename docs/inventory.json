@@ -2374,7 +2374,7 @@
         "follow-up-suggestions"
       ],
       "section": "Answers",
-      "remaining": "开放领域生成和跨设备会话仍需模型与存储。"
+      "remaining": "公开增量建议和一次派发已验证。调用方可提供自己的建议生成接口，Pages 使用原创录制 JSON。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/code-block",
@@ -2446,7 +2446,7 @@
         "report-output"
       ],
       "section": "Answers",
-      "remaining": "集中审核、用户鉴权与跨设备队列需服务端。"
+      "remaining": "公开举报组件交互已验证。接入应用可用 onSubmit 向自己的审核系统提交，本站演示储存在当前浏览器。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/model-compare",
@@ -2458,7 +2458,7 @@
         "model-compare"
       ],
       "section": "Answers",
-      "remaining": "费用和延时为公开标识的本地示例指标，生产计量需模型回执。"
+      "remaining": "公开比较器与所选回复续聊已验证。延时、价格和模型输出为标注的示例；应用接真实模型后可传入自己的指标。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/interrupted-reply",
@@ -2471,7 +2471,7 @@
         "interrupted-reply"
       ],
       "section": "Answers",
-      "remaining": "可恢复的源是版本化的站点录制；需服务端持久化或提供商流 ID 才能恢复实时生成，跨设备实时模型续传未验收。",
+      "remaining": "公开 SDK 原因识别、呼吸点、断网重连及继续交互已验证。HTTP 示例固定录制；跨设备远程模型任务由接入应用提供。",
       "earlyBlockChecks": {
         "stream-chat": {
           "observed": "在生产构建真实执行 AI SDK 流式文本、中止、断点续写和重试；searchNotebook 工具事件返回原文来源。通过现有 HTTP 服务验证历史传递、测试模型回复、503 报错和重试恢复。",
@@ -2763,7 +2763,7 @@
         "panel-dock"
       ],
       "section": "Screens",
-      "remaining": "接入文件摄取和外部资源链接。"
+      "remaining": "已在本站复核文档、来源、浏览器预览的开启、切换与关闭。切换标签时浏览器页面和未提交的输入保留，关闭后重新打开才重置；公开说明内无已知交互缺口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/thread-header",
@@ -3171,7 +3171,7 @@
         "review-queue"
       ],
       "section": "Evals",
-      "remaining": "评分保存在当前浏览器。跨设备队列分配、团队聚合仍依赖服务。"
+      "remaining": "已从 AI SDK 消息配对问题/回答，以键盘通过、带理由拒绝、跳过、回退和改判；JSONL 导出保留原消息 ID 并排除跳过项。默认仍为原创样例，其他对话经导入文件进入队列，未与线上对话源自动订阅。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-scorecard",
@@ -3183,7 +3183,7 @@
         "eval-scorecard"
       ],
       "section": "Evals",
-      "remaining": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。"
+      "remaining": "通过与退步由已存快照和已录用例测量计算。界面采用逐项展开和可下载的历史；跨账号汇总尚无实际服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-dataset",
@@ -3207,7 +3207,7 @@
         "eval-case-editor"
       ],
       "section": "Evals",
-      "remaining": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。"
+      "remaining": "页面内保存、同设备两标签冲突和导入导出已有测试。不同账号同时修改同一用例仍需部署服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-criteria-editor",
@@ -3219,7 +3219,7 @@
         "eval-criteria-editor"
       ],
       "section": "Evals",
-      "remaining": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。"
+      "remaining": "三类题型和映射在固定 SDK 版本通过。公开图同时展示多条标准，本站用选择器逐项编辑；提供商判断质量尚无真账号测试。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-run-history",
@@ -3267,7 +3267,7 @@
         "change-impact"
       ],
       "section": "Evals",
-      "remaining": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。"
+      "remaining": "已验证配对质量、耗时与用户反馈的本地分析。发布/回滚目前下载决策记录，执行真实版本变更及采集用户流量仍需部署方连接。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/failure-clusters",
@@ -3303,7 +3303,7 @@
         "judge-sampling"
       ],
       "section": "Evals",
-      "remaining": "执行实际抽样评估，并与账单费用对账。"
+      "remaining": "新增按聊天 ID 稳定取样的 shouldJudge，负反馈强制入样只计一次；成本和可检测降幅按本地样本计算，并以真实 SDK onFinish 验证选择。生产流量、实际判断调用、价格和质量基线仍需部署方输入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/task-pool",
@@ -3903,7 +3903,7 @@
         "app-sidebar"
       ],
       "section": "App shell",
-      "remaining": "接入服务端权限与实际用量统计。"
+      "remaining": "已复核新建聊天、搜索、导航、近期聊天、用量与账户入口。收合时保留图标原位与提示文字；公开说明内无已知演示交互缺口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/chat-layout",
@@ -3915,7 +3915,7 @@
         "chat-layout"
       ],
       "section": "App shell",
-      "remaining": "补充任意拆分停靠，并接入云端协同编辑。"
+      "remaining": "已复核桌面拖动分隔线、双击复位、键盘调节、窄屏导航和笔记覆层。隐藏或换屏时原笔记节点及预览状态保留；公开说明内无已知演示交互缺口。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/notification-center",
