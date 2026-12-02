@@ -1,7 +1,11 @@
-import { useId, useState } from 'react'
+import { Card } from '../ui/card'
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
+import { Badge } from '../ui/badge'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { SourceList } from './conversation'
 import type { Citation } from './conversation'
+import './answers.css'
 
 export interface AnswerPart {
   id: string
@@ -10,169 +14,183 @@ export interface AnswerPart {
 }
 
 export function CitedAnswer({ parts }: { parts: readonly AnswerPart[] }) {
-  const sources = [...new Map(parts.flatMap((part) => part.source ? [[part.source.id, part.source] as const] : [])).values()]
+  const sources = [...new Map(parts.flatMap(part => part.source ? [[part.source.id, part.source] as const] : [])).values()]
   const [selected, setSelected] = useState('')
-  const citation = sources.find((source) => source.id === selected)
-  return (
-    <article className="aui-panel aui-stack">
-      <p>
-        {parts.map((part) => (
-          <span key={part.id}>
-            {part.text}
-            {part.source ? (
-              <button
-                type="button" className="aui-citation aui-compact"
-                aria-label={`Source: ${part.source.title}`}
-                aria-pressed={selected === part.source.id}
-                onClick={() => setSelected(selected === part.source?.id ? '' : part.source?.id ?? '')}
-              >{sources.findIndex((source) => source.id === part.source?.id) + 1}</button>
-            ) : null}{' '}
-          </span>
-        ))}
-      </p>
-      {citation ? <aside className="aui-stack" aria-label="Selected citation">
-        <strong>{citation.title}</strong>
-        <p>{citation.excerpt}</p>
-        <SourceList sources={[citation]} />
-      </aside> : null}
-    </article>
-  )
+  const citation = sources.find(source => source.id === selected)
+  const toggle = (id: string) => setSelected(value => value === id ? '' : id)
+  let href: URL | undefined
+  if (citation) {
+    try { href = new URL(citation.href) } catch { /* A citation can be a local note. */ }
+  }
+  return <article className="aui-stack ar-answer">
+    <div className="aui-row aui-between"><strong>Answer</strong><Badge variant="outline">{sources.length} sources</Badge></div>
+    {sources.length > 0 && <div className="ar-source-rail" role="group" aria-label="Answer sources">
+      {sources.map((source, index) => <Button variant="ghost" size="sm" key={source.id} aria-pressed={selected === source.id} onClick={() => toggle(source.id)}>
+        <small>Source {index + 1}</small><strong>{source.title}</strong>
+      </Button>)}
+    </div>}
+    {citation && <aside className="ar-citation-detail" aria-label="Selected citation"><strong>{citation.title}</strong><p>{citation.excerpt}</p>
+      {href && ['https:', 'http:'].includes(href.protocol) && <a href={href.href} target="_blank" rel="noreferrer">Open source ↗</a>}
+    </aside>}
+    {parts.map(part => <p key={part.id}>{part.text}{part.source && <Button variant="ghost" size="sm" type="button" className="aui-citation aui-compact"
+      aria-label={'Source: ' + part.source.title} aria-pressed={selected === part.source.id}
+      onClick={() => toggle(part.source!.id)}>{sources.findIndex(source => source.id === part.source?.id) + 1}</Button>}</p>)}
+  </article>
 }
 
 export interface ResponseBranch {
   id: string
   label: string
   content: ReactNode
+  parent?: string
+  model?: string
 }
 
 export function MessageBranches({ branches, selected, onSelect }: {
-  branches: readonly ResponseBranch[]
-  selected: string
-  onSelect: (id: string) => void
+  branches: readonly ResponseBranch[]; selected: string; onSelect: (id: string) => void
 }) {
-  const index = Math.max(0, branches.findIndex((branch) => branch.id === selected))
-  if (!branches.length) return <p>No response versions yet.</p>
-  return (
-    <div className="aui-stack">
-      <div className="aui-panel aui-stack"><strong>{branches[index].label}</strong><div>{branches[index].content}</div></div>
-      <div className="aui-row aui-wrap" role="group" aria-label="Response versions">
-        <button type="button" disabled={index === 0} onClick={() => onSelect(branches[index - 1].id)}>Previous version</button>
-        <span role="status">{index + 1} of {branches.length}</span>
-        <button type="button" disabled={index >= branches.length - 1} onClick={() => onSelect(branches[index + 1].id)}>Next version</button>
-      </div>
+  const active = branches.find(branch => branch.id === selected) ?? branches[0]
+  const [showTree, setShowTree] = useState(true)
+  const tree = useId()
+  if (!active) return <p>No response versions yet.</p>
+  const siblings = branches.filter(item => item.parent === active.parent)
+  const index = siblings.indexOf(active)
+  function rows(parent: string | undefined, prefix: string, path: Set<string>): ReactNode {
+    const children = branches.filter(item => item.parent === parent && !path.has(item.id))
+    if (!children.length) return null
+    return <ol>{children.map((item, n) => {
+      const number = prefix + (n + 1)
+      return <li key={item.id}><Button variant="ghost" size="sm" type="button" aria-current={item.id === active.id} onClick={() => onSelect(item.id)}>
+        <span>{number}</span><strong>{item.label}</strong>{item.model && <small>{item.model}</small>}
+      </Button>{rows(item.id, number + '.', new Set([...path, item.id]))}</li>
+    })}</ol>
+  }
+  return <section className="aui-stack ar-branches">
+    <div className="aui-row aui-between aui-wrap"><strong>{active.label}</strong>{active.model && <Badge variant="outline">{active.model}</Badge>}</div>
+    <div>{active.content}</div>
+    <div className="aui-row aui-wrap ar-toolbar" role="group" aria-label="Response versions">
+      <Button variant="ghost" size="sm" type="button" aria-label="Previous version" disabled={index === 0} onClick={() => onSelect(siblings[index - 1].id)}>‹</Button>
+      <span role="status">{index + 1} / {siblings.length}</span>
+      <Button variant="ghost" size="sm" type="button" aria-label="Next version" disabled={index === siblings.length - 1} onClick={() => onSelect(siblings[index + 1].id)}>›</Button>
+      <Button variant="ghost" size="sm" type="button" aria-expanded={showTree} aria-controls={tree} onClick={() => setShowTree(!showTree)}>Version history</Button>
     </div>
-  )
+    {showTree && <nav className="ar-tree" id={tree} aria-label="Version history">{rows(undefined, '', new Set())}</nav>}
+  </section>
 }
 
-export function ReplyRecovery({
-  draft, title, explanation, pending, onResume, resumeLabel = 'Continue reply',
-}: {
-  draft?: ReactNode
-  title: string
-  explanation: string
-  pending: boolean
-  onResume: () => void
-  resumeLabel?: string
+export function ReplyRecovery({ draft, title, explanation, pending, onResume, resumeLabel = 'Continue reply' }: {
+  draft?: ReactNode; title: string; explanation: string; pending: boolean; onResume: () => void; resumeLabel?: string
 }) {
-  return (
-    <div className="aui-panel aui-stack" aria-busy={pending}>
-      {draft ? <div>{draft}</div> : null}
-      <strong>{title}</strong>
-      <p role="status">{explanation}</p>
-      <button type="button" className="aui-primary" disabled={pending} onClick={onResume}>{pending ? 'Working…' : resumeLabel}</button>
+  return <div className="aui-stack ar-recovery" aria-busy={pending}>
+    {draft && <div>{draft}</div>}
+    <div className="aui-row aui-between aui-wrap ar-recovery-actions">
+      <div><strong>{title}</strong><p role="status">{explanation}</p></div>
+      <Button variant="ghost" size="sm" type="button" disabled={pending} onClick={onResume}>{pending ? 'Working…' : resumeLabel}</Button>
     </div>
-  )
+  </div>
 }
 
-const highlightedToken = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\/[^\n]*|\b(?:return|const|let|export|function|import|if|from|async|await)\b|\b\d+(?:\.\d+)?\b)/g
+const highlightedToken = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\/\/[^\n]*|\b(?:return|const|let|export|function|import|if|from|async|await|type|number|string)\b|\b\d+(?:\.\d+)?\b)/g
 
-export function CodeSnippet({ code, language }: { code: string; language: string }) {
+export function CodeSnippet({ code, language, filename, markedLines = [], previewLines }: {
+  code: string; language: string; filename?: string; markedLines?: readonly number[]; previewLines?: number
+}) {
   const [notice, setNotice] = useState('')
-  const [expanded, setExpanded] = useState(true)
+  const [expanded, setExpanded] = useState(false)
+  const [wholeVisible, setWholeVisible] = useState(true)
+  const [wrap, setWrap] = useState(false)
   const id = useId()
-  const tokens = /^(tsx?|jsx?|javascript|typescript)$/i.test(language) ? code.split(highlightedToken) : [code]
-  return (
-    <div className="aui-panel aui-stack">
-      <div className="aui-row aui-between aui-wrap">
-        <small>{language}</small>
-        <div className="aui-row aui-wrap">
-          <button type="button" className="aui-compact" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>{expanded ? 'Fold code' : 'Show code'}</button>
-          <button type="button" className="aui-compact" onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(code)
-              setNotice('Code copied.')
-            } catch {
-              setNotice('Clipboard unavailable. Select the code to copy it.')
-            }
-          }}>Copy code</button>
-        </div>
+  const lines = code.split('\n')
+  const limit = Math.max(1, previewLines ?? lines.length)
+  const hidden = Math.max(0, lines.length - limit)
+  const visible = expanded ? lines : lines.slice(0, limit)
+  return <Card className="aui-panel aui-stack ar-code">
+    <div className="aui-row aui-between aui-wrap">
+      <strong>{filename ?? language}</strong>
+      <div className="aui-row ar-toolbar">{filename && <small>{language}</small>}
+        <Button variant="ghost" size="sm" type="button" aria-pressed={wrap} onClick={() => setWrap(!wrap)}>Wrap</Button>
+        <Button variant="ghost" size="sm" type="button" onClick={async () => {
+          try { await navigator.clipboard.writeText(code); setNotice('Code copied.') }
+          catch { setNotice('Clipboard unavailable. Select the code to copy it.') }
+        }}>Copy code</Button>
       </div>
-      <pre className="aui-code" id={id} hidden={!expanded} tabIndex={expanded ? 0 : undefined}><code>
-        {tokens.map((token, index) => index % 2 ? <span className="aui-highlight" key={index}>{token}</span> : token)}
-      </code></pre>
-      {notice ? <p role="status">{notice}</p> : null}
     </div>
-  )
+    {wholeVisible && <pre id={id} className="ar-code-body" data-wrap={wrap} tabIndex={0}><code>
+      {visible.map((line, i) => {
+        const tokens = /^(tsx?|jsx?|javascript|typescript)$/i.test(language) ? line.split(highlightedToken) : [line]
+        return <span className="ar-line" key={i} data-marked={markedLines.includes(i + 1)}>
+          <span className="ar-ln" aria-hidden="true">{i + 1}</span><span>{tokens.map((token, n) => n % 2
+            ? <span className={'ar-token ' + (/^['"]/.test(token) ? 'ar-string' : /^\d/.test(token) ? 'ar-number' : '')} key={n}>{token}</span> : token)}{'\n'}</span>
+        </span>
+      })}
+    </code></pre>}
+    <div className="aui-row aui-wrap ar-toolbar">
+      {wholeVisible && hidden > 0 && <Button variant="ghost" size="sm" type="button" aria-expanded={expanded} aria-controls={id}
+        onClick={() => setExpanded(!expanded)}>{expanded ? 'Show fewer lines' : 'Show ' + hidden + ' more lines'}</Button>}
+      <Button variant="ghost" size="sm" type="button" aria-expanded={wholeVisible} aria-controls={id} onClick={() => setWholeVisible(!wholeVisible)}>{wholeVisible ? 'Fold code' : 'Show code'}</Button>
+    </div>
+    {notice && <small role="status">{notice}</small>}
+  </Card>
 }
 
-export interface OutputReport {
-  reason: string
-  notes: string
-}
+export interface OutputReport { reason: string; notes: string; detail?: string }
 
-export function ReportOutput({ reasons, onSubmit }: {
-  reasons: readonly string[]
-  onSubmit: (report: OutputReport) => void
+export function ReportOutput({ reasons, onSubmit, details = {}, excerpt, inline = false }: {
+  reasons: readonly string[]; onSubmit: (report: OutputReport) => void
+  details?: Readonly<Record<string, readonly string[]>>; excerpt?: string; inline?: boolean
 }) {
   const id = useId()
-  const [open, setOpen] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
   const [reason, setReason] = useState('')
+  const [detail, setDetail] = useState('')
   const [notes, setNotes] = useState('')
-  return (
-    <div className="aui-stack">
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{open ? 'Close report form' : 'Report this response'}</button>
-      <form id={id} hidden={!open} className="aui-panel aui-stack aui-report-form" onSubmit={(event) => {
+  const [open, setOpen] = useState(false)
+  useEffect(() => { if (open && !dialog.current?.open) dialog.current?.showModal() }, [open])
+  const reset = () => { setReason(''); setDetail(''); setNotes('') }
+  const form = <form className="aui-stack" onSubmit={event => {
         event.preventDefault()
-        if (!reason || !reasons.includes(reason)) return
-        onSubmit({ reason, notes: notes.trim() })
-        setReason('')
-        setNotes('')
-        setOpen(false)
+        if (!reasons.includes(reason)) return
+        onSubmit({ reason, notes: notes.trim(), ...(detail && { detail }) })
+        reset(); dialog.current?.close()
       }}>
-        <label htmlFor={`${id}-reason`}>Reason</label>
-        <select id={`${id}-reason`} value={reason} onChange={(event) => setReason(event.currentTarget.value)} required>
-          <option value="">Choose a reason</option>
-          {reasons.map((item) => <option key={item}>{item}</option>)}
-        </select>
-        <label htmlFor={`${id}-notes`}>Notes (optional)</label>
-        <textarea id={`${id}-notes`} value={notes} onChange={(event) => setNotes(event.currentTarget.value)} maxLength={500} rows={3} />
-        <button type="submit" className="aui-primary" disabled={!reason}>Submit report</button>
+        <div className="aui-row aui-between"><strong id={id}>Report this response</strong>
+          {open && <Button variant="ghost" size="sm" type="button" onClick={() => dialog.current?.close()} aria-label="Close report form">×</Button>}
+        </div>
+        {excerpt && <blockquote>{excerpt}</blockquote>}
+        <fieldset><legend>Reason</legend>
+          {reasons.map(item => <label key={item}><input type="radio" name={id} checked={reason === item}
+            onChange={() => { setReason(item); setDetail('') }} />{item}</label>)}
+        </fieldset>
+        {details[reason]?.length > 0 && <label>Specific issue<select value={detail} onChange={event => setDetail(event.target.value)}>
+          <option value="">Choose a detail (optional)</option>{details[reason].map(item => <option key={item}>{item}</option>)}
+        </select></label>}
+        <label>Notes (optional)<Textarea value={notes} onChange={event => setNotes(event.target.value)} maxLength={500} rows={2} /></label>
+        <div className="aui-row aui-between"><Button variant="ghost" size="sm" type="button" onClick={reset}>Start over</Button>
+          <Button size="sm" type="submit" className="aui-primary" disabled={!reason}>Submit report</Button></div>
       </form>
-    </div>
-  )
+  return <div className="aui-stack ar-report">
+    {inline && !open && form}
+    <Button variant="ghost" size="sm" type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}>{inline ? 'Open as a dialog' : 'Report this response'}</Button>
+    <dialog ref={dialog} className="ar-dialog" aria-labelledby={id} onClose={() => setOpen(false)}>
+      {open && form}
+    </dialog>
+  </div>
 }
 
 export interface ResultComparison {
-  id: string
-  model: string
-  response: string
-  timeMs: number
+  id: string; model: string; response: string; timeMs: number; cost?: number; state?: 'streaming' | 'failed' | 'complete'
 }
 
-export function ModelComparison({ results, selected, onSelect }: {
-  results: readonly ResultComparison[]
-  selected?: string
-  onSelect: (id: string) => void
+export function ModelComparison({ results, selected, onSelect, onRetry }: {
+  results: readonly ResultComparison[]; selected?: string; onSelect: (id: string) => void; onRetry?: (id: string) => void
 }) {
-  return (
-    <div className="aui-compare">
-      {results.map((result) => (
-        <article key={result.id} className="aui-panel aui-stack">
-          <div className="aui-row aui-between"><strong>{result.model}</strong><small>{result.timeMs.toLocaleString('en')} ms</small></div>
-          <p>{result.response}</p>
-          <button type="button" aria-pressed={selected === result.id} onClick={() => onSelect(result.id)}>Prefer {result.model}</button>
-        </article>
-      ))}
+  return <div className="aui-compare ar-compare">{results.map(result => <article key={result.id} className="aui-stack">
+    <strong>{result.model}</strong><p>{result.response}</p>
+    <div className="aui-row aui-between aui-wrap ar-toolbar">
+      <small>{result.state === 'failed' ? 'Request failed' : result.state === 'streaming' ? 'Streaming…' :
+        [result.timeMs.toLocaleString('en') + ' ms', result.cost === undefined ? '' : '$' + result.cost.toFixed(4)].filter(Boolean).join(' · ')}</small>
+      {result.state === 'failed' && onRetry ? <Button variant="ghost" size="sm" type="button" onClick={() => onRetry(result.id)}>Retry {result.model}</Button> :
+        <Button variant="ghost" size="sm" type="button" aria-pressed={selected === result.id} disabled={result.state === 'streaming' || result.state === 'failed'} onClick={() => onSelect(result.id)}>Prefer {result.model}</Button>}
     </div>
-  )
+  </article>)}</div>
 }

@@ -47,8 +47,7 @@ async function setDemoState(id, view) {
   } else if (id === 'prompt-input') {
     await view.getByRole('textbox').fill('Summarize the three changes in the handoff notes.')
   } else if (id === 'report-output') {
-    await view.getByRole('button', { name: 'Report this response' }).click()
-    await view.getByLabel('Reason').selectOption({ index: 1 })
+    await view.getByRole('radio', { name: 'Incorrect information' }).check()
   } else if (id === 'supply-shop') {
     await view.getByLabel('Ask about supplies').fill('Writing supplies up to $16')
     await view.getByRole('button', { name: 'Ask assistant', exact: true }).click()

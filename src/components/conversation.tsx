@@ -1,3 +1,4 @@
+import { Button } from '../ui/button'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react'
 import './components.css'
@@ -382,8 +383,8 @@ export function ResponseFeedback({ value, onChange }: {
   return (
     <div className="aui-stack">
       <div className="aui-row aui-wrap" role="group" aria-label="Rate this response">
-        <button className="aui-button" type="button" aria-pressed={value === 'helpful'} onClick={() => onChange(value === 'helpful' ? null : 'helpful')}>Helpful</button>
-        <button className="aui-button" type="button" aria-pressed={value === 'unhelpful'} onClick={() => onChange(value === 'unhelpful' ? null : 'unhelpful')}>Needs work</button>
+        <Button className="aui-button" type="button" aria-pressed={value === 'helpful'} onClick={() => onChange(value === 'helpful' ? null : 'helpful')}>Helpful</Button>
+        <Button className="aui-button" type="button" aria-pressed={value === 'unhelpful'} onClick={() => onChange(value === 'unhelpful' ? null : 'unhelpful')}>Needs work</Button>
       </div>
       <small role="status">{value ? 'Feedback recorded.' : 'Was this response useful?'}</small>
     </div>
