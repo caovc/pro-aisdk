@@ -1,3 +1,4 @@
+import { portableKey } from '../templates/portable-index'
 import { IndexedNotebook } from './indexed-notebook'
 import { AccountNotebook } from './account-notebook'
 import { Input } from '../ui/input'
@@ -55,7 +56,7 @@ function NotebookAnswer({ exchange }: { exchange: NotebookExchange }) {
 
 export function RetrievalNotebook() {
   const queryId = useId()
-  const [indexed,setIndexed]=useState(false)
+  const [indexed,setIndexed]=useState(()=>{try{return !!localStorage.getItem(portableKey)}catch{return false}})
   const [exchanges, setExchanges] = useTabMemory('fieldwork.retrieval-notebook.v1', initialQuestions, validHistory)
   const current = exchanges[exchanges.length - 1]
   const [query, setQuery] = useState('')

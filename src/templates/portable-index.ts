@@ -1,18 +1,21 @@
 import { indexSources, locatedPassages, validKnowledge, type PassageIndex, type Source } from './knowledge-model.ts'
 
+import { gatewayEncoder, hashDimensions, localEncoder } from './passage-embeddings.ts'
+
 export const portableKey = 'fieldwork.rag.portable.v1'
 export const maxIndexBytes = 4 * 1024 * 1024
 const format = 'fieldwork-rag-index/1'
 const encoder = 'fieldwork/tfidf-nfkc-sublinear-v1'
 const chunks = 'source-lines-and-sentences/1'
-type Coordinate = [number, number]
+export type Coordinate = [number, number]
 type Vocabulary = [string, number]
 type Chunk = { source: number; passage: number; location: string; coordinates: Coordinate[] }
 type Archive = {
   format: string; encoder: string; metric: string; chunking: string; dimensions: number
   name: string; sources: Source[]; vocabulary: Vocabulary[]; chunks: Chunk[]
 }
-export type OpenIndex = { archive: Archive; index: PassageIndex; rebuilt: boolean }
+export type VectorArchive = Omit<Archive,'vocabulary'> & { format:'fieldwork-rag-index/2' }
+export type OpenIndex = { archive: Archive | VectorArchive; index: PassageIndex; rebuilt: boolean }
 
 export function packIndex(name: string, sources: Source[], index: PassageIndex): Archive {
   const vocabulary = [...index.weights]
@@ -41,7 +44,9 @@ export function openIndex(value: unknown): OpenIndex {
     return { archive: packIndex(agent.name, sources, index), index, rebuilt: true }
   }
   const archive = value as Archive
-  if (archive.format !== format || archive.encoder !== encoder || archive.metric !== 'cosine' || archive.chunking !== chunks)
+  const encoded = archive.format === 'fieldwork-rag-index/2'
+  const supported = encoded ? (archive.encoder === localEncoder || gatewayEncoder(archive.encoder)) : archive.format === format && archive.encoder === encoder
+  if (!supported || archive.metric !== 'cosine' || archive.chunking !== chunks)
     throw new Error('Unsupported index version, encoder, metric or chunking rule.')
   if (typeof archive.name !== 'string' || !archive.name.trim() || !Array.isArray(archive.sources) || !archive.sources.length ||
     !archive.sources.every(s => s && typeof s.name === 'string' && s.name.trim() && typeof s.body === 'string' && s.body.trim() &&
@@ -49,10 +54,12 @@ export function openIndex(value: unknown): OpenIndex {
         s.locations.every(loc => typeof loc === 'string' && loc.trim())))) ||
     new Set(archive.sources.map(s => s.name)).size !== archive.sources.length)
     throw new Error('The index has invalid source documents or locations.')
-  if (!Array.isArray(archive.vocabulary) || archive.vocabulary.length !== archive.dimensions)
+  if (encoded && (!Number.isInteger(archive.dimensions) || archive.dimensions<1 || archive.dimensions>4096 ||
+    (archive.encoder===localEncoder && archive.dimensions!==hashDimensions))) throw new Error('The dimensions do not match the vector encoder.')
+  if (!encoded && (!Array.isArray(archive.vocabulary) || archive.vocabulary.length !== archive.dimensions))
     throw new Error('The vocabulary does not match the encoded dimensions.')
   const weights = new Map<string, number>()
-  for (const entry of archive.vocabulary) {
+  for (const entry of encoded ? [] : archive.vocabulary) {
     if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== 'string' || !/^[\p{L}\p{N}]+$/u.test(entry[0]) ||
       entry[0].normalize('NFKC').toLowerCase() !== entry[0] || !positive(entry[1]) || weights.has(entry[0]))
       throw new Error('The index contains an invalid vocabulary entry.')
@@ -73,9 +80,9 @@ export function openIndex(value: unknown): OpenIndex {
     const vector = new Map<string, number>()
     let squared = 0
     for (const pair of row.coordinates) {
-      if (!Array.isArray(pair) || pair.length !== 2 || !integer(pair[0], weights.size) || !positive(pair[1]))
+      if (!Array.isArray(pair) || pair.length !== 2 || !integer(pair[0], archive.dimensions) || !positive(encoded ? Math.abs(pair[1]) : pair[1]) || typeof pair[1] !== 'number')
         throw new Error('A sparse coordinate is out of range.')
-      const term = archive.vocabulary[pair[0]][0]
+      const term = encoded ? String(pair[0]) : archive.vocabulary[pair[0]][0]
       if (vector.has(term)) throw new Error('A chunk repeats a sparse coordinate.')
       vector.set(term, pair[1])
       squared += pair[1] ** 2

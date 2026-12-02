@@ -28,7 +28,7 @@ export async function importKnowledge(file:File,signal:AbortSignal,report:(messa
         append(values.join(' · ').replace(/\s+/g,' '),records?'Record '+(index+1):prefix+'Row '+(first+index+2))
       }
     }
-  } else if(ext && ['txt','md','pdf'].includes(ext)) {
+  } else if(ext && ['txt','md','mdx','pdf'].includes(ext)) {
     const doc=await readSourceDocument(file,signal,report)
     let prevPage=0, pageLine=0
     doc.text.split(/\r?\n/).forEach((line,i)=>{
@@ -37,7 +37,7 @@ export async function importKnowledge(file:File,signal:AbortSignal,report:(messa
       pageLine++
       append(line,page?'Page '+page+' · line '+pageLine:'Line '+(i+1))
     })
-  } else throw new Error('Choose a PDF, TXT, Markdown, CSV, TSV, JSON or XLSX document.')
+  } else throw new Error('Choose a PDF, TXT, Markdown, MDX, CSV, TSV, JSON or XLSX document.')
   signal.throwIfAborted()
   if(!lines.length)throw new Error('This file contains no indexable passages.')
   return {name:file.name,body:lines.join('\n'),locations}

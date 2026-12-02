@@ -74,7 +74,7 @@ export function ImportPassages({ loaded, select }: { loaded: OpenIndex | null; s
         select(null); setError(''); setNotice('Switched to workspace documents.')
       }}>Use workspace documents</Button>}
     </div>
-    {loaded && <small>{loaded.archive.name} · {loaded.archive.dimensions} dimensions · TF–IDF / cosine</small>}
+    {loaded && <small>{loaded.archive.name} · {loaded.archive.dimensions} dimensions · {loaded.archive.format==='fieldwork-rag-index/2' ? loaded.archive.encoder : 'TF–IDF'} / cosine</small>}
     {notice && <p role="status">{notice}</p>}
     {error && <p role="alert">{error}</p>}
   </details>

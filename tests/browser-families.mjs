@@ -29,6 +29,7 @@ const suites = [
     ['Queued messages, real token counts and context budgets', 'src/components/message-queue.browser.mjs'],
     ['Citations and resumable answer streams', 'src/components/answer-evidence.browser.mjs'],
     ['Reading authenticated document indexes', 'src/templates/knowledge-index.browser.mjs'],
+    ['Resuming and exporting passage embeddings', 'src/templates/embedding-builder.browser.mjs'],
     ['Answer surfaces', 'src/components/answers.browser.mjs'],
     ['Conversation and operations composition', 'src/components/components.browser.mjs'],
     ['Isolated workspace accounts and recovery', 'src/templates/server-account.browser.mjs'],

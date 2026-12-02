@@ -1,5 +1,6 @@
 import './knowledge-import.css'
 import { importKnowledge } from './knowledge-import'
+import { PassageBuilder } from './PassageBuilder'
 import { ExportPassages } from './portable-controls'
 import { AccountNotebook } from '../blocks/account-notebook'
 import { GatewayDraft } from './GatewayDraft'
@@ -26,6 +27,7 @@ import {
 
 type TestTurn = { question: string; answer: string; agent: string; evidence: Passage[] }
 export function KnowledgeWorkbench() {
+  const [builder,setBuilder]=useState(false)
   const [workspace, setWorkspace] = useState(loadKnowledge)
   const current = workspace.agents.find((a) => a.id === workspace.selected)!
   const allowed = useMemo(() => workspace.sources.filter(source => current.sources.includes(source.name)), [workspace.sources, current.sources])
@@ -151,6 +153,11 @@ export function KnowledgeWorkbench() {
   }
   return (
     <Template title="Reference shelf" label="Knowledge workbench">
+      <nav className="lab-view-toggle fwb-knowledge-modes" aria-label="Workbench view">
+        <Button variant="outline" aria-pressed={!builder} onClick={()=>setBuilder(false)}>Agent workspace</Button>
+        <Button variant="outline" aria-pressed={builder} onClick={()=>setBuilder(true)}>Index builder</Button>
+      </nav>
+      {builder?<PassageBuilder workspace={allowed}/>:<>
       <nav className="lab-workspace-nav" aria-label="Workspace pane">
         {['Configure', 'Test chat'].map((v) => (
           <Button variant="outline" key={v} aria-pressed={mobile === v} onClick={() => setMobile(v)}>
@@ -283,9 +290,9 @@ export function KnowledgeWorkbench() {
               e.preventDefault();const file=e.dataTransfer.files[0];if(file)void read(file)
             }}><label>
               Add a source document
-              <Input type="file" aria-label="Import text file" accept=".txt,.md,.pdf,.csv,.tsv,.json,.xlsx"
+              <Input type="file" aria-label="Import text file" accept=".txt,.md,.mdx,.pdf,.csv,.tsv,.json,.xlsx"
                 onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void read(file)}}/>
-              <small>Choose or drop PDF, text, Markdown, CSV, TSV, JSON or Excel.</small>
+              <small>Choose or drop PDF, text, Markdown, MDX, CSV, TSV, JSON or Excel.</small>
             </label></div>
             {busy&&<Button variant="outline" onClick={()=>{cancelRead();setFileState('Import canceled.')}}>Cancel import</Button>}
             {fileState&&<small role="status">{fileState}</small>}
@@ -425,6 +432,7 @@ export function KnowledgeWorkbench() {
           {reference?.matches && <small>Matched terms: {reference.matches.join(', ')}</small>}
         </section>
       )}
+      </>}
     </Template>
   )
 }
