@@ -1,3 +1,6 @@
+import { NativeSelect } from '../ui/native-select'
+import { UsageSource, useAdminUsage } from './UsageSource'
+import { dailySpike, dimensions, isoDay, rankedSpend, seatActivity, type Dimension } from './usage-log'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
 import { useState } from 'react'
@@ -299,176 +302,86 @@ export function CreditTopUp() {
     </Panel>
   )
 }
-const cohorts = {
-  Members: [
-    ['Inez', 72, 40],
-    ['Noor', 48, 42],
-    ['Ari', 20, 25],
-    ['Sana', 16, 20],
-  ],
-  Keys: [
-    ['Indexer', 84, 56],
-    ['Drafting', 42, 51],
-    ['Archive', 22, 14],
-    ['Testing', 8, 6],
-  ],
-  Models: [
-    ['Spruce', 90, 54],
-    ['Rowan', 34, 39],
-    ['Larch', 22, 18],
-    ['Cedar', 10, 10],
-  ],
-} as const
 export function TopSpenders() {
-  const [group, setGroup] = useState<keyof typeof cohorts>('Members'),
-    [all, setAll] = useState(false)
-  const rows = cohorts[group],
-    sum = rows.reduce((n, x) => n + x[1], 0),
-    growth = [...rows].sort((a, b) => b[1] - b[2] - (a[1] - a[2]))[0]
-  return (
-    <Panel title="Top spenders">
-      <Tabs
-        values={Object.keys(cohorts)}
-        value={group}
-        onChange={(v) => {
-          setGroup(v as keyof typeof cohorts)
-          setAll(false)
-        }}
-      />
-      <h3>
-        {money(sum)}{' '}
-        <small>
-          across {rows.length} {group.toLowerCase()}
-        </small>
-      </h3>
-      <p>
-        {rows[0][0]} accounts for {Math.round((rows[0][1] / sum) * 100)}%. {growth[0]} grew most, by{' '}
-        {money(growth[1] - growth[2])}.
-      </p>
-      {rows.slice(0, all ? 4 : 2).map(([name, n]) => (
-        <Row
-          key={name}
-          left={name}
-          right={
-            <>
-              <progress aria-label={name + ' share'} max={sum} value={n} />
-              {Math.round((n / sum) * 100)}% · {money(n)}
-            </>
-          }
-        />
-      ))}
-      <Button variant="outline" onClick={() => setAll(!all)}>{all ? 'Collapse remainder' : 'Show 2 others'}</Button>
-    </Panel>
-  )
+  const source=useAdminUsage()
+  const [group,setGroup]=useState<keyof typeof dimensions>('Members')
+  const [all,setAll]=useState(false)
+  const rows=rankedSpend(source.log,dimensions[group])
+  const total=rows.reduce((sum,row)=>sum+row.current,0)
+  const countLabel=(count:number)=>count+' '+(count===1?dimensions[group]:group.toLowerCase())
+  const growth=[...rows].sort((a,b)=>(b.current-b.previous)-(a.current-a.previous))[0]
+  const top=rows.slice(0,2).reduce((sum,row)=>sum+row.current,0)
+  const visibleRows=group==='Members'?4:2
+  const hidden=rows.slice(visibleRows)
+  return <Panel title="Top spenders" aside={<Tabs label="Rank spending by" values={Object.keys(dimensions)} value={group} onChange={value=>{setGroup(value as keyof typeof dimensions);setAll(false)}}/>}>
+    <div className="adm-usage-head"><h3>{money(total)} <small>/ {countLabel(rows.length)}</small></h3><small>Last 7 days</small></div>
+    {rows.length>0?<p>{countLabel(Math.min(2,rows.length))} {rows.length===1?'accounts':'account'} for {Math.round(top/total*100)}% of spend. {growth.current>growth.previous ? growth.name+' grew most, by '+money(growth.current-growth.previous)+'.':'No increase from the prior week.'}</p>:<p>No spend in this period.</p>}
+    <div className="adm-rank-list">
+      {rows.slice(0,all?rows.length:visibleRows).map(row=><div className="adm-spend-rank" key={row.name}>
+        <span className="adm-spend-fill" aria-hidden="true" style={{width:row.current/total*100+'%'}}/>
+        <b>{row.name}</b><span>{Math.round(row.current/total*100)}% · {money(row.current)}</span>
+      </div>)}
+      {hidden.length>0&&<div className="adm-spend-rank"><Button variant="ghost" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Collapse remainder':'Show '+hidden.length+' others'}</Button>
+        {!all&&<small>{money(hidden.reduce((sum,row)=>sum+row.current,0))}</small>}</div>}
+    </div>
+    <UsageSource source={source}/>
+  </Panel>
 }
 export function SeatUsage() {
-  const [paid, setPaid] = useState(10),
-    [idle, setIdle] = useState(['Mara', 'Cleo', 'Ira']),
-    [picked, setPicked] = useState<string[]>(['Mara', 'Cleo', 'Ira']),
-    [confirm, setConfirm] = useState(false)
-  const active = 5,
-    empty = paid - active - idle.length,
-    removable = picked.length + empty
-  return (
-    <Panel title="Seat usage" aside={<small>$12 per seat</small>}>
-      <h3>
-        {idle.length + empty} of {paid} seats idle or unassigned
-      </h3>
-      <div className="adm-seats" aria-hidden="true">
-        {Array.from({ length: paid }, (_, i) => (
-          <i key={i} className={i < active ? '' : i < active + idle.length ? 'idle' : 'empty'} />
-        ))}
-      </div>
-      {idle.map((n, i) => (
-        <label key={n}>
-          <input
-            type="checkbox"
-            checked={picked.includes(n)}
-            onChange={() => {
-              setConfirm(false)
-              setPicked(picked.includes(n) ? picked.filter((x) => x !== n) : [...picked, n])
-            }}
-          />
-          {n} · away {32 + i * 9} days
-        </label>
-      ))}
-      <p>
-        {empty} unassigned · {active} active members
-      </p>
-      <Row
-        left={'Monthly savings ' + money(removable * 12)}
-        right={
-          <Button variant="outline"
-            disabled={!removable}
-            onClick={() => {
-              if (!confirm) {
-                setConfirm(true)
-                return
-              }
-              setIdle(idle.filter((n) => !picked.includes(n)))
-              setPaid(paid - removable)
-              setPicked([])
-              setConfirm(false)
-            }}
-          >
-            {confirm ? 'Confirm seat removal' : 'Review unused seats'}
-          </Button>
-        }
-      />
-    </Panel>
-  )
-}
-const spikes = {
-  Research: [24, 27, 25, 32, 26, 111, 29],
-  Indexing: [12, 13, 15, 14, 48, 12, 13],
-  Routine: [24, 25, 26, 23, 24, 25, 25],
+  const source=useAdminUsage()
+  const activity=seatActivity(source.log)
+  const idle=activity.filter(row=>row.age===null||row.age>=30)
+  const active=activity.length-idle.length
+  const empty=source.log.paidSeats-source.log.members.length
+  const [excluded,setExcluded]=useState<string[]>([])
+  const [confirmation,setConfirmation]=useState<typeof source.log | null>(null)
+  const confirm=confirmation===source.log
+  const picked=idle.map(row=>row.member).filter(member=>!excluded.includes(member))
+  const removable=empty+picked.length
+  function remove(){
+    if(!confirm){setConfirmation(source.log);return}
+    const updated={...source.data as object,members:source.log.members.filter(member=>!picked.includes(member)),paidSeats:source.log.paidSeats-removable}
+    if(source.replace(updated,'Seat changes saved.')){setExcluded([]);setConfirmation(null)}
+  }
+  return <Panel title="Seat usage" aside={<small>$12 per seat</small>}>
+    <h3>{idle.length+empty} of {source.log.paidSeats} seats idle or unassigned</h3>
+    <p>{idle.length} members have no activity in the last 30 days. {empty} seats are unassigned.</p>
+    <div className="adm-seats" role="img" aria-label={active+' active seats, '+idle.length+' idle seats and '+empty+' unassigned seats'}>
+      {Array.from({length:source.log.paidSeats},(_,i)=><i key={i} className={i<active?'':i<active+idle.length?'idle':'empty'}/>)}
+    </div>
+    {idle.map(({member,age})=><label key={member} className="adm-idle-member">
+      <input type="checkbox" checked={picked.includes(member)} onChange={()=>{setConfirmation(null);setExcluded(items=>items.includes(member)?items.filter(item=>item!==member):[...items,member])}}/>
+      <b>{member}</b><small>{age===null?'No usage recorded':'away '+age+' days'}</small>
+    </label>)}
+    <p>{empty} unassigned · {active} active members</p>
+    <Row left={'Monthly savings '+money(removable*12)} right={<Button disabled={!removable} onClick={remove}>{confirm?'Confirm seat removal':'Review unused seats'}</Button>}/>
+    <UsageSource source={source}/>
+  </Panel>
 }
 export function CostAnomaly() {
-  const [caseName, setCase] = useState<keyof typeof spikes>('Research'),
-    [expected, setExpected] = useState<string[]>([])
-  const data = spikes[caseName],
-    max = Math.max(...data),
-    idx = data.indexOf(max),
-    sorted = [...data].sort((a, b) => a - b),
-    usual = sorted[3],
-    spike = max >= usual * 2
-  return (
-    <Panel title="Cost anomaly">
-      <Tabs
-        values={Object.keys(spikes)}
-        value={caseName}
-        onChange={(v) => setCase(v as keyof typeof spikes)}
-      />
-      <h3>
-        {money(max)} <small>/ usual {money(usual)}</small>
-      </h3>
-      <div className="adm-bars" aria-label="Seven daily costs">
-        {data.map((n, i) => (
-          <i
-            key={i}
-            data-selected={i === idx}
-            style={{ height: Math.round((n / max) * 100) + '%' }}
-            title={money(n)}
-          />
-        ))}
-      </div>
-      <Row
-        left={spike ? 'Largest contributor' : 'Within usual range'}
-        right={spike ? caseName + ' job · ' + (max / usual).toFixed(1) + '×' : 'No alert'}
-      />
-      <Button variant="outline"
-        disabled={!spike}
-        onClick={() =>
-          setExpected(
-            expected.includes(caseName) ? expected.filter((x) => x !== caseName) : [...expected, caseName],
-          )
-        }
-      >
-        {expected.includes(caseName) ? 'Reopen anomaly' : 'Mark expected'}
-      </Button>
-      {expected.includes(caseName) && <output>Spike acknowledged for this sample.</output>}
-    </Panel>
-  )
+  const source=useAdminUsage()
+  const features=[...new Set(source.log.events.map(event=>event.feature))]
+  const [chosen,setChosen]=useState('Research')
+  const feature=features.includes(chosen)?chosen:(features[0]??'')
+  const [group,setGroup]=useState<Dimension>('key')
+  const [acknowledged,setAcknowledged]=useState<string[]>([])
+  const report=dailySpike(source.log,feature,group)
+  const stamp=feature+'-'+(source.log.day-6+report.index)+'-'+report.peak
+  const expected=acknowledged.includes(stamp)
+  return <Panel title="Cost anomaly" aside={<small>{isoDay(source.log.day-6+report.index)}</small>}>
+    {features.length>0&&<Tabs values={features} value={feature} label="Feature" onChange={setChosen}/>}
+    <div className="adm-usage-head"><h3>{money(report.peak)} <small>/ usual {money(report.usual)}</small></h3>
+      {report.spike&&<b className="adm-spike-caption">{report.usual>0?(report.peak/report.usual).toFixed(1)+'× a usual day':'New spend'}</b>}</div>
+    <div className="adm-bars adm-cost-chart" role="img" aria-label={'Seven daily costs: '+report.costs.map(money).join(', ')}>
+      {report.costs.map((cost,i)=><i key={i} data-selected={report.spike&&i===report.index} style={{height:(report.peak?Math.max(2,cost/report.peak*100):2)+'%'}} title={isoDay(source.log.day-6+i)+' · '+money(cost)}/>)}
+    </div>
+    <div className="adm-usage-head"><small>{isoDay(source.log.day-6)}</small><small>{isoDay(source.log.day)}</small></div>
+    {report.spike&&report.driver?<><label>Attribute increase to<NativeSelect aria-label="Attribute increase to" value={group} onChange={e=>setGroup(e.target.value as Dimension)}><option value="key">API key</option><option value="member">Member</option><option value="feature">Feature</option></NativeSelect></label>
+      <Row left="Largest contributor" right={<><b>{report.driver.name}</b> · +{money(report.driver.growth)} vs other days</>}/></>:<p>Within usual range</p>}
+    <Button variant="outline" disabled={!report.spike} onClick={()=>setAcknowledged(items=>expected?items.filter(item=>item!==stamp):[...items,stamp])}>{expected?'Reopen anomaly':'Mark expected'}</Button>
+    {expected&&<output>Spike acknowledged for this sample.</output>}
+    <UsageSource source={source}/>
+  </Panel>
 }
 export const spendEntries = [
   entry(

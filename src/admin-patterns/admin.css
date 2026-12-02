@@ -285,3 +285,19 @@
   border-color: var(--accent, #6747ba);
   color: #fff;
 }
+
+.adm-usage-head,.adm-spend-rank,.adm-idle-member{display:flex;align-items:center;justify-content:space-between;gap:.45rem;}
+.adm-rank-list{display:grid;gap:.23rem;}
+.adm-spend-rank{position:relative;isolation:isolate;padding:.27rem .45rem;}
+.adm-spend-fill{position:absolute;z-index:-1;inset:0 auto 0 0;border-radius:.3rem;background:var(--surface-subtle,#f1f1f3);}
+.adm-spend-rank b,.adm-idle-member b{font-weight:550;}
+.adm-spend-rank button,.adm-usage-source button{border-color:transparent;padding:.13rem .25rem;}
+.adm label.adm-idle-member small{margin-inline-start:auto;}
+.adm .adm-seats i{background:#377ec1;}
+.adm .adm-seats i.idle{background:#c46623;}
+.adm .adm-seats i.empty{background:#d8d9de;}
+.adm .adm-cost-chart i{background:#c9cbd0;}
+.adm .adm-cost-chart i[data-selected=true]{background:#c4651d;}
+.adm-spike-caption{color:#aa541b;font-size:.8rem;}
+.adm-usage-source summary{color:var(--muted,#62616b);font-size:.76rem;}
+.adm-usage-source[open]{display:grid;gap:.5rem;}

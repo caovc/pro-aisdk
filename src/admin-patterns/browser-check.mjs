@@ -2,6 +2,14 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 
+const importedUsage={asOf:'2026-08-14',members:['Lee','Sky'],paidSeats:3,rates:{Folio:{input:2,output:5}},
+  events:[{at:'2026-08-14',member:'Lee',key:'Folding',feature:'Imposition',response:{modelId:'Folio'},usage:{inputTokens:1_000_000,outputTokens:200_000}},
+    {at:'2026-08-07',member:'Lee',key:'Folding',feature:'Imposition',response:{modelId:'Folio'},usage:{inputTokens:5,outputTokens:2},providerMetadata:{gateway:{cost:'0.75'}}}]}
+async function importUsage(v,data) {
+  const details=v.panel.locator('.adm-usage-source')
+  if(!await details.evaluate(node=>node.open)) await details.locator('summary').click()
+  await v.label('Import usage JSON').setInputFiles({name:'usage.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
+}
 const checks = {
   'agent-inbox': async (v) => {
     await v.label('Select Proof needs a second reader').check()
@@ -195,16 +203,57 @@ const checks = {
     await v.click('Show 2 others')
     await v.has('Testing')
     await v.has('54% · $84.00')
+    await importUsage(v,importedUsage)
+    await v.has('Usage log imported.')
+    await v.has('100% · $3.00')
+    await v.panel.getByText(/Folding grew most, by \$2.25/).waitFor()
+    await importUsage(v,{...importedUsage,paidSeats:1})
+    await v.has('Use unique members and a paid seat count from the roster size to 5,000.')
+    await v.has('100% · $3.00')
+    await v.page.reload()
+    await v.has('Lee')
+    await v.page.goto(new URL('#seat-usage',v.page.url()).href)
+    await v.has('2 of 3 seats idle or unassigned')
+    await v.has('No usage recorded')
   },
   'seat-usage': async (v) => {
     await v.click('Review unused seats')
     await v.click('Confirm seat removal')
     await v.has('0 of 5 seats idle or unassigned')
+    await v.page.reload()
+    await v.has('0 of 5 seats idle or unassigned')
+    await importUsage(v,importedUsage)
+    await v.has('No usage recorded')
+    await v.panel.getByRole('checkbox',{name:/Sky/}).uncheck()
+    await v.has('Monthly savings $12.00')
+    await v.click('Review unused seats');await v.click('Confirm seat removal')
+    await v.has('1 of 2 seats idle or unassigned')
+    await v.panel.getByRole('checkbox',{name:/Sky/}).check()
+    await v.click('Review unused seats')
+    await v.button('Confirm seat removal').waitFor()
+    const second=await v.page.context().newPage()
+    try {
+      await second.goto(v.page.url())
+      const panel=second.locator('.adm').first()
+      await importUsage({panel,label:name=>panel.getByLabel(name,{exact:true})},{...importedUsage,paidSeats:4})
+      await v.has('3 of 4 seats idle or unassigned')
+      assert.equal(await v.button('Confirm seat removal').count(),0)
+      await v.button('Review unused seats').waitFor()
+    } finally { await second.close() }
   },
   'cost-anomaly': async (v) => {
     await v.click('Indexing')
     await v.click('Mark expected')
     await v.has('Spike acknowledged for this sample.')
+    await v.click('Reopen anomaly')
+    assert.equal(await v.text('Spike acknowledged for this sample.').count(),0)
+    await importUsage(v,importedUsage)
+    await v.has('New spend')
+    await v.has('Folding')
+    await v.label('Attribute increase to').selectOption('member')
+    await v.has('Lee')
+    await v.label('Attribute increase to').selectOption('feature')
+    await v.panel.getByText('Imposition',{exact:true}).last().waitFor()
   },
   'data-retention': async (v) => {
     await v.label('Files retention').selectOption('7')
@@ -300,7 +349,8 @@ try {
     Array.from({ length: 3 }, async () => {
       while (cursor < ids.length) {
         const id = ids[cursor++],
-          page = await browser.newPage({ viewport: { width: 1180, height: 850 } })
+          context = await browser.newContext({ viewport: { width: 1180, height: 850 } }),
+          page = await context.newPage()
         page.setDefaultTimeout(7000)
         try {
           const errors = []
@@ -324,6 +374,13 @@ try {
           if (output) await panel.screenshot({ path: output + '/' + id + '.png' })
           await checks[id](v)
           await page.setViewportSize({ width: 390, height: 844 })
+          if (['top-spenders','seat-usage','cost-anomaly'].includes(id)) {
+            await page.evaluate(()=>localStorage.removeItem('fieldwork:admin-usage:v1'))
+            await page.goto(new URL('#'+id,base).href)
+            await page.reload()
+            await panel.waitFor()
+            await checks[id](v)
+          }
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
           assert.deepEqual(errors, [])
           console.log('PASS', id)
@@ -331,7 +388,7 @@ try {
           failures.push(id)
           console.error('FAIL', id, error.message)
         } finally {
-          await page.close()
+          await context.close()
         }
       }
     }),
