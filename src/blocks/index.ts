@@ -12,7 +12,7 @@ export const blockEntries: DemoEntry[] = [
     title: 'Streaming chat',
     description: 'Send a message, interrupt a streamed reply, or retry the latest response.',
     Demo: StreamingChat,
-    usage: 'import { StreamingChat } from "./blocks"\n\n<StreamingChat />\n\n// Local simulation. Connect your chat transport at the send and retry handlers.',
+    usage: 'import { StreamingChat } from "./blocks"\n\n<StreamingChat />\n\n// Notebook search streams through the SDK. On localhost, choose the Gateway transport under Model connection.',
   },
   {
     id: 'retrieval-notebook',

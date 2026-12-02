@@ -459,3 +459,15 @@
 .fw-block [data-slot=button] { white-space: normal; }
 .fw-block[data-slot=card] { padding-block: 0; gap: 0; }
 .fwb-pilot-scale .fwb-graph li button { height: auto; align-items: start; justify-content: start; }
+.fwb-chat-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fwb-chat-desk .fwb-chat-stage { min-height: clamp(17rem,42vh,26rem); }
+.fwb-chat-desk .fwb-empty { align-self: center; margin-top: 0; max-width: 23rem; }
+.fwb-notebook-symbols { display: inline-flex; align-items: center; margin: 0 0 .55rem; }
+.fwb-notebook-symbols i { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font: 650 1rem/1 system-ui,sans-serif; }
+.fwb-notebook-symbols i + i { margin-left: -.2rem; }
+.fwb-prompt-suggestions { display: grid; justify-items: center; }
+.fwb-prompt-suggestions [data-slot=button] { color: var(--muted); font-weight: 400; font-size: .85rem; min-height: 1.85rem; height: auto; border: 0; box-shadow: none; padding: .14rem .4rem; background: transparent; }
+.fwb-prompt-suggestions [data-slot=button]:hover { color: var(--ink); text-decoration: underline; }
+.fwb-chat-desk .fwb-chat-composer { background: var(--surface); padding: .52rem .65rem; }
+.fwb-chat-desk .fwb-chat-composer textarea { border: none; box-shadow: none; padding: .25rem; }
+.fwb-chat-desk .fwb-send-arrow { width: 2rem; min-height: 2rem; height: 2rem; padding: 0; font-size: 1.1rem; }

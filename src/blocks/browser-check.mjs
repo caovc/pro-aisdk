@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
+import { once } from 'node:events'
+import { simulateStreamingMiddleware, wrapLanguageModel } from 'ai'
+import { fixtureModel, latestUserText } from '../agent-controls/model.ts'
+import { createChatServer } from '../../server/chat.mjs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
@@ -8,7 +12,7 @@ await server?.listen()
 const site = new URL(process.env.SMOKE_SITE_URL || server.resolvedUrls.local[0])
 const capture = process.env.BLOCK_CAPTURE_DIR
 if (capture) await mkdir(capture, { recursive: true })
-let browser
+let browser, gateway
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
@@ -57,6 +61,36 @@ try {
   await page.clock.runFor(2000)
   await text('Notebook sources · 1').click()
   await text('Volunteer orientation').waitFor()
+
+  if (['localhost','127.0.0.1','[::1]'].includes(site.hostname)) {
+    const requests = []
+    const model = fixtureModel(call => ({type:'text',text:'Server received: ' + latestUserText(call)}))
+    gateway = createChatServer(wrapLanguageModel({model,middleware:simulateStreamingMiddleware()}))
+    gateway.listen(0,'127.0.0.1')
+    await once(gateway,'listening')
+    let offline = false
+    await context.route('**/api/chat',async route => {
+      requests.push(route.request().postDataJSON().messages)
+      if (offline) return route.fulfill({status:503,body:'The model is offline.'})
+      const response = await route.fetch({url:'http://127.0.0.1:' + gateway.address().port + '/api/chat'})
+      await route.fulfill({response})
+    })
+    await text('Model connection').click()
+    await field('Transport').selectOption('gateway')
+    await field('Message').fill('Compare the two visits')
+    await button('Send message').click()
+    await text('Server received: Compare the two visits').waitFor()
+    assert.equal(requests[0].at(-1).text, 'Compare the two visits')
+    assert.ok(requests[0].some(message => message.role === 'assistant' && message.text.includes('orientation')))
+    offline = true
+    await field('Message').fill('Check the second route')
+    await button('Send message').click()
+    await block.getByRole('alert').filter({hasText:'The model is offline.'}).waitFor()
+    offline = false
+    await button('Retry response').click()
+    await text('Server received: Check the second route').waitFor()
+    await context.unroute('**/api/chat')
+  }
 
   await open('retrieval-notebook')
   assert.equal(await block.locator('.fwb-source-panel').first().getAttribute('open'), null)
@@ -242,5 +276,6 @@ try {
   console.log('All six first Blocks passed browser interaction and 390px layout checks.')
 } finally {
   await browser?.close()
+  if (gateway) await new Promise(resolve => { gateway.close(resolve); gateway.closeAllConnections() })
   await server?.close()
 }

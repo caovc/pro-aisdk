@@ -38,3 +38,11 @@ CHROMIUM_PATH=/usr/bin/chromium node src/blocks/browser-check.mjs
 | [结构化输出](https://caovc.github.io/pro-aisdk/#structured-output) | 该原创解析器仅有相邻公开参考。字段可配置为文本、有限数值、布尔值和枚举。每个输入块生成一条类型化记录，多条输入导出 JSON 数组。首次提取后对继续编辑的内容实时重新验证。 | 验证数字 0 和布尔值 false 的 JSON 类型；输入错误在具体记录、字段定位，错误批次整体不能复制。模型生成 JSON token 的增量处理与嵌套字段仍待接入。[相邻示例](https://www.aisdkagents.com/patterns/basics-generate-object-openai) |
 
 运行 `node --test src/blocks/*.test.ts` 验证审批、分组、Schema 和批量解析。按上面的 Chromium 命令复测六个入口可重现页面操作。
+
+### 流式聊天的传输与工具
+
+在 Chromium 侧并排查看公开卡片和本站首屏，按居中的提示、三枚小型符号、窄列建议及底部输入框调整了结构；本站三枚符号和文字均独立绘制。建议可以直接聚焦输入框，发送键支持 Ctrl/⌘+Enter。[公开参考](https://www.aisdkagents.com/patterns/ai-elements-chat)
+
+`stream-chat` 的浏览器模式现在实际执行 AI SDK `streamText`，通过 SDK 的工具注册和事件读取保存本地 notebook 的搜索结果，按传入的文字增量更新回复。点击停止会中止请求，续写按已接收的文字位置接回，重试会重新生成。当选用本地 Gateway 时，页面通过 `DefaultChatTransport` 向已有的 `/api/chat` 发送对话及中断上下文。请在本地 API 配置模型后，于 **Model connection** 切换服务。服务器上的密钥由服务端读取。
+
+生产构建的 Chromium 用例执行了中断、续写、重试、引用展开，然后启动实际 HTTP 服务、注入测试模型，检查服务端收到的历史、成功回复、503 失败反馈和重试恢复。GitHub Pages 仍使用浏览器本地确定性模型、三份示例资料。待验证项为真实提供方凭证下的端到端效果、外部检索和托管 API。
