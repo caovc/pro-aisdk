@@ -142,7 +142,7 @@ export function createWorkspaceServer(db, { secure = true } = {}) {
         if (route === 'member-invite') result = inviteMember(db,session.name,body.role)
         if (route === 'accept-invite') result = joinLibrary(db,session.name,body.invite)
         if (route === 'members') result = manageMember(db,session.name,body)
-      } else if (['notebooks/branch','notebooks/retrieval'].includes(route) && ['GET','PUT'].includes(req.method)) {
+      } else if (['notebooks/branch','notebooks/retrieval','notebooks/knowledge','notebooks/source-index'].includes(route) && ['GET','PUT'].includes(req.method)) {
         const kind = route.slice('notebooks/'.length)
         result = req.method === 'GET' ? readNotebook(db,session?.name,kind) : writeNotebook(db,session?.name,kind,await readBody(req))
       } else if (route === 'access-requests' && ['GET','POST'].includes(req.method)) {

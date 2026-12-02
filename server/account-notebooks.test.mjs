@@ -20,3 +20,16 @@ test('account notebooks isolate data and compare revisions before inserting or r
   assert.deepEqual(writeNotebook(db,'sam','retrieval',{name:'sam',revision:1,data}),{name:'sam',revision:2})
   assert.deepEqual(readNotebook(db,'sam','retrieval').data,data)
 })
+
+test('source files retain their body and remain isolated from the retrieval notebook', t => {
+  const db = openWorkspaces(':memory:')
+  t.after(() => db.close())
+  db.prepare("INSERT INTO accounts VALUES ('reporter','salt','hash',0,'{}')").run()
+  const data = [{id:'file:crew.md',name:'crew.md',body:'Crème 紙\nPage two.'}]
+  const body = {name:'reporter',revision:0,data}
+  assert.equal(writeNotebook(db,'reporter','knowledge',body).revision,1)
+  assert.deepEqual(readNotebook(db,'reporter','knowledge').data,data)
+  assert.equal(readNotebook(db,'reporter','source-index').data,null)
+  assert.throws(()=>writeNotebook(db,'reporter','knowledge',body),{status:409})
+  assert.throws(()=>writeNotebook(db,'reporter','knowledge',{...body,revision:1,data:[...data,...data]}),{status:400})
+})

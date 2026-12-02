@@ -6,7 +6,7 @@ import { Input } from '../ui/input'
 
 type Snapshot<T> = {name:string; revision:number; data:T | null}
 interface Props<T> {
-  kind: 'branch' | 'retrieval' | 'writing-history' | 'writing-preferences'
+  kind: 'branch' | 'retrieval' | 'knowledge' | 'writing-history' | 'writing-preferences' | 'source-index'
   label?: string
   endpoint?: string
   value: T
