@@ -146,7 +146,7 @@ export function MapItinerary() {
       <span className="fwd-small">{zoom}%</span><Button variant="outline" size="sm" type="button" aria-label="Zoom in map" disabled={streetMap || zoom === 130} onClick={() => setZoom(clamp(zoom + 15, 85, 130))}>+</Button>
       <Button variant="outline" size="sm" type="button" disabled={streetMap} onClick={centerStop}>Center selected stop</Button>
       <Button variant="outline" size="sm" type="button" onClick={() => { setPan(center); setZoom(100); setNotice('Map view reset.') }}>Reset map view</Button>
-      <Button variant="outline" size="sm" aria-pressed={streetMap} onClick={() => setStreetMap(!streetMap)}>{streetMap ? 'Show route map' : 'Show street map'}</Button></Controls>
+      <Button variant="outline" size="sm" aria-pressed={streetMap} disabled={Math.abs(latitude) >= 85} title={Math.abs(latitude) >= 85 ? 'Street tiles end near 85° latitude' : undefined} onClick={() => setStreetMap(!streetMap)}>{streetMap ? 'Show route map' : 'Show street map'}</Button></Controls>
     <Controls label="Route exports"><Button variant="outline" size="sm" type="button" aria-expanded={overview} onClick={() => setOverview(!overview)}>{overview ? 'Hide route overview' : 'Show route overview'}</Button>
       <Button variant="outline" size="sm" type="button" onClick={async () => setNotice(await copyText(text))}>Copy itinerary</Button>
       <Download file="field-route.txt" content={text} label="Download itinerary" />

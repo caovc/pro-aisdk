@@ -127,3 +127,8 @@
 .fwd-display .fwd-vignette { display: grid; grid-template-rows: auto 1fr; justify-content: stretch; align-items: start; }
 .fwd-display .fwi-head { background: var(--surface, #fff); }
 .fwd-display { --fwi-surface: #fbfbfc; --fwi-soft: #f2f3f5; --fwi-line: #e1e2e6; --fwi-text: #26272c; --fwi-muted: #636672; }
+
+.fwd-print-frame { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: none; inset: 0 auto auto 0; }
+.fwd-report-main table { width: 100%; font-size: .8rem; border-collapse: collapse; }
+.fwd-report-main th, .fwd-report-main td { text-align: start; vertical-align: top; padding: .28rem; border-bottom: 1px solid var(--fwi-line); }
+.fwd-commit-message { white-space: pre-wrap; overflow-wrap: anywhere; }

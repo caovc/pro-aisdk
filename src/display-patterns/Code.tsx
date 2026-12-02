@@ -1,3 +1,4 @@
+import { GitSource } from './GitSource'
 import { Button } from '../ui/button'
 import { useEffect, useState } from 'react'
 import { Choice, Controls, Display, Status, copyText } from './common'
@@ -57,6 +58,6 @@ export function CommitHistory() {
       const id = (0xd000000 + items.length).toString(16)
       setItems(current => [{ id, branch, label: 'Add local snapshot ' + id.slice(-2), file: 'crew-note.md', time: 'Just now', category: 'Update', note: 'A new sample commit was added to the selected branch.' }, ...current])
       setNotice(`Added sample commit to ${branch}.`)
-    }}>Simulate commit</Button></Controls><Status>{notice}</Status>
+    }}>Simulate commit</Button></Controls><GitSource /><Status>{notice}</Status>
   </Display>
 }

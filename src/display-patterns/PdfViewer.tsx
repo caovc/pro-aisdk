@@ -154,7 +154,7 @@ function PageRaster({ document, pageNumber, width, term = '', thumbnail = false,
         style={{ left: box.x, top: box.y, width: box.width, height: box.height, transform: `rotate(${box.angle}rad) translateY(-100%)` }} />)}
     </div>
     {current?.error ? <p role="alert">This page could not be rendered.</p> : null}
-    {current && !current.error && !current.content && onRead && <PdfScanControl key={pageNumber} document={document} number={pageNumber} scanned={scan} onRead={onRead} />}
+    {painted?.pageNumber === pageNumber && !painted.error && !painted.content && onRead && <PdfScanControl key={pageNumber} document={document} number={pageNumber} scanned={scan} onRead={onRead} />}
     {current && !current.error ? <details className="fwd-pdf-text" open={Boolean(term && (current.boxes.length || scanBoxes.length))}>
       <summary>Read page text</summary>
       {lines.length ? lines.map((line, index) => <p key={index}>{term && searchText(line).includes(term) ? <mark>{line}</mark> : line}</p>) :

@@ -87,6 +87,12 @@ try {
   await text('Source 3').click()
   await text('Equipment trial and crew interview.').waitFor()
   assert.match((await download(button('Download Markdown'))).toString(), /Recommended work/)
+  await text('Source 2').click()
+  assert.equal(await desk.getByRole('table', { name: 'What changed source records' }).getByRole('row').count(), 7)
+  const printable = await download(button('Download printable report'))
+  assert.match(printable.toString(), /@page/)
+  assert.match(printable.toString(), /Arrival 7/)
+  await desk.frameLocator('iframe[title="Printable research report"]').getByRole('heading', { name: 'Trail station response times' }).waitFor({ state: 'attached' })
   await button('Replay report').click()
   await desk.getByText(/Preparing section/).waitFor()
   await button('Recommended work').waitFor()
@@ -123,8 +129,9 @@ try {
 
   await button('Open scanned sample').click()
   await button('Recognize page text').click()
-  await text('Recognized text is available for search.').waitFor({ timeout: 60000 })
   await field('Find in document').fill('blue lantern')
+  await field('Zoom').selectOption('100%')
+  await text('Recognized text is available for search.').waitFor({ timeout: 60000 })
   await button('Match on page 1').click()
   await desk.locator('.fwd-pdf-highlight').first().waitFor()
   assert.match(await desk.locator('mark').first().innerText(), /blue lantern/i)
@@ -157,6 +164,15 @@ try {
   assert.ok(await desk.locator('audio').evaluate(player => player.currentTime > 10))
   await field('Voice').selectOption('Reed')
   assert.match(await desk.locator('audio').getAttribute('src'), /supply-brief-low/)
+
+  await desk.getByText('Read your own text', { exact: true }).click()
+  await field('Text to read').fill('Move the lantern before dusk.')
+  const hasSpeech = await page.evaluate(() => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window)
+  if (hasSpeech) {
+    await button('Read text').click()
+    await desk.locator('[role=status]').filter({ hasText: /Voice unavailable|Reading complete/ }).or(button('Pause reading')).first().waitFor()
+    if (await button('Stop reading').isEnabled()) await button('Stop reading').click()
+  }
 
   await open('knowledge-graph')
   const graph = desk.getByRole('group', { name: 'Graph nodes' })
@@ -339,6 +355,18 @@ try {
   await text('2 commits').waitFor()
   await button('Simulate commit').click()
   await text('3 commits').waitFor()
+
+  await desk.getByText('Public Git history', { exact: true }).click()
+  const sha = 'c123456789'.repeat(4)
+  await page.route('https://api.github.com/repos/survey/notes/commits?*', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{ sha, commit: { message: 'Log pier inspection', author: { name: 'Field surveyor', date: '2026-10-14T10:22:00Z' } } }]) }))
+  await field('GitHub repository').fill('survey/notes')
+  await field('Branch or revision').fill('main')
+  await button('Load commit history').click()
+  await desk.getByRole('list', { name: 'GitHub commit timeline' }).getByText('Log pier inspection').first().click()
+  assert.equal(await desk.getByRole('link', { name: 'View commit on GitHub' }).getAttribute('href'), 'https://github.com/survey/notes/commit/' + sha)
+  await page.reload()
+  await desk.getByText('Public Git history', { exact: true }).click()
+  await desk.getByRole('list', { name: 'GitHub commit timeline' }).getByText('Log pier inspection').first().waitFor()
 
   await open('marketing-feature-code-block')
   await button('Synchronize').click()
