@@ -601,7 +601,7 @@
       "localIds": [
         "data-bars"
       ],
-      "remaining": "编辑六个月的收入和支出，核对净额、月度及平均现金消耗和资金跑道；切换折线/柱图，添加月份并导出实际 CSV。 接入真实财务账户、模型分析及远端产物更新。",
+      "remaining": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。",
       "section": "Artifacts",
       "earlyBlockChecks": {
         "data-bars": {
@@ -1405,7 +1405,7 @@
       "localIds": [
         "markdown-brief"
       ],
-      "remaining": "进入时显示原创文档；编辑标题、摘要与任务，保存修订，下载对应 Markdown，再恢复、关闭和重新打开。 接入模型起草、通用 Markdown 编辑及持久版本库。",
+      "remaining": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。",
       "section": "Artifacts",
       "earlyBlockChecks": {
         "markdown-brief": {
@@ -1567,7 +1567,7 @@
       "localIds": [
         "format-workbench"
       ],
-      "remaining": "在双栏转换器读取带引号的 CSV/TSV、分号表与 JSON 记录，自动识别分隔符及表头，导出转义的 Markdown，拒绝行长不齐的输入。 分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。",
+      "remaining": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "format-workbench": {
@@ -1688,7 +1688,7 @@
       "localIds": [
         "chunk-inspector"
       ],
-      "remaining": "输入查询或选择预设，以本地 TF–IDF 稀疏向量及余弦相似度比较三类分块的最佳段落与匹配词；替换原文后可重新查询。 接入学习型语义嵌入，并建立带标注的相关性基准。",
+      "remaining": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。",
       "section": "Tools & Utilities",
       "earlyBlockChecks": {
         "chunk-inspector": {
@@ -1725,7 +1725,7 @@
         "output-verifier"
       ],
       "section": "Tools & Utilities",
-      "remaining": "未知来源触发修订，有证据的记录通过；62% 置信声明被拦截，无效 JSON 显示错误，预设重试可得到新记录。 置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。",
+      "remaining": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。",
       "earlyBlockChecks": {
         "output-verifier": {
           "observed": "未知来源触发修订，有证据的记录通过；62% 置信声明被拦截，无效 JSON 显示错误，预设重试可得到新记录。",
@@ -1743,7 +1743,7 @@
         "loop-breaker"
       ],
       "section": "Tools & Utilities",
-      "remaining": "正常轨迹执行到答复，重复工具调用四步后停止并禁用追加；一步的预算会阻止后续操作。 完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。",
+      "remaining": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。",
       "earlyBlockChecks": {
         "loop-breaker": {
           "observed": "正常轨迹执行到答复，重复工具调用四步后停止并禁用追加；一步的预算会阻止后续操作。",
@@ -1869,7 +1869,7 @@
         "table-query"
       ],
       "section": "Tools & Utilities",
-      "remaining": "筛选西区笔记本得一行、共 84 美元；显示不匹配项可检查五行标记，空结果和重置排序均可复验。 本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。",
+      "remaining": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。",
       "earlyBlockChecks": {
         "table-query": {
           "observed": "筛选西区笔记本得一行、共 84 美元；显示不匹配项可检查五行标记，空结果和重置排序均可复验。",
@@ -1935,7 +1935,7 @@
         "entity-resolution"
       ],
       "section": "Tools & Utilities",
-      "remaining": "比较组织记录，链接、撤销或跳过候选；提高阈值会移除弱匹配，也可在单一来源内找重复记录。 使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。",
+      "remaining": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。",
       "earlyBlockChecks": {
         "entity-resolution": {
           "observed": "比较组织记录，链接、撤销或跳过候选；提高阈值会移除弱匹配，也可在单一来源内找重复记录。",
@@ -3075,7 +3075,7 @@
         "eval-scorecard"
       ],
       "section": "Evals",
-      "remaining": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "remaining": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-dataset",
@@ -3099,7 +3099,7 @@
         "eval-case-editor"
       ],
       "section": "Evals",
-      "remaining": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "remaining": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-criteria-editor",
@@ -3111,7 +3111,7 @@
         "eval-criteria-editor"
       ],
       "section": "Evals",
-      "remaining": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "remaining": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/eval-run-history",
@@ -3159,7 +3159,7 @@
         "change-impact"
       ],
       "section": "Evals",
-      "remaining": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "remaining": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/failure-clusters",
@@ -3389,7 +3389,7 @@
         "file-import"
       ],
       "section": "Bulk runs",
-      "remaining": "可读取 CSV、TSV 和数组 JSON，显示行列并报告格式问题；公开说明中的 XLSX、编码识别和大文件兼容性待补。"
+      "remaining": "限每文件 1 MB、每页 500 行和 32 列，XLSX 解包合计 8 MB。未接入旧版 XLS、ODS、加密工作簿和带认证远端源。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/column-mapper",
@@ -3401,7 +3401,7 @@
         "column-mapper"
       ],
       "section": "Bulk runs",
-      "remaining": "可按别名建议字段并检查映射冲突；可配置的目标 schema、批量映射保存及复杂类型识别待实现。"
+      "remaining": "当前固定联系人目标字段，任意目标 schema 与模型建议仍待接入。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/import-review",
@@ -3413,7 +3413,7 @@
         "import-review"
       ],
       "section": "Bulk runs",
-      "remaining": "可编辑、排除和复核导入行，拦截重复及无效邮箱；服务端批量提交、事务回滚与持久化待接入。"
+      "remaining": "联系人保存在本设备，不含服务器联系人数据库、共享鉴权或多端冲突解决。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/enrichment-grid",
@@ -3425,7 +3425,7 @@
         "enrichment-grid"
       ],
       "section": "Bulk runs",
-      "remaining": "可在浏览器表格中运行规则变换并查看单元格结果；真实模型批处理、并发限制和持久化恢复待适配。"
+      "remaining": "待处理队列保存在本标签，需打开页面继续运行；尚无独立后台 worker、远端持久化或多端订阅。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/ai-column-create",
@@ -3437,7 +3437,7 @@
         "ai-column-create"
       ],
       "section": "Bulk runs",
-      "remaining": "可用受支持的本地指令生成派生列；自由文本意图的模型解析、成本估算和生产执行待验证。"
+      "remaining": "真实付费模型需要本地 Gateway 凭据，静态 Pages 使用本地规则；模型成本与列依赖图未实现。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/run-estimate",
@@ -3461,7 +3461,7 @@
         "cell-inspector"
       ],
       "section": "Bulk runs",
-      "remaining": "可查看来源、运算规则及单元格结果；真实模型调用轨迹、跨批次溯源和服务端重试待接入。"
+      "remaining": "历史限本标签最近十条；尚无模型 token 统计、远程追踪及跨设备留存。"
     },
     {
       "url": "https://www.aisdkagents.com/ai-components/agent-gate",

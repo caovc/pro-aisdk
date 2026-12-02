@@ -483,11 +483,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "双方都有输入/输出双栏和表格，本站在显示转换结果的同一栏内设置格式切换、下载及折叠的数据源说明。",
+      "visualDifference": "公开预览将输入类型、分隔符和表头放在左栏，将输出格式和表格放在右栏。本站保持双栏并增加文件入口、命名记录选项和多页预览，手机堆叠显示。",
       "notesFile": "visual/families/data.md",
-      "evidence": "在双栏转换器读取带引号的 CSV/TSV、分号表与 JSON 记录，自动识别分隔符及表头，导出转义的 Markdown，拒绝行长不齐的输入。",
-      "remaining": "分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。",
-      "implementationGap": "分隔符识别仅抽样首条逻辑记录；需验证嵌套 JSON、流式文件和大数据量。",
+      "evidence": "CSV、TSV、JSON 可粘贴或从本地 UTF-8 文件流读取。最多取 16 条逻辑记录检测分隔符，预览可翻页。浏览器导入九条含嵌套对象、数组、数值、布尔和 null 的记录，翻到第九条并将下载的 JSON 与原始结构逐项比对，也验证了带引号换行的 TSV 和无效输入。",
+      "remaining": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。",
+      "implementationGap": "单文件限 1 MB，最终表格在内存中处理。CSV/TSV 单元格是文本；记录转平面表时子对象与数组保留为 JSON 单元格。未提供无限流或跨文件联结。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -533,11 +533,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考将文档覆盖到完整聊天工作区上，本站以较窄的原创会话栏衬托文档，保留了本地版本、导出与编辑操作。",
+      "visualDifference": "公开文本产物默认突出文档标题、任务和正文，背景对话退居后方。本站保留原创纸张预览、淡化背景，新加完整 Markdown 编辑、文件导入及非破坏式版本选择。",
       "notesFile": "visual/families/data.md",
-      "evidence": "进入时显示原创文档；编辑标题、摘要与任务，保存修订，下载对应 Markdown，再恢复、关闭和重新打开。",
-      "remaining": "接入模型起草、通用 Markdown 编辑及持久版本库。",
-      "implementationGap": "接入模型起草、通用 Markdown 编辑及持久版本库。",
+      "evidence": "保留原有标题、任务与概述的快速编辑，同时支持导入和编辑完整 Markdown。浏览器确认表格和加粗文本实际渲染，下载内容逐字节还原，并在刷新后恢复任一已存修订。可配置本地 Gateway 生成需确认的 Markdown 草稿。",
+      "remaining": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。",
+      "implementationGap": "最多保留 30 个设备内修订；跨设备协作、冲突合并、服务器版本库与外部模型的实际回答质量仍待验证。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -585,11 +585,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开预览采用聊天和较宽的财务报告侧栏，本站在紧凑图表中加入可切换的月份、趋势与现金指标，自有数据点及比例不同。",
+      "visualDifference": "公开财务产物以蓝色趋势图、指标和逐期收支明细为主。本站将原来的紫色图线改为蓝色，加入可选月份与逐行账目，支持小额美元显示。",
       "notesFile": "visual/families/data.md",
-      "evidence": "编辑六个月的收入和支出，核对净额、月度及平均现金消耗和资金跑道；切换折线/柱图，添加月份并导出实际 CSV。",
-      "remaining": "接入真实财务账户、模型分析及远端产物更新。",
-      "implementationGap": "接入真实财务账户、模型分析及远端产物更新。",
+      "evidence": "可导入按月表、含正负金额的交易流水或独立 Debit/Credit 列，按分汇总每月收入和支出。折线/柱状图和收支明细共用选中月份，跨刷新保存。浏览器验证 2000 美元收入与 725 美元支出、导出 CSV 以及无效日期不会覆盖上次成功导入。",
+      "remaining": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。",
+      "implementationGap": "由用户提供 CSV/TSV，不连接银行账号；单币种美元，最多 1 万笔或 120 个月。实时银行同步、多币种汇率和模型驱动分析仍开放。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -636,11 +636,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "两边都先展示查询与建议；本站用材料名称、字符数与 TF–IDF 说明标记本地源数据，并可直接展开分块参数。",
+      "visualDifference": "公开查询卡片在标题旁显示块数，下方有预设问题和圆形提交。本站调整为轻边框紧凑卡片与圆形提交，保留带匹配词和余弦值的三栏结果；高级评测折叠在设置中。",
       "notesFile": "visual/families/data.md",
-      "evidence": "输入查询或选择预设，以本地 TF–IDF 稀疏向量及余弦相似度比较三类分块的最佳段落与匹配词；替换原文后可重新查询。",
-      "remaining": "接入学习型语义嵌入，并建立带标注的相关性基准。",
-      "implementationGap": "接入学习型语义嵌入，并建立带标注的相关性基准。",
+      "evidence": "三种切块策略可在 TF–IDF 和上传的等长词向量上比较。导入自有词向量后，查询 grove 命中没有该词的 orchard 段落；一条命中、一条未命中的金标集在下载报告中返回 [1, null] 和 0.50 MRR。支持自定义标注和逐策略导出。",
+      "remaining": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。",
+      "implementationGap": "词向量由用户提供，格式为 word2vec/GloVe 文本。演示使用词向量平均与余弦距离；未附训练语料、上下文嵌入服务或具代表性的生产评测集。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -679,10 +679,10 @@
         }
       },
       "inspection": "local-inspected-no-reference",
-      "visualDifference": "原创工具直接并排呈现原文与识别结果。没有直接对应的公开参考，保留本地功能与高亮位置的验收。",
+      "visualDifference": "这是本站原创工具，没有对应公开预览。本轮扩展原双栏输入与结果面板，增加文件读取状态和取消入口，来源证据明确标注 PDF 页及文本行。",
       "notesFile": "visual/families/data.md",
-      "evidence": "上传文本、定位同一时间或邮箱的全部原文行，并导出去重结果；已测试重复位置的高亮和下载值。",
-      "remaining": "补充 OCR 与通用实体抽取。该原创工具没有直接对应的公开目录项。",
+      "evidence": "支持 UTF-8 文本、Markdown、原生 PDF 和扫描 PDF。浏览器从 PDF 第 1 页的 10:30 读取页号、行列和原文证据，对真实扫描页执行本地 OCR 并识别 blue lantern；支持去重时间、邮箱、有效 ISO 日期和币额，下载逐次命中 JSON。",
+      "remaining": "本地 OCR 使用英语语言包；PDF 限 12 页、12 MB，输出最多 6 万字符。任意实体识别、复杂表格重建与多语 OCR 尚未提供。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "d00e3f4",
@@ -690,7 +690,7 @@
         "surfaceAtBaseline": "interactive-local-preview",
         "handoff": "EARLY-BLOCKS.md"
       },
-      "implementationGap": "补充 OCR 与通用实体抽取。该原创工具没有直接对应的公开目录项。"
+      "implementationGap": "本地 OCR 使用英语语言包；PDF 限 12 页、12 MB，输出最多 6 万字符。任意实体识别、复杂表格重建与多语 OCR 尚未提供。"
     },
     {
       "localId": "gateway-chat",
@@ -947,11 +947,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "公开图默认展示已有置信分与判断，本站默认显示需要修订的缺失来源场景，并提供修复操作。",
-      "notesFile": "visual/families/data.md",
-      "evidence": "未知来源触发修订，有证据的记录通过；62% 置信声明被拦截，无效 JSON 显示错误，预设重试可得到新记录。",
-      "remaining": "置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。",
-      "implementationGap": "置信值由输入声明，重试只用两条已有事实；需要验证任意回答及远端引用的真实性。",
+      "visualDifference": "公开示例首屏显示通过的答复、状态和阈值条；本站首屏现也呈现已验证答复和绿色判定，保留开发者可展开的 JSON 和资料库。",
+      "notesFile": "../src/decisions/README.md",
+      "evidence": "先展示有来源的 97% 答案。对有效的 R2 声称 100% 却改变时间时拒绝展示。换成仅含 S7 的自定义 CSV，改写出原文 “The kiln is in bay nine.”，展开可核对来源 ID 和问题。",
+      "remaining": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。",
+      "implementationGap": "采用保守原文比对与问题词覆盖；开放改写、隐含语义判断、真实模型置信度校准仍待接入。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -999,11 +999,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考在完成度条中表达代理判定，本站将执行预算和步骤进度分开，并保留完整的本地轨迹。",
-      "notesFile": "visual/families/data.md",
-      "evidence": "正常轨迹执行到答复，重复工具调用四步后停止并禁用追加；一步的预算会阻止后续操作。",
-      "remaining": "完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。",
-      "implementationGap": "完成判定依赖轨迹的显式信号；实际检索、非确定性循环和完成度评分待接入。",
+      "visualDifference": "对照公开首屏，现默认展示已完成的一次查询、任务选择区、停止决定及带阈值的覆盖率条；可切换原有手工工具轨迹。",
+      "notesFile": "../src/decisions/README.md",
+      "evidence": "实际检索可编辑事实集，两问后两条原文达到 100%；一步预算留下 50% 并因预算停止，未知问题返回证据耗尽。390px 能重新运行两问并查看两份引用，原有重复调用与预算演示保留。",
+      "remaining": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。",
+      "implementationGap": "覆盖率由本地词项和已回答问题比例计算；尚无实时外部工具或经过训练的主观完成度模型。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1104,11 +1104,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考以金融交易和商家收成为主题，本站使用两组原创组织名称、阈值滑块及匹配候选。",
-      "notesFile": "visual/families/data.md",
-      "evidence": "比较组织记录，链接、撤销或跳过候选；提高阈值会移除弱匹配，也可在单一来源内找重复记录。",
-      "remaining": "使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。",
-      "implementationGap": "使用本地字符三元组；外部记录合并、账单摄取和消费汇总待接入。",
+      "visualDifference": "公开示例为密集账单清单加右侧商户区；本站现在直接展示日期、描述、金额、匹配及两个面板，使用原创样本，保留独立的组织名称模式。",
+      "notesFile": "../src/decisions/README.md",
+      "evidence": "按账单日期、商户描述和金额匹配七笔交易，合计 $159.90；Lantern Paper 三笔含退款净额 $55.90。重新分配到新商户、导出实际 JSON，导入两笔 CSV 净额 $3.10。390px 可检查并重新分配退款。",
+      "remaining": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。",
+      "implementationGap": "歧义候选需要人工判断；尚无银行数据自动同步、外部商户目录和服务端持续实体合并。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -1156,11 +1156,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "visualDifference": "参考默认是可筛选的业务查询表，本站采用原创库存资料，查询结果下保留更多字段、数量与金额列。",
-      "notesFile": "visual/families/data.md",
-      "evidence": "筛选西区笔记本得一行、共 84 美元；显示不匹配项可检查五行标记，空结果和重置排序均可复验。",
-      "remaining": "本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。",
-      "implementationGap": "本地关键词和固定库存字段不覆盖任意业务意图、财务排序或外部数据库。",
+      "visualDifference": "首屏由固定库存换成与公开画面对应的筛选/排序、供应商简述、金额、日期及匹配强调。样本、标签与示例业务均原创。",
+      "notesFile": "../src/decisions/README.md",
+      "evidence": "按已付款筛出两行 $80.20，再输入 paid under $40 缩至 $39.00。验证排序优先推匹配、隐藏非匹配、CSV 导入及窄屏签字筛选；旧版库存表功能可切换保留。",
+      "remaining": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。",
+      "implementationGap": "查询意图为明示本地规则；未接入真实发票来源及开放式自然语言语义处理。",
       "earlyBaseline": {
         "commit": "3179609",
         "firstImplementationCommit": "684cec2",
@@ -4938,10 +4938,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Candidate and expected result both visible; copy observed output into target. Answer pair side-by-side where space allows, with a use-as-expected action.",
-      "remaining": "Prompt/context metadata, tags, persisted case versioning.",
-      "implementationGap": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "notesFile": "../src/evaluation/README.md",
+      "evidence": "1360px 与 390px 均成功复制用例、修改输入与标签、生成候选、切换只读、保存快照、导出并在刷新后读回。",
+      "remaining": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。",
+      "implementationGap": "已有本地快照、导入导出；跨设备账号同步与多人共同编辑还需持久服务。",
+      "visualDifference": "采用公开图中纵排的输入、输出、期望和标签；额外提供用例选择及运行快照。"
     },
     {
       "localId": "eval-criteria-editor",
@@ -4980,10 +4981,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Editable criteria, relative weights and configuration representation. Local overlap and latency conditions plus inspectable JSON representation.",
-      "remaining": "Weighted multi-judge criteria and model evaluation.",
-      "implementationGap": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "notesFile": "../src/evaluation/README.md",
+      "evidence": "两个视口均把裁判权重调到 100%，录入 96 分，再通过实际本地 HTTP Gateway 与确定性模型接受 92 分及理由。",
+      "remaining": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。",
+      "implementationGap": "单个模型裁判及词集重合度已可加权。多个裁判、真实付费模型的评分稳定性需要提供商配置与实测。",
+      "visualDifference": "保留分组标准、权重与配置入口，本站使用手动和 Gateway 裁判，控件较公开图宽。"
     },
     {
       "localId": "eval-scorecard",
@@ -5018,10 +5020,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Passing summary, individual outcome segments and failing examples. Outcome rail and filtered per-case issues driven by the local evaluator.",
-      "remaining": "Multi-criterion scores, rerun workflow and durable datasets.",
-      "implementationGap": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "notesFile": "../src/evaluation/README.md",
+      "evidence": "两个视口均展开单项耗时 730 ms，显示通过用例，重算 4 条保存的用例并记录运行快照。",
+      "remaining": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。",
+      "implementationGap": "重算基于记录的候选、裁判和延迟；批量调用真实提供商及账号级历史尚待验证。",
+      "visualDifference": "采用通过数、紧凑结果条和失败用例的纵向层次，本站展开行展示词集分、裁判分与耗时。"
     },
     {
       "localId": "change-impact",
@@ -5059,10 +5062,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/operations.md",
-      "evidence": "Before/after summary with metric movements and comparison controls. Baseline, proposed and delta values update with the policy; rows show individual transitions.",
-      "remaining": "Real model comparisons, sample size and statistical uncertainty.",
-      "implementationGap": "浏览器内编辑或计算；持久化、真实评估数据和逐项端到端验收待完成。"
+      "notesFile": "../src/evaluation/README.md",
+      "evidence": "两个视口均拒绝错误 JSON，再导入单独运行作为基线；共同样本从 3 变为 4，读回 420 → 730 ms，计算当前通过率的 95% Wilson 区间。",
+      "remaining": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。",
+      "implementationGap": "已支持导入两组独立实测值。公开演示使用自有样例，在线流量采集、付费提供商测量及回滚需接入部署服务。",
+      "visualDifference": "参考图以两点显示前后变化，本站同样按行画出两个实测点，可在质量、重合度与延迟之间切换。"
     },
     {
       "localId": "free-starter-prompts",
@@ -6421,10 +6425,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/data.md",
-      "evidence": "导入摘要、表格预览和继续操作在同一张卡片中，文件或状态有单独切换。 预览优先，增加文件名与格式摘要，原始文本编辑可展开。支持 CSV、TSV、字符串数组 JSON。",
-      "remaining": "XLSX、编码改选与大文件待补。",
-      "implementationGap": "可读取 CSV、TSV 和数组 JSON，显示行列并报告格式问题；公开说明中的 XLSX、编码识别和大文件兼容性待补。"
+      "notesFile": "../src/imports/README.md",
+      "evidence": "用浏览器读取原创 XLSX 并切换到夜班表，导出 Lina Seo 的真实行；损坏工作簿阻止继续并清掉旧导出。HTTPS 文件第一次返回 503，再试取得 Windows-1252 分号 CSV，预览正确显示 José。",
+      "remaining": "限每文件 1 MB、每页 500 行和 32 列，XLSX 解包合计 8 MB。未接入旧版 XLS、ODS、加密工作簿和带认证远端源。",
+      "implementationGap": "限每文件 1 MB、每页 500 行和 32 列，XLSX 解包合计 8 MB。未接入旧版 XLS、ODS、加密工作簿和带认证远端源。",
+      "visualDifference": "公开卡片先展示所选文件和预览表。本地将文件名、格式和表格排在来源工具之前，提供 CSV、工作簿和清空状态，窄屏横向滚动表格。"
     },
     {
       "localId": "column-mapper",
@@ -6462,10 +6467,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/data.md",
-      "evidence": "映射逐行呈现，低置信字段有待检查标识。 目标字段与来源下拉逐行配对，标识建议、手动、必需和跳过，保留映射预览。",
-      "remaining": "匹配机制是确定性别名，动态 schema 与模型匹配待接入。",
-      "implementationGap": "可按别名建议字段并检查映射冲突；可配置的目标 schema、批量映射保存及复杂类型识别待实现。"
+      "notesFile": "../src/imports/README.md",
+      "evidence": "检查重复字段阻止提交，基于列名与有效邮箱样本推荐来源，保存预设后改选再恢复；校验恢复后的真实目标列。",
+      "remaining": "当前固定联系人目标字段，任意目标 schema 与模型建议仍待接入。",
+      "implementationGap": "当前固定联系人目标字段，任意目标 schema 与模型建议仍待接入。",
+      "visualDifference": "与公开画面一致按行排列字段、选择器和判断状态；附加复用映射的预设面板，原始实例和文案独立。"
     },
     {
       "localId": "import-review",
@@ -6499,10 +6505,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/data.md",
-      "evidence": "首屏先给行状态总览，再显示可编辑的问题值。 添加就绪、问题、重复和排除计数，把复核状态移到可编辑字段之前。",
-      "remaining": "已验证错误修复和接受数据导出，后端导入事务待接入。",
-      "implementationGap": "可编辑、排除和复核导入行，拦截重复及无效邮箱；服务端批量提交、事务回滚与持久化待接入。"
+      "notesFile": "../src/imports/README.md",
+      "evidence": "修改无效地址，按邮箱去重并合并两行备注，核对 JSON；把已接受联系人写进 IndexedDB，重复保存和刷新后再次导出，仅保留一个联系地址。",
+      "remaining": "联系人保存在本设备，不含服务器联系人数据库、共享鉴权或多端冲突解决。",
+      "implementationGap": "联系人保存在本设备，不含服务器联系人数据库、共享鉴权或多端冲突解决。",
+      "visualDifference": "审核计数以彩色状态放在表格前，另可展开重复策略与设备联系人库。为保留编辑能力，每行比公开截图多一组输入控件。"
     },
     {
       "localId": "enrichment-grid",
@@ -6540,10 +6547,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/data.md",
-      "evidence": "批量结果在网格中分步出现，操作栏显示已处理行数。 显示真实已运行进度、部分完成初态、可编辑源值和可检查的结果；手动修改在批量重跑时保留。",
-      "remaining": "异步执行、模型与并发控制待接入。",
-      "implementationGap": "可在浏览器表格中运行规则变换并查看单元格结果；真实模型批处理、并发限制和持久化恢复待适配。"
+      "notesFile": "../src/imports/README.md",
+      "evidence": "逐行处理、暂停后刷新恢复并继续。手动覆盖不被批量重跑改写，源数据变动能标记过期。重试仅执行失败行，下载 JSON 与显示状态一致。",
+      "remaining": "待处理队列保存在本标签，需打开页面继续运行；尚无独立后台 worker、远端持久化或多端订阅。",
+      "implementationGap": "待处理队列保存在本标签，需打开页面继续运行；尚无独立后台 worker、远端持久化或多端订阅。",
+      "visualDifference": "与公开宽表对应显示来源标识、输入、派生结果及查看详情，队列进度单独可读。原站数据集和列名使用原创样例替代。"
     },
     {
       "localId": "ai-column-create",
@@ -6581,10 +6589,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/data.md",
-      "evidence": "提示词编辑区与试运行预览分开，底部提供创建动作。 将指令独立分组，保留三行预览与规则示例，支持空名、重名和无效指令校验。",
-      "remaining": "任意提示词、真实模型与预算估算待实现。",
-      "implementationGap": "可用受支持的本地指令生成派生列；自由文本意图的模型解析、成本估算和生产执行待验证。"
+      "notesFile": "../src/imports/README.md",
+      "evidence": "本地规则预览与校验正常。选择模型后任意提示和真实单元格输入可先试跑前三行，再将全列送入 /api/chat，消费 AI SDK 流，模拟 503 后仅重试失败行，导出五行实际返回文字。刷新保留已建定义。",
+      "remaining": "真实付费模型需要本地 Gateway 凭据，静态 Pages 使用本地规则；模型成本与列依赖图未实现。",
+      "implementationGap": "真实付费模型需要本地 Gateway 凭据，静态 Pages 使用本地规则；模型成本与列依赖图未实现。",
+      "visualDifference": "保留指令、数据源、三行预览到创建的顺序，新增明确的本地规则/模型选择，未复用参考画面的付费生成内容。"
     },
     {
       "localId": "cell-inspector",
@@ -6622,10 +6631,11 @@
         }
       },
       "inspection": "inspected-pair",
-      "notesFile": "visual/families/data.md",
-      "evidence": "检查器在顶层突出结果、依据和再次运行。 检查器移到数据表之前，强调输出和依据，源值与运算可展开；支持修复错误、重新执行与结果编辑。",
-      "remaining": "服务端轨迹和持久化版本待补。",
-      "implementationGap": "可查看来源、运算规则及单元格结果；真实模型调用轨迹、跨批次溯源和服务端重试待接入。"
+      "notesFile": "../src/imports/README.md",
+      "evidence": "切换成功、失败和长文本状态，修复域名源值、重算并手改结果；记录上一个输入、输出和时间。390px 浏览器检查来源变更、历史与实际生成值。",
+      "remaining": "历史限本标签最近十条；尚无模型 token 统计、远程追踪及跨设备留存。",
+      "implementationGap": "历史限本标签最近十条；尚无模型 token 统计、远程追踪及跨设备留存。",
+      "visualDifference": "和公开画面一样用状态切换器置于检查卡上方，先显示输出与依据，再展开源数据及历史。"
     },
     {
       "localId": "trial-banner",
