@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { downloadText, Template } from './common'
 
@@ -25,20 +28,20 @@ export function ResearchNotebook() {
   }
   return <Template title="Field notes" label="Research notebook">
     <div className="lab-split">
-      <aside className="lab-rail"><label>Find evidence<input type="search" value={query} onChange={e => { setQuery(e.target.value); setDraft('') }} placeholder="Search fieldwork" /></label>
-        {filtered.map(s => <button className="lab-row" key={s.id} aria-pressed={active?.id === s.id} onClick={() => { select(s.id); setDraft('') }}><small>{s.id} · {s.type}</small>{s.title}</button>)}
+      <aside className="lab-rail"><label>Find evidence<Input type="search" value={query} onChange={e => { setQuery(e.target.value); setDraft('') }} placeholder="Search fieldwork" /></label>
+        {filtered.map(s => <Button variant="outline" className="lab-row" key={s.id} aria-pressed={active?.id === s.id} onClick={() => { select(s.id); setDraft('') }}><small>{s.id} · {s.type}</small>{s.title}</Button>)}
         {!filtered.length && <p>No matching sources.</p>}
       </aside>
       <div className="lab-pane">{active ? <>
         <small>{active.type} / {active.id}</small><h3>{active.title}</h3><blockquote>{active.text}</blockquote>
-        <label>Finding<textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Write a finding or use the suggested note" /></label>
-        <div className="lab-actions"><button onClick={() => setDraft(active.finding)}>Suggest finding</button>
-        <button className="lab-primary" disabled={!draft.trim() || saved} onClick={() => { setNotes(n => [...n, { id: active.id, note: draft.trim() }]); setDraft('') }}>{saved ? 'In brief' : 'Add to brief'}</button></div>
+        <label>Finding<Textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder="Write a finding or use the suggested note" /></label>
+        <div className="lab-actions"><Button variant="outline" onClick={() => setDraft(active.finding)}>Suggest finding</Button>
+        <Button className="lab-primary" disabled={!draft.trim() || saved} onClick={() => { setNotes(n => [...n, { id: active.id, note: draft.trim() }]); setDraft('') }}>{saved ? 'In brief' : 'Add to brief'}</Button></div>
       </> : <p>Change the search to open a source.</p>}</div>
     </div>
     <div className="lab-bottom"><div className="lab-heading"><h4>Research brief</h4><span>{notes.length} {notes.length === 1 ? 'finding' : 'findings'}</span></div>
-      {notes.map(n => <div className="lab-note" key={n.id}><span><b>[{n.id}]</b> {n.note}</span><button aria-label={'Remove finding ' + n.id} onClick={() => setNotes(v => v.filter(x => x.id !== n.id))}>Remove</button></div>)}
-      {notes.length > 0 && <button onClick={exportBrief}>Download brief</button>}
+      {notes.map(n => <div className="lab-note" key={n.id}><span><b>[{n.id}]</b> {n.note}</span><Button variant="outline" aria-label={'Remove finding ' + n.id} onClick={() => setNotes(v => v.filter(x => x.id !== n.id))}>Remove</Button></div>)}
+      {notes.length > 0 && <Button variant="outline" onClick={exportBrief}>Download brief</Button>}
     </div>
   </Template>
 }

@@ -1,3 +1,5 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Template } from './common'
 
@@ -17,14 +19,14 @@ export function SupportDesk() {
   const done = cases.filter(t => records[t.id]?.resolved).length
   return <Template title="Studio reception" label="Support desk">
     <div className="lab-split"><aside className="lab-rail"><h4>Inbox</h4>
-      {cases.map(t => <button key={t.id} className="lab-row" aria-pressed={t.id === id} onClick={() => select(t.id)}><small>{t.id} · {records[t.id]?.resolved ? 'Resolved' : 'Open'}</small>{t.subject}</button>)}
+      {cases.map(t => <Button variant="outline" key={t.id} className="lab-row" aria-pressed={t.id === id} onClick={() => select(t.id)}><small>{t.id} · {records[t.id]?.resolved ? 'Resolved' : 'Open'}</small>{t.subject}</Button>)}
     </aside>
     <div className="lab-pane"><small>Request from {active.name}</small><h3>{active.subject}</h3><p>{active.message}</p>
       <details key={active.id}><summary>Desk handbook</summary><p>{active.policy}</p></details>
-      <label>{item.resolved ? 'Recorded reply' : 'Reply draft'}<textarea readOnly={item.resolved} value={item.draft} onChange={e => patch({ draft: e.target.value })} placeholder="Prepare a reply for review" /></label>
-      <div className="lab-actions">{item.resolved ? <button onClick={() => patch({ resolved: false })}>Reopen case</button> : <>
-        <button disabled={Boolean(item.draft.trim())} onClick={() => patch({ draft: 'Hi ' + active.name + ',\n\n' + active.reply })}>Draft from handbook</button>
-        <button className="lab-primary" disabled={!item.draft.trim()} onClick={() => patch({ resolved: true })}>Record &amp; resolve</button></>}
+      <label>{item.resolved ? 'Recorded reply' : 'Reply draft'}<Textarea readOnly={item.resolved} value={item.draft} onChange={e => patch({ draft: e.target.value })} placeholder="Prepare a reply for review" /></label>
+      <div className="lab-actions">{item.resolved ? <Button variant="outline" onClick={() => patch({ resolved: false })}>Reopen case</Button> : <>
+        <Button variant="outline" disabled={Boolean(item.draft.trim())} onClick={() => patch({ draft: 'Hi ' + active.name + ',\n\n' + active.reply })}>Draft from handbook</Button>
+        <Button className="lab-primary" disabled={!item.draft.trim()} onClick={() => patch({ resolved: true })}>Record &amp; resolve</Button></>}
       </div></div></div><div className="lab-bottom" role="status">{done} of {cases.length} cases resolved locally</div>
   </Template>
 }

@@ -1,42 +1,13 @@
-import { useState } from 'react'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
+import { useEffect, useRef, useState } from 'react'
 import { Template, downloadText } from './common'
-import { ConversationArtifact, createChatArtifact, type ChatArtifact } from './ConversationArtifact'
+import { ConversationArtifact, createChatArtifact } from './ConversationArtifact'
 
-const teams = ['Print studio', 'Reading room'] as const
-type Turn = { question: string; answer: string; artifact?: ChatArtifact }
-type Thread = { id: string; name: string; turns: Turn[] }
-type Threads = Record<string, Thread[]>
-const storageKey = 'fieldwork.team-chat.v1'
-function load(key: string): Threads {
-  try {
-    const data: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (
-      data &&
-      typeof data === 'object' &&
-      teams.every((team) => {
-        const list = (data as Threads)[team]
-        return (
-          Array.isArray(list) &&
-          list.length > 0 &&
-          list.every(
-            (t) =>
-              t &&
-              typeof t.id === 'string' &&
-              typeof t.name === 'string' &&
-              Array.isArray(t.turns) &&
-              t.turns.every((v) => v && typeof v.question === 'string' && typeof v.answer === 'string'),
-          )
-        )
-      })
-    )
-      return data as Threads
-  } catch {
-    /* Browser storage may be unavailable in a private session. */
-  }
-  return Object.fromEntries(
-    teams.map((team) => [team, [{ id: 'welcome', name: 'Studio notes', turns: [] }]]),
-  )
-}
+import { archiveLimit, decodeArchive, encodeArchive, isThreads, loadThreads, storageKey, teams, type Thread, type Threads } from './chat-data'
+import { mayResume, readSession, rememberSession, ServerAccount, workspaceRequest, workspaceService, type AccountSession } from './ServerAccount'
+
 type Profile = { id: string; name: string }
 type Directory = { profiles: Profile[]; current: string }
 const directoryKey = 'fieldwork.team-chat.profiles.v1'
@@ -63,6 +34,21 @@ export function TeamChat() {
     [draftName, setDraftName] = useState(''),
     [selected, setSelected] = useState(directory.current)
   const [hint, setHint] = useState('')
+  const currentThreads = useRef<Threads | null>(null)
+  const [serverForm, setServerForm] = useState(false)
+  const [session, setSession] = useState<AccountSession | null>(null)
+  const [resuming, setResuming] = useState(mayResume)
+  useEffect(() => {
+    if (!resuming) return
+    let active = true
+    void workspaceRequest('session').then(data => {
+      if (!active) return
+      if (data) setSession(readSession(data))
+      else rememberSession(false)
+    }).catch(() => { if (active) setHint('Could not reconnect. Your server workspace can be reopened from Server account.') })
+      .finally(() => { if (active) setResuming(false) })
+    return () => { active = false }
+  }, [resuming])
   const profile = directory.profiles.find((p) => p.id === directory.current)!
   function enter() {
     const name = draftName.trim()
@@ -80,6 +66,7 @@ export function TeamChat() {
             const nextProfile = { id: crypto.randomUUID(), name }
             return { profiles: [...directory.profiles, nextProfile], current: nextProfile.id }
           })()
+    currentThreads.current = null
     setDirectory(next)
     setSelected(next.current)
     setDraftName('')
@@ -91,12 +78,31 @@ export function TeamChat() {
       /* Profile remains available in memory. */
     }
   }
+  async function restoreBackup(file: File) {
+    try {
+      if (file.size > archiveLimit) throw new Error('Choose a Commonroom backup of up to 1 MiB.')
+      const backup = decodeArchive(await file.text())
+      const restored = { id: crypto.randomUUID(), name: backup.name + ' (restored)' }
+      const next = { profiles: [...directory.profiles, restored], current: restored.id }
+      localStorage.setItem(storageKey + '.' + restored.id, JSON.stringify(backup.threads))
+      localStorage.setItem(directoryKey, JSON.stringify(next))
+      currentThreads.current = null
+      setDirectory(next)
+      setSelected(restored.id)
+      setAccount(false)
+      setHint('')
+    } catch (error) { setHint(error instanceof SyntaxError ? 'Invalid Commonroom backup.' : error instanceof Error ? error.message : 'Could not open backup.') }
+  }
+  if (resuming) return <Template title="Commonroom" label="Team chat"><p role="status">Opening saved session…</p></Template>
+  if (session) return <Template title="Commonroom" label="Team chat"><ServerRoom initial={session} leave={() => { setSession(null); setAccount(false); setServerForm(false) }} /></Template>
+  if (serverForm) return <Template title="Commonroom" label="Team chat"><ServerAccount back={() => setServerForm(false)} onEnter={setSession} /></Template>
   return (
     <Template title="Commonroom" label="Team chat">
       <div hidden={account}>
         <ChatRoom
           key={profile.id}
           profile={profile}
+          onLocalChange={value => { currentThreads.current = value }}
           onAccount={() => {
             setSelected(profile.id)
             setMode('Choose profile')
@@ -119,7 +125,7 @@ export function TeamChat() {
             </p>
             <div className="lab-actions">
               {['Choose profile', 'New profile'].map((m) => (
-                <button
+                <Button variant="outline"
                   key={m}
                   aria-pressed={mode === m}
                   onClick={() => {
@@ -128,7 +134,7 @@ export function TeamChat() {
                   }}
                 >
                   {m}
-                </button>
+                </Button>
               ))}
             </div>
             <form
@@ -155,7 +161,7 @@ export function TeamChat() {
               ) : (
                 <label>
                   Display name
-                  <input
+                  <Input
                     maxLength={45}
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
@@ -163,21 +169,34 @@ export function TeamChat() {
                   />
                 </label>
               )}
-              <button className="lab-primary" disabled={mode === 'New profile' && !draftName.trim()}>
+              <Button type="submit" className="lab-primary" disabled={mode === 'New profile' && !draftName.trim()}>
                 Enter workspace
-              </button>
+              </Button>
             </form>
+            <details className="lab-account-backups"><summary>Transfer a workspace</summary>
+              <p>Download conversations and edited artifacts, or open a backup as a new browser profile.</p>
+              <Button variant="outline" onClick={() => downloadText('commonroom-workspace.json',
+                encodeArchive(profile.name, currentThreads.current ?? loadThreads(profile.id === 'guest' ? storageKey : storageKey + '.' + profile.id)), 'application/json')}>Download workspace</Button>
+              <label>Open workspace backup<Input type="file" accept=".json,application/json" onChange={event => {
+                const file = event.target.files?.[0]
+                event.target.value = ''
+                if (file) void restoreBackup(file)
+              }} /></label>
+            </details>
+            {workspaceService && <Button variant="outline" onClick={() => setServerForm(true)}>Server account</Button>}
             {hint && <p role="status">{hint}</p>}
-            <button onClick={() => setAccount(false)}>Back to chat</button>
+            <Button variant="outline" onClick={() => setAccount(false)}>Back to chat</Button>
           </div>
         </section>
       )}
     </Template>
   )
 }
-function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => void }) {
+function ChatRoom({ profile, onAccount, initialThreads, onChange, onLocalChange, managed = false }: {
+  profile: Profile; onAccount: () => void; initialThreads?: Threads; onChange?: (groups: Threads) => void; onLocalChange?: (groups: Threads) => void; managed?: boolean
+}) {
   const key = profile.id === 'guest' ? storageKey : storageKey + '.' + profile.id
-  const [groups, setGroups] = useState(() => load(key))
+  const [groups, setGroups] = useState(() => initialThreads ?? loadThreads(key))
   const [team, setTeam] = useState<string>(teams[0])
   const [selected, select] = useState('welcome')
   const [draft, setDraft] = useState('')
@@ -219,6 +238,8 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
   function persist(next: Thread[]) {
     const updated = { ...groups, [team]: next }
     setGroups(updated)
+    if (onChange) { onChange(updated); return }
+    onLocalChange?.(updated)
     try {
       localStorage.setItem(key, JSON.stringify(updated))
       setNotice('Saved in this browser')
@@ -253,13 +274,13 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
   return (
     <div className={'lab-split lab-chat-shell ' + (artifact ? 'has-artifact' : '')}>
       <aside className="lab-rail">
-        <button className="lab-profile" aria-label="Switch profile" onClick={onAccount}>
+        <Button variant="outline" className="lab-profile" aria-label={managed ? 'Workspace account' : 'Switch profile'} onClick={onAccount}>
           <span className="lab-avatar">{profile.name.slice(0, 1).toUpperCase()}</span>
           <span>
             {profile.name}
-            <small>Local account</small>
+            <small>{managed ? 'Server account' : 'Local account'}</small>
           </span>
-        </button>
+        </Button>
         <label>
           Workspace
           <select
@@ -279,7 +300,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
           </select>
         </label>
         {threads.map((t) => (
-          <button
+          <Button variant="outline"
             className="lab-row"
             key={t.id}
             aria-pressed={active.id === t.id}
@@ -290,9 +311,9 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
             }}
           >
             {t.name}
-          </button>
+          </Button>
         ))}
-        <button
+        <Button variant="outline"
           onClick={() => {
             const id = crypto.randomUUID()
             persist([...threads, { id, name: 'New conversation', turns: [] }])
@@ -302,7 +323,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
           }}
         >
           New conversation
-        </button>
+        </Button>
       </aside>
       <div className="lab-pane lab-chat-main">
         <h3>{active.name}</h3>
@@ -312,7 +333,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
               <p className="lab-question">{v.question}</p>
               <small>{team} assistant</small>
               <p className="lab-answer">{v.answer}</p>
-              <button
+              <Button variant="outline"
                 className="lab-attachment"
                 onClick={() => openArtifact(i)}
                 aria-label={'Open artifact for reply ' + (i + 1)}
@@ -329,7 +350,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
                   </strong>
                   <small>{v.artifact ? 'Saved artifact' : 'Open generated draft'}</small>
                 </span>
-              </button>
+              </Button>
             </div>
           ))}
         </div>
@@ -341,15 +362,15 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
         >
           <label>
             Message
-            <textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} />
+            <Textarea aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} />
           </label>
-          <button className="lab-primary" disabled={!draft.trim()}>
+          <Button type="submit" className="lab-primary" disabled={!draft.trim()}>
             Send message
-          </button>
+          </Button>
         </form>
         {active.turns.length > 0 && (
           <div className="lab-actions">
-            <button
+            <Button variant="outline"
               onClick={() =>
                 downloadText(
                   'team-transcript.md',
@@ -361,7 +382,7 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
               }
             >
               Export transcript
-            </button>
+            </Button>
           </div>
         )}
         <small role="status">{notice}</small>
@@ -376,4 +397,69 @@ function ChatRoom({ profile, onAccount }: { profile: Profile; onAccount: () => v
       )}
     </div>
   )
+}
+
+function ServerRoom({ initial, leave }: { initial: AccountSession; leave: () => void }) {
+  const draftKey = 'fieldwork.commonroom.draft.' + initial.name
+  const [draft] = useState(() => {
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(draftKey) || 'null')
+      if (stored && isThreads(stored.threads) && Number.isSafeInteger(stored.revision) && stored.revision >= 0)
+        return stored as { threads: Threads; revision: number }
+    } catch { /* The account still opens without per-tab storage. */ }
+    return null
+  })
+  const [saved, setSaved] = useState(draft ? { ...initial, revision: draft.revision } : initial)
+  const [threads, setThreads] = useState(draft?.threads ?? initial.threads)
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [generation, setGeneration] = useState(0)
+  const dirty = threads !== saved.threads
+  useEffect(() => {
+    try {
+      if (dirty) sessionStorage.setItem(draftKey, JSON.stringify({threads, revision:saved.revision}))
+      else sessionStorage.removeItem(draftKey)
+    } catch { /* Export and publish stay available if per-tab storage fills up. */ }
+  }, [dirty, draftKey, threads, saved.revision])
+  async function act(action: 'save' | 'load' | 'logout') {
+    if (busy) return
+    setBusy(true)
+    setNotice('')
+    try {
+      if (action === 'save') {
+        const result = await workspaceRequest('threads','PUT',{name:saved.name,revision:saved.revision,threads})
+        setSaved({ ...saved, revision:result.revision, threads })
+        setNotice('Saved on the server.')
+      } else if (action === 'load') {
+        const next = readSession(await workspaceRequest('session'))
+        if (next.name !== saved.name) throw new Error('The signed-in account changed. Reopen the workspace.')
+        setSaved(next)
+        setThreads(next.threads)
+        setGeneration(value => value + 1)
+        setNotice('Loaded the latest server version.')
+      } else {
+        await workspaceRequest('logout','POST')
+        try { sessionStorage.removeItem(draftKey) } catch { /* Storage may be unavailable. */ }
+        rememberSession(false)
+        leave()
+      }
+    } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not connect.') }
+    finally { setBusy(false) }
+  }
+  return <>
+    <div className="lab-workspace-sync">
+      <span><strong>{saved.name}</strong> · {dirty ? 'Unpublished edits' : 'Saved version ' + saved.revision}</span>
+      <Button variant="outline" disabled={!dirty || busy} onClick={() => void act('save')}>Publish changes</Button>
+      <Button variant="outline" disabled={busy} aria-expanded={open} onClick={() => setOpen(!open)}>Account settings</Button>
+    </div>
+    {open && <div className="lab-workspace-sync lab-account-tools">
+      <Button variant="outline" onClick={() => downloadText('commonroom-workspace.json',encodeArchive(saved.name,threads),'application/json')}>Download workspace</Button>
+      <Button variant="outline" disabled={busy} onClick={() => { if (!dirty || confirm('Replace unpublished edits with the server version?')) void act('load') }}>Load server version</Button>
+      <Button variant="outline" disabled={busy} onClick={() => { if (!dirty || confirm('Sign out and discard unpublished edits?')) void act('logout') }}>Sign out</Button>
+    </div>}
+    {notice && <p className="lab-sync-status" role="status">{notice}</p>}
+    <div inert={busy}><ChatRoom key={generation} managed profile={{id:saved.name,name:saved.name}}
+      onAccount={() => setOpen(true)} initialThreads={threads} onChange={setThreads} /></div>
+  </>
 }

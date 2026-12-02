@@ -6,7 +6,7 @@ const checks = {
   'supply-shop': async ({ p, s, b, label }) => {
     await label('Ask about supplies').fill('Drawing supplies under $12')
     await b('Ask assistant').click()
-    assert.equal(await s.locator('.lab-product-grid article').count(), 1)
+    assert.equal(await s.locator('.lab-product-grid').getByRole('article').count(), 1)
     await b('Details for Graphite pencil set').click()
     await s.getByText('Four grades · natural wood').waitFor()
     await b('Add Graphite pencil set').click()
@@ -33,9 +33,12 @@ const checks = {
     await label('Interrupt the first source check').check()
     await b('Run planner step').click()
     await b('Pause workflow').click()
+    await s.getByText('Checkpoint saved in this browser').waitFor()
+    await p.reload()
     assert(await b('Run writer step').isDisabled())
     await b('Resume workflow').click()
     await b('Run source check').click()
+    await p.reload()
     await b('Run writer step').click()
     assert(!(await label('Review decision').count()))
     await b('Retry source check').click()
@@ -139,6 +142,15 @@ const checks = {
     await b('Close artifact').click()
     await label('Workspace').selectOption('Reading room')
     assert(!(await b('Open artifact for reply 1').count()))
+    await b('Switch profile').click()
+    await s.getByText('Transfer a workspace',{exact:true}).click()
+    const backupDownload = p.waitForEvent('download')
+    await b('Download workspace').click()
+    const backup = await readFile(await (await backupDownload).path())
+    await label('Open workspace backup').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:backup})
+    await b('Open artifact for reply 1').click()
+    await inspector.getByRole('heading',{name:'Blue print order'}).waitFor()
+
 
   },
   'support-desk': async ({ s, b }) => {
@@ -183,6 +195,10 @@ try {
         await p.goto(new URL('#' + id, base.endsWith('/') ? base : base + '/').href, { waitUntil: 'domcontentloaded' })
         const s = p.locator('.lab-template')
         await s.waitFor()
+        assert.ok((await s.boundingBox()).width > 620,id + ' has space for desktop panes')
+        assert.equal(await s.getAttribute('data-slot'),'card',id + ' uses a ReUI card shell')
+        assert.equal(await s.locator('[data-slot="badge"]').count(),1,id + ' uses the template badge')
+        assert.ok(await s.locator('button[data-slot="button"]').count() > 0,id + ' renders ReUI controls')
         const b = (name) => s.getByRole('button', { name, exact: true }),
           label = (name) => s.getByLabel(name, { exact: true })
         if (out) await s.screenshot({ path: out + '/' + id + '.png' })
@@ -190,6 +206,7 @@ try {
         if (out) await s.screenshot({ path: out + '/' + id + '-after.png' })
         await p.setViewportSize({ width: 390, height: 844 })
         await s.scrollIntoViewIfNeeded()
+        assert.ok((await s.boundingBox()).width > 300,id + ' fills the mobile preview')
         assert(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
         assert.deepEqual(errors, [])
         console.log('PASS', id)

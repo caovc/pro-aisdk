@@ -1,18 +1,43 @@
-import { useState } from 'react'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
+import { useEffect, useState } from 'react'
 import { Template, downloadText } from './common'
 type Node = 'Planner' | 'Writer' | 'Source check' | 'Reviewer'
 type Artifacts = Partial<Record<Node, string>>
 const nodes: Node[] = ['Planner', 'Writer', 'Source check', 'Reviewer']
+type Checkpoint = {task: string; pieces: Artifacts; review: string; branch: boolean; inject: boolean; interrupted: boolean; paused: boolean; trace: string[]; focus: Node}
+const key = 'fieldwork.dispatch-room.checkpoint.v1'
+const initial: Checkpoint = {task:'Organize a public drawing session', pieces:{}, review:'', branch:false, inject:false, interrupted:false, paused:false, trace:[], focus:'Writer'}
+function checkpoint(): Checkpoint {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) ?? 'null')
+    if (value && typeof value.task === 'string' && typeof value.review === 'string' && nodes.includes(value.focus)
+      && ['branch','inject','interrupted','paused'].every(field => typeof value[field] === 'boolean')
+      && value.pieces && typeof value.pieces === 'object' && !Array.isArray(value.pieces)
+      && Object.entries(value.pieces).every(([name,text]) => nodes.includes(name as Node) && typeof text === 'string')
+      && Array.isArray(value.trace) && value.trace.every((text: unknown) => typeof text === 'string')) return value
+  } catch { /* A damaged or unavailable checkpoint opens a fresh brief. */ }
+  return initial
+}
 export function DispatchRoom() {
-  const [task, setTask] = useState('Organize a public drawing session'),
-    [pieces, setPieces] = useState<Artifacts>({}),
-    [review, setReview] = useState('')
-  const [branch, setBranch] = useState(false),
-    [inject, setInject] = useState(false),
-    [interrupted, setInterrupted] = useState(false),
-    [paused, setPaused] = useState(false)
-  const [trace, setTrace] = useState<string[]>([]),
-    [focus, setFocus] = useState<Node>('Writer')
+  const [restored] = useState(checkpoint)
+  const [task, setTask] = useState(restored.task),
+    [pieces, setPieces] = useState<Artifacts>(restored.pieces),
+    [review, setReview] = useState(restored.review)
+  const [branch, setBranch] = useState(restored.branch),
+    [inject, setInject] = useState(restored.inject),
+    [interrupted, setInterrupted] = useState(restored.interrupted),
+    [paused, setPaused] = useState(restored.paused)
+  const [trace, setTrace] = useState<string[]>(restored.trace),
+    [focus, setFocus] = useState<Node>(restored.focus)
+  const [stored, setStored] = useState(true)
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify({task,pieces,review,branch,inject,interrupted,paused,trace,focus}))
+      setStored(true)
+    } catch { setStored(false) }
+  }, [task,pieces,review,branch,inject,interrupted,paused,trace,focus])
   const required = branch ? nodes : nodes.filter((n) => n !== 'Source check')
   const finished = Boolean(pieces.Reviewer),
     canReview = Boolean(pieces.Writer) && (!branch || Boolean(pieces['Source check']))
@@ -69,10 +94,10 @@ export function DispatchRoom() {
         <section className="lab-pane">
           <label>
             Work request
-            <input value={task} readOnly={!!pieces.Planner} onChange={(e) => setTask(e.target.value)} />
+            <Input value={task} readOnly={!!pieces.Planner} onChange={(e) => setTask(e.target.value)} />
           </label>
           <label className="lab-option">
-            <input
+            <Input
               type="checkbox"
               disabled={!!pieces.Planner}
               checked={branch}
@@ -85,7 +110,7 @@ export function DispatchRoom() {
           </label>
           {branch && !pieces.Planner && (
             <label className="lab-option">
-              <input type="checkbox" checked={inject} onChange={(e) => setInject(e.target.checked)} />{' '}
+              <Input type="checkbox" checked={inject} onChange={(e) => setInject(e.target.checked)} />{' '}
               Interrupt the first source check
             </label>
           )}
@@ -100,7 +125,7 @@ export function DispatchRoom() {
           {canReview && !finished && (
             <label>
               Review decision
-              <textarea
+              <Textarea
                 value={review}
                 onChange={(e) => setReview(e.target.value)}
                 placeholder="Record edits or approve the brief"
@@ -109,40 +134,40 @@ export function DispatchRoom() {
           )}
           <div className="lab-actions">
             {!pieces.Planner ? (
-              <button
+              <Button
                 className="lab-primary"
                 disabled={!available('Planner')}
                 onClick={() => run('Planner')}
               >
                 Run planner step
-              </button>
+              </Button>
             ) : (
               <>
                 {!pieces.Writer && (
-                  <button
+                  <Button
                     className="lab-primary"
                     disabled={!available('Writer')}
                     onClick={() => run('Writer')}
                   >
                     Run writer step
-                  </button>
+                  </Button>
                 )}
                 {branch && !pieces['Source check'] && (
-                  <button disabled={!available('Source check')} onClick={() => run('Source check')}>
+                  <Button variant="outline" disabled={!available('Source check')} onClick={() => run('Source check')}>
                     {interrupted ? 'Retry source check' : 'Run source check'}
-                  </button>
+                  </Button>
                 )}
                 {canReview && !finished && (
-                  <button
+                  <Button
                     className="lab-primary"
                     disabled={!available('Reviewer')}
                     onClick={() => run('Reviewer')}
                   >
                     Run reviewer step
-                  </button>
+                  </Button>
                 )}
                 {finished ? (
-                  <button
+                  <Button variant="outline"
                     onClick={() =>
                       downloadText(
                         'dispatch-brief.md',
@@ -151,27 +176,28 @@ export function DispatchRoom() {
                     }
                   >
                     Export handoff
-                  </button>
+                  </Button>
                 ) : (
-                  <button
+                  <Button variant="outline"
                     onClick={() => {
                       record(paused ? 'Workflow resumed' : 'Workflow paused')
                       setPaused(!paused)
                     }}
                   >
                     {paused ? 'Resume workflow' : 'Pause workflow'}
-                  </button>
+                  </Button>
                 )}
-                <button onClick={reset}>Start again</button>
+                <Button variant="outline" onClick={reset}>Start again</Button>
               </>
             )}
           </div>
         </section>
         <aside className="lab-trace">
           <h4>Workflow trace</h4>
+          {trace.length > 0 && <small role="status">{stored ? 'Checkpoint saved in this browser' : 'Checkpoint available in this tab only'}</small>}
           <div className="lab-flow" aria-label="Workflow branches">
             {nodes.map((n, i) => (
-              <button
+              <Button variant="outline"
                 key={n}
                 data-node={i}
                 data-state={state(n)}
@@ -181,7 +207,7 @@ export function DispatchRoom() {
               >
                 <strong>{n}</strong>
                 <small>{state(n)}</small>
-              </button>
+              </Button>
             ))}
           </div>
           {trace.length > 0 && (

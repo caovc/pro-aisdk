@@ -1,7 +1,9 @@
+import { Textarea } from '../ui/textarea'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { downloadText } from './common'
 
-export type ChatArtifact = { kind: 'brief' | 'json'; filename: string; body: string }
+import type { ChatArtifact } from './chat-data'
 export function createChatArtifact(question: string, team: string): ChatArtifact {
   const steps =
     team === 'Print studio'
@@ -46,22 +48,22 @@ export function ConversationArtifact({
           <small>Conversation artifact</small>
           <h4>{artifact.filename}</h4>
         </div>
-        <button aria-label="Close artifact" onClick={close}>
+        <Button variant="outline" aria-label="Close artifact" onClick={close}>
           ×
-        </button>
+        </Button>
       </header>
       <div className="lab-view-toggle" aria-label="Artifact view">
-        <button aria-pressed={!editing} onClick={() => setEditing(false)}>
+        <Button variant="outline" aria-pressed={!editing} onClick={() => setEditing(false)}>
           Preview
-        </button>
-        <button aria-pressed={editing} onClick={() => setEditing(true)}>
+        </Button>
+        <Button variant="outline" aria-pressed={editing} onClick={() => setEditing(true)}>
           Edit artifact
-        </button>
+        </Button>
       </div>
       {editing ? (
         <label>
           Artifact content
-          <textarea
+          <Textarea
             aria-label="Artifact content"
             spellCheck={false}
             value={artifact.body}
@@ -89,10 +91,10 @@ export function ConversationArtifact({
         </article>
       )}
       <div className="lab-actions">
-        <button disabled={!artifact.body} onClick={() => void copy()}>
+        <Button variant="outline" disabled={!artifact.body} onClick={() => void copy()}>
           Copy artifact
-        </button>
-        <button
+        </Button>
+        <Button variant="outline"
           disabled={!artifact.body}
           onClick={() =>
             downloadText(
@@ -103,7 +105,7 @@ export function ConversationArtifact({
           }
         >
           Download artifact
-        </button>
+        </Button>
       </div>
       <small role="status">{notice}</small>
     </aside>

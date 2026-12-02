@@ -1,3 +1,6 @@
+import { Card } from '../ui/card'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { Template, downloadText } from './common'
 
@@ -151,9 +154,9 @@ export function SupplyShop() {
           </div>
           <div className="lab-shop-asks">
             {['Drawing under $15', 'What is in my bag?'].map((prompt) => (
-              <button key={prompt} onClick={() => ask(prompt)}>
+              <Button variant="outline" key={prompt} onClick={() => ask(prompt)}>
                 {prompt}
-              </button>
+              </Button>
             ))}
           </div>
           <form
@@ -164,15 +167,15 @@ export function SupplyShop() {
           >
             <label>
               Ask about supplies
-              <input
+              <Input
                 placeholder="Drawing supplies under $15"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
               />
             </label>
-            <button className="lab-primary" disabled={!question.trim()}>
+            <Button type="submit" className="lab-primary" disabled={!question.trim()}>
               Ask assistant
-            </button>
+            </Button>
           </form>
         </section>
         <section className="lab-shop-shelf">
@@ -198,38 +201,38 @@ export function SupplyShop() {
           </label>
           {detail ? (
             <div className="lab-product-focus">
-              <button onClick={() => setDetail(null)}>Back to shelf</button>
+              <Button variant="outline" onClick={() => setDetail(null)}>Back to shelf</Button>
               <ProductImage product={detail} />
               <h3>{detail.name}</h3>
               <small>{detail.material}</small>
               <p>{detail.description}</p>
-              <button
+              <Button
                 className="lab-primary"
                 aria-label={'Add ' + detail.name}
                 onClick={() => adjust(detail.id, 1)}
               >
                 Add to bag · ${detail.price}
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="lab-product-grid">
               {shown.map((p) => (
-                <article key={p.id}>
-                  <button
+                <Card role="article" size="sm" key={p.id}>
+                  <Button variant="outline"
                     className="lab-product-link"
                     aria-label={'Details for ' + p.name}
                     onClick={() => setDetail(p)}
                   >
                     <ProductImage product={p} />
                     <strong>{p.name}</strong>
-                  </button>
+                  </Button>
                   <div className="lab-heading">
                     <small>${p.price}</small>
-                    <button aria-label={'Add ' + p.name} onClick={() => adjust(p.id, 1)}>
+                    <Button variant="outline" aria-label={'Add ' + p.name} onClick={() => adjust(p.id, 1)}>
                       Add
-                    </button>
+                    </Button>
                   </div>
-                </article>
+                </Card>
               ))}
               {!shown.length && <p>No matches in this catalog.</p>}
             </div>
@@ -247,14 +250,14 @@ export function SupplyShop() {
             <span>
               {cart[p.id]} × {p.name} · ${p.price * cart[p.id]}
             </span>
-            <button aria-label={'Remove one ' + p.name} onClick={() => adjust(p.id, -1)}>
+            <Button variant="outline" aria-label={'Remove one ' + p.name} onClick={() => adjust(p.id, -1)}>
               Remove one
-            </button>
+            </Button>
           </div>
         ))}
         <div className="lab-actions">
           <b>Total ${total}</b>
-          <button
+          <Button variant="outline"
             disabled={!selected.length}
             onClick={() =>
               setReceipt(
@@ -268,12 +271,12 @@ export function SupplyShop() {
             }
           >
             Prepare estimate
-          </button>
+          </Button>
         </div>
         {receipt && (
           <div className="lab-actions">
             <span>Estimate ready</span>
-            <button onClick={() => downloadText('supply-estimate.md', receipt)}>Download estimate</button>
+            <Button variant="outline" onClick={() => downloadText('supply-estimate.md', receipt)}>Download estimate</Button>
           </div>
         )}
       </section>

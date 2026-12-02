@@ -1,3 +1,6 @@
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
 import { useState } from 'react'
 import { downloadText, Template } from './common'
 
@@ -28,17 +31,17 @@ export function EditorialStudio() {
   return <Template title="Copy room" label="Editorial studio">
     <ol className="lab-steps">{steps.map((s, i) => <li key={s} aria-current={step === i ? 'step' : undefined}>{s}</li>)}</ol>
     <div className="lab-pane">{step === 0 ? <>
-      <label>Working title<input value={title} onChange={e => setTitle(e.target.value)} /></label>
+      <label>Working title<Input value={title} onChange={e => setTitle(e.target.value)} /></label>
       <label>Format<select aria-label="Format" value={format} onChange={e => setFormat(e.target.value as Format)}>{Object.keys(formats).map(f => <option key={f}>{f}</option>)}</select></label>
-      <label>Editorial brief<textarea value={brief} onChange={e => setBrief(e.target.value)} /></label>
-      <button className="lab-primary" disabled={!title.trim() || !brief.trim()} onClick={() => { setOutline([...formats[format]]); setStep(1) }}>Build outline</button>
+      <label>Editorial brief<Textarea value={brief} onChange={e => setBrief(e.target.value)} /></label>
+      <Button className="lab-primary" disabled={!title.trim() || !brief.trim()} onClick={() => { setOutline([...formats[format]]); setStep(1) }}>Build outline</Button>
     </> : step === 1 ? <>
-      <h3>{title}</h3>{outline.map((value, i) => <label key={i}>Section {i + 1}<input value={value} onChange={e => setOutline(v => v.map((t, j) => i === j ? e.target.value : t))} /></label>)}
-      <div className="lab-actions"><button onClick={() => setStep(0)}>Edit brief</button><button className="lab-primary" disabled={outline.some(s => !s.trim())} onClick={makeDraft}>Create manuscript</button></div>
+      <h3>{title}</h3>{outline.map((value, i) => <label key={i}>Section {i + 1}<Input value={value} onChange={e => setOutline(v => v.map((t, j) => i === j ? e.target.value : t))} /></label>)}
+      <div className="lab-actions"><Button variant="outline" onClick={() => setStep(0)}>Edit brief</Button><Button className="lab-primary" disabled={outline.some(s => !s.trim())} onClick={makeDraft}>Create manuscript</Button></div>
     </> : <>
-      <label>Manuscript<textarea aria-label="Manuscript" className="lab-document" value={article} onChange={e => setArticle(e.target.value)} /></label>
+      <label>Manuscript<Textarea aria-label="Manuscript" className="lab-document" value={article} onChange={e => setArticle(e.target.value)} /></label>
       <small>{article.trim().split(/\s+/).filter(Boolean).length} words · Markdown</small>
-      <div className="lab-actions"><button onClick={() => setStep(1)}>Revise outline</button><button className="lab-primary" disabled={!article.trim()} onClick={() => downloadText('manuscript.md', article)}>Download manuscript</button></div>
+      <div className="lab-actions"><Button variant="outline" onClick={() => setStep(1)}>Revise outline</Button><Button className="lab-primary" disabled={!article.trim()} onClick={() => downloadText('manuscript.md', article)}>Download manuscript</Button></div>
     </>}</div>
   </Template>
 }

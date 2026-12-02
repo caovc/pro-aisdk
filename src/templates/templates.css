@@ -1,4 +1,5 @@
 .lab-template {
+  gap:0; padding:0;
   --lab-line: var(--line, #e4e5e7);
   --lab-paper: var(--surface, #fff);
   --lab-ink: var(--ink, #17181b);
@@ -95,7 +96,7 @@
 .lab-template .lab-shop-shelf{background:#f7f7f4;border-left:1px solid var(--lab-line)}
 .lab-template .lab-shop-shelf>label{margin-top:.6rem}
 .lab-template .lab-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
-.lab-template .lab-product-grid article{padding:.45rem;background:var(--lab-paper);border:1px solid var(--lab-line);border-radius:.55rem}
+.lab-template .lab-product-grid>[role=article]{gap:.25rem;padding:.45rem;background:var(--lab-paper);border:1px solid var(--lab-line);border-radius:.55rem}
 .lab-template .lab-product-link{background:transparent;border:0;padding:0;width:100%;text-align:left}
 .lab-template .lab-product-link strong{display:block;padding:.3rem 0;line-height:1.3}
 .lab-template .lab-photo{display:block;width:100%;aspect-ratio:1;background-color:#e4decd;background-image:url('./media/supply-studio.webp');background-size:200% 200%;border-radius:.35rem}
@@ -173,3 +174,21 @@
 .lab-template .lab-test-log>div{margin-bottom:.85rem}
 @container(max-width:620px){.lab-template .lab-chat-shell.has-artifact{grid-template-columns:minmax(0,1fr)}.lab-template .has-artifact .lab-chat-main,.lab-template .has-artifact .lab-rail{display:none}.lab-template .lab-chat-artifact{border:0}.lab-template .lab-workspace-nav{display:flex}.lab-template .lab-agent-workspace{grid-template-columns:1fr}.lab-template .lab-agent-workspace[data-pane="Configure"] .lab-agent-test,.lab-template .lab-agent-workspace[data-pane="Test chat"] .lab-agent-config{display:none}.lab-template .lab-agent-test{min-height:22rem;border:0}}
 @container(max-width:490px){.lab-template .lab-chat-shell{grid-template-columns:1fr}}
+
+.lab-template .lab-account-backups { margin-block: .8rem; }
+.lab-template .lab-account-backups summary { cursor: pointer; }
+.lab-template .lab-account-backups label { display: grid; margin-top: .6rem; }
+.lab-template .lab-account { background: radial-gradient(ellipse at 50% 30%,#e5edf7,transparent 67%),var(--surface-subtle,#f6f7fa); }
+.lab-template .lab-account-card { width:min(100%,24rem); background:var(--surface,#fff); color:var(--ink,#252631); border-color:var(--lab-line); box-shadow:0 8px 32px #21324710; }
+.lab-template .lab-account-card small { color:var(--muted,#576475); }
+.lab-template .lab-account-card input { min-inline-size:0; max-inline-size:100%; }
+.lab-template .lab-server-account .lab-view-toggle { margin-block:.75rem; }
+.lab-template .lab-workspace-sync { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; padding:.5rem .85rem; border-bottom:1px solid var(--lab-line); }
+.lab-template .lab-workspace-sync span { flex:1 1 9rem; font-size:.8rem; }
+.lab-template .lab-account-tools,.lab-template .lab-sync-status { background:var(--surface-subtle,#f6f7fa); }
+.lab-template .lab-sync-status { margin:0; padding:.5rem .85rem; font-size:.85rem; }
+.lab-template .lab-row,.lab-template .lab-profile,.lab-template .lab-attachment,.lab-template .lab-flow button { white-space:normal; }
+.lab-template input[type=checkbox] { width:auto; }
+
+.lab-template .lab-account-card { gap:.4rem; }
+.lab-template input[type=checkbox] { height:auto; }

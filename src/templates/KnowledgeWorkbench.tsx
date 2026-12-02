@@ -1,11 +1,17 @@
-import { useRef, useState } from 'react'
+import { Textarea } from '../ui/textarea'
+import { Input } from '../ui/input'
+import { Button } from '../ui/button'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Template } from './common'
 import {
   initialWorkspace,
   knowledgeKey,
   loadKnowledge,
   passages,
-  rank,
+  indexSources,
+  rankPassages,
+  type PassageIndex,
+  type Source,
   type Agent,
   type Passage,
   type Workspace,
@@ -15,6 +21,19 @@ type TestTurn = { question: string; answer: string; agent: string; evidence: Pas
 export function KnowledgeWorkbench() {
   const [workspace, setWorkspace] = useState(loadKnowledge)
   const current = workspace.agents.find((a) => a.id === workspace.selected)!
+  const allowed = useMemo(() => workspace.sources.filter(source => current.sources.includes(source.name)), [workspace.sources, current.sources])
+  const [search, setSearch] = useState<{sources: Source[]; index: PassageIndex} | null>(null)
+  useEffect(() => {
+    let worker: Worker | undefined
+    try {
+      worker = new Worker(new URL('./knowledge-worker.ts', import.meta.url), {type:'module'})
+      worker.onmessage = (event: MessageEvent<PassageIndex>) => setSearch({sources:allowed, index:event.data})
+      worker.onerror = () => setSearch({sources:allowed, index:indexSources(allowed)})
+      worker.postMessage(allowed)
+    } catch { setSearch({sources:allowed, index:indexSources(allowed)}) }
+    return () => worker?.terminate()
+  }, [allowed])
+  const ready = search?.sources === allowed
   const [draft, setDraft] = useState<Agent>(current),
     [newAgent, setNewAgent] = useState(false),
     [mobile, setMobile] = useState('Configure')
@@ -92,11 +111,8 @@ export function KnowledgeWorkbench() {
   }
   function test() {
     const text = query.trim()
-    if (!text) return
-    const matches = rank(
-      workspace.sources.filter((s) => current.sources.includes(s.name)),
-      text,
-    )
+    if (!text || !ready || !search) return
+    const matches = rankPassages(search.index, text)
     const evidence = current.style === 'Concise answer' ? matches.slice(0, 1) : matches
     const answer = !evidence.length
       ? current.fallback
@@ -111,9 +127,9 @@ export function KnowledgeWorkbench() {
     <Template title="Reference shelf" label="Knowledge workbench">
       <nav className="lab-workspace-nav" aria-label="Workspace pane">
         {['Configure', 'Test chat'].map((v) => (
-          <button key={v} aria-pressed={mobile === v} onClick={() => setMobile(v)}>
+          <Button variant="outline" key={v} aria-pressed={mobile === v} onClick={() => setMobile(v)}>
             {v}
-          </button>
+          </Button>
         ))}
       </nav>
       <div className="lab-config lab-agent-workspace" data-pane={mobile}>
@@ -121,7 +137,7 @@ export function KnowledgeWorkbench() {
           <div className="lab-sources">
             <div className="lab-heading">
               <small>Workspace agents</small>
-              <button
+              <Button variant="outline"
                 onClick={() => {
                   setDraft({
                     ...initialWorkspace.agents[0],
@@ -134,7 +150,7 @@ export function KnowledgeWorkbench() {
                 }}
               >
                 New agent
-              </button>
+              </Button>
             </div>
             <label>
               Active agent
@@ -154,7 +170,7 @@ export function KnowledgeWorkbench() {
             <div className="lab-agent-fields">
               <label>
                 Agent name
-                <input
+                <Input
                   value={draft.name}
                   maxLength={48}
                   onChange={(e) => setDraft({ ...draft, name: e.target.value })}
@@ -176,7 +192,7 @@ export function KnowledgeWorkbench() {
               <summary>Source access and no-match reply</summary>
               <label>
                 No-match reply
-                <input
+                <Input
                   value={draft.fallback}
                   maxLength={240}
                   onChange={(e) => setDraft({ ...draft, fallback: e.target.value })}
@@ -186,7 +202,7 @@ export function KnowledgeWorkbench() {
                 <legend>Searchable sources</legend>
                 {workspace.sources.map((source) => (
                   <label key={source.name} className="lab-option">
-                    <input
+                    <Input
                       type="checkbox"
                       checked={draft.sources.includes(source.name)}
                       onChange={(e) =>
@@ -204,18 +220,18 @@ export function KnowledgeWorkbench() {
               </fieldset>
             </details>
             <div className="lab-actions">
-              <button disabled={!dirty || !valid} onClick={save}>
+              <Button variant="outline" disabled={!dirty || !valid} onClick={save}>
                 Save configuration
-              </button>
+              </Button>
               {dirty && (
-                <button
+                <Button variant="outline"
                   onClick={() => {
                     setDraft(current)
                     setNewAgent(false)
                   }}
                 >
                   Discard changes
-                </button>
+                </Button>
               )}
             </div>
             {dirty && !valid && (
@@ -227,7 +243,7 @@ export function KnowledgeWorkbench() {
               <small>{workspace.sources.length} indexed</small>
             </div>
             {workspace.sources.map((s) => (
-              <button
+              <Button variant="outline"
                 key={s.name}
                 className="lab-row"
                 aria-pressed={active?.name === s.name}
@@ -235,11 +251,11 @@ export function KnowledgeWorkbench() {
               >
                 {s.name}
                 <small>{passages(s).length} passages</small>
-              </button>
+              </Button>
             ))}
             <label>
               Import text file
-              <input
+              <Input
                 type="file"
                 accept=".txt,.md,text/plain,text/markdown"
                 onChange={async (e) => {
@@ -268,7 +284,7 @@ export function KnowledgeWorkbench() {
           <div className="lab-pane">
             <label>
               Document name
-              <input
+              <Input
                 value={name}
                 onChange={(e) => {
                   fileSequence.current++
@@ -278,7 +294,7 @@ export function KnowledgeWorkbench() {
             </label>
             <label>
               Document text
-              <textarea
+              <Textarea
                 value={body}
                 onChange={(e) => {
                   fileSequence.current++
@@ -286,14 +302,14 @@ export function KnowledgeWorkbench() {
                 }}
               />
             </label>
-            <button
+            <Button variant="outline"
               disabled={
                 !name.trim() || !body.trim() || workspace.sources.some((s) => s.name === name.trim())
               }
               onClick={addDocument}
             >
               Index document
-            </button>
+            </Button>
           </div>
         </section>
         <aside className="lab-test lab-agent-test" aria-label="Agent test chat">
@@ -304,7 +320,7 @@ export function KnowledgeWorkbench() {
             <div>
               <h4>{current.name}</h4>
               <small>
-                Test chat · {current.sources.length} {current.sources.length === 1 ? 'source' : 'sources'}
+                Test chat · {current.sources.length} {current.sources.length === 1 ? 'source' : 'sources'} · {ready ? search?.index.vectors.length + ' indexed passages' : 'Indexing…'}
               </small>
             </div>
           </header>
@@ -321,13 +337,13 @@ export function KnowledgeWorkbench() {
                 <p className="lab-test-answer">{t.answer}</p>
                 {t.evidence.map((r) => (
                   <div className="lab-citation-row" key={r.source + r.index}>
-                    <button
+                    <Button variant="outline"
                       className="lab-cite"
                       aria-label={'Inspect citation ' + r.source + ', passage ' + (r.index + 1)}
                       onClick={() => setReference({ source: r.source, index: r.index, matches: r.matches })}
                     >
                       [{r.source}]
-                    </button>
+                    </Button>
                     <small> · Passage {r.index + 1}</small>
                   </div>
                 ))}
@@ -342,14 +358,14 @@ export function KnowledgeWorkbench() {
           >
             <label>
               Question
-              <input aria-label="Question" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <Input aria-label="Question" value={query} onChange={(e) => setQuery(e.target.value)} />
             </label>
             <div className="lab-actions">
-              <button className="lab-primary" disabled={!query.trim()}>
+              <Button type="submit" className="lab-primary" disabled={!query.trim() || !ready}>
                 Retrieve passages
-              </button>
+              </Button>
               {turns.length > 0 && (
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={() => {
                     setConversations({ ...conversations, [current.id]: [] })
@@ -357,7 +373,7 @@ export function KnowledgeWorkbench() {
                   }}
                 >
                   Clear test chat
-                </button>
+                </Button>
               )}
             </div>
           </form>
@@ -370,7 +386,7 @@ export function KnowledgeWorkbench() {
               <small>Indexed source</small>
               <h4>{active.name}</h4>
             </div>
-            <button onClick={() => setReference(null)}>Close source</button>
+            <Button variant="outline" onClick={() => setReference(null)}>Close source</Button>
           </div>
           <ol>
             {passages(active).map((sentence, i) => (

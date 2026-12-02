@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
+import { Card, CardHeader } from '../ui/card'
+import { Badge } from '../ui/badge'
 import './templates.css'
 
 export function Template({ title, label, children }: {title: string; label: string; children: ReactNode}) {
-  return <section className="lab-template" aria-label={title}>
-    <header className="lab-mast"><strong>{title}</strong><span>{label}</span></header>
+  return <Card role="region" className="lab-template" aria-label={title}>
+    <CardHeader className="lab-mast"><strong>{title}</strong><Badge variant="outline">{label}</Badge></CardHeader>
     {children}
-  </section>
+  </Card>
 }
 
 export function downloadText(filename: string, text: string, mime = 'text/markdown') {
